@@ -128,7 +128,7 @@ export function Chat({ client, folded, onFold, onReport }: Props) {
     : [];
 
   return (
-    <div className={`chat ${folded ? "folded" : ""}`}>
+    <div className={`chat ${folded ? "folded" : ""}`} data-tour="chat">
       <div className="channels" role="tablist" aria-label="Channels">
         {tabs.map(([key, name]) => (
           <button key={key} role="tab" aria-selected={key === channel} onClick={() => choose(key)}>

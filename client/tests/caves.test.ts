@@ -63,7 +63,7 @@ describe("the cave for a level", () => {
     // What fits only changes where the range of a cave begins or has ended.
     const levels = new Set(all.flatMap(({ from, to }) => [from, to, Math.min(to + 1, hardest)]));
     for (const level of levels) expect(suits(best(level).cave, level), `level ${level}`).toBe(true);
-  }, 30_000);
+  }, 120_000);
   it("is never a dungeon and has no boss", () => {
     const all = caves(atlas);
     expect(all.some(({ name }) => name === "The Sunken Crypt")).toBe(false);

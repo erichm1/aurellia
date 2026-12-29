@@ -80,6 +80,7 @@ export function Block({ layout, name, title, label = typeof title === "string" ?
         }
       }
       data-panel={dock && !spot ? name : undefined}
+      data-tour={name}
       aria-label={label}
       onPointerDownCapture={() => spot && layout.toFront(name as PanelName)}
       onDragOver={(event) => {

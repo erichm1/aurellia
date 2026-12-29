@@ -176,7 +176,7 @@ export function ActionBar({ client, character, setup, onSaved, onEdit }: BarProp
   };
   const count = Math.min(BUTTON_ROWS, Math.max(1, rows));
   return (
-    <div className="actionbar">
+    <div className="actionbar" data-tour="actions">
       <div className="hotbar" role="toolbar" aria-label="Action bar">
         {Array.from({ length: count }, (_, row) => count - 1 - row).map((row) => (
           <div key={row}>

@@ -32,6 +32,8 @@ import { type MenuEntry, Sidebars } from "./Sidebar";
 import { isStaff, StaffWindow } from "./StaffWindow";
 import { SpellWindow } from "./SpellWindow";
 import { StoreWindow } from "./StoreWindow";
+import { isDue } from "./tour";
+import { TourCard } from "./TourCard";
 import { TreeWindow } from "./TreeWindow";
 import { useClientEvents } from "./useClient";
 import { WheelWindow } from "./WheelWindow";
@@ -78,6 +80,7 @@ export function GameScreen({ character, onLeave }: Props) {
   const [open, setOpen] = useState<Exclude<WindowName, DockName> | null>(null);
   const [result, setResult] = useState<FightResult | null>(null);
   const [button, setButton] = useState<number | null>(null); // of the action bar, being changed
+  const [touring, setTouring] = useState(() => isDue(character.level));
   const layout = useLayout();
   const hotkeys = useRef(setup.hotkeys); // the key listener outlives renders
   hotkeys.current = setup.hotkeys;
@@ -232,6 +235,7 @@ export function GameScreen({ character, onLeave }: Props) {
   const entries: MenuEntry[] = [
     ...MENU.map(([name, label]) => ({ label, shortcut: keyOf(name), open: isDock(name) ? layout.open.includes(name) : open === name, act: () => toggle(name) })),
     { label: "Map", shortcut: "M", open: mapOpen, act: () => setMapOpen(!mapOpen) },
+    { label: "Tour", open: touring, act: () => setTouring(!touring) },
     { label: "Leave", act: onLeave },
   ];
   const close = () => setOpen(null);
@@ -308,6 +312,7 @@ export function GameScreen({ character, onLeave }: Props) {
             onAttributes={() => toggle("character")}
             onBestiary={() => toggle("bestiary")}
           />
+          {touring && <TourCard client={client} layout={layout} onEnd={() => setTouring(false)} />}
         </TipArea>
       )}
       {!client && !problem && <div className="overlay">Entering the world…</div>}

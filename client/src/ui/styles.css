@@ -656,3 +656,12 @@ label.button input { position: absolute; width: 1px; height: 1px; padding: 0; op
   .tree-body { grid-template-columns: 1fr; grid-template-rows: 1fr 14rem; }
 }
 .target .strain { display: block; }
+
+/* The quick tour. The game below it can be used meanwhile. */
+.tour-light { position: fixed; z-index: 6; border: 2px solid var(--accent); border-radius: 6px; box-shadow: 0 0 0 200vmax rgb(8 12 10 / 0.5); pointer-events: none; }
+.tour-light.none { display: none; }
+.card.tour { position: fixed; z-index: 7; width: min(21rem, calc(100vw - 28px)); gap: 0.8rem; padding: 0.9rem 1rem; border-color: var(--accent); box-shadow: 0 6px 24px rgb(0 0 0 / 0.6); }
+.tour h2 { font-size: 1.1rem; }
+.tour p { margin: 0.4rem 0 0; }
+.tour .actions { align-items: center; }
+.tour .actions small { margin-right: auto; }

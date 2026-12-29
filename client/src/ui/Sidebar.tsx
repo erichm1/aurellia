@@ -102,7 +102,7 @@ function Menu({ entries, online, ping }: { entries: MenuEntry[]; online: number;
     <>
       <div className="menu">
         {entries.map(({ label, shortcut, open, news, act }) => (
-          <button key={label} onClick={act} aria-pressed={open} title={`${open === undefined ? label : open ? `Close ${label}` : `Open ${label}`}${shortcut ? ` (${shortcut})` : ""}`}>
+          <button key={label} data-tour={label} onClick={act} aria-pressed={open} title={`${open === undefined ? label : open ? `Close ${label}` : `Open ${label}`}${shortcut ? ` (${shortcut})` : ""}`}>
             {label}
             {news && <span className="unread" aria-label={news} />}
           </button>
