@@ -1,8 +1,8 @@
-# Builds the desktop program for Windows, Mac and Linux.
+# Runs all tests, and if they pass, builds the desktop program for Windows, Mac and Linux.
 #
-# Every push to main builds them: they are at the bottom of the page of that run for two weeks, for whoever is logged in to
+# Every push to main does that: the programs are at the bottom of the page of that run for two weeks, for whoever is logged in to
 # GitHub. "Run workflow" on the Actions page does the same.
-# A tag such as v1.2.0 also puts the files on the Releases page, once all tests have passed and every program has started.
+# A tag such as v1.2.0 also puts the files on the Releases page, once every program has started.
 #
 # Settings > Secrets and variables > Actions:
 #   Variable GAME_SERVER                 where people play, such as https://play.example.com
@@ -23,7 +23,7 @@ permissions:
 
 concurrency:
   group: release-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref_type != 'tag' }} # only the newest programs of main matter
+  cancel-in-progress: ${{ github.ref_type != 'tag' }} # only the newest state of main matters
 
 jobs:
   plan:
@@ -63,12 +63,11 @@ jobs:
 
   tests:
     name: Tests
-    if: github.ref_type == 'tag' # ci.yml has them for main
     uses: ./.github/workflows/ci.yml
 
   build:
     name: ${{ matrix.name }}
-    needs: plan
+    needs: [plan, tests]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     strategy:
@@ -144,7 +143,7 @@ jobs:
   publish:
     name: Publish
     if: github.ref_type == 'tag'
-    needs: [plan, tests, build]
+    needs: [plan, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

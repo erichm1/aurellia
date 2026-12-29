@@ -472,8 +472,8 @@ Without a certificate, Windows and Macs warn people the first time. On Windows t
 
 ## Tests and releases on GitHub
 
-`.github/workflows/ci.yml` runs all tests on every push to `main` and every pull request. `release.yml` builds the desktop
-program for Windows, Mac and Linux on every push to `main` and starts each one to see that it works.
+On every push to `main`, `.github/workflows/release.yml` runs all tests. If they pass, it builds the desktop program for Windows,
+Mac and Linux and starts each one to see that it works. The tests are in `ci.yml`, which also runs them on every pull request.
 
 1. Once: on GitHub, under **Settings > Secrets and variables > Actions > Variables**, set `GAME_SERVER` to the address
    of your server, such as `https://play.example.com`. Without it the program looks for the game on the player's own computer.

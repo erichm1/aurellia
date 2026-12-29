@@ -1,9 +1,7 @@
-# Runs all tests on every push to main and every pull request, and before each release.
+# Runs all tests on every pull request. For a push to main and a release, release.yml runs them before it builds anything.
 name: Tests
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_call:
 
