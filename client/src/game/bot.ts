@@ -36,7 +36,7 @@ export interface Settings {
   loot: boolean;
   /** Whether it walks to town to sell what it found, and to buy potions and ammunition. */
   trips: boolean;
-  /** Whether everything goes on a trip that is not locked. While it does quests, the rules below count instead. */
+  /** Whether everything goes that is not locked, not better than what it wears, and not for a quest. Otherwise the rules below count. */
   everything: boolean;
   /** Whether it walks to town with full backpacks. Otherwise everything is sold where it stands, for a bit less. */
   town: boolean;
@@ -195,6 +195,8 @@ export class Bot {
   /** Things to leave alone until some time. */
   private readonly ignored = new Map<string | number, number>();
   private readonly skip = new Set<string>();
+  /** What it wanted to sell, by id, and how often. What is still there then is better than what you wear: the server keeps that. */
+  private readonly offered = new Map<number, number>();
   private readonly owned = new Map<string, number>();
   /** Every single thing it had when it started. */
   private had: ReadonlySet<number> = new Set();
@@ -320,6 +322,7 @@ export class Bot {
     this.owned.clear();
     this.had = new Set(this.client.owned.keys());
     this.skip.clear();
+    this.offered.clear();
     for (const { key } of this.client.owned.values()) this.owned.set(key, this.plain(key));
     await this.prepare();
   }
@@ -906,12 +909,18 @@ export class Bot {
     };
     walk(client.workshop);
     for (const key of [client.workshop?.rarities?.scrap, client.workshop?.rarities?.essence]) if (key) keep(key, Infinity); // next to nothing for a merchant
-    const { guide } = client.atlas!;
-    for (const quest of guide.quests) {
-      if (quest.repeat === "NEVER" && client.quests.get(quest.key)?.state === "DONE") continue;
-      for (const goal of quest.stages.flat()) if (goal.kind === "DELIVER") keep(goal.target, goal.amount);
+    for (const [key, amount] of this.toDeliver()) keep(key, amount);
+    for (const link of client.atlas!.guide.links) if (link.item) keep(link.item, Infinity);
+    return found;
+  }
+
+  /** What has to be brought to somebody, for quests that are not done for good. */
+  private toDeliver(): Map<string, number> {
+    const found = new Map<string, number>();
+    for (const quest of this.client.atlas!.guide.quests) {
+      if (quest.repeat === "NEVER" && this.client.quests.get(quest.key)?.state === "DONE") continue;
+      for (const goal of quest.stages.flat()) if (goal.kind === "DELIVER") found.set(goal.target, Math.max(goal.amount, found.get(goal.target) ?? 0));
     }
-    for (const link of guide.links) if (link.item) keep(link.item, Infinity);
     return found;
   }
 
@@ -954,15 +963,16 @@ export class Bot {
     return Math.max(0, this.client.slots().length - this.client.at(p.BAG).size);
   }
 
-  /** What it would buy again at once, and the keys to where it goes. */
+  /** What it would buy again at once, the keys to where it goes, and while it does quests what they want. */
   private needs(): Map<string, number> {
     const keep = new Map(this.supplies().map(({ key, to }) => [key, to]));
+    if (this.mode === "quests") for (const [key, amount] of this.toDeliver()) keep.set(key, Math.max(amount, keep.get(key) ?? 0));
     for (const link of this.client.atlas!.guide.links) if (link.item) keep.set(link.item, MANY);
     return keep;
   }
 
   private get sellsAll(): boolean {
-    return this.settings.everything && this.mode !== "quests";
+    return this.settings.everything;
   }
 
   /** Everything that is not locked, but for what it needs. */
@@ -1042,7 +1052,7 @@ export class Bot {
     const { client, settings } = this;
     if (!settings.trips || this.ignored.has("trips")) return null;
     const free = this.room;
-    const goods = this.goods();
+    const goods = this.goods().filter(([item]) => (this.offered.get(item.id) ?? 0) < 3);
     const empty = !this.ignored.has("supplies") && this.supplies().some((supply) => client.count(supply.key) < supply.to / 10 && this.short(supply) >= supply.to / 2);
     if (!this.trip) {
       this.cramped = free <= 0 && !this.sellsHere && (goods.length >= client.slots().length * WORTH_A_TRIP || !!this.storage());
@@ -1076,6 +1086,7 @@ export class Bot {
     const buyer = goods.length && nearest(guide.people.filter((npc) => npc.buys));
     if (buyer) return visit(buyer, "Selling loot", (id) => {
       const whole = goods.filter(([item, quantity]) => quantity === item.quantity);
+      for (const [item] of whole) this.offered.set(item.id, (this.offered.get(item.id) ?? 0) + 1);
       if (whole.length) client.sellMany({ id }, whole.map(([item]) => item.id), this.sellsAll); // prettier-ignore
       else client.sell({ id }, goods[0][0].id, goods[0][1]);
     });

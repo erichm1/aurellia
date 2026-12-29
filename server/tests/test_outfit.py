@@ -19,7 +19,7 @@ CHEST = SLOTS.index("CHEST")
 RAG = item_kind("rag", "CHEST", armor=2, sockets=2, enchant_slots=2, value=5)
 COAT = item_kind("coat", "CHEST", armor=20, sockets=1, enchant_slots=1, value=50)
 PLATE = item_kind("plate", "CHEST", armor=60, sockets=3, enchant_slots=2, level=30, value=500)
-ROBE = item_kind("robe", "CHEST", armor=60, vocations=frozenset({"arcanist"}))
+ROBE = item_kind("robe", "CHEST", armor=60, vocations=frozenset({"arcanist"}), value=40)
 KNIFE = item_kind("knife", "MAIN_HAND", attack=5, weapon_skill="SWORD")
 BLADE = item_kind("blade", "MAIN_HAND", attack=30, weapon_skill="SWORD")
 AXE = item_kind("axe", "MAIN_HAND", attack=60, weapon_skill="AXE")
@@ -189,13 +189,69 @@ def test_better_things_are_not_sold():
     assert me.gold > 0
 
 
+def bag(me):
+    return Counter(item.kind.key for item in me.places[BAG].values())
+
+
+def test_better_things_stay_when_what_they_wear_is_locked():
+    """It cannot go on then, but no way of selling many things at once takes it. A second one is loot."""
+    world, me = start(SWORD, RAG, level=40)
+    items.lock(world, me, tuple(item.id for item in me.places[WORN].values()), True)
+    autosell.change(world, me, autosell.AT_ONCE, True, "", False)
+    for kind in (COAT, RAG, COAT, PLATE, PLATE, ROBE):
+        world.ground.add(5, 5, Item(0, kind, 1), 1, 60, source="wolf")
+        world.ground.take(me, 5, 5)
+        run(world, 1.2)
+    assert worn(me) is RAG and bag(me) == {"coat": 1, "plate": 1}
+    shop = next(npc for npc in world.npc_at.values())
+    autosell.batch(world, me, shop.id, tuple(item.id for item in me.places[BAG].values()), True)
+    assert bag(me) == {"plate": 1} and any("better than what you wear" in note for note in notes(me))
+    plate = next(iter(me.places[BAG].values()))
+    assert items.sell(world, me, shop.id, plate.id, 0) is None  # by hand they can
+
+
+def test_full_backpacks_keep_what_is_better():
+    world, me = start(SWORD, RAG, level=40, bag=[(COAT, 1), (PLATE, 1), (PLATE, 1), (ROBE, 1)])
+    items.lock(world, me, tuple(item.id for item in me.places[WORN].values()), True)
+    while items.free_slots(me):
+        items.receive(world, me, Item(0, RAG, 1))
+    before = me.hp, me.mp, me.max_hp, me.gear_armor, me.level
+    assert autosell.make_room(world, me)
+    assert bag(me) == {"plate": 1} and before == (me.hp, me.mp, me.max_hp, me.gear_armor, me.level)
+    assert worn(me) is RAG and worn(me, MAIN_HAND) is SWORD
+
+
+def test_what_they_are_not_ready_for_stays_too():
+    world, me = start(SWORD, RAG, level=10, bag=[(PLATE, 1), (ROBE, 1), (COAT, 1)])
+    items.lock(world, me, tuple(item.id for item in me.places[WORN].values()), True)
+    assert [item.kind for item in outfit.finds(me)] == [PLATE]
+    assert me.level == 10
+
+
+def test_a_better_weapon_for_both_hands_is_compared_without_the_shield():
+    world, me = start(SWORD, WALL, level=40)
+    small = dataclasses.replace(GREATSWORD, key="small", attack=SWORD.attack)
+    assert not outfit.is_find(me, Item(901, small, 1)) and outfit.is_find(me, Item(902, GREATSWORD, 1))
+    assert worn(me, OFF_HAND) is WALL and me.shield
+
+
+def test_a_change_of_clothes_is_noticed():
+    world, me = start(SWORD, RAG, level=40)
+    items.lock(world, me, tuple(item.id for item in me.places[WORN].values()), True)
+    coat = Item(903, COAT, 1)
+    assert outfit.is_find(me, coat)
+    me.places[WORN][CHEST] = Item(904, PLATE, 1)
+    me.recompute()
+    assert not outfit.is_find(me, coat)
+
+
 def test_a_look_changes_nothing_by_itself():
     world, me = start(SWORD, RAG)
     me.hp, me.mp, me.sheet_changed = 7, 3, False
     coat = Item(77, COAT, 1)
     coat.owner = me.id
     before = me.max_hp, me.gear_armor
-    assert outfit.improves(me, coat) and not outfit.improves(me, Item(78, RAG, 1))
+    assert outfit.is_find(me, coat) and not outfit.is_find(me, Item(78, RAG, 1))
     assert (me.hp, me.mp, me.sheet_changed, me.max_hp, me.gear_armor) == (7, 3, False, *before) and worn(me) is RAG
 
 
@@ -237,4 +293,4 @@ def test_the_stronger_of_two_wins_in_every_slot():
         weak, strong = (item_kind(f"{slot}{n}", slot, armor=n, bonuses={"VITALITY": n}) for n in (5, 9))
         me.places[WORN][SLOTS.index(slot)] = Item(500, weak, 1, WORN, SLOTS.index(slot))
         me.recompute()
-        assert outfit.improves(me, Item(501, strong, 1)) and not outfit.improves(me, Item(502, dataclasses.replace(weak), 1))
+        assert outfit.is_find(me, Item(501, strong, 1)) and not outfit.is_find(me, Item(502, dataclasses.replace(weak), 1))

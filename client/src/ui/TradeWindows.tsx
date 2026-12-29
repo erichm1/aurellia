@@ -259,7 +259,7 @@ function Sell({ client, npc }: { client: GameClient; npc: Npc }) {
         <button className="primary" disabled={!going.length} onClick={() => (client.sellMany(npc, going.map(({ id }) => id)), setOther(new Set()))}>
           {going.length ? `Sell all ${amount(going.length)} for ${coinWords(going.reduce((sum, item) => sum + worth(item), 0))}` : "Nothing is ticked"}
         </button>
-        <small className="muted">Whatever is ticked below goes. Improved, enchanted and socketed things, treasures and backpacks are only ticked by you. What a quest asks for stays, and what you have locked is not in the list.</small>
+        <small className="muted">Whatever is ticked below goes. Improved, enchanted and socketed things, treasures and backpacks are only ticked by you. What a quest asks for stays, and so does the best you carry for each slot if it is better than what you wear: sell that with its own button. What you have locked is not in the list.</small>
       </fieldset>
       <ul className="rows">
         {all.map((item) => (

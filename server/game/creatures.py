@@ -188,6 +188,8 @@ class Player(Creature):
         self.boosts = boosts or {}  # by rate: percent more, and until when by the clock on the wall
         self.ascension = ascension  # how often they have started again from a lower level
         self.pets = pets or {}  # by key
+        self.gains: tuple = (None, {})  # how much better things are than what they wear, see outfit.finds
+        self._learned: tuple = ((), {})  # what the tree adds up to, and from what
         self.pets_changed = bool(self.pets)
         self.pets_saved_at = 0.0
         self.market: tuple[str, int] | None = None  # what they look at in the market, None while it is closed
@@ -362,11 +364,20 @@ class Player(Creature):
         for step in evolution.ascensions[: self.ascension]:
             for power, percent in step.powers:
                 self.powers[power] = self.powers.get(power, 0) + percent
-        for (effect, target), value in web.add_up(self.tree, self, self.workshop.gems.kinds).items():
+        for (effect, target), value in self._from_tree().items():
             into = self._sums(effect)
             name = effect if into is self.powers else target
             most = MAX_RESIST if into is self.resist else 10**6
             into[name] = min(most, round(into.get(name, 0) + value, 1))
+
+    def _from_tree(self) -> dict[tuple[str, str], float]:
+        """Adding up thousands of nodes takes longer than all the rest, and they only change by being replaced as a whole."""
+        now = self.tree, self.passives, self.augments, self.workshop.gems.kinds
+        before, found = self._learned
+        if len(before) != len(now) or any(a is not b for a, b in zip(before, now, strict=True)):
+            found = web.add_up(self.tree, self, self.workshop.gems.kinds)
+            self._learned = now, found
+        return found
 
     def _sums(self, effect: str) -> dict:
         """Where an effect is added up."""

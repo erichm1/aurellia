@@ -100,7 +100,10 @@ Select an item and press **Auto sell** to put its kind on the list, or choose al
 What is rare, improved or enchanted stays with you, and so does what a quest asks for.
 
 When your backpacks are **full**, everything in them is sold on the spot for the same 80%, without exception: gems, treasures,
-potions, rare and improved things, also what a quest asks for. Only what you have **locked** stays, and what nobody buys. Untick **Sell everything when my backpacks are full** to stop that. The backpacks themselves stay, and so does what you wear.
+potions, rare and improved things, also what a quest asks for. Only what you have **locked** stays, what is better than what you wear, and what nobody buys. Untick **Sell everything when my backpacks are full** to stop that. The backpacks themselves stay, and so does what you wear.
+
+Nothing that sells by itself or many things at once ever takes the best you carry for a slot if it is **better than what you wear** there, also when
+your own is locked or you are not ready for it yet. Of several, only the best stays. You can still sell it with its own **Sell** button.
 
 Better equipment **goes on by itself** when you get it or reach the level for it, and the gems and enchantments of the
 old one move over as far as they fit, free of charge. What you put on by hand stays on, and a weapon only makes
@@ -238,9 +241,9 @@ a dungeon it stays until nobody is left. Or record your own waypoints, or set th
 and **Quests** accepts and finishes quests; if a quest, a boss or a dungeon is not available yet, it does another one first, or hunts until then. Bosses that keep the way to another one closed come first. All of them fight, heal, pick up loot, and walk
 to town to sell and buy, following what you set under **Rules**, where you also choose the haste spell that it keeps going. With full backpacks the cavebot
 sells everything that is not locked: at once, on the spot, for 80%, or, if you choose that, it walks to town, sells it for the full price, buys more
-backpacks, up to the limit of 20, and goes back to its cave. It only leaves itself
-the potions and ammunition you set, and keys. Untick **Sell everything that is not locked** and it keeps gems, treasures, improved things, what
-quests want and what you owned before, and sells equipment up to the rarity you choose; while it does quests it always does that. If backpacks
+backpacks, up to the limit of 20, and goes back to its cave. It only leaves itself what is better than what you wear,
+the potions and ammunition you set, keys, and while it does quests what they ask for. Untick **Sell everything that is not locked or better than what you wear** and it keeps gems, treasures, improved things, what
+quests want and what you owned before, and sells equipment up to the rarity you choose. If backpacks
 full of such things leave next to nothing to sell, it stays where it is and goes on, and says that they are full: make some room then, as a quest that gives
 you things cannot be finished without it. They work while the browser tab is in the background, but not when it is closed.
 

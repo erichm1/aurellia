@@ -563,7 +563,7 @@ describe("quests with bosses that are away", () => {
       sellMany: (_: unknown, ids: number[]) => (visits.push("sell"), ids.forEach((id) => owned.delete(id))), sell: () => undefined, buy: (_: unknown, key: string, amount: number) => (visits.push("buy"), add(key, amount)),
       ...more,
     }); // prettier-ignore
-    Object.assign(it.bot.settings, { bosses: true, trips: true, packs: false, stock: 0 });
+    Object.assign(it.bot.settings, { bosses: true, trips: true, packs: false, stock: 0, everything: false });
     return { ...it, add, visits };
   };
   it("does not go to town again and again to sell one thing", async () => {
@@ -573,6 +573,30 @@ describe("quests with bosses that are away", () => {
     expect(visits).toEqual([]);
     expect(bot.doing).toBe("Hunting rat: 3 to go. Your backpacks are full");
     expect(client.count("ruby")).toBe(19); // it keeps them
+  });
+  it("sells everything while it does quests, but for what they want and what the server keeps", async () => {
+    const wants = { ...(quest("rats", "rat") as object), stages: [[{ kind: "KILL", target: "rat", npc: "", amount: 3 }, { kind: "DELIVER", target: "claw", npc: "ann", amount: 1 }]] } as never;
+    const quests = known.quests;
+    known.quests = [wants];
+    const { bot, client, at, add, visits, walk } = await laden(14, 1);
+    known.quests = quests;
+    const better = [...(client.owned as Map<number, unknown>).keys()][0];
+    const told: unknown[] = [];
+    Object.assign(client, {
+      sellMany: (_: unknown, ids: number[], all: boolean) => (visits.push(`sell ${all}`), ids.forEach((id) => id !== better && (client.owned as Map<number, unknown>).delete(id))),
+      makeTrips: (on: boolean, keeps: unknown) => told.push([on, keeps]),
+    });
+    Object.assign(bot.settings, { everything: true, town: true });
+    await bot.start("quests");
+    walk(5);
+    for (let i = 0; i < 5; i++) add("ruby");
+    walk(150);
+    expect([client.count("ruby"), client.count("claw"), at.slot]).toEqual([1, 1, 1]);
+    expect(visits.length).toBeLessThanOrEqual(3); // it does not go on asking
+    expect(new Set(visits)).toEqual(new Set(["sell true"]));
+    bot.change({ town: false });
+    walk(3);
+    expect(told.at(-1)).toEqual([false, [["claw", 1], ["key", 1_000_000]]]); // sold on the spot, by the server
   });
   it("goes to town when that makes room", async () => {
     const { bot, client, at, visits, walk } = await laden(10, 10);

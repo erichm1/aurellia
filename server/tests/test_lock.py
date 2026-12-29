@@ -22,7 +22,7 @@ def lock(world, me, *things, on=True):
 
 
 def test_it_is_not_sold_in_any_way():
-    world, me = start((SWORD, 1), (SWORD, 1), (GEM, 5))
+    world, me = start((SWORD, 1), (SWORD, 1), (GEM, 5), wearing=(SWORD,))
     shop = next(iter(world.npc_at.values()))
     kept, other, gems = (item_at(me, i) for i in range(3))
     lock(world, me, kept, gems)

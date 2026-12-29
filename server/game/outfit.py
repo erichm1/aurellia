@@ -8,7 +8,8 @@ of the old one move over as far as they fit.
 Each thing is looked at once, when it arrives or when they reach the level for
 it. So whoever puts something else on by hand keeps it on. Weapons only make way
 for others of the same sort, because that is what somebody has trained. What is
-shot and backpacks are left alone, and so is what is locked.
+shot and backpacks are left alone, and so is what is locked. Whatever is better but
+does not go on, for one of these reasons, is at least never sold by itself: see finds.
 """
 
 from math import log
@@ -21,6 +22,7 @@ from .gear import AMMO, BACKPACK, BAG, MAIN_HAND, OFF_HAND, SLOTS, WORN, Item, i
 MAGIC = ("FIRE", "ICE", "NATURE", "ARCANE", "HOLY")
 BLOWS = 0.6  # how much of what hurts somebody comes from weapons and claws
 MARGIN = 0.002  # how much better something has to be
+MOST_GAINS = 1000  # comparisons to remember
 PAUSE = 2.0  # seconds between two looks through everything
 # What a percent of these is worth, next to a percent more damage or health.
 WORTH = {"SPEED": 0.5, "LIFE_LEECH": 2.0, "MANA_LEECH": 1.0, "CLARITY": 0.3, "COOLDOWN": 0.5, "HEALING": 0.2, "REGEN": 0.05}
@@ -119,9 +121,64 @@ def _best(player: Player, slot: int, things: list[Item]) -> Item | None:
     return things[-n] if value > now + MARGIN else None
 
 
-def improves(player: Player, item: Item) -> bool:
-    """Whether they would put it on by themselves."""
-    return player.autosell.wear and not player.cpu and _suits(player, item) and _best(player, SLOTS.index(item.kind.slot), [item]) is item
+def _marks(item: Item) -> tuple:
+    """What makes it as good as it is. Two with the same marks are equally good."""
+    return item.kind.key, item.tier, repr(item.craft), tuple((key, level) for key, level, _ in item.enchants)
+
+
+def _gain(player: Player, item: Item) -> float:
+    """How much better they would be with it than with what they wear, whether or not that is locked, trained or in the way.
+    What they are not ready for yet is compared at the level it takes. 0 for what they can never wear."""
+    kind, worn = item.kind, player.places[WORN]
+    if player.cpu or item.test or not kind.slot or (slot := SLOTS.index(kind.slot)) == AMMO:
+        return 0
+    if slot == BACKPACK:
+        return kind.room - worn[slot].kind.room if slot in worn else 1
+    state = player.level, player.vocation.key, id(player.passives), tuple((n, _marks(thing)) for n, thing in sorted(worn.items()))
+    if player.gains[0] != state or len(player.gains[1]) > MOST_GAINS:
+        player.gains = state, {}
+    known, marks = player.gains[1], _marks(item)
+    if marks not in known:
+        known[marks] = _compare(player, slot, item)
+    return known[marks]
+
+
+def _compare(player: Player, slot: int, item: Item) -> float:
+    worn, level = player.places[WORN], player.level
+    needed = max(level, improved(item, player.workshop).level)
+    main = worn.get(MAIN_HAND)
+    if slot == MAIN_HAND and not item.kind.weapon_skill or unusable(needed, player.vocation, item.kind) or slot == OFF_HAND and main and main.kind.two_handed:
+        return 0
+    before = player.hp, player.mp, player.sheet_changed
+    player.level = needed
+    try:
+        now = _rated(player, slot, None)
+        shield = worn.pop(OFF_HAND, None) if item.kind.two_handed else None
+        try:
+            return _rated(player, slot, item) - now
+        finally:
+            if shield:
+                worn[OFF_HAND] = shield
+    finally:
+        player.level = level
+        player.recompute()
+        player.hp, player.mp, player.sheet_changed = before
+
+
+def finds(player: Player, more: tuple[Item, ...] = ()) -> list[Item]:
+    """What they carry, or are about to pick up, that is better than what they wear: the best for each slot, and of weapons the best
+    of each sort. Nothing sells that by itself. Whatever is not as good as one of these is loot like any other."""
+    best: dict[tuple, tuple[float, Item]] = {}
+    for item in (*player.places[BAG].values(), *more):
+        if item.kind.slot and (gain := _gain(player, item)) > MARGIN:
+            sort = item.kind.slot, item.kind.weapon_skill, item.kind.two_handed, item.kind.ammo
+            if sort not in best or gain > best[sort][0]:
+                best[sort] = gain, item
+    return [item for _, item in best.values()]
+
+
+def is_find(player: Player, item: Item) -> bool:
+    return _gain(player, item) > MARGIN and any(item is find for find in finds(player, (item,)))
 
 
 @refits

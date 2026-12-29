@@ -294,7 +294,7 @@ export function BotWindow({ client, bot, onClose }: { client: GameClient; bot: B
           {settings.trips && (
             <>
               <Check label="Buy more backpacks when they are full, up to the limit" value={settings.packs} onChange={(packs) => set({ packs })} />
-              <Check label="Sell everything that is not locked" value={settings.everything} onChange={(everything) => set({ everything })} />
+              <Check label="Sell everything that is not locked or better than what you wear" value={settings.everything} onChange={(everything) => set({ everything })} />
               {settings.everything && (
                 <label className="amount">
                   With full backpacks
@@ -323,7 +323,7 @@ export function BotWindow({ client, bot, onClose }: { client: GameClient; bot: B
           )}
           <small className="muted">
             {settings.everything
-              ? `${settings.town ? "In town it gets the full price, but the way costs time." : `On the spot it gets ${client.autosell.percent}% of the price and goes on at once.`} Gems, treasures and improved things go too: lock what you want to keep. It only leaves itself the potions and ammunition set above, and keys. While it does quests it keeps what is precious.`
+              ? `${settings.town ? "In town it gets the full price, but the way costs time." : `On the spot it gets ${client.autosell.percent}% of the price and goes on at once.`} Gems, treasures and improved things go too: lock what you want to keep. It only leaves itself what is better than what you wear, the potions and ammunition set above, keys, and what the quests want that it does.`
               : settings.materials
               ? "It only sells what it found itself, and nothing that a craftsman or a quest could use."
               : "It sells what it finds. It keeps gems, improved things, keys, what a quest still needs, and equipment that you had before or are not ready for."}
