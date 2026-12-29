@@ -1,4 +1,4 @@
-// The Windows client: a window of its own for the game that the server sends. The game always comes from the
+// The desktop client: a window of its own for the game that the server sends. The game always comes from the
 // server, so players have the newest version without installing anything again.
 
 const { app, BrowserWindow, dialog, ipcMain, Menu, net, screen, session, shell } = require("electron");
@@ -147,11 +147,12 @@ else {
   app.whenReady().then(() => {
     server = readServer(app.commandLine.getSwitchValue("server")) ?? readServer(settings().server) ?? readServer(require("../package.json").gameServer);
     app.setAppUserModelId("game.aurellia.client");
-    Menu.setApplicationMenu(null); // its shortcuts would get in the way of hotkeys
+    // The shortcuts of a menu would get in the way of hotkeys. On a Mac, though, nothing can be copied, pasted or quit without one.
+    Menu.setApplicationMenu(process.platform === "darwin" ? Menu.buildFromTemplate([{ role: "appMenu" }, { role: "editMenu" }]) : null);
     // The game needs no camera, no place and no notifications.
     session.defaultSession.setPermissionRequestHandler((_, permission, answer) => answer(permission === "fullscreen"));
     session.defaultSession.setPermissionCheckHandler((_, permission) => permission === "fullscreen");
-    // What the game exports, such as hotkeys. Windows asks where to put it.
+    // What the game exports, such as hotkeys. The system asks where to put it.
     session.defaultSession.on("will-download", (event, item) => !isGame(item.getURL(), server) && event.preventDefault());
     open();
   });

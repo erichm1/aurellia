@@ -2,15 +2,18 @@
   "name": "aurellia",
   "productName": "Aurellia",
   "version": "1.0.0",
-  "description": "The Windows client of Aurellia",
+  "description": "The desktop client of Aurellia",
+  "homepage": "https://github.com/erichm1/aurellia",
   "author": "Aurellia",
   "private": true,
   "main": "src/main.js",
+  "desktopName": "aurellia.desktop",
   "gameServer": "http://localhost:5173",
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/",
-    "build": "electron-builder --win --x64 --publish never"
+    "build": "electron-builder --publish never",
+    "smoke": "node tools/smoke.js"
   },
   "devDependencies": {
     "electron": "45.8.2",
@@ -21,7 +24,29 @@
     "directories": { "output": "dist", "buildResources": "build" },
     "files": ["src/**/*", "build/icon.png", "package.json"],
     "electronLanguages": ["en-US"],
-    "win": { "icon": "build/icon.ico", "target": ["nsis", "portable"] },
+    "toolsets": { "appimage": "1.0.3" },
+    "win": { "icon": "build/icon.ico", "target": [{ "target": "nsis", "arch": "x64" }, { "target": "portable", "arch": "x64" }] },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.role-playing-games",
+      "target": [{ "target": "dmg", "arch": "universal" }],
+      "artifactName": "Aurellia-Mac-${version}.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Game",
+      "syncDesktopName": true,
+      "synopsis": "A 2D online role-playing game",
+      "maintainer": "Aurellia <erichm1@users.noreply.github.com>",
+      "target": [{ "target": "AppImage", "arch": "x64" }, { "target": "deb", "arch": "x64" }],
+      "artifactName": "Aurellia-Linux-${version}.${ext}"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0", "libnotify4", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0", "libuuid1", "libsecret-1-0",
+        "libasound2t64 | libasound2", "libgbm1"
+      ]
+    },
     "nsis": {
       "oneClick": false,
       "perMachine": false,

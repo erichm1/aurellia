@@ -17,7 +17,7 @@ Double-click `Start Aurellia.bat`, or run
 
     server\.venv\Scripts\python tools\dev.py
 
-Open http://localhost:5173, or the Windows program. Emails are printed in that same window, so look
+Open http://localhost:5173, or the desktop program. Emails are printed in that same window, so look
 there for the link that confirms a new account. Ctrl+C saves everyone and stops.
 
 To play as two people, use a second browser or a private window: one account
@@ -438,17 +438,24 @@ At most 300 characters are in the game at once (`MAX_ONLINE`); staff always get 
 processor core. On a laptop plugged in, 200 bots that fight all the time still got all 20 steps a
 second, and 300 on battery got about 14. Test your own server with the load test below before you raise the limit.
 
-## The Windows program
+## The desktop program
 
-`desktop` holds a Windows client: the game in a window of its own, without a browser. Build it with
+`desktop` holds a program for Windows, Mac and Linux: the game in a window of its own, without a browser. GitHub builds it for all
+three, see below. For the system you are on, build it yourself with
 
     cd desktop
     npm install
     npm run build
 
-This puts two files into `desktop/dist`: **Aurellia-Setup** installs it for one Windows user, with a
-shortcut and an uninstaller, and **Aurellia-Portable** runs without installing. Before you
-hand it out, write the address of your server into `gameServer` in `desktop/package.json`, such as
+This puts the files into `desktop/dist`:
+
+| System | Files |
+|---|---|
+| Windows | **Aurellia-Setup** installs it for one Windows user, with a shortcut and an uninstaller. **Aurellia-Portable** runs without installing |
+| Mac | **Aurellia-Mac** (`.dmg`), for Apple chips and Intel |
+| Linux | **Aurellia-Linux** as `.deb` for Ubuntu, Debian and the like, and as `.AppImage` for the others |
+
+Before you hand out what you built yourself, write the address of your server into `gameServer` in `desktop/package.json`, such as
 `https://play.example.com`, and raise `version`. As delivered it opens the game on this computer.
 Anything but this computer needs https.
 
@@ -456,9 +463,25 @@ It shows what the server sends, so players get every update of the game without 
 program. If the server cannot be reached it says so, keeps trying, and lets people enter another
 address. F11 is full screen. Links to other websites open in the normal browser.
 
-The files are not signed, so Windows warns people the first time (**More info**, then
-**Run anyway**). Only a code signing certificate, which costs money, takes that away.
-`tools/make_icon.py` draws the icon from the game's sprites.
+Without a certificate, Windows and Macs warn people the first time. On Windows they choose **More info**, then
+**Run anyway**; on a Mac **System Settings > Privacy & Security**, then **Open Anyway**. Only certificates, which cost money, take that away.
+`tools/make_icon.py` draws the icon from the game's sprites. `npm run smoke -- PROGRAM` checks that a program you built starts.
+
+## Tests and releases on GitHub
+
+`.github/workflows/ci.yml` runs all tests on every push to `main` and every pull request. `release.yml` builds the desktop
+program for Windows, Mac and Linux and starts each one to see that it works.
+
+1. Once: on GitHub, under **Settings > Secrets and variables > Actions > Variables**, set `GAME_SERVER` to the address
+   of your server, such as `https://play.example.com`. Without it the program looks for the game on the player's own computer.
+2. To try it, choose **Release** under **Actions** and press **Run workflow**. The files are at the bottom of the page of that run.
+3. To publish, push a tag with the new version. When all tests have passed, the files are on the **Releases** page for everybody:
+
+       git tag v1.0.0
+       git push origin v1.0.0
+
+The tag is the version; `desktop/package.json` does not have to change. A tag such as `v1.1.0-beta.1` is marked as a test version. With
+certificates, the files are signed: the secrets for that are listed at the top of `release.yml`. It does not touch the server of the game.
 
 ## Setup on another computer
 
@@ -506,7 +529,8 @@ The load test uses its own temporary database.
 | `client/src/game/bot.ts`, `plans.ts`, `caves.ts`, `atlas.ts` | The bots: what they do, what they decide, caves and their waypoints, and finding the way |
 | `client/src/game/chase.ts`, `cam.ts` | Walking after what you attack, and recording videos |
 | `client/src/ui/ActionBar.tsx`, `server/apps/characters/hotkeys.py` | The action bar and hotkeys |
-| `desktop` | The Windows program |
+| `desktop` | The desktop program |
+| `.github/workflows` | Tests and releases on GitHub |
 | `server/game/wheel.py`, `guild.py`, `party.py` | The wheel of destiny, guilds, groups |
 | `server/game/hunt.py`, `client/src/game/analysis.ts` | What the hunt analyser counts, and what it makes of it |
 | `server/game/generator.py` | Families and fighting styles for generated monsters |
