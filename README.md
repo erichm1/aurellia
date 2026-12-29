@@ -235,13 +235,14 @@ outgrown it. It walks all floors of that cave and fights everything there that y
 take on. You can also choose a cave yourself, or a **whole place**: every floor, every monster
 and every boss, however strong, dungeons and lairs too if you have what it takes to get in. In
 a dungeon it stays until nobody is left. Or record your own waypoints, or set them on the map. **Automatic** finds a hunting ground for your level by itself,
-and **Quests** accepts and finishes quests; if a quest, a boss or a dungeon is not available yet, it does another one first, or hunts until then. All of them fight, heal, pick up loot, and walk
+and **Quests** accepts and finishes quests; if a quest, a boss or a dungeon is not available yet, it does another one first, or hunts until then. Bosses that keep the way to another one closed come first. All of them fight, heal, pick up loot, and walk
 to town to sell and buy, following what you set under **Rules**, where you also choose the haste spell that it keeps going. With full backpacks the cavebot
 sells everything that is not locked: at once, on the spot, for 80%, or, if you choose that, it walks to town, sells it for the full price, buys more
 backpacks, up to the limit of 20, and goes back to its cave. It only leaves itself
 the potions and ammunition you set, and keys. Untick **Sell everything that is not locked** and it keeps gems, treasures, improved things, what
-quests want and what you owned before, and sells equipment up to the rarity you choose; while it does quests it always does that. They work while the
-browser tab is in the background, but not when it is closed.
+quests want and what you owned before, and sells equipment up to the rarity you choose; while it does quests it always does that. If backpacks
+full of such things leave next to nothing to sell, it stays where it is and goes on, and says that they are full: make some room then, as a quest that gives
+you things cannot be finished without it. They work while the browser tab is in the background, but not when it is closed.
 
 Set `BOTS_ALLOWED=0` in `.env` to hide them. That only takes
 them out of this client: they send what a player would send, so the server cannot tell

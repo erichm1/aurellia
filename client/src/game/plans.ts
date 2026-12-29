@@ -94,6 +94,8 @@ export interface Hero {
   closed: ReadonlyMap<number, number>;
   /** When what lives somewhere is there again, in seconds since 1970. In the past if it is there. */
   back: (spawn: GuideSpawn) => number;
+  /** Bosses that have to be beaten before the door to this one opens. */
+  first: (monster: string) => string[];
   /** How many of an item it could hand over. */
   spare: (item: string) => number;
   pass: Pass;
@@ -165,7 +167,11 @@ export function nextTask(atlas: Atlas, hero: Hero): Task {
 
   const option = (quest: GuideQuest, goal: GuideGoal, left: number): Option => {
     if (goal.kind === "TALK") return talk(goal.npc, quest, `Talking to ${person(goal.npc)?.name}`);
-    if (goal.kind === "KILL") return hunt([goal.target], `Hunting ${guide.monsters[goal.target]?.name}: ${left} to go`);
+    if (goal.kind === "KILL") {
+      const first = hero.first(goal.target);
+      const name = guide.monsters[goal.target]?.name;
+      return first.length ? hunt(first, `Opening the way to ${name}: ${first.length} to beat`) : hunt([goal.target], `Hunting ${name}: ${left} to go`);
+    }
     if (goal.kind === "EXPLORE") {
       const place = guide.places.find(({ key }) => key === goal.target);
       const spot = place && atlas.inside(hero.spot, place, hero.pass);

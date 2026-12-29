@@ -467,6 +467,7 @@ describe("quests with bosses that are away", () => {
     return it;
   };
   const rows = (...away: [name: string, map: string, x: number, minutes: number, dungeon: number][]) => ({
+    ordeals: [],
     bosses: away.map(([name, map, x, minutes, dungeon]) => [name, 20, map, x, 10, Date.now() / 1000 + minutes * 60, 0, dungeon]),
   });
 
@@ -523,6 +524,81 @@ describe("quests with bosses that are away", () => {
     bot.tick();
     expect((bot as unknown as { task: { monsters: string[] } }).task.monsters).toEqual(["rat"]);
     expect(bot.running).toBe(true);
+  });
+  it("beats those first that keep the door to the last boss closed", async () => {
+    const { bot, client, walk, tell } = await start("king");
+    client.quests = new Map([["king", active]]);
+    const ordeal = (beaten: boolean) => ({ ...rows(), ordeals: [{ final: "king", bosses: [["chief", beaten]] }] });
+    client.board = ordeal(false);
+    tell("board");
+    walk(2);
+    expect(bot.doing).toBe("Opening the way to king: 1 to beat");
+    client.board = { ...rows(["chief", "Map 0", 35, 5, 0]), ordeals: ordeal(false).ordeals };
+    client.quests = new Map([["king", active], ["rats", active]]);
+    tell("board");
+    walk(20);
+    expect(bot.doing).toBe("Hunting rat: 3 to go"); // the one before the door is away too
+    client.quests = new Map([["king", active]]);
+    client.board = ordeal(true);
+    tell("board");
+    walk(2);
+    expect(bot.doing).toBe("Hunting king: 3 to go");
+  });
+  /** A bag of 20 with that many gems, which it keeps, and claws to sell. */
+  const laden = async (gems: number, claws: number, more = {}) => {
+    const people = [{ key: "ann", name: "Ann", slot: 0, x: 6, y: 6, buys: true, bank: false, sells: [["potion", 10]] }] as Guide["people"];
+    const it = player(60, [], { ...known, people });
+    const owned = new Map<number, Record<string, unknown>>();
+    let next = 0;
+    const add = (key: string, quantity = 1) => void owned.set(++next, { id: next, key, quantity, place: 0, slot: next, test: false, tier: 0, enchants: [], craft: null });
+    for (let i = 0; i < gems; i++) add("ruby");
+    for (let i = 0; i < claws; i++) add("claw");
+    const kinds = { ruby: { kind: "GOODS", value: 200, gem: {} }, claw: { kind: "GOODS", value: 5 }, potion: { kind: "POTION", value: 5, use: { effect: "HEAL", power: 50, cooldown_ms: 1000 } } };
+    const visits: string[] = [];
+    Object.assign(it.client, {
+      gold: 100_000, owned, quests: new Map([["rats", active], ...["chief", "king"].map((key) => [key, { ...active, state: "DONE" }] as const)]), others: new Map([[50, { info: { id: 50, name: "Ann", npc: true, x: 6, y: 6 } }]]),
+      kinds: new Map(Object.entries(kinds).map(([key, kind]) => [key, { key, name: key, level_required: 1, vocations: [], ...kind }])),
+      at: (place: number) => new Map([...owned.values()].filter((item) => item.place === place).map((item) => [item.slot, item])),
+      slots: () => Array(20).fill(0), count: (key: string) => [...owned.values()].filter((item) => item.key === key).reduce((sum, item) => sum + (item.quantity as number), 0),
+      sellMany: (_: unknown, ids: number[]) => (visits.push("sell"), ids.forEach((id) => owned.delete(id))), sell: () => undefined, buy: (_: unknown, key: string, amount: number) => (visits.push("buy"), add(key, amount)),
+      ...more,
+    }); // prettier-ignore
+    Object.assign(it.bot.settings, { bosses: true, trips: true, packs: false, stock: 0 });
+    return { ...it, add, visits };
+  };
+  it("does not go to town again and again to sell one thing", async () => {
+    const { bot, client, add, visits, walk } = await laden(19, 1);
+    await bot.start("quests");
+    walk(300, () => client.count("claw") || add("claw"));
+    expect(visits).toEqual([]);
+    expect(bot.doing).toBe("Hunting rat: 3 to go. Your backpacks are full");
+    expect(client.count("ruby")).toBe(19); // it keeps them
+  });
+  it("goes to town when that makes room", async () => {
+    const { bot, client, at, visits, walk } = await laden(10, 10);
+    await bot.start("quests");
+    walk(100);
+    expect(visits).toEqual(["sell"]);
+    expect([client.count("claw"), client.count("ruby"), at.slot]).toEqual([0, 10, 1]);
+  });
+  it("does not go for potions again at once if it gets none, but does if they are used up", async () => {
+    const none = await laden(19, 0, { buy: () => undefined });
+    none.bot.settings.stock = 30;
+    await none.bot.start("quests");
+    let trips = 0;
+    let before = 0;
+    none.walk(1500, () => {
+      if (none.at.slot === 0 && before !== 0) trips++;
+      before = none.at.slot;
+    });
+    expect(trips).toBeLessThanOrEqual(1);
+    const some = await laden(5, 0);
+    some.bot.settings.stock = 30;
+    await some.bot.start("quests");
+    some.walk(300, () => {
+      if (some.at.slot === 1) for (const [id, item] of some.client.owned as Map<number, { key: string }>) if (item.key === "potion") some.client.owned.delete(id);
+    });
+    expect(some.visits.filter((what) => what === "buy").length).toBeGreaterThan(1);
   });
   it("does not walk around an empty lair for ever", async () => {
     const { bot, at, walk } = await start("king", "rats");

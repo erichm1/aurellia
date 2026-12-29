@@ -103,6 +103,8 @@ const ASK_MS = 15_000;
 /** What takes this long to come back, or never does in a dungeon, is not worth waiting for: it does something else and looks again later. */
 const RARE_SECONDS = 300;
 const LOOK_AGAIN_SECONDS = 600;
+/** With less than this part of its room to sell it does not go to town: it would have to go again at once. */
+const WORTH_A_TRIP = 0.1;
 const MOST_DEATHS = 3;
 /** How often to look for a better place to hunt. */
 const CHOOSE_MS = 5 * 60_000;
@@ -452,7 +454,7 @@ export class Bot {
     this.errand = away ?? this.fight(now) ?? this.collect(now) ?? this.shop() ?? this.next(now);
     if (away || this.trip) this.strayed = true;
     if (this.errand) {
-      this.say(this.errand.why);
+      this.say(this.stuffed ? `${this.errand.why}. Your backpacks are full` : this.errand.why);
       if (this.there(this.errand)) {
         this.moved.at = now;
         this.errand.arrived?.();
@@ -541,6 +543,14 @@ export class Bot {
 
   /** When what lives somewhere is there again, in seconds since 1970. */
   private back = (spawn: GuideSpawn): number => Math.max(this.away.get(this.lair(spawn)) ?? 0, this.missing.get(spawn) ?? 0);
+
+  /** The bosses that keep the door to the last one of a great quest closed. */
+  private first = (monster: string): string[] => {
+    const { monsters } = this.client.atlas!.guide;
+    const ordeal = this.client.board?.ordeals.find(({ final }) => final === monsters[monster]?.name);
+    const left = new Set(ordeal?.bosses.filter(([, beaten]) => !beaten).map(([name]) => name));
+    return left.size ? Object.keys(monsters).filter((key) => monsters[key].boss && left.has(monsters[key].name)) : [];
+  };
 
   private lair({ slot, x, y, monster }: GuideSpawn): string {
     const { maps, monsters } = this.client.atlas!.guide;
@@ -864,8 +874,9 @@ export class Bot {
 
   private collect(now: number): Errand | null {
     const { client } = this;
+    const most = this.stuffed ? 0 : 2; // without room only what goes on a stack can be had, so once is enough
     for (const [key, spot] of this.loot) {
-      if (now - spot.at > LOOT_MS || spot.tries > 2) this.loot.delete(key);
+      if (now - spot.at > LOOT_MS || spot.tries > most) this.loot.delete(key);
     }
     if (client.vitals[5] || this.cramped) return null;
     const { x, y } = client.position();
@@ -922,6 +933,11 @@ export class Bot {
     return this.sellsAll && full && percent > 0 && !(this.settings.trips && this.settings.town && !this.ignored.has("trips"));
   }
 
+  /** Whether there is no room, and not enough to sell to make some. */
+  private get stuffed(): boolean {
+    return !this.room && !this.trip && !this.sellsHere;
+  }
+
   private tellTrips(): void {
     const { client } = this;
     const active = this.running && this.mode !== "walk" && !!client.atlas;
@@ -931,6 +947,11 @@ export class Bot {
     if (told === this.told) return;
     this.told = told;
     client.makeTrips(hauls, keeps);
+  }
+
+  /** How many slots are left. */
+  private get room(): number {
+    return Math.max(0, this.client.slots().length - this.client.at(p.BAG).size);
   }
 
   /** What it would buy again at once, and the keys to where it goes. */
@@ -1020,11 +1041,11 @@ export class Bot {
   private shop(): Errand | null {
     const { client, settings } = this;
     if (!settings.trips || this.ignored.has("trips")) return null;
-    const free = client.slots().length - client.at(p.BAG).size;
+    const free = this.room;
     const goods = this.goods();
+    const empty = !this.ignored.has("supplies") && this.supplies().some((supply) => client.count(supply.key) < supply.to / 10 && this.short(supply) >= supply.to / 2);
     if (!this.trip) {
-      const empty = this.supplies().some((supply) => client.count(supply.key) < supply.to / 10 && this.short(supply) >= supply.to / 2);
-      this.cramped = free <= 0 && !this.sellsHere && (goods.length > 0 || !!this.storage());
+      this.cramped = free <= 0 && !this.sellsHere && (goods.length >= client.slots().length * WORTH_A_TRIP || !!this.storage());
       this.trip = this.cramped || empty;
       if (!this.trip) return null;
       this.precious = this.wantedByPeople(); // quests and rules may have changed
@@ -1076,6 +1097,9 @@ export class Bot {
       } }; // prettier-ignore
     }
     this.cramped = false;
+    const later = performance.now() + 5 * 60_000; // what it could not buy now it cannot buy in a moment either
+    if (empty) this.ignored.set("supplies", later);
+    if (pack && !seller) this.ignored.set("packs", later);
     return done();
   }
 
@@ -1324,7 +1348,7 @@ export class Bot {
       this.another();
       this.task = nextTask(client.atlas!, {
         spot: client.here(), level: client.sheet!.level, strongest: this.strongest() + 1, quests: client.quests, gold: client.gold, now: Date.now() / 1000,
-        bosses: this.settings.bosses, skip: this.skip, closed: this.closed, back: this.back, spare: (item) => client.spare(item), pass: this.pass, itemName: (key) => client.kinds.get(key)?.name ?? key,
+        bosses: this.settings.bosses, skip: this.skip, closed: this.closed, back: this.back, first: this.first, spare: (item) => client.spare(item), pass: this.pass, itemName: (key) => client.kinds.get(key)?.name ?? key,
       }); // prettier-ignore
     }
     const { task } = this;

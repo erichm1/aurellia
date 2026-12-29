@@ -111,7 +111,7 @@ describe("planning quests", () => {
   const state = (part: Partial<Quest>): Quest => ({ name: "", state: "ACTIVE", repeat: "NEVER", text: "", stage: 0, goals: [["", 0, 1]], again: 0, ...part });
   const plan = (quests: Guide["quests"], mine: Record<string, Quest> = {}, more: { [K in keyof Hero]?: Hero[K] } = {}, bag: Record<string, number> = {}) =>
     nextTask(world({ quests }), {
-      spot: { slot: 0, x: 1, y: 1 }, level: 3, strongest: 4, quests: new Map(Object.entries(mine)), gold: 100, now: 1000, bosses: false, skip: new Set(), closed: new Map(), back: () => 0,
+      spot: { slot: 0, x: 1, y: 1 }, level: 3, strongest: 4, quests: new Map(Object.entries(mine)), gold: 100, now: 1000, bosses: false, skip: new Set(), closed: new Map(), back: () => 0, first: () => [],
       spare: (item) => bag[item] ?? 0, pass: (link) => !link.item || !!bag[link.item], itemName: (item) => item, ...more,
     }); // prettier-ignore
 
