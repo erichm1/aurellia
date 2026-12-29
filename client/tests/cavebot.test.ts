@@ -32,7 +32,7 @@ function player(level: number, bag: string[] = [], known: Guide = guide) {
     atlas: new Atlas(known, maps), travelling: false, sheet: { level, xp: 0, skills: Array.from({ length: 7 }, () => [10, 0]) }, vitals: [100, 100, 100, 100, 200, false],
     gold: 0, bank: 0, owned: new Map(), others: new Map(), fights: new Map(), piles: new Map(), spells: new Map(), kinds: new Map(), quests: new Map(), workshop: null, target: null,
     on: (event: string, listener: (value: never) => void) => (heard.set(event, listener), () => undefined),
-    loadAtlas: async () => client.atlas, at: (_place: number) => new Map(), slots: () => Array(10).fill(0), count: (_key: string) => 0, spare: (item: string) => (bag.includes(item) ? 1 : 0),
+    loadAtlas: async () => client.atlas, board: null as unknown, askBosses: () => undefined, at: (_place: number) => new Map(), slots: () => Array(10).fill(0), count: (_key: string) => 0, spare: (item: string) => (bag.includes(item) ? 1 : 0),
     cooldown: () => null, mastered: () => true, setTarget: () => undefined, sees: () => true, isMarked: () => false, isLocked: (_: { id: number }) => false, makeTrips: (_: boolean) => undefined, autosell: { full: true, percent: 80 },
     get ground() { return maps.get(at.slot); },
     here: () => ({ ...at }), position: () => ({ x: at.x, y: at.y }), spotOf: (x: number, y: number) => ({ slot: at.slot, x, y }), onPlane: ({ x, y }: Spot) => [x, y],
@@ -55,7 +55,7 @@ function player(level: number, bag: string[] = [], known: Guide = guide) {
     }
     return slots;
   };
-  return { bot, client, at, walk, say: (text: string) => heard.get("hint")!(text as never) };
+  return { bot, client, at, walk, say: (text: string) => heard.get("hint")!(text as never), tell: (event: string) => heard.get(event)!(undefined as never) };
 }
 const monster = (name: string, x: number, more = {}) => ({ info: { id: x, name, x, y: 10, level: 5, hp: 1000, monster: true, ...more } });
 
@@ -443,5 +443,93 @@ describe("a cavebot where the tide turns", () => {
     const { bot, said } = await run("own", 60, 20, [{ slot: 1, x: 10, y: 10 }, { slot: 1, x: 30, y: 10 }]); // prettier-ignore
     expect(bot.running).toBe(true);
     expect(said).toContain("Waiting for the tide");
+  });
+});
+
+describe("quests with bosses that are away", () => {
+  beforeEach(() => void vi.useFakeTimers({ toFake: ["performance", "setTimeout", "Date"] }));
+  afterEach(() => void vi.useRealTimers());
+  const goal = (target: string) => [[{ kind: "KILL", target, npc: "", amount: 3 }]];
+  const quest = (key: string, target: string) => ({ key, name: key, level: 1, giver: "ann", receiver: "ann", requires: "", repeat: "NEVER", stages: goal(target) }) as never;
+  const chief = { slot: 0, x: 35, y: 10, monster: "chief", radius: 1, amount: 1, seconds: 900 };
+  const known: Guide = {
+    ...guide,
+    quests: [quest("chief", "chief"), quest("rats", "rat"), quest("king", "king")],
+    spawns: [...guide.spawns, chief],
+    monsters: { ...guide.monsters, chief: { name: "chief", level: 20, xp: 9, boss: true, loot: [] } },
+  };
+  const active = { name: "", state: "ACTIVE", repeat: "NEVER", text: "", stage: 0, goals: [["", 0, 3]], again: 0 };
+  const start = async (...keys: string[]) => {
+    const it = player(60, [], known);
+    it.client.quests = new Map(keys.map((key) => [key, active]));
+    Object.assign(it.bot.settings, { bosses: true });
+    await it.bot.start("quests");
+    return it;
+  };
+  const rows = (...away: [name: string, map: string, x: number, minutes: number, dungeon: number][]) => ({
+    bosses: away.map(([name, map, x, minutes, dungeon]) => [name, 20, map, x, 10, Date.now() / 1000 + minutes * 60, 0, dungeon]),
+  });
+
+  it("goes to another quest, and back when the boss is there again", async () => {
+    const { bot, client, at, walk, tell } = await start("chief", "rats");
+    client.quests = new Map([["chief", active]]);
+    walk(2);
+    expect(bot.doing).toBe("Hunting chief: 3 to go");
+    client.quests = new Map([["chief", active], ["rats", active]]);
+    client.board = rows(["chief", "Map 0", 35, 2, 0]);
+    tell("board");
+    walk(60);
+    expect(at.slot).toBe(1);
+    expect(bot.doing).toBe("Hunting rat: 3 to go");
+    client.quests = new Map([["chief", active]]); // the rats are done
+    tell("quests");
+    walk(20);
+    expect(bot.doing).toMatch(/^Hunting until chief is back, in 1 min/);
+    const did = new Set<string>();
+    walk(1300, () => void did.add(bot.doing));
+    expect(did).toContain("Hunting chief: 3 to go");
+    expect(bot.doing).toMatch(/^Hunting until chief is back, in 9 min/); // it was not to be found
+    client.board = rows();
+    tell("board"); // now it has appeared
+    walk(2);
+    expect(bot.doing).toBe("Hunting chief: 3 to go");
+    expect([bot.running, at.slot]).toEqual([true, 0]);
+  });
+  it("leaves out a dungeon that it has cleared", async () => {
+    const { bot, client, at, walk, tell } = await start("king", "rats");
+    client.quests = new Map([["king", active]]);
+    tell("quests");
+    expect(walk(3)).toContain(3);
+    Object.assign(at, { slot: 0, x: 5, y: 5 });
+    client.quests = new Map([["king", active], ["rats", active]]);
+    client.board = rows(["king", "Map 3", 20, 600, 1]);
+    tell("board");
+    expect(walk(80)).not.toContain(3);
+    expect(bot.doing).toBe("Hunting rat: 3 to go");
+    client.board = rows(["king", "Map 3", 20, 600, 0]); // somebody else has killed theirs
+    client.quests = new Map([["king", active]]);
+    tell("board");
+    expect(walk(80)).toContain(3);
+  });
+  it("believes a door that does not open", async () => {
+    const { bot, client, walk, say, tell } = await start("king");
+    walk(10);
+    const door = guide.links.find(({ to }) => to.slot === 3)!;
+    Object.assign(bot, { entering: door });
+    client.here = () => ({ slot: 2, x: 38, y: 0 });
+    say("The way is sealed.");
+    client.quests = new Map([["king", active], ["rats", active]]);
+    tell("quests");
+    bot.tick();
+    expect((bot as unknown as { task: { monsters: string[] } }).task.monsters).toEqual(["rat"]);
+    expect(bot.running).toBe(true);
+  });
+  it("does not walk around an empty lair for ever", async () => {
+    const { bot, at, walk } = await start("king", "rats");
+    Object.assign(at, { slot: 3, x: 10, y: 10 });
+    const slots = walk(200);
+    expect(bot.running).toBe(true);
+    expect(slots.at(-1)).toBe(1);
+    expect(bot.doing).toBe("Hunting rat: 3 to go");
   });
 });

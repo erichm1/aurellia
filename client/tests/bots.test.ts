@@ -109,9 +109,9 @@ describe("planning quests", () => {
     ({ key, name: key, level: 1, requires: "", repeat: "NEVER", giver: "ann", receiver: "ann", stages: [goals], ...more }) as Guide["quests"][0];
   const goal = (kind: "KILL" | "DELIVER" | "EXPLORE" | "TALK", target: string, amount = 1, npc = "") => ({ kind, target, amount, npc });
   const state = (part: Partial<Quest>): Quest => ({ name: "", state: "ACTIVE", repeat: "NEVER", text: "", stage: 0, goals: [["", 0, 1]], again: 0, ...part });
-  const plan = (quests: Guide["quests"], mine: Record<string, Quest> = {}, more: Partial<Hero> = {}, bag: Record<string, number> = {}) =>
+  const plan = (quests: Guide["quests"], mine: Record<string, Quest> = {}, more: { [K in keyof Hero]?: Hero[K] } = {}, bag: Record<string, number> = {}) =>
     nextTask(world({ quests }), {
-      spot: { slot: 0, x: 1, y: 1 }, level: 3, strongest: 4, quests: new Map(Object.entries(mine)), gold: 100, now: 1000, bosses: false, skip: new Set(),
+      spot: { slot: 0, x: 1, y: 1 }, level: 3, strongest: 4, quests: new Map(Object.entries(mine)), gold: 100, now: 1000, bosses: false, skip: new Set(), closed: new Map(), back: () => 0,
       spare: (item) => bag[item] ?? 0, pass: (link) => !link.item || !!bag[link.item], itemName: (item) => item, ...more,
     }); // prettier-ignore
 
@@ -143,8 +143,24 @@ describe("planning quests", () => {
   });
   it("does daily quests again only when they are due", () => {
     const quests = [quest("a", [goal("KILL", "rat")], { repeat: "DAILY" })];
-    expect(plan(quests, { a: state({ state: "DONE", again: 2000 }) })).toMatchObject({ do: "stop", why: "Every quest is done." });
+    expect(plan(quests, { a: state({ state: "DONE", again: 2000 }) })).toMatchObject({ do: "wait", until: 2000, why: "Hunting until a can be done again" });
     expect(plan(quests, { a: state({ state: "DONE", again: 900 }) })).toMatchObject({ do: "talk" });
+  });
+  it("does another quest while a boss is away or a dungeon is closed", () => {
+    const quests = [quest("a", [goal("KILL", "king")]), quest("b", [goal("KILL", "rat", 5)]), quest("c", [goal("EXPLORE", "den")])];
+    const [a, b, c] = [state({}), state({}), state({})];
+    const brave = { bosses: true, strongest: 9 };
+    const gone = { ...brave, back: ({ monster }: { monster: string }) => (monster === "king" ? 1600 : 0) };
+    expect(plan(quests.slice(0, 1), { a }, brave)).toMatchObject({ do: "hunt", monsters: ["king"] });
+    expect(plan(quests, { a, b, c: state({ state: "DONE" }) }, gone)).toMatchObject({ do: "hunt", monsters: ["rat"] });
+    const done = state({ state: "DONE" });
+    expect(plan(quests, { a, b: done, c: done }, gone)).toEqual({ do: "wait", until: 1600, why: "Hunting until Rat King is back" });
+    expect(plan(quests, { a, b: done, c: done }, { ...gone, now: 1601 })).toMatchObject({ do: "hunt", monsters: ["king"] });
+    const shut = { ...brave, closed: new Map([[1, 5000]]), pass: (link: GuideLink) => link.to.slot !== 1 };
+    expect(plan(quests, { a: done, b, c }, shut)).toMatchObject({ do: "hunt", monsters: ["rat"] });
+    expect(plan(quests, { a: done, b: done, c }, shut)).toEqual({ do: "wait", until: 5000, why: "Hunting until Cave is open" });
+    expect(plan(quests, { a, b: done, c }, { ...shut, back: gone.back })).toMatchObject({ do: "wait", until: 1600 }); // whatever comes first
+    expect(plan(quests, { a: done, b: done, c }, { ...shut, closed: new Map() })).toMatchObject({ do: "stop" }); // that door never opens
   });
   it("waits for the quest before", () => {
     const quests = [quest("a", [goal("KILL", "rat")]), quest("b", [goal("KILL", "rat")], { requires: "a" })];

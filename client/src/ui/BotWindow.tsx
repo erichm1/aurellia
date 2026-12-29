@@ -272,7 +272,7 @@ export function BotWindow({ client, bot, onClose }: { client: GameClient; bot: B
       )}
       {tab === "quests" && (
         <>
-          <p>Accepts every quest you are ready for, does it and gets the reward. If a quest is still too hard, it trains until you are strong enough.</p>
+          <p>Accepts every quest you are ready for, does it and gets the reward. If a quest is still too hard, it trains until you are strong enough. If a quest, a boss or a dungeon is not available yet, it does another quest first, or hunts until it can go on.</p>
           {button}
           <Check label="Also try quests that need a boss or a dungeon" value={settings.bosses} onChange={(bosses) => set({ bosses })} />
           <small className="muted">Bosses usually take a group. Alone you will often die.</small>

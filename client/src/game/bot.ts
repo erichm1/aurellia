@@ -4,6 +4,7 @@
 
 import type { GuideLink, GuidePerson, GuideSpawn, ItemKind, Spell, Spot } from "../net/api";
 import * as p from "../net/protocol";
+import { duration } from "./analysis";
 import { apart, type Atlas, findPath, type Open } from "./atlas";
 import { approach, weaponRange } from "./chase";
 import type { Entity, GameClient, Owned } from "./GameClient";
@@ -97,6 +98,11 @@ export const TREASURE = 300;
 const BAG_ROOM = 8;
 /** For so long after leaving a dungeon you can go back in without another key. The server allows a little more. */
 const COME_BACK_MS = 270_000;
+/** While it does quests with bosses: how often to ask which are there. */
+const ASK_MS = 15_000;
+/** What takes this long to come back, or never does in a dungeon, is not worth waiting for: it does something else and looks again later. */
+const RARE_SECONDS = 300;
+const LOOK_AGAIN_SECONDS = 600;
 const MOST_DEATHS = 3;
 /** How often to look for a better place to hunt. */
 const CHOOSE_MS = 5 * 60_000;
@@ -203,6 +209,14 @@ export class Bot {
   private answers = 0;
   private talkingFor = "";
   private task: Task | null = null;
+  /** While it does quests: maps that do not let it in, and until when, in seconds since 1970. */
+  private readonly closed = new Map<number, number>();
+  /** What was not at home, and when to look again. */
+  private readonly missing = new Map<GuideSpawn, number>();
+  /** When bosses are back, by name and place, as far as the server has said. */
+  private readonly away = new Map<string, number>();
+  /** Waypoints since it last fought what the quest wants. */
+  private fruitless = 0;
   private lastHint = "";
   private readonly listeners = new Set<() => void>();
   private readonly stops: (() => void)[];
@@ -216,6 +230,7 @@ export class Bot {
       client.on("place", () => (this.path = [])),
       client.on("closed", () => this.stop("The connection was lost.")),
       client.on("quests", () => (this.task = null)),
+      client.on("board", () => this.learnBosses()),
     ];
   }
 
@@ -358,6 +373,10 @@ export class Bot {
     this.entering = null;
     this.busy = false;
     this.barred.clear();
+    this.closed.clear();
+    this.missing.clear();
+    this.away.clear();
+    this.fruitless = 0;
     this.insideAt.clear();
     this.cramped = false;
     this.handsOff = this.answers = 0;
@@ -458,6 +477,7 @@ export class Bot {
 
   private pass = (link: GuideLink): boolean => {
     const { client } = this;
+    if (this.mode === "quests" && this.closed.has(link.to.slot) && client.here().slot !== link.to.slot) return false;
     const left = performance.now() - (this.insideAt.get(link.to.slot) ?? -Infinity);
     if (left < COME_BACK_MS && this.visiting.includes(link.to.slot)) return !this.barred.has(link.to.slot);
     if (link.level > (client.sheet?.level ?? 1)) return false;
@@ -476,7 +496,7 @@ export class Bot {
   private heard(text: string): void {
     this.lastHint = text;
     const door = this.entering;
-    if (!door || this.mode !== "route" || !CLOSED.test(text)) return;
+    if (!door || (this.mode !== "route" && this.mode !== "quests") || !CLOSED.test(text)) return;
     const here = this.client.here();
     if (here.slot === door.slot && apart(here.x, here.y, door.x, door.y) <= 1) this.bar(door.to.slot, text);
   }
@@ -486,6 +506,45 @@ export class Bot {
     this.entering = null;
     this.plannedFor = "";
     this.path = [];
+    if (this.mode === "quests") this.another();
+  }
+
+  /** Something is not to be had now: it decides again what to do. */
+  private another(): void {
+    this.closed.clear();
+    const [now, clock] = [Date.now() / 1000, performance.now()];
+    for (const [slot, { until }] of this.barred) {
+      if (until > clock) this.closed.set(slot, now + (until - clock) / 1000);
+      else this.barred.delete(slot);
+    }
+    // What the server says about a dungeon is exact.
+    const { atlas, board } = this.client;
+    for (const [, , map, , , until, , dungeon] of board?.bosses ?? []) {
+      const slot = dungeon && until > now ? atlas?.guide.maps.find(({ name }) => name === map)?.slot : undefined;
+      if (slot !== undefined) this.closed.set(slot, until);
+    }
+    this.task = null;
+  }
+
+  private learnBosses(): void {
+    const before = new Set(this.away.keys());
+    this.away.clear();
+    const dungeons = this.client.atlas?.guide.maps.filter(({ kind }) => kind === "DUNGEON").map(({ name }) => name) ?? [];
+    for (const [name, , map, x, y, until, , dungeon] of this.client.board?.bosses ?? []) {
+      // In a dungeon only your own lock counts: everybody else has another copy of it.
+      if (until && (dungeon || !dungeons.includes(map))) this.away.set(`${name} ${map} ${x},${y}`, until);
+    }
+    // It has appeared, perhaps because nobody stood in its place any more.
+    for (const spawn of this.missing.keys()) if (before.has(this.lair(spawn)) && !this.away.has(this.lair(spawn))) this.missing.delete(spawn);
+    if (this.mode === "quests") this.another();
+  }
+
+  /** When what lives somewhere is there again, in seconds since 1970. */
+  private back = (spawn: GuideSpawn): number => Math.max(this.away.get(this.lair(spawn)) ?? 0, this.missing.get(spawn) ?? 0);
+
+  private lair({ slot, x, y, monster }: GuideSpawn): string {
+    const { maps, monsters } = this.client.atlas!.guide;
+    return `${monsters[monster].name} ${maps.find((map) => map.slot === slot)?.name} ${x},${y}`;
   }
 
   /** What keeps it from a place, for the player to read. */
@@ -669,7 +728,7 @@ export class Bot {
       const { monsters } = this.client.atlas!.guide;
       return new Set(this.task.monsters.map((key) => monsters[key].name));
     }
-    return this.mode === "quests" && this.task && this.task.do !== "train" ? new Set() : null;
+    return this.mode === "quests" && this.task && this.task.do !== "train" && this.task.do !== "wait" ? new Set() : null;
   }
 
   private range(): number {
@@ -756,6 +815,7 @@ export class Bot {
     if (!foe) return null;
     this.fought = now;
     this.busy = true;
+    if (this.wanted()?.has(plainName(foe.info))) this.fruitless = 0;
     if (client.target !== foe) this.seldom("target", 250, () => client.setTarget(foe));
     this.cast(foe);
     const why = `Fighting ${foe.info.name}`;
@@ -1186,6 +1246,7 @@ export class Bot {
     const on = () => {
       this.index = at + 1;
       this.arrivedAt = 0;
+      this.fruitless++;
     };
     return {
       spot: stop,
@@ -1213,21 +1274,35 @@ export class Bot {
     const purpose = `${only?.join()} ${strongest}`;
     const shut = atlas!.otherSide(this.client.here().slot);
     if (shut !== null && this.ground?.slot === shut) this.ground = null; // the tide has turned
+    const there = (spawn: GuideSpawn) => !only || this.back(spawn) <= Date.now() / 1000;
+    if (this.ground && !this.ground.spawns.some(there)) this.ground = null; // somebody else was faster
     if (!this.ground || now - this.chosenAt > CHOOSE_MS || this.groundFor !== purpose) {
       const here = this.client.here();
-      const known = grounds(atlas!, here, strongest, this.pass, only && new Set(only));
+      const known = grounds(atlas!, here, strongest, this.pass, only && new Set(only), there);
       const open = known.filter((ground) => ground.slot !== shut);
       const all = open.length ? open : known;
       const feared = this.feared && this.feared.until > now ? this.feared.spot : null;
       const calm = feared && all.find(({ slot, spawns }) => slot !== feared.slot || spawns.every((s) => apart(s.x, s.y, feared.x, feared.y) > s.radius + SIGHT * 2));
       const best = calm ?? all[0];
+      if (only && this.ground?.spawns[0] !== best?.spawns[0]) this.fruitless = 0;
       this.ground = best ?? null;
       this.groundFor = purpose;
       this.chosenAt = now;
       this.round = best ? patrol(atlas!, here, best, this.pass) : [];
       this.strayed = true;
     }
+    if (only && this.ground && (!this.round.length || (this.fruitless > this.round.length && this.rare(this.ground)))) {
+      for (const spawn of this.ground.spawns) this.missing.set(spawn, Date.now() / 1000 + LOOK_AGAIN_SECONDS);
+      this.ground = this.task = null;
+      return null;
+    }
     if (!this.round.length) {
+      if (only) {
+        // It cannot be found after all.
+        for (const spawn of atlas!.guide.spawns) if (only.includes(spawn.monster) && there(spawn)) this.missing.set(spawn, Date.now() / 1000 + LOOK_AGAIN_SECONDS);
+        this.task = null;
+        return null;
+      }
       this.stop("There is nowhere to hunt that I dare to go.");
       return null;
     }
@@ -1236,13 +1311,20 @@ export class Bot {
   }
   private groundFor = "";
 
+  /** Whether nothing there comes back soon. */
+  private rare({ slot, spawns }: Ground): boolean {
+    return this.client.atlas!.guide.maps.find((map) => map.slot === slot)?.kind === "DUNGEON" || spawns.every(({ seconds }) => seconds >= RARE_SECONDS);
+  }
+
   private quest(now: number): Errand | null {
     const { client } = this;
+    if (this.settings.bosses) this.seldom("bosses", ASK_MS, () => client.askBosses());
     if (!this.task || now - this.plannedAt > 3000) {
       this.plannedAt = now;
+      this.another();
       this.task = nextTask(client.atlas!, {
         spot: client.here(), level: client.sheet!.level, strongest: this.strongest() + 1, quests: client.quests, gold: client.gold, now: Date.now() / 1000,
-        bosses: this.settings.bosses, skip: this.skip, spare: (item) => client.spare(item), pass: this.pass, itemName: (key) => client.kinds.get(key)?.name ?? key,
+        bosses: this.settings.bosses, skip: this.skip, closed: this.closed, back: this.back, spare: (item) => client.spare(item), pass: this.pass, itemName: (key) => client.kinds.get(key)?.name ?? key,
       }); // prettier-ignore
     }
     const { task } = this;
@@ -1253,6 +1335,10 @@ export class Bot {
     if (task.do === "train") {
       const errand = this.hunt(now);
       return errand && { ...errand, why: `${task.why}, until level ${task.level}` };
+    }
+    if (task.do === "wait") {
+      const errand = this.hunt(now);
+      return errand && { ...errand, why: `${task.why}, in ${duration(Math.max(0, task.until - Date.now() / 1000))}` };
     }
     if (task.do === "hunt") {
       const errand = this.hunt(now, task.monsters);

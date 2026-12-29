@@ -24,11 +24,11 @@ export interface Ground {
 
 type Pass = (link: GuideLink) => boolean;
 
-/** Where somebody could hunt, the best first. `only` are the keys of the monsters that are wanted. */
-export function grounds(atlas: Atlas, from: Spot, strongest: number, pass: Pass, only?: Set<string>): Ground[] {
+/** Where somebody could hunt, the best first. `only` are the keys of the monsters that are wanted, and `there` says whether they are at home. */
+export function grounds(atlas: Atlas, from: Spot, strongest: number, pass: Pass, only?: Set<string>, there: (spawn: GuideSpawn) => boolean = () => true): Ground[] {
   const { monsters, spawns } = atlas.guide;
   const level = ({ monster }: GuideSpawn) => monsters[monster].level + (monsters[monster].boss && !only?.has(monster) ? 1000 : 0);
-  const possible = spawns.filter((spawn) => level(spawn) <= strongest && (!only || only.has(spawn.monster)));
+  const possible = spawns.filter((spawn) => level(spawn) <= strongest && (!only || only.has(spawn.monster)) && there(spawn));
   const quiet = possible.filter(
     (spawn) =>
       !spawns.some(
@@ -73,6 +73,8 @@ export type Task =
   | { do: "buy"; npc: GuidePerson; item: string; amount: number; why: string }
   /** Hunt anything until a level is reached. */
   | { do: "train"; level: number; why: string }
+  /** Hunt anything until something can be done again, in seconds since 1970. */
+  | { do: "wait"; until: number; why: string }
   | { do: "stop"; why: string };
 
 export interface Hero {
@@ -88,6 +90,10 @@ export interface Hero {
   bosses: boolean;
   /** Quests and chests ("x,y" with the map in front) that led nowhere. */
   skip: ReadonlySet<string>;
+  /** Maps that do not let it in for now, and until when. `pass` leaves them out. */
+  closed: ReadonlyMap<number, number>;
+  /** When what lives somewhere is there again, in seconds since 1970. In the past if it is there. */
+  back: (spawn: GuideSpawn) => number;
   /** How many of an item it could hand over. */
   spare: (item: string) => number;
   pass: Pass;
@@ -97,12 +103,17 @@ export interface Hero {
 const MOST_ACTIVE = 20;
 export const chestKey = ({ slot, x, y }: Spot) => `chest ${slot},${x},${y}`;
 
-/** What can be done now, with how far it is; or the level it takes; or why it cannot be done. */
-type Option = { task: Task; steps: number } | { level: number } | { problem: string };
+/** What can be done now, with how far it is; or the level it takes; or when it can be done again; or why it cannot be done. */
+type Option = { task: Task; steps: number } | { level: number } | { again: number; what: string } | { problem: string };
 
 export function nextTask(atlas: Atlas, hero: Hero): Task {
   const { guide } = atlas;
   const steps = (spot: Spot, reach: number) => atlas.way(hero.spot, spot, reach, hero.pass)?.steps ?? Infinity;
+  /** When there is a way again to a place behind a closed door, or Infinity. */
+  const opens = (spot: Spot, reach: number): number => {
+    if (!hero.closed.size || !atlas.way(hero.spot, spot, reach, (link) => hero.pass(link) || hero.closed.has(link.to.slot))) return Infinity;
+    return hero.closed.get(spot.slot) ?? Math.min(...hero.closed.values());
+  };
   const person = (key: string) => guide.people.find((npc) => npc.key === key);
   const state = (quest: GuideQuest) => hero.quests.get(quest.key);
   const finished = (key: string) => hero.quests.get(key)?.state === "DONE";
@@ -139,10 +150,17 @@ export function nextTask(atlas: Atlas, hero: Hero): Task {
     const easy = allowed.filter((key) => guide.monsters[key].level <= hero.strongest);
     if (!easy.length) return { level: hero.level + Math.min(...allowed.map((key) => guide.monsters[key].level)) - hero.strongest };
     const homes = guide.spawns.filter((spawn) => easy.includes(spawn.monster));
-    const far = Math.min(...homes.map((spawn) => steps(spawn, 2)));
+    const there = homes.filter((spawn) => hero.back(spawn) <= hero.now);
+    const far = Math.min(...there.map((spawn) => steps(spawn, 2)));
     if (far < Infinity) return { task: { do: "hunt", monsters: easy, why }, steps: far };
-    const key = hero.bosses && homes.map(missing).find(Boolean);
-    return (key && buy(key, 1)) || { problem: "there is no way there" };
+    const key = hero.bosses && there.filter(({ slot }) => !hero.closed.has(slot)).map(missing).find(Boolean);
+    const bought = key && buy(key, 1);
+    if (bought) return bought;
+    const next = homes
+      .map((spawn) => ({ spawn, at: Math.max(hero.back(spawn), steps(spawn, 2) < Infinity ? 0 : opens(spawn, 2)) }))
+      .sort((a, b) => a.at - b.at)[0];
+    if (next && next.at < Infinity) return { again: next.at, what: `${guide.monsters[next.spawn.monster].name} is back` };
+    return { problem: "there is no way there" };
   };
 
   const option = (quest: GuideQuest, goal: GuideGoal, left: number): Option => {
@@ -151,27 +169,35 @@ export function nextTask(atlas: Atlas, hero: Hero): Task {
     if (goal.kind === "EXPLORE") {
       const place = guide.places.find(({ key }) => key === goal.target);
       const spot = place && atlas.inside(hero.spot, place, hero.pass);
-      return spot ? { task: { do: "visit", spot, why: "Looking for the place" }, steps: steps(spot, 0) } : { problem: "there is no way there" };
+      if (spot) return { task: { do: "visit", spot, why: "Looking for the place" }, steps: steps(spot, 0) };
+      const at = place ? opens({ slot: place.slot, x: Math.round((place.x1 + place.x2) / 2), y: Math.round((place.y1 + place.y2) / 2) }, 3) : Infinity;
+      return at < Infinity ? { again: at, what: `${guide.maps.find(({ slot }) => slot === place!.slot)?.name} is open` } : { problem: "there is no way there" };
     }
     const thing = hero.itemName(goal.target);
     if (hero.spare(goal.target) >= left) return talk(goal.npc, quest, `Bringing ${thing} to ${person(goal.npc)?.name}`);
     const more = left - hero.spare(goal.target);
-    const chest = guide.chests.find(
-      (chest) =>
-        chest.items.includes(goal.target) && chest.level <= hero.level && (!chest.quest || finished(chest.quest)) && !hero.skip.has(chestKey(chest)) && steps(chest, 1) < Infinity,
+    const chests = guide.chests.filter(
+      (chest) => chest.items.includes(goal.target) && chest.level <= hero.level && (!chest.quest || finished(chest.quest)) && !hero.skip.has(chestKey(chest)),
     );
+    const chest = chests.find((chest) => steps(chest, 1) < Infinity);
     if (chest) return { task: { do: "open", spot: chest, why: `Fetching ${thing}` }, steps: steps(chest, 1) };
     const droppers = Object.keys(guide.monsters).filter((key) => guide.monsters[key].loot.includes(goal.target) && guide.spawns.some((spawn) => spawn.monster === key));
     const found = hunt(droppers, `Collecting ${thing}: ${more} to go`);
-    return "task" in found ? found : (buy(goal.target, more) ?? found);
+    const instead = "task" in found ? found : buy(goal.target, more);
+    if (instead) return instead;
+    const shut = chests.map((chest) => ({ chest, at: opens(chest, 1) })).sort((a, b) => a.at - b.at)[0];
+    if (shut?.at < Infinity && !("again" in found && found.again <= shut.at)) return { again: shut.at, what: `${guide.maps.find(({ slot }) => slot === shut.chest.slot)?.name} is open` };
+    return found;
   };
 
   const now: { task: Task; steps: number; urgent: number }[] = [];
   const later: { level: number; name: string }[] = [];
+  const waiting: { again: number; what: string }[] = [];
   const problems: string[] = [];
   const consider = (quest: GuideQuest, found: Option, urgent: number) => {
     if ("task" in found) now.push({ ...found, urgent });
     else if ("level" in found) later.push({ level: found.level, name: quest.name });
+    else if ("again" in found) waiting.push(found);
     else problems.push(`${quest.name}: ${found.problem}`);
   };
 
@@ -189,10 +215,11 @@ export function nextTask(atlas: Atlas, hero: Hero): Task {
         if (done < needed) consider(quest, option(quest, goal, needed - done), 2);
       });
     } else {
-      if (mine && (quest.repeat === "NEVER" || mine.again > hero.now)) continue;
+      if (mine && quest.repeat === "NEVER") continue;
       if (quest.repeat === "ALWAYS" || (quest.requires && !finished(quest.requires))) continue;
       const boss = quest.stages.flat().some((goal) => goal.kind === "KILL" && isBoss(goal.target));
       if (boss && !hero.bosses) problems.push(`${quest.name}: that takes a boss`);
+      else if (mine && mine.again > hero.now) waiting.push({ again: mine.again, what: `${quest.name} can be done again` });
       else if (quest.level > hero.level) later.push({ level: quest.level, name: quest.name });
       else if (active < MOST_ACTIVE) consider(quest, talk(quest.giver, quest, `Asking for ${quest.name}`), 1);
     }
@@ -201,6 +228,10 @@ export function nextTask(atlas: Atlas, hero: Hero): Task {
   if (later.length) {
     const { level, name } = later.sort((a, b) => a.level - b.level)[0];
     return { do: "train", level: Math.max(level, hero.level + 1), why: `Training for ${name}` };
+  }
+  if (waiting.length) {
+    const { again, what } = waiting.sort((a, b) => a.again - b.again)[0];
+    return { do: "wait", until: again, why: `Hunting until ${what}` };
   }
   return { do: "stop", why: problems.length ? `Nothing left that I can do alone. ${problems.join(". ")}.` : "Every quest is done." };
 }

@@ -235,7 +235,7 @@ outgrown it. It walks all floors of that cave and fights everything there that y
 take on. You can also choose a cave yourself, or a **whole place**: every floor, every monster
 and every boss, however strong, dungeons and lairs too if you have what it takes to get in. In
 a dungeon it stays until nobody is left. Or record your own waypoints, or set them on the map. **Automatic** finds a hunting ground for your level by itself,
-and **Quests** accepts and finishes quests. All of them fight, heal, pick up loot, and walk
+and **Quests** accepts and finishes quests; if a quest, a boss or a dungeon is not available yet, it does another one first, or hunts until then. All of them fight, heal, pick up loot, and walk
 to town to sell and buy, following what you set under **Rules**, where you also choose the haste spell that it keeps going. With full backpacks the cavebot
 sells everything that is not locked: at once, on the spot, for 80%, or, if you choose that, it walks to town, sells it for the full price, buys more
 backpacks, up to the limit of 20, and goes back to its cave. It only leaves itself
