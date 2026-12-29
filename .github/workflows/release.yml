@@ -76,7 +76,9 @@ jobs:
       matrix:
         include:
           - { name: Windows, runner: windows-latest, certificate: WINDOWS_CERTIFICATE }
-          - { name: Mac, runner: macos-latest, certificate: MAC_CERTIFICATE }
+          # An Intel Mac, because GitHub sometimes has no Mac with an Apple chip left, and then there is no program at all.
+          # What it builds is for both, but only the Intel half can be started there.
+          - { name: Mac, runner: macos-26-intel, certificate: MAC_CERTIFICATE }
           - { name: Linux, runner: ubuntu-latest, certificate: NONE }
     defaults:
       run:
@@ -117,7 +119,7 @@ jobs:
       - name: Start it on a Mac
         if: runner.os == 'macOS'
         run: |
-          codesign --verify --deep --strict --verbose=2 dist/mac-universal/Aurellia.app
+          codesign --verify --deep --strict --all-architectures --verbose=2 dist/mac-universal/Aurellia.app
           npm run smoke -- dist/mac-universal/Aurellia.app/Contents/MacOS/Aurellia
       - name: Start it on Linux
         if: runner.os == 'Linux'
