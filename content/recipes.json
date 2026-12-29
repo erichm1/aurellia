@@ -1,0 +1,346 @@
+[
+  {
+    "key": "copper_bar",
+    "item": "copper_bar",
+    "quantity": 1,
+    "level": 1,
+    "gold": 2,
+    "items": [
+      {
+        "item": "copper_ore",
+        "quantity": 3
+      },
+      {
+        "item": "coal",
+        "quantity": 1
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "iron_bar",
+    "item": "iron_bar",
+    "quantity": 1,
+    "level": 1,
+    "gold": 8,
+    "items": [
+      {
+        "item": "iron_ore",
+        "quantity": 3
+      },
+      {
+        "item": "coal",
+        "quantity": 1
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "iron_from_scrap",
+    "item": "iron_bar",
+    "quantity": 1,
+    "level": 1,
+    "gold": 40,
+    "items": [
+      {
+        "item": "scrap",
+        "quantity": 8
+      },
+      {
+        "item": "coal",
+        "quantity": 2
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "steel_arrows",
+    "item": "steel_arrow",
+    "quantity": 50,
+    "level": 18,
+    "gold": 120,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 3
+      },
+      {
+        "item": "coal",
+        "quantity": 2
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "guardian_charm",
+    "item": "guardian_charm",
+    "quantity": 1,
+    "level": 15,
+    "gold": 250,
+    "items": [
+      {
+        "item": "copper_bar",
+        "quantity": 2
+      },
+      {
+        "item": "cave_crystal",
+        "quantity": 1
+      },
+      {
+        "item": "vivid_essence",
+        "quantity": 2
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "longsword",
+    "item": "longsword",
+    "quantity": 1,
+    "level": 20,
+    "gold": 300,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 8
+      },
+      {
+        "item": "coal",
+        "quantity": 6
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "steel_gauntlets",
+    "item": "steel_gauntlets",
+    "quantity": 1,
+    "level": 21,
+    "gold": 550,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 11
+      },
+      {
+        "item": "coal",
+        "quantity": 7
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "double_axe",
+    "item": "double_axe",
+    "quantity": 1,
+    "level": 22,
+    "gold": 500,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 14
+      },
+      {
+        "item": "coal",
+        "quantity": 8
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "war_hammer",
+    "item": "war_hammer",
+    "quantity": 1,
+    "level": 24,
+    "gold": 600,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 16
+      },
+      {
+        "item": "coal",
+        "quantity": 10
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "long_bow",
+    "item": "long_bow",
+    "quantity": 1,
+    "level": 20,
+    "gold": 500,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 2
+      },
+      {
+        "item": "hide",
+        "quantity": 15
+      },
+      {
+        "item": "shell_plate",
+        "quantity": 4
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "plate_helmet",
+    "item": "plate_helmet",
+    "quantity": 1,
+    "level": 20,
+    "gold": 200,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 6
+      },
+      {
+        "item": "coal",
+        "quantity": 4
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "plate_armor",
+    "item": "plate_armor",
+    "quantity": 1,
+    "level": 20,
+    "gold": 400,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 12
+      },
+      {
+        "item": "coal",
+        "quantity": 8
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "plate_leggings",
+    "item": "plate_leggings",
+    "quantity": 1,
+    "level": 20,
+    "gold": 300,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 9
+      },
+      {
+        "item": "coal",
+        "quantity": 6
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "tower_shield",
+    "item": "tower_shield",
+    "quantity": 1,
+    "level": 20,
+    "gold": 300,
+    "items": [
+      {
+        "item": "iron_bar",
+        "quantity": 8
+      },
+      {
+        "item": "shell_plate",
+        "quantity": 6
+      },
+      {
+        "item": "coal",
+        "quantity": 5
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "silver_ring",
+    "item": "silver_ring",
+    "quantity": 1,
+    "level": 8,
+    "gold": 100,
+    "items": [
+      {
+        "item": "copper_bar",
+        "quantity": 3
+      },
+      {
+        "item": "chipped_sapphire",
+        "quantity": 1
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "gem_ring",
+    "item": "gem_ring",
+    "quantity": 1,
+    "level": 20,
+    "gold": 1000,
+    "items": [
+      {
+        "item": "copper_bar",
+        "quantity": 6
+      },
+      {
+        "item": "ruby",
+        "quantity": 1
+      },
+      {
+        "item": "sapphire",
+        "quantity": 1
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "boar_saddle",
+    "item": "boar_saddle",
+    "quantity": 1,
+    "level": 10,
+    "gold": 1000,
+    "items": [
+      {
+        "item": "hide",
+        "quantity": 30
+      },
+      {
+        "item": "copper_bar",
+        "quantity": 2
+      }
+    ],
+    "chance": 100
+  },
+  {
+    "key": "bear_honey",
+    "item": "bear_honey",
+    "quantity": 1,
+    "level": 25,
+    "gold": 5000,
+    "items": [
+      {
+        "item": "meat",
+        "quantity": 50
+      },
+      {
+        "item": "amber",
+        "quantity": 10
+      },
+      {
+        "item": "vivid_essence",
+        "quantity": 3
+      }
+    ],
+    "chance": 100
+  }
+]

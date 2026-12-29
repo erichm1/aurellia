@@ -1,0 +1,1041 @@
+[
+  {
+    "key": "meadow_trouble",
+    "name": "Trouble in the Meadow",
+    "level": 1,
+    "giver": "rhea",
+    "offer": "Larvae are eating the pasture bare, and soon it will be the roots of my tower. Kill ten of them. Any meadow will do.",
+    "done": "Ten fewer. You did not even get any on your boots.",
+    "stages": [
+      {
+        "journal": "Kill larvae in the meadows around the town.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "meadow_larva",
+            "amount": 10
+          }
+        ]
+      }
+    ],
+    "xp": 60,
+    "gold": 60,
+    "items": [
+      {
+        "item": "small_health_potion",
+        "quantity": 5
+      }
+    ]
+  },
+  {
+    "key": "winter_hides",
+    "name": "Hides for the Winter",
+    "level": 3,
+    "giver": "brann",
+    "offer": "I have orders for coats and nothing to sew them from. Boars in the woods have the hides I need. Bring me six.",
+    "done": "Good, thick ones. These will keep somebody alive.",
+    "stages": [
+      {
+        "journal": "Hunt wild boars in the woods and bring their hides to Brann.",
+        "objectives": [
+          {
+            "kind": "DELIVER",
+            "target": "hide",
+            "npc": "brann",
+            "amount": 6
+          }
+        ]
+      }
+    ],
+    "xp": 150,
+    "gold": 140,
+    "items": [
+      {
+        "item": "leather_boots",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "key": "goblin_camp",
+    "name": "The Camp Across the River",
+    "level": 8,
+    "giver": "rhea",
+    "offer": "Follow the road east over the bridge, then north. The goblins there have a shaman now, and that means they are planning something. Break up the camp.",
+    "done": "Then the road is ours again, at least until the moon turns.",
+    "stages": [
+      {
+        "journal": "Attack the goblin camp in the north-east.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "goblin",
+            "amount": 10
+          },
+          {
+            "kind": "KILL",
+            "target": "goblin_firethrower",
+            "amount": 4
+          },
+          {
+            "kind": "KILL",
+            "target": "goblin_shaman",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "requires": "meadow_trouble",
+    "xp": 900,
+    "gold": 400,
+    "items": [
+      {
+        "item": "health_potion",
+        "quantity": 5
+      },
+      {
+        "item": "silver_ring",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "key": "silent_mine",
+    "name": "The Silent Mine",
+    "level": 9,
+    "giver": "tam",
+    "offer": "My old crew went in twelve days ago. No smoke, no hammers, nobody at the well. Go and look. The stairs are at the west end of the road.",
+    "done": "Joss is alive, and now I know about the others. Sit down a moment, will you. Take this. They would have wanted it used.",
+    "stages": [
+      {
+        "journal": "Find the way into the mine at the west end of the road.",
+        "objectives": [
+          {
+            "kind": "EXPLORE",
+            "target": "mine_entrance",
+            "amount": 1,
+            "text": "Enter the Old Mine"
+          }
+        ]
+      },
+      {
+        "journal": "Something is moving in the tunnels. Clear a way and look for survivors.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "cave_beetle",
+            "amount": 8
+          },
+          {
+            "kind": "TALK",
+            "npc": "joss",
+            "amount": 1,
+            "say": "Tam sent you? Then he is too old to come himself. Listen: the foreman wrote everything down. His desk is in the far corner of this hall. Take the ledger to Tam. He should hear it from them, not from me.",
+            "text": "Find somebody who is still alive"
+          }
+        ]
+      },
+      {
+        "journal": "Get the ledger from the chest in the eastern hall and bring it to Old Tam.",
+        "objectives": [
+          {
+            "kind": "DELIVER",
+            "target": "mine_ledger",
+            "npc": "tam",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "xp": 1500,
+    "gold": 500,
+    "items": [
+      {
+        "item": "backpack",
+        "quantity": 1
+      },
+      {
+        "item": "health_potion",
+        "quantity": 5
+      }
+    ]
+  },
+  {
+    "key": "deep_crystals",
+    "name": "What Hums Below",
+    "level": 16,
+    "giver": "mirelle",
+    "offer": "Tam says the crystals on the lower floor hum. I want to hear it. Find the hollow they grow in, and bring me four of them.",
+    "done": "Oh. It is not humming. It is counting.",
+    "stages": [
+      {
+        "journal": "Find the crystal hollow on the lower floor of the mine.",
+        "objectives": [
+          {
+            "kind": "EXPLORE",
+            "target": "crystal_hollow",
+            "amount": 1,
+            "text": "Find the crystal hollow"
+          }
+        ]
+      },
+      {
+        "journal": "Collect crystals from the trolls and lizards down there and bring them to Mirelle.",
+        "objectives": [
+          {
+            "kind": "DELIVER",
+            "target": "cave_crystal",
+            "npc": "mirelle",
+            "amount": 4
+          }
+        ]
+      }
+    ],
+    "requires": "silent_mine",
+    "xp": 3500,
+    "gold": 900,
+    "items": [
+      {
+        "item": "arcane_rune",
+        "quantity": 5
+      },
+      {
+        "item": "mana_potion",
+        "quantity": 10
+      }
+    ]
+  },
+  {
+    "key": "restless_dead",
+    "name": "The Restless Dead",
+    "level": 16,
+    "giver": "edda",
+    "offer": "The knights in the graveyard have climbed out again. Put eight of them back. Gently, if you can. You cannot.",
+    "done": "Thank you. I found this on one of the graves this morning. I think somebody down there wants visitors.",
+    "stages": [
+      {
+        "journal": "Send the skeleton knights in the graveyard back to rest.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "skeleton_knight",
+            "amount": 8
+          }
+        ]
+      }
+    ],
+    "xp": 2600,
+    "gold": 600,
+    "items": [
+      {
+        "item": "bone_key",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "key": "hollow_king",
+    "name": "The Hollow King",
+    "level": 22,
+    "giver": "edda",
+    "offer": "It is the king who wakes them. As long as he sits on his throne, nobody up here will lie still. Take friends, take your key, and end it.",
+    "done": "Then it is over. For a while. Kings are bad at staying dead.",
+    "stages": [
+      {
+        "journal": "Go down between the graves with a bone key and defeat the Hollow King.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "hollow_king",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "journal": "Bring his seal to Sister Edda.",
+        "objectives": [
+          {
+            "kind": "DELIVER",
+            "target": "king_seal",
+            "npc": "edda",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "requires": "restless_dead",
+    "xp": 9000,
+    "gold": 3000,
+    "items": [
+      {
+        "item": "gem_ring",
+        "quantity": 1
+      },
+      {
+        "item": "large_health_potion",
+        "quantity": 10
+      }
+    ]
+  },
+  {
+    "key": "trial_of_ascension",
+    "name": "The Trial of Ascension",
+    "level": 18,
+    "giver": "orin",
+    "offer": "You want a higher name. Then show me strength, patience and respect. Kill six trolls at the bottom of the mine. Bring me two crystals from there. And stand at the gate of the crypt until you understand what waits below.",
+    "done": "You came back, and you did not boast. You are ready. Ask me for your new name.",
+    "stages": [
+      {
+        "journal": "Prove your strength and patience on the lower floor of the mine.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "cave_troll",
+            "amount": 6
+          },
+          {
+            "kind": "DELIVER",
+            "target": "cave_crystal",
+            "npc": "orin",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "journal": "Visit the gate of the Sunken Crypt, then speak with Sister Edda.",
+        "objectives": [
+          {
+            "kind": "EXPLORE",
+            "target": "crypt_gate",
+            "amount": 1,
+            "text": "Stand at the gate of the crypt"
+          },
+          {
+            "kind": "TALK",
+            "npc": "edda",
+            "amount": 1,
+            "say": "Orin sends you all to me in the end. You stood there and you did not run. Tell him I said you will do."
+          }
+        ]
+      }
+    ],
+    "xp": 4000,
+    "gold": 0
+  },
+  {
+    "key": "trial_of_the_deep",
+    "name": "The Trial of the Deep",
+    "level": 58,
+    "giver": "orin",
+    "offer": "There is one name left above yours. Nobody gives it to you. You take it from a king and a dragon.",
+    "done": "I have nothing left to teach you. Ask, and the last name is yours.",
+    "stages": [
+      {
+        "journal": "Defeat Cinderheart and the Hollow King.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "cinderheart",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "hollow_king",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "requires": "trial_of_ascension",
+    "xp": 60000,
+    "gold": 0
+  },
+  {
+    "key": "daily_patrol",
+    "name": "Daily: Patrol the Woods",
+    "level": 4,
+    "giver": "rhea",
+    "offer": "Boars and wasps, as always. Thin them out before they reach the fields.",
+    "done": "Quiet woods. I will enjoy it until tomorrow.",
+    "stages": [
+      {
+        "journal": "Kill boars and wasps outside the town.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "wild_boar",
+            "amount": 10
+          },
+          {
+            "kind": "KILL",
+            "target": "giant_wasp",
+            "amount": 8
+          }
+        ]
+      }
+    ],
+    "repeat": "DAILY",
+    "xp": 350,
+    "gold": 220,
+    "items": [
+      {
+        "item": "small_health_potion",
+        "quantity": 10
+      }
+    ]
+  },
+  {
+    "key": "daily_goblins",
+    "name": "Daily: Hold the Bridge",
+    "level": 8,
+    "giver": "rhea",
+    "offer": "Goblins on the east road again. Fifteen fewer would let the carts through.",
+    "done": "The carts are rolling. Same again tomorrow, I expect.",
+    "stages": [
+      {
+        "journal": "Kill goblins of any kind east of the river.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "goblin",
+            "amount": 10
+          },
+          {
+            "kind": "KILL",
+            "target": "goblin_firethrower",
+            "amount": 5
+          }
+        ]
+      }
+    ],
+    "repeat": "DAILY",
+    "xp": 800,
+    "gold": 450,
+    "items": [
+      {
+        "item": "health_potion",
+        "quantity": 5
+      }
+    ]
+  },
+  {
+    "key": "daily_mine",
+    "name": "Daily: Keep the Tunnels Open",
+    "level": 12,
+    "giver": "tam",
+    "offer": "If the tunnels fill up with beetles again, Joss is done for. Clear out what you can.",
+    "done": "That will hold until tomorrow. Mind your back, hm?",
+    "stages": [
+      {
+        "journal": "Kill beetles and lizards in the Old Mine.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "cave_beetle",
+            "amount": 12
+          },
+          {
+            "kind": "KILL",
+            "target": "tunnel_lizard",
+            "amount": 5
+          }
+        ]
+      }
+    ],
+    "requires": "silent_mine",
+    "repeat": "DAILY",
+    "xp": 1600,
+    "gold": 700,
+    "items": [
+      {
+        "item": "nature_rune",
+        "quantity": 5
+      }
+    ]
+  },
+  {
+    "key": "daily_stingers",
+    "name": "Daily: Stingers for Mirelle",
+    "level": 5,
+    "giver": "mirelle",
+    "offer": "Eight wasp stingers, whole ones. Do not ask what for. The potions work, do they not?",
+    "done": "Fresh. One is still twitching. Perfect.",
+    "stages": [
+      {
+        "journal": "Bring eight stingers to Mirelle.",
+        "objectives": [
+          {
+            "kind": "DELIVER",
+            "target": "stinger",
+            "npc": "mirelle",
+            "amount": 8
+          }
+        ]
+      }
+    ],
+    "repeat": "DAILY",
+    "xp": 400,
+    "gold": 150,
+    "items": [
+      {
+        "item": "mana_potion",
+        "quantity": 3
+      },
+      {
+        "item": "health_potion",
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "key": "weekly_king",
+    "name": "Weekly: Long Live the King",
+    "level": 24,
+    "giver": "edda",
+    "offer": "He is back on his throne. He always is. Once a week will have to do.",
+    "done": "Good. Sleep well tonight. He will.",
+    "stages": [
+      {
+        "journal": "Defeat the Hollow King.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "hollow_king",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "requires": "hollow_king",
+    "repeat": "WEEKLY",
+    "xp": 8000,
+    "gold": 4000,
+    "items": [
+      {
+        "item": "bone_key",
+        "quantity": 2
+      },
+      {
+        "item": "diamond",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "key": "ascension_call",
+    "name": "Seven Locked Doors",
+    "level": 34,
+    "giver": "sorrel",
+    "offer": "There are seven vaults under us, and he knows when a stranger walks there. Let him know. Look into all of the first few, and thin out what guards them.",
+    "done": "Good. He has seen you now. The doors to his wardens will open for you.",
+    "stages": [
+      {
+        "journal": "Look into the vaults of fire, chains and eyes.",
+        "objectives": [
+          {
+            "kind": "EXPLORE",
+            "target": "vault_of_fire",
+            "amount": 1
+          },
+          {
+            "kind": "EXPLORE",
+            "target": "vault_of_chains",
+            "amount": 1
+          },
+          {
+            "kind": "EXPLORE",
+            "target": "vault_of_eyes",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "journal": "Defeat what guards the vaults.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "vault_flayer",
+            "amount": 15
+          },
+          {
+            "kind": "KILL",
+            "target": "vault_jailer",
+            "amount": 10
+          },
+          {
+            "kind": "KILL",
+            "target": "vault_gazer",
+            "amount": 10
+          }
+        ]
+      }
+    ],
+    "xp": 26000,
+    "gold": 3000,
+    "items": [
+      {
+        "item": "large_health_potion",
+        "quantity": 20
+      }
+    ]
+  },
+  {
+    "key": "ascension",
+    "name": "The Ascendant",
+    "level": 34,
+    "giver": "sorrel",
+    "offer": "Seven seals, seven wardens. Take friends. When the last one breaks, his door in the middle of the vaults will open.",
+    "done": "He is dead. I keep saying it, and it keeps being true. Take this, he made it for the day he would be a god.",
+    "requires": "ascension_call",
+    "stages": [
+      {
+        "journal": "Break the seven seals: defeat the warden of every vault.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "tharzun",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "gulmora",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "ophirax",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "vexiel",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "skarn",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "mordrin",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "azhkar",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "journal": "The spire is open. Defeat Malvareth.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "malvareth",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "xp": 79000,
+    "gold": 20000,
+    "items": [
+      {
+        "item": "ascendant_ring",
+        "quantity": 1
+      },
+      {
+        "item": "star_core",
+        "quantity": 3
+      },
+      {
+        "item": "kings_locket",
+        "quantity": 2
+      },
+      {
+        "item": "dragon_heart",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "key": "ascension_weekly",
+    "name": "Weekly: Once More, With Feeling",
+    "level": 34,
+    "giver": "sorrel",
+    "offer": "He left a piece somewhere that we have not found, so he comes back. Once a week will do.",
+    "done": "Quiet again. Thank you.",
+    "requires": "ascension",
+    "repeat": "WEEKLY",
+    "stages": [
+      {
+        "journal": "Defeat Malvareth Ascendant.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "malvareth",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "xp": 21000,
+    "gold": 6000,
+    "items": [
+      {
+        "item": "star_core",
+        "quantity": 1
+      },
+      {
+        "item": "kings_locket",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "key": "soulwar_call",
+    "name": "Five Battlefields",
+    "level": 48,
+    "giver": "ysolde",
+    "offer": "You will not reach him by asking politely. Walk his battlefields and make some noise there.",
+    "done": "They have stopped fighting each other. They are looking at you. That is what we wanted, I think.",
+    "stages": [
+      {
+        "journal": "Walk through the burning cells, the drowned hall and the rotting waste.",
+        "objectives": [
+          {
+            "kind": "EXPLORE",
+            "target": "burning_cells",
+            "amount": 1
+          },
+          {
+            "kind": "EXPLORE",
+            "target": "drowned_hall",
+            "amount": 1
+          },
+          {
+            "kind": "EXPLORE",
+            "target": "rotting_waste",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "journal": "Defeat the armies of the Soulfields.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "cell_burner",
+            "amount": 15
+          },
+          {
+            "kind": "KILL",
+            "target": "drowned_soul",
+            "amount": 15
+          },
+          {
+            "kind": "KILL",
+            "target": "crater_brute",
+            "amount": 10
+          },
+          {
+            "kind": "KILL",
+            "target": "rotting_husk",
+            "amount": 15
+          }
+        ]
+      }
+    ],
+    "xp": 54000,
+    "gold": 8000,
+    "items": [
+      {
+        "item": "large_health_potion",
+        "quantity": 20
+      }
+    ]
+  },
+  {
+    "key": "soulwar",
+    "name": "The War of Souls",
+    "level": 48,
+    "giver": "ysolde",
+    "offer": "Malice, Avarice, Spite, Cruelty, Hatred. Beat all five before two weeks are over, or you will have to begin again. Then he will be whole, and he can die.",
+    "done": "It is so quiet. I had forgotten what that is like. This belonged to him, before.",
+    "requires": "soulwar_call",
+    "stages": [
+      {
+        "journal": "Defeat the five pieces of Veshnar's soul.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "malice",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "avarice",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "spite",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "cruelty",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "hatred",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "journal": "Veshnar is whole again. Defeat him.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "veshnar",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "xp": 160000,
+    "gold": 60000,
+    "items": [
+      {
+        "item": "riven_ring",
+        "quantity": 1
+      },
+      {
+        "item": "star_core",
+        "quantity": 6
+      },
+      {
+        "item": "kings_locket",
+        "quantity": 4
+      },
+      {
+        "item": "dragon_heart",
+        "quantity": 3
+      },
+      {
+        "item": "awakening_relic",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "key": "soulwar_weekly",
+    "name": "Weekly: The Pieces Return",
+    "level": 48,
+    "giver": "ysolde",
+    "offer": "A soul does not stay dead like the rest of us. Do it again.",
+    "done": "Rest, while it is quiet.",
+    "requires": "soulwar",
+    "repeat": "WEEKLY",
+    "stages": [
+      {
+        "journal": "Defeat Veshnar, the Undivided.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "veshnar",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "xp": 43000,
+    "gold": 18000,
+    "items": [
+      {
+        "item": "star_core",
+        "quantity": 1
+      },
+      {
+        "item": "kings_locket",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "key": "rottenblood_call",
+    "name": "Something Beats Below",
+    "level": 63,
+    "giver": "harrow",
+    "offer": "Go down to the roots and the works, and find out what feeds the thing. Do not stay for the answer.",
+    "done": "Four of them, then. And one heart. I was afraid it would be a small number.",
+    "stages": [
+      {
+        "journal": "Look at the withered roots, the rendering works, the gloom pillars and the pale core.",
+        "objectives": [
+          {
+            "kind": "EXPLORE",
+            "target": "withered_roots",
+            "amount": 1
+          },
+          {
+            "kind": "EXPLORE",
+            "target": "rendering_works",
+            "amount": 1
+          },
+          {
+            "kind": "EXPLORE",
+            "target": "gloom_pillars",
+            "amount": 1
+          },
+          {
+            "kind": "EXPLORE",
+            "target": "pale_core",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "journal": "Defeat the creatures that feed on it.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "root_walker",
+            "amount": 15
+          },
+          {
+            "kind": "KILL",
+            "target": "render_hulk",
+            "amount": 15
+          },
+          {
+            "kind": "KILL",
+            "target": "gloom_lurker",
+            "amount": 15
+          },
+          {
+            "kind": "KILL",
+            "target": "pale_warden",
+            "amount": 15
+          }
+        ]
+      }
+    ],
+    "xp": 95000,
+    "gold": 20000,
+    "items": [
+      {
+        "item": "large_health_potion",
+        "quantity": 20
+      }
+    ]
+  },
+  {
+    "key": "rottenblood",
+    "name": "Blood of the Deep",
+    "level": 63,
+    "giver": "harrow",
+    "offer": "Murgoth, Ichora, Chargoth, Vhemia. Starve the heart of all four, and then stop it.",
+    "done": "I cannot hear it any more. I keep listening anyway. Wear this, and wash it now and then.",
+    "requires": "rottenblood_call",
+    "stages": [
+      {
+        "journal": "Defeat the four that feed the Rotten Heart.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "murgoth",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "ichora",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "chargoth",
+            "amount": 1
+          },
+          {
+            "kind": "KILL",
+            "target": "vhemia",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "journal": "The heart starves. Defeat Orrakhar.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "orrakhar",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "xp": 280000,
+    "gold": 150000,
+    "items": [
+      {
+        "item": "bloodroot_ring",
+        "quantity": 1
+      },
+      {
+        "item": "star_core",
+        "quantity": 8
+      },
+      {
+        "item": "kings_locket",
+        "quantity": 8
+      },
+      {
+        "item": "dragon_heart",
+        "quantity": 6
+      },
+      {
+        "item": "awakening_relic",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "key": "rottenblood_weekly",
+    "name": "Weekly: It Still Beats",
+    "level": 63,
+    "giver": "harrow",
+    "offer": "It started again. It always starts again.",
+    "done": "For now. Thank you.",
+    "requires": "rottenblood",
+    "repeat": "WEEKLY",
+    "stages": [
+      {
+        "journal": "Defeat Orrakhar, the Rotten Heart.",
+        "objectives": [
+          {
+            "kind": "KILL",
+            "target": "orrakhar",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "xp": 76000,
+    "gold": 45000,
+    "items": [
+      {
+        "item": "star_core",
+        "quantity": 1
+      },
+      {
+        "item": "kings_locket",
+        "quantity": 1
+      }
+    ]
+  }
+]

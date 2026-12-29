@@ -1,0 +1,27 @@
+{
+  "creatures": [
+    { "name": "Harmless", "from_level": 1, "kills": [20, 80, 200], "points": [0, 0, 5] },
+    { "name": "Easy", "from_level": 4, "kills": [25, 100, 300], "points": [0, 0, 10] },
+    { "name": "Medium", "from_level": 8, "kills": [25, 150, 450], "points": [0, 0, 15] },
+    { "name": "Hard", "from_level": 14, "kills": [30, 200, 650], "points": [0, 0, 25] },
+    { "name": "Deadly", "from_level": 24, "kills": [40, 300, 1000], "points": [0, 0, 50] }
+  ],
+  "bosses": [
+    { "name": "Brute", "from_level": 1, "kills": [3, 10, 25], "points": [5, 10, 15] },
+    { "name": "Warlord", "from_level": 20, "kills": [2, 7, 18], "points": [10, 15, 25] },
+    { "name": "Tyrant", "from_level": 35, "kills": [1, 4, 10], "points": [20, 30, 50] }
+  ],
+  "marks": [
+    { "key": "keen_eye", "name": "Keen Eye", "effect": "DAMAGE", "percent": 8, "price": 15 },
+    { "key": "thick_skin", "name": "Thick Skin", "effect": "GUARD", "percent": 8, "price": 15 },
+    { "key": "tracker", "name": "Tracker's Lesson", "effect": "XP", "percent": 10, "price": 30 },
+    { "key": "scavenger", "name": "Scavenger", "effect": "LOOT", "percent": 15, "price": 30 },
+    { "key": "slayers_oath", "name": "Slayer's Oath", "effect": "DAMAGE", "percent": 15, "price": 60 },
+    { "key": "iron_memory", "name": "Iron Memory", "effect": "GUARD", "percent": 15, "price": 60 }
+  ],
+  "move_gold": 50,
+  "loot": 10,
+  "loot_per": 10,
+  "loot_most": 50,
+  "second": 100
+}

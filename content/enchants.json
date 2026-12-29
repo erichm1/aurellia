@@ -1,0 +1,1106 @@
+[
+  {
+    "key": "lifedrinker",
+    "name": "Lifedrinker",
+    "sprite": "ruby",
+    "slots": [
+      "MAIN_HAND"
+    ],
+    "effect": "LIFE_LEECH",
+    "target": "",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 5,
+        "gold": 250,
+        "items": [
+          {
+            "item": "claw",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "value": 10,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "claw",
+            "quantity": 20
+          },
+          {
+            "item": "stinger",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 15,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "claw",
+            "quantity": 20
+          },
+          {
+            "item": "stinger",
+            "quantity": 15
+          },
+          {
+            "item": "ruby",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "mindthief",
+    "name": "Mindthief",
+    "sprite": "sapphire",
+    "slots": [
+      "MAIN_HAND"
+    ],
+    "effect": "MANA_LEECH",
+    "target": "",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 3,
+        "gold": 250,
+        "items": [
+          {
+            "item": "stinger",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "value": 5,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "stinger",
+            "quantity": 20
+          },
+          {
+            "item": "amber",
+            "quantity": 5
+          }
+        ]
+      },
+      {
+        "value": 8,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "stinger",
+            "quantity": 20
+          },
+          {
+            "item": "amber",
+            "quantity": 5
+          },
+          {
+            "item": "sapphire",
+            "quantity": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "keen_edge",
+    "name": "Keen Edge",
+    "sprite": "sword",
+    "slots": [
+      "MAIN_HAND"
+    ],
+    "effect": "CRIT",
+    "target": "",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 3,
+        "gold": 250,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "value": 6,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 20
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "value": 10,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 20
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 10
+          },
+          {
+            "item": "diamond",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "embers",
+    "name": "Embers",
+    "sprite": "ember",
+    "slots": [
+      "MAIN_HAND"
+    ],
+    "effect": "DAMAGE",
+    "target": "FIRE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 8,
+        "gold": 250,
+        "items": [
+          {
+            "item": "ember",
+            "quantity": 5
+          }
+        ]
+      },
+      {
+        "value": 16,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "ember",
+            "quantity": 5
+          },
+          {
+            "item": "amber",
+            "quantity": 5
+          }
+        ]
+      },
+      {
+        "value": 25,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "ember",
+            "quantity": 5
+          },
+          {
+            "item": "amber",
+            "quantity": 5
+          },
+          {
+            "item": "dragon_scale",
+            "quantity": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "winter",
+    "name": "Winter",
+    "sprite": "ice_rune",
+    "slots": [
+      "MAIN_HAND"
+    ],
+    "effect": "DAMAGE",
+    "target": "ICE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 8,
+        "gold": 250,
+        "items": [
+          {
+            "item": "shell_plate",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "value": 16,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "shell_plate",
+            "quantity": 10
+          },
+          {
+            "item": "cave_crystal",
+            "quantity": 5
+          }
+        ]
+      },
+      {
+        "value": 25,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "shell_plate",
+            "quantity": 10
+          },
+          {
+            "item": "cave_crystal",
+            "quantity": 5
+          },
+          {
+            "item": "sapphire",
+            "quantity": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "thorns",
+    "name": "Thorns",
+    "sprite": "leaf",
+    "slots": [
+      "MAIN_HAND"
+    ],
+    "effect": "DAMAGE",
+    "target": "NATURE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 8,
+        "gold": 250,
+        "items": [
+          {
+            "item": "stinger",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 16,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "stinger",
+            "quantity": 15
+          },
+          {
+            "item": "claw",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "value": 25,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "stinger",
+            "quantity": 15
+          },
+          {
+            "item": "claw",
+            "quantity": 30
+          },
+          {
+            "item": "emerald",
+            "quantity": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "starlight",
+    "name": "Starlight",
+    "sprite": "star_crystal",
+    "slots": [
+      "MAIN_HAND"
+    ],
+    "effect": "DAMAGE",
+    "target": "ARCANE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 8,
+        "gold": 250,
+        "items": [
+          {
+            "item": "star_shard",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "value": 16,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "star_shard",
+            "quantity": 10
+          },
+          {
+            "item": "cave_crystal",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "value": 25,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "star_shard",
+            "quantity": 10
+          },
+          {
+            "item": "cave_crystal",
+            "quantity": 6
+          },
+          {
+            "item": "star_core",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "fire_ward",
+    "name": "Fire Ward",
+    "sprite": "fire_rune",
+    "slots": [
+      "CHEST",
+      "OFF_HAND"
+    ],
+    "effect": "RESIST",
+    "target": "FIRE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 4,
+        "gold": 250,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 8,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          },
+          {
+            "item": "ember",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "value": 14,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          },
+          {
+            "item": "ember",
+            "quantity": 8
+          },
+          {
+            "item": "dragon_scale",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ice_ward",
+    "name": "Ice Ward",
+    "sprite": "ice_rune",
+    "slots": [
+      "CHEST",
+      "OFF_HAND"
+    ],
+    "effect": "RESIST",
+    "target": "ICE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 4,
+        "gold": 250,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 8,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          },
+          {
+            "item": "shell_plate",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "value": 14,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          },
+          {
+            "item": "shell_plate",
+            "quantity": 20
+          },
+          {
+            "item": "sapphire",
+            "quantity": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "nature_ward",
+    "name": "Nature Ward",
+    "sprite": "nature_rune",
+    "slots": [
+      "CHEST",
+      "OFF_HAND"
+    ],
+    "effect": "RESIST",
+    "target": "NATURE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 4,
+        "gold": 250,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 8,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          },
+          {
+            "item": "stinger",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "value": 14,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          },
+          {
+            "item": "stinger",
+            "quantity": 30
+          },
+          {
+            "item": "emerald",
+            "quantity": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "arcane_ward",
+    "name": "Arcane Ward",
+    "sprite": "arcane_rune",
+    "slots": [
+      "CHEST",
+      "OFF_HAND"
+    ],
+    "effect": "RESIST",
+    "target": "ARCANE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 4,
+        "gold": 250,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 8,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          },
+          {
+            "item": "cave_crystal",
+            "quantity": 5
+          }
+        ]
+      },
+      {
+        "value": 14,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 15
+          },
+          {
+            "item": "cave_crystal",
+            "quantity": 5
+          },
+          {
+            "item": "star_shard",
+            "quantity": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "sword_hand",
+    "name": "Sword Hand",
+    "sprite": "longsword",
+    "slots": [
+      "HEAD"
+    ],
+    "effect": "SKILL",
+    "target": "SWORD",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 1,
+        "gold": 250,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 2,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "value": 4,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 8
+          },
+          {
+            "item": "ruby",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "axe_hand",
+    "name": "Axe Hand",
+    "sprite": "battle_axe",
+    "slots": [
+      "HEAD"
+    ],
+    "effect": "SKILL",
+    "target": "AXE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 1,
+        "gold": 250,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 2,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "value": 4,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 8
+          },
+          {
+            "item": "ruby",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "club_hand",
+    "name": "Club Hand",
+    "sprite": "mace",
+    "slots": [
+      "HEAD"
+    ],
+    "effect": "SKILL",
+    "target": "CLUB",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 1,
+        "gold": 250,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 2,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "value": 4,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 8
+          },
+          {
+            "item": "ruby",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "open_hand",
+    "name": "Open Hand",
+    "sprite": "hand_wraps",
+    "slots": [
+      "HEAD"
+    ],
+    "effect": "SKILL",
+    "target": "MELEE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 1,
+        "gold": 250,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 2,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "value": 4,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "copper_ore",
+            "quantity": 15
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 8
+          },
+          {
+            "item": "ruby",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "hawk_eye",
+    "name": "Hawk Eye",
+    "sprite": "long_bow",
+    "slots": [
+      "HEAD"
+    ],
+    "effect": "SKILL",
+    "target": "DISTANCE",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 1,
+        "gold": 250,
+        "items": [
+          {
+            "item": "claw",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 2,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "claw",
+            "quantity": 15
+          },
+          {
+            "item": "amber",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "value": 4,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "claw",
+            "quantity": 15
+          },
+          {
+            "item": "amber",
+            "quantity": 4
+          },
+          {
+            "item": "emerald",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "deep_thought",
+    "name": "Deep Thought",
+    "sprite": "spellbook",
+    "slots": [
+      "HEAD"
+    ],
+    "effect": "SKILL",
+    "target": "MAGIC",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 1,
+        "gold": 250,
+        "items": [
+          {
+            "item": "amber",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "value": 2,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "amber",
+            "quantity": 3
+          },
+          {
+            "item": "cave_crystal",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "value": 3,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "amber",
+            "quantity": 3
+          },
+          {
+            "item": "cave_crystal",
+            "quantity": 4
+          },
+          {
+            "item": "diamond",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bulwark",
+    "name": "Bulwark",
+    "sprite": "iron_shield",
+    "slots": [
+      "OFF_HAND"
+    ],
+    "effect": "SKILL",
+    "target": "SHIELDING",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 1,
+        "gold": 250,
+        "items": [
+          {
+            "item": "shell_plate",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "value": 2,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "shell_plate",
+            "quantity": 10
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "value": 4,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "shell_plate",
+            "quantity": 10
+          },
+          {
+            "item": "iron_bar",
+            "quantity": 10
+          },
+          {
+            "item": "diamond",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "vigor",
+    "name": "Vigor",
+    "sprite": "leather_legs",
+    "slots": [
+      "LEGS"
+    ],
+    "effect": "ATTRIBUTE",
+    "target": "VITALITY",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 10,
+        "gold": 250,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "value": 25,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 20
+          },
+          {
+            "item": "shell_plate",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "value": 50,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "hide",
+            "quantity": 20
+          },
+          {
+            "item": "shell_plate",
+            "quantity": 20
+          },
+          {
+            "item": "dragon_scale",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "quickstep",
+    "name": "Quickstep",
+    "sprite": "winged_boots",
+    "slots": [
+      "FEET"
+    ],
+    "effect": "SPEED",
+    "target": "",
+    "hours": 20,
+    "levels": [
+      {
+        "value": 4,
+        "gold": 250,
+        "items": [
+          {
+            "item": "claw",
+            "quantity": 15
+          }
+        ]
+      },
+      {
+        "value": 8,
+        "gold": 1500,
+        "items": [
+          {
+            "item": "claw",
+            "quantity": 15
+          },
+          {
+            "item": "hide",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "value": 12,
+        "gold": 8000,
+        "items": [
+          {
+            "item": "claw",
+            "quantity": 15
+          },
+          {
+            "item": "hide",
+            "quantity": 30
+          },
+          {
+            "item": "emerald",
+            "quantity": 3
+          }
+        ]
+      }
+    ]
+  }
+]

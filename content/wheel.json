@@ -1,0 +1,432 @@
+{
+  "full": 600,
+  "per_level": 5,
+  "bonuses": {
+    "STRENGTH": {
+      "effect": "POWER",
+      "percent": 15
+    },
+    "DEXTERITY": {
+      "effect": "DODGE",
+      "percent": 10
+    },
+    "INTELLIGENCE": {
+      "effect": "CLARITY",
+      "percent": 20
+    },
+    "VITALITY": {
+      "effect": "HEALTH",
+      "percent": 20
+    },
+    "DEFENSE": {
+      "effect": "GUARD",
+      "percent": 12
+    },
+    "LUCK": {
+      "effect": "CRIT",
+      "percent": 12
+    }
+  },
+  "classes": {
+    "vanguard": [
+      {
+        "attribute": "STRENGTH",
+        "spell": {
+          "key": "world_cleaver",
+          "name": "World Cleaver",
+          "description": "One blow with everything you have.",
+          "words": "vash mundi",
+          "icon": 20,
+          "mana_cost": 200,
+          "cooldown_ms": 30000,
+          "target": "SINGLE",
+          "range_tiles": 1,
+          "power": 9.0,
+          "element": "PHYSICAL",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "scaling": "WEAPON",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "VITALITY",
+        "spell": {
+          "key": "undying_will",
+          "name": "Undying Will",
+          "description": "Refuse to fall, and recover most of your health.",
+          "words": "sana vir aeterna",
+          "icon": 21,
+          "mana_cost": 250,
+          "cooldown_ms": 60000,
+          "target": "SELF",
+          "power": 900,
+          "element": "HOLY",
+          "group": "HEALING",
+          "effect": "HEAL",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "DEFENSE",
+        "spell": {
+          "key": "shield_of_ages",
+          "name": "Shield of Ages",
+          "description": "Holy light breaks out of your guard and strikes everything around you.",
+          "words": "lumen vir orbis",
+          "icon": 22,
+          "mana_cost": 220,
+          "cooldown_ms": 40000,
+          "target": "AROUND",
+          "size": 3,
+          "power": 4.5,
+          "element": "HOLY",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "scaling": "WEAPON",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "DEXTERITY",
+        "spell": {
+          "key": "thousand_cuts",
+          "name": "Thousand Cuts",
+          "description": "A storm of steel in front of you.",
+          "words": "vash unda mille",
+          "icon": 23,
+          "mana_cost": 180,
+          "cooldown_ms": 25000,
+          "target": "CONE",
+          "size": 4,
+          "power": 4.2,
+          "element": "PHYSICAL",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "scaling": "WEAPON",
+          "level_required": 1
+        }
+      }
+    ],
+    "ranger": [
+      {
+        "attribute": "DEXTERITY",
+        "spell": {
+          "key": "heartseeker",
+          "name": "Heartseeker",
+          "description": "An arrow that cannot miss.",
+          "words": "sagit cordis",
+          "icon": 24,
+          "mana_cost": 250,
+          "cooldown_ms": 30000,
+          "target": "SINGLE",
+          "range_tiles": 9,
+          "power": 8.5,
+          "element": "PHYSICAL",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "scaling": "WEAPON",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "LUCK",
+        "spell": {
+          "key": "golden_volley",
+          "name": "Golden Volley",
+          "description": "Every arrow finds something to hit.",
+          "words": "sagit lumen unda",
+          "icon": 25,
+          "mana_cost": 260,
+          "cooldown_ms": 35000,
+          "target": "CONE",
+          "size": 7,
+          "power": 4.5,
+          "element": "HOLY",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "scaling": "WEAPON",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "STRENGTH",
+        "spell": {
+          "key": "skyfall",
+          "name": "Skyfall",
+          "description": "The sky goes dark with arrows.",
+          "words": "sagit caelum",
+          "icon": 26,
+          "mana_cost": 280,
+          "cooldown_ms": 40000,
+          "target": "SPOT",
+          "range_tiles": 9,
+          "size": 3,
+          "power": 4.2,
+          "element": "PHYSICAL",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "scaling": "WEAPON",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "VITALITY",
+        "spell": {
+          "key": "second_spring",
+          "name": "Second Spring",
+          "description": "Old wounds close as if they had never been.",
+          "words": "sana silva aeterna",
+          "icon": 27,
+          "mana_cost": 300,
+          "cooldown_ms": 60000,
+          "target": "SELF",
+          "power": 700,
+          "element": "NATURE",
+          "group": "HEALING",
+          "effect": "HEAL",
+          "level_required": 1
+        }
+      }
+    ],
+    "arcanist": [
+      {
+        "attribute": "INTELLIGENCE",
+        "spell": {
+          "key": "singularity",
+          "name": "Singularity",
+          "description": "A point of nothing that pulls everything apart.",
+          "words": "astra abyssus",
+          "icon": 28,
+          "mana_cost": 600,
+          "cooldown_ms": 40000,
+          "target": "SPOT",
+          "range_tiles": 8,
+          "size": 4,
+          "power": 260,
+          "element": "ARCANE",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "LUCK",
+        "spell": {
+          "key": "meteor",
+          "name": "Meteor",
+          "description": "One stone, very fast.",
+          "words": "pyra caelum",
+          "icon": 29,
+          "mana_cost": 500,
+          "cooldown_ms": 30000,
+          "target": "SINGLE",
+          "range_tiles": 9,
+          "power": 480,
+          "element": "FIRE",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "VITALITY",
+        "spell": {
+          "key": "absolute_zero",
+          "name": "Absolute Zero",
+          "description": "Everything around you stops moving.",
+          "words": "krys maxima",
+          "icon": 30,
+          "mana_cost": 550,
+          "cooldown_ms": 40000,
+          "target": "AROUND",
+          "size": 4,
+          "power": 240,
+          "element": "ICE",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "DEFENSE",
+        "spell": {
+          "key": "prism_wave",
+          "name": "Prism Wave",
+          "description": "Light broken into every color, and then into you.",
+          "words": "astra unda",
+          "icon": 31,
+          "mana_cost": 480,
+          "cooldown_ms": 25000,
+          "target": "CONE",
+          "size": 6,
+          "power": 250,
+          "element": "ARCANE",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "level_required": 1
+        }
+      }
+    ],
+    "warden": [
+      {
+        "attribute": "INTELLIGENCE",
+        "spell": {
+          "key": "wrath_of_the_wild",
+          "name": "Wrath of the Wild",
+          "description": "The forest remembers every axe.",
+          "words": "flor ira",
+          "icon": 32,
+          "mana_cost": 550,
+          "cooldown_ms": 35000,
+          "target": "SPOT",
+          "range_tiles": 8,
+          "size": 3,
+          "power": 240,
+          "element": "NATURE",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "VITALITY",
+        "spell": {
+          "key": "world_tree",
+          "name": "World Tree",
+          "description": "Life for everyone who stands with you.",
+          "words": "sana arbor mundi",
+          "icon": 33,
+          "mana_cost": 700,
+          "cooldown_ms": 60000,
+          "target": "AROUND",
+          "size": 6,
+          "power": 420,
+          "element": "HOLY",
+          "group": "HEALING",
+          "effect": "HEAL",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "DEFENSE",
+        "spell": {
+          "key": "mountain_rises",
+          "name": "The Mountain Rises",
+          "description": "Stone breaks out of the ground around you.",
+          "words": "terra mons",
+          "icon": 34,
+          "mana_cost": 520,
+          "cooldown_ms": 35000,
+          "target": "AROUND",
+          "size": 3,
+          "power": 230,
+          "element": "NATURE",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "LUCK",
+        "spell": {
+          "key": "miracle",
+          "name": "Miracle",
+          "description": "Heal yourself, or the player you have targeted, almost completely.",
+          "words": "sana flor aeterna",
+          "icon": 35,
+          "mana_cost": 500,
+          "cooldown_ms": 40000,
+          "target": "FRIEND",
+          "range_tiles": 8,
+          "power": 600,
+          "element": "HOLY",
+          "group": "HEALING",
+          "effect": "HEAL",
+          "level_required": 1
+        }
+      }
+    ],
+    "monk": [
+      {
+        "attribute": "STRENGTH",
+        "spell": {
+          "key": "dragons_fist",
+          "name": "Dragon's Fist",
+          "description": "One punch, with a dragon behind it.",
+          "words": "pyra draco",
+          "icon": 40,
+          "mana_cost": 220,
+          "cooldown_ms": 30000,
+          "target": "SINGLE",
+          "range_tiles": 1,
+          "power": 8.7,
+          "element": "FIRE",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "scaling": "WEAPON",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "DEXTERITY",
+        "spell": {
+          "key": "hundred_hands",
+          "name": "Hundred Hands",
+          "description": "Nobody in front of you is left out.",
+          "words": "pugna unda mille",
+          "icon": 41,
+          "mana_cost": 200,
+          "cooldown_ms": 25000,
+          "target": "CONE",
+          "size": 4,
+          "power": 4.2,
+          "element": "PHYSICAL",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "scaling": "WEAPON",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "VITALITY",
+        "spell": {
+          "key": "perfect_harmony",
+          "name": "Perfect Harmony",
+          "description": "Peace for everyone who stands with you.",
+          "words": "sana chi aeterna",
+          "icon": 42,
+          "mana_cost": 350,
+          "cooldown_ms": 60000,
+          "target": "AROUND",
+          "size": 5,
+          "power": 450,
+          "element": "HOLY",
+          "group": "HEALING",
+          "effect": "HEAL",
+          "level_required": 1
+        }
+      },
+      {
+        "attribute": "LUCK",
+        "spell": {
+          "key": "heavens_kick",
+          "name": "Heaven's Kick",
+          "description": "You come down like a star.",
+          "words": "pugna caelum",
+          "icon": 43,
+          "mana_cost": 240,
+          "cooldown_ms": 35000,
+          "target": "AROUND",
+          "size": 3,
+          "power": 4.4,
+          "element": "HOLY",
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "scaling": "WEAPON",
+          "level_required": 1
+        }
+      }
+    ]
+  }
+}

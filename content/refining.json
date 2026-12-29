@@ -1,0 +1,299 @@
+{
+  "ward": "guardian_charm",
+  "levels": [
+    {
+      "gold": 10,
+      "items": [
+        {
+          "item": "scrap",
+          "quantity": 2
+        }
+      ],
+      "success_bp": 10000,
+      "fail_bp": 0,
+      "downgrade_bp": 0,
+      "break_bp": 0,
+      "power": 3
+    },
+    {
+      "gold": 20,
+      "items": [
+        {
+          "item": "scrap",
+          "quantity": 4
+        }
+      ],
+      "success_bp": 10000,
+      "fail_bp": 0,
+      "downgrade_bp": 0,
+      "break_bp": 0,
+      "power": 6
+    },
+    {
+      "gold": 35,
+      "items": [
+        {
+          "item": "scrap",
+          "quantity": 6
+        }
+      ],
+      "success_bp": 10000,
+      "fail_bp": 0,
+      "downgrade_bp": 0,
+      "break_bp": 0,
+      "power": 9
+    },
+    {
+      "gold": 60,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 1
+        },
+        {
+          "item": "coal",
+          "quantity": 2
+        }
+      ],
+      "success_bp": 9000,
+      "fail_bp": 1000,
+      "downgrade_bp": 0,
+      "break_bp": 0,
+      "power": 12
+    },
+    {
+      "gold": 90,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 2
+        },
+        {
+          "item": "coal",
+          "quantity": 3
+        }
+      ],
+      "success_bp": 8000,
+      "fail_bp": 2000,
+      "downgrade_bp": 0,
+      "break_bp": 0,
+      "power": 15
+    },
+    {
+      "gold": 130,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 3
+        },
+        {
+          "item": "coal",
+          "quantity": 4
+        }
+      ],
+      "success_bp": 7000,
+      "fail_bp": 2500,
+      "downgrade_bp": 500,
+      "break_bp": 0,
+      "power": 19
+    },
+    {
+      "gold": 190,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 4
+        },
+        {
+          "item": "cave_crystal",
+          "quantity": 1
+        }
+      ],
+      "success_bp": 6000,
+      "fail_bp": 2800,
+      "downgrade_bp": 1200,
+      "break_bp": 0,
+      "power": 23
+    },
+    {
+      "gold": 270,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 5
+        },
+        {
+          "item": "cave_crystal",
+          "quantity": 1
+        }
+      ],
+      "success_bp": 5000,
+      "fail_bp": 3000,
+      "downgrade_bp": 1800,
+      "break_bp": 200,
+      "power": 27
+    },
+    {
+      "gold": 380,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 6
+        },
+        {
+          "item": "cave_crystal",
+          "quantity": 2
+        }
+      ],
+      "success_bp": 4500,
+      "fail_bp": 3000,
+      "downgrade_bp": 2100,
+      "break_bp": 400,
+      "power": 32
+    },
+    {
+      "gold": 520,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 8
+        },
+        {
+          "item": "cave_crystal",
+          "quantity": 3
+        },
+        {
+          "item": "vivid_essence",
+          "quantity": 1
+        }
+      ],
+      "success_bp": 4000,
+      "fail_bp": 3000,
+      "downgrade_bp": 2400,
+      "break_bp": 600,
+      "power": 37
+    },
+    {
+      "gold": 700,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 10
+        },
+        {
+          "item": "cave_crystal",
+          "quantity": 4
+        },
+        {
+          "item": "vivid_essence",
+          "quantity": 2
+        }
+      ],
+      "success_bp": 3300,
+      "fail_bp": 3200,
+      "downgrade_bp": 2700,
+      "break_bp": 800,
+      "power": 43
+    },
+    {
+      "gold": 950,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 12
+        },
+        {
+          "item": "cave_crystal",
+          "quantity": 5
+        },
+        {
+          "item": "vivid_essence",
+          "quantity": 3
+        }
+      ],
+      "success_bp": 2700,
+      "fail_bp": 3300,
+      "downgrade_bp": 3000,
+      "break_bp": 1000,
+      "power": 50
+    },
+    {
+      "gold": 1300,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 15
+        },
+        {
+          "item": "cave_crystal",
+          "quantity": 6
+        },
+        {
+          "item": "vivid_essence",
+          "quantity": 5
+        },
+        {
+          "item": "star_core",
+          "quantity": 1
+        }
+      ],
+      "success_bp": 2100,
+      "fail_bp": 3400,
+      "downgrade_bp": 3300,
+      "break_bp": 1200,
+      "power": 58
+    },
+    {
+      "gold": 1700,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 18
+        },
+        {
+          "item": "cave_crystal",
+          "quantity": 8
+        },
+        {
+          "item": "vivid_essence",
+          "quantity": 7
+        },
+        {
+          "item": "star_core",
+          "quantity": 1
+        }
+      ],
+      "success_bp": 1600,
+      "fail_bp": 3500,
+      "downgrade_bp": 3400,
+      "break_bp": 1500,
+      "power": 67
+    },
+    {
+      "gold": 2300,
+      "items": [
+        {
+          "item": "iron_bar",
+          "quantity": 22
+        },
+        {
+          "item": "cave_crystal",
+          "quantity": 10
+        },
+        {
+          "item": "vivid_essence",
+          "quantity": 10
+        },
+        {
+          "item": "star_core",
+          "quantity": 2
+        }
+      ],
+      "success_bp": 1000,
+      "fail_bp": 3600,
+      "downgrade_bp": 3600,
+      "break_bp": 1800,
+      "power": 80
+    }
+  ]
+}

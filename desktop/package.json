@@ -1,0 +1,41 @@
+{
+  "name": "aurellia",
+  "productName": "Aurellia",
+  "version": "1.0.0",
+  "description": "The Windows client of Aurellia",
+  "author": "Aurellia",
+  "private": true,
+  "main": "src/main.js",
+  "gameServer": "http://localhost:5173",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/",
+    "build": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "game.aurellia.client",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/**/*", "build/icon.png", "package.json"],
+    "electronLanguages": ["en-US"],
+    "win": { "icon": "build/icon.ico", "target": ["nsis", "portable"] },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Aurellia-Setup-${version}.${ext}"
+    },
+    "portable": { "artifactName": "Aurellia-Portable-${version}.${ext}" },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true
+    }
+  }
+}

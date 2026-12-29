@@ -1,0 +1,135 @@
+[
+  {
+    "key": "xp_hour",
+    "name": "Hour of Learning",
+    "sprite": "star_tome",
+    "category": "Boosts",
+    "price": 40,
+    "description": "50% more experience for one hour, also while you are away.",
+    "boost": {
+      "rate": "XP",
+      "percent": 50,
+      "minutes": 60
+    }
+  },
+  {
+    "key": "xp_day",
+    "name": "Day of Learning",
+    "sprite": "spellbook",
+    "category": "Boosts",
+    "price": 250,
+    "description": "25% more experience for a whole day, also while you are away.",
+    "boost": {
+      "rate": "XP",
+      "percent": 25,
+      "minutes": 1440
+    }
+  },
+  {
+    "key": "skill_hour",
+    "name": "Hour of Practice",
+    "sprite": "sword",
+    "category": "Boosts",
+    "price": 30,
+    "description": "Weapon skills and shielding grow 50% faster for one hour.",
+    "boost": {
+      "rate": "SKILL",
+      "percent": 50,
+      "minutes": 60
+    }
+  },
+  {
+    "key": "magic_hour",
+    "name": "Hour of Insight",
+    "sprite": "star_wand",
+    "category": "Boosts",
+    "price": 30,
+    "description": "Magic grows 50% faster for one hour.",
+    "boost": {
+      "rate": "MAGIC",
+      "percent": 50,
+      "minutes": 60
+    }
+  },
+  {
+    "key": "loot_hour",
+    "name": "Hour of Fortune",
+    "sprite": "coins",
+    "category": "Boosts",
+    "price": 50,
+    "description": "Monsters leave 25% more behind for one hour.",
+    "boost": {
+      "rate": "LOOT",
+      "percent": 25,
+      "minutes": 60
+    }
+  },
+  {
+    "key": "travel_kit",
+    "name": "Traveller's Kit",
+    "sprite": "travel_backpack",
+    "category": "Supplies",
+    "price": 60,
+    "description": "A backpack that is good for your health, a rope and something to drink on the way.",
+    "items": [
+      {
+        "item": "travel_backpack",
+        "quantity": 1
+      },
+      {
+        "item": "rope",
+        "quantity": 1
+      },
+      {
+        "item": "health_potion",
+        "quantity": 50
+      },
+      {
+        "item": "mana_potion",
+        "quantity": 50
+      }
+    ]
+  },
+  {
+    "key": "health_crate",
+    "name": "Crate of Health",
+    "sprite": "large_red_potion",
+    "category": "Supplies",
+    "price": 45,
+    "description": "100 large health potions.",
+    "items": [
+      {
+        "item": "large_health_potion",
+        "quantity": 100
+      }
+    ]
+  },
+  {
+    "key": "mana_crate",
+    "name": "Crate of Mana",
+    "sprite": "blue_potion",
+    "category": "Supplies",
+    "price": 35,
+    "description": "200 mana potions.",
+    "items": [
+      {
+        "item": "mana_potion",
+        "quantity": 200
+      }
+    ]
+  },
+  {
+    "key": "rune_bundle",
+    "name": "Bundle of Runes",
+    "sprite": "arcane_rune",
+    "category": "Supplies",
+    "price": 45,
+    "description": "100 arcane runes.",
+    "items": [
+      {
+        "item": "arcane_rune",
+        "quantity": 100
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+# For a Linux server with systemd. Change the paths and the user, copy this to
+# /etc/systemd/system, then: systemctl enable --now aurellia
+[Unit]
+Description=Aurellia
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=aurellia
+WorkingDirectory=/srv/aurellia
+ExecStart=/srv/aurellia/server/.venv/bin/python tools/serve.py
+# Only the launcher is told to stop. It has the game save everyone first.
+KillMode=mixed
+TimeoutStopSec=90
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/aurellia/server/data /srv/aurellia/content
+
+[Install]
+WantedBy=multi-user.target

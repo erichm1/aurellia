@@ -1,0 +1,142 @@
+{
+  "healing": 100,
+  "taken": 50,
+  "ranks": [
+    {
+      "name": "Fighter",
+      "share": 3,
+      "loot": 100,
+      "gold": 100,
+      "rolls": 0
+    },
+    {
+      "name": "Veteran",
+      "share": 12,
+      "loot": 125,
+      "gold": 125,
+      "rolls": 1
+    },
+    {
+      "name": "Champion",
+      "share": 25,
+      "loot": 160,
+      "gold": 150,
+      "rolls": 2
+    }
+  ],
+  "raids": [
+    {
+      "key": "goblin_march",
+      "name": "The goblin march",
+      "warning": "Drums can be heard north of Rivermeet.",
+      "text": "Goblins march on Rivermeet! Grubnash the Loud leads them, just north of the town.",
+      "days": [],
+      "times": [
+        "12:00",
+        "16:00",
+        "20:00"
+      ],
+      "warn": [
+        10,
+        3
+      ],
+      "minutes": 30,
+      "waves": [
+        {
+          "after": 0,
+          "monster": "goblin",
+          "map": "starter",
+          "x": 46,
+          "y": 18,
+          "radius": 7,
+          "amount": 8
+        },
+        {
+          "after": 45,
+          "monster": "goblin_firethrower",
+          "map": "starter",
+          "x": 42,
+          "y": 14,
+          "radius": 5,
+          "amount": 4
+        },
+        {
+          "after": 45,
+          "monster": "goblin",
+          "map": "starter",
+          "x": 52,
+          "y": 14,
+          "radius": 5,
+          "amount": 5
+        },
+        {
+          "after": 120,
+          "monster": "goblin_shaman",
+          "map": "starter",
+          "x": 46,
+          "y": 12,
+          "radius": 4,
+          "amount": 2
+        },
+        {
+          "after": 120,
+          "monster": "grubnash",
+          "map": "starter",
+          "x": 46,
+          "y": 12,
+          "radius": 3,
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "key": "siege",
+      "name": "The siege of Rivermeet",
+      "warning": "Something vast is coming through the western fields. Bring friends.",
+      "text": "Vorgath the Siegebreaker walks the fields south-west of Rivermeet! Stand together, or do not stand at all.",
+      "days": [
+        2,
+        5,
+        6
+      ],
+      "times": [
+        "21:00"
+      ],
+      "warn": [
+        30,
+        10,
+        3
+      ],
+      "minutes": 45,
+      "waves": [
+        {
+          "after": 0,
+          "monster": "skeleton_knight",
+          "map": "starter",
+          "x": 13,
+          "y": 80,
+          "radius": 7,
+          "amount": 6
+        },
+        {
+          "after": 60,
+          "monster": "crypt_cultist",
+          "map": "starter",
+          "x": 11,
+          "y": 74,
+          "radius": 6,
+          "amount": 5
+        },
+        {
+          "after": 120,
+          "monster": "vorgath",
+          "map": "starter",
+          "x": 10,
+          "y": 78,
+          "radius": 4,
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

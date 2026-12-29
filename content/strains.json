@@ -1,0 +1,38 @@
+{
+  "strains": [
+    {
+      "key": "elite",
+      "name": "Elite",
+      "chance_bp": 300,
+      "from_level": 3,
+      "damage": 300,
+      "health": 300,
+      "xp": 400,
+      "gold": 300,
+      "loot": 300,
+      "rolls": 2,
+      "scale": 115,
+      "aura": "#ffc24a",
+      "minutes": 0,
+      "announce": false,
+      "item_levels": 3
+    },
+    {
+      "key": "infernal",
+      "name": "Infernal",
+      "chance_bp": 25,
+      "from_level": 8,
+      "damage": 1000,
+      "health": 1000,
+      "xp": 1500,
+      "gold": 1000,
+      "loot": 1000,
+      "rolls": 5,
+      "scale": 140,
+      "aura": "#ff3a1c",
+      "minutes": 30,
+      "announce": true,
+      "item_levels": 10
+    }
+  ]
+}

@@ -1,0 +1,3381 @@
+[
+  {
+    "key": "training_sword",
+    "name": "Training Sword",
+    "description": "Blunt, heavy and hard to break.",
+    "sprite": "training_sword",
+    "kind": "EQUIPMENT",
+    "value": 8,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "SWORD",
+    "attack": 15,
+    "tier_class": 1,
+    "most_plus": 7,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "dagger",
+    "name": "Dagger",
+    "sprite": "dagger",
+    "kind": "EQUIPMENT",
+    "value": 6,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "SWORD",
+    "attack": 14,
+    "tier_class": 1,
+    "most_plus": 7,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "short_sword",
+    "name": "Short Sword",
+    "sprite": "short_sword",
+    "kind": "EQUIPMENT",
+    "value": 40,
+    "slot": "MAIN_HAND",
+    "level_required": 5,
+    "weapon_skill": "SWORD",
+    "attack": 17,
+    "tier_class": 1,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 1,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "soldier_sword",
+    "name": "Soldier's Sword",
+    "sprite": "sword",
+    "kind": "EQUIPMENT",
+    "value": 140,
+    "slot": "MAIN_HAND",
+    "level_required": 10,
+    "weapon_skill": "SWORD",
+    "attack": 20,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "bone_sword",
+    "name": "Bone Sword",
+    "description": "Carved from something that did not want to give it up.",
+    "sprite": "bone_sword",
+    "kind": "EQUIPMENT",
+    "value": 320,
+    "slot": "MAIN_HAND",
+    "level_required": 15,
+    "weapon_skill": "SWORD",
+    "attack": 23,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1,
+    "bonuses": {
+      "LIFE_LEECH": 1
+    },
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "longsword",
+    "name": "Longsword",
+    "sprite": "longsword",
+    "kind": "EQUIPMENT",
+    "value": 600,
+    "slot": "MAIN_HAND",
+    "level_required": 20,
+    "weapon_skill": "SWORD",
+    "attack": 26,
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 2,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "cinder_blade",
+    "name": "Cinder Blade",
+    "description": "It never cools down.",
+    "sprite": "fire_sword",
+    "kind": "EQUIPMENT",
+    "value": 2400,
+    "slot": "MAIN_HAND",
+    "level_required": 25,
+    "weapon_skill": "SWORD",
+    "attack": 29,
+    "element": "FIRE",
+    "bonuses": {
+      "STRENGTH": 6,
+      "LIFE_LEECH": 1
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "greatsword",
+    "name": "Greatsword",
+    "sprite": "greatsword",
+    "kind": "EQUIPMENT",
+    "value": 900,
+    "slot": "MAIN_HAND",
+    "level_required": 20,
+    "weapon_skill": "SWORD",
+    "attack": 33,
+    "two_handed": true,
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 2,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "hand_axe",
+    "name": "Hand Axe",
+    "sprite": "hand_axe",
+    "kind": "EQUIPMENT",
+    "value": 8,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "AXE",
+    "attack": 15,
+    "tier_class": 1,
+    "most_plus": 7,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "hatchet",
+    "name": "Hatchet",
+    "sprite": "hatchet",
+    "kind": "EQUIPMENT",
+    "value": 55,
+    "slot": "MAIN_HAND",
+    "level_required": 6,
+    "weapon_skill": "AXE",
+    "attack": 18,
+    "tier_class": 1,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 1,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "battle_axe",
+    "name": "Battle Axe",
+    "sprite": "battle_axe",
+    "kind": "EQUIPMENT",
+    "value": 260,
+    "slot": "MAIN_HAND",
+    "level_required": 14,
+    "weapon_skill": "AXE",
+    "attack": 22,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "double_axe",
+    "name": "Double Axe",
+    "sprite": "double_axe",
+    "kind": "EQUIPMENT",
+    "value": 1100,
+    "slot": "MAIN_HAND",
+    "level_required": 22,
+    "weapon_skill": "AXE",
+    "attack": 34,
+    "two_handed": true,
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 2,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "wooden_club",
+    "name": "Wooden Club",
+    "sprite": "wooden_club",
+    "kind": "EQUIPMENT",
+    "value": 6,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "CLUB",
+    "attack": 15,
+    "tier_class": 1,
+    "most_plus": 7,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "mace",
+    "name": "Mace",
+    "sprite": "mace",
+    "kind": "EQUIPMENT",
+    "value": 95,
+    "slot": "MAIN_HAND",
+    "level_required": 8,
+    "weapon_skill": "CLUB",
+    "attack": 19,
+    "tier_class": 1,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 1,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "war_hammer",
+    "name": "War Hammer",
+    "sprite": "war_hammer",
+    "kind": "EQUIPMENT",
+    "value": 1300,
+    "slot": "MAIN_HAND",
+    "level_required": 24,
+    "weapon_skill": "CLUB",
+    "attack": 35,
+    "two_handed": true,
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 2,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "hand_wraps",
+    "name": "Hand Wraps",
+    "description": "Linen, wound tightly around both hands.",
+    "sprite": "hand_wraps",
+    "kind": "EQUIPMENT",
+    "value": 8,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MELEE",
+    "attack": 17,
+    "two_handed": true,
+    "tier_class": 1,
+    "most_plus": 7,
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "leather_knuckles",
+    "name": "Leather Knuckles",
+    "description": "They hurt the other one more.",
+    "sprite": "leather_knuckles",
+    "kind": "EQUIPMENT",
+    "value": 50,
+    "slot": "MAIN_HAND",
+    "level_required": 6,
+    "weapon_skill": "MELEE",
+    "attack": 21,
+    "two_handed": true,
+    "tier_class": 1,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 1,
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "iron_knuckles",
+    "name": "Iron Knuckles",
+    "description": "A plate of iron over each fist.",
+    "sprite": "iron_knuckles",
+    "kind": "EQUIPMENT",
+    "value": 170,
+    "slot": "MAIN_HAND",
+    "level_required": 11,
+    "weapon_skill": "MELEE",
+    "attack": 25,
+    "two_handed": true,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1,
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "tiger_claws",
+    "name": "Tiger Claws",
+    "description": "Three blades on the back of each hand.",
+    "sprite": "tiger_claws",
+    "kind": "EQUIPMENT",
+    "value": 380,
+    "slot": "MAIN_HAND",
+    "level_required": 16,
+    "weapon_skill": "MELEE",
+    "attack": 29,
+    "two_handed": true,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1,
+    "bonuses": {
+      "LIFE_LEECH": 1
+    },
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "steel_gauntlets",
+    "name": "Steel Gauntlets",
+    "description": "Heavy, until you have learned to use the weight.",
+    "sprite": "steel_gauntlets",
+    "kind": "EQUIPMENT",
+    "value": 950,
+    "slot": "MAIN_HAND",
+    "level_required": 21,
+    "weapon_skill": "MELEE",
+    "attack": 33,
+    "two_handed": true,
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 2,
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "ember_fists",
+    "name": "Ember Fists",
+    "description": "They never cool down.",
+    "sprite": "ember_fists",
+    "kind": "EQUIPMENT",
+    "value": 2400,
+    "slot": "MAIN_HAND",
+    "level_required": 25,
+    "weapon_skill": "MELEE",
+    "attack": 37,
+    "two_handed": true,
+    "element": "FIRE",
+    "bonuses": {
+      "STRENGTH": 6,
+      "LIFE_LEECH": 1
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "spirit_fists",
+    "name": "Spirit Fists",
+    "description": "Your hands are inside. Probably.",
+    "sprite": "spirit_fists",
+    "kind": "EQUIPMENT",
+    "value": 3200,
+    "slot": "MAIN_HAND",
+    "level_required": 30,
+    "weapon_skill": "MELEE",
+    "attack": 45,
+    "two_handed": true,
+    "element": "ICE",
+    "bonuses": {
+      "STRENGTH": 4,
+      "DEXTERITY": 4,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 1
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "short_bow",
+    "name": "Short Bow",
+    "sprite": "short_bow",
+    "kind": "EQUIPMENT",
+    "value": 12,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "DISTANCE",
+    "attack": 8,
+    "ammo": "ARROW",
+    "two_handed": true,
+    "attack_range": 9,
+    "tier_class": 1,
+    "most_plus": 7,
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "hunting_bow",
+    "name": "Hunting Bow",
+    "sprite": "bow",
+    "kind": "EQUIPMENT",
+    "value": 110,
+    "slot": "MAIN_HAND",
+    "level_required": 8,
+    "weapon_skill": "DISTANCE",
+    "attack": 11,
+    "ammo": "ARROW",
+    "two_handed": true,
+    "attack_range": 9,
+    "tier_class": 1,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 1,
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "crossbow",
+    "name": "Crossbow",
+    "sprite": "crossbow",
+    "kind": "EQUIPMENT",
+    "value": 300,
+    "slot": "MAIN_HAND",
+    "level_required": 14,
+    "weapon_skill": "DISTANCE",
+    "attack": 14,
+    "ammo": "BOLT",
+    "two_handed": true,
+    "attack_range": 9,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1,
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "long_bow",
+    "name": "Longbow",
+    "sprite": "long_bow",
+    "kind": "EQUIPMENT",
+    "value": 650,
+    "slot": "MAIN_HAND",
+    "level_required": 20,
+    "weapon_skill": "DISTANCE",
+    "attack": 17,
+    "ammo": "ARROW",
+    "two_handed": true,
+    "attack_range": 9,
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 2,
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "apprentice_wand",
+    "name": "Apprentice Wand",
+    "sprite": "wand",
+    "kind": "EQUIPMENT",
+    "value": 10,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 8,
+    "vocations": [
+      "arcanist"
+    ],
+    "element": "ARCANE",
+    "attack_range": 5,
+    "tier_class": 1,
+    "most_plus": 7
+  },
+  {
+    "key": "ember_wand",
+    "name": "Ember Wand",
+    "sprite": "ember_wand",
+    "kind": "EQUIPMENT",
+    "value": 130,
+    "slot": "MAIN_HAND",
+    "level_required": 8,
+    "weapon_skill": "MAGIC",
+    "attack": 12,
+    "vocations": [
+      "arcanist"
+    ],
+    "element": "FIRE",
+    "attack_range": 5,
+    "tier_class": 1,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 1
+  },
+  {
+    "key": "frost_staff",
+    "name": "Frost Wand",
+    "sprite": "frost_staff",
+    "kind": "EQUIPMENT",
+    "value": 620,
+    "slot": "MAIN_HAND",
+    "level_required": 18,
+    "weapon_skill": "MAGIC",
+    "attack": 17,
+    "vocations": [
+      "arcanist"
+    ],
+    "element": "ICE",
+    "bonuses": {
+      "INTELLIGENCE": 4,
+      "MANA_LEECH": 1
+    },
+    "attack_range": 5,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "oak_staff",
+    "name": "Oak Rod",
+    "sprite": "oak_staff",
+    "kind": "EQUIPMENT",
+    "value": 10,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 8,
+    "vocations": [
+      "warden"
+    ],
+    "element": "NATURE",
+    "attack_range": 5,
+    "tier_class": 1,
+    "most_plus": 7
+  },
+  {
+    "key": "vine_staff",
+    "name": "Vine Rod",
+    "sprite": "vine_staff",
+    "kind": "EQUIPMENT",
+    "value": 130,
+    "slot": "MAIN_HAND",
+    "level_required": 8,
+    "weapon_skill": "MAGIC",
+    "attack": 12,
+    "vocations": [
+      "warden"
+    ],
+    "element": "NATURE",
+    "attack_range": 5,
+    "tier_class": 1,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 1
+  },
+  {
+    "key": "dawn_sceptre",
+    "name": "Dawn Rod",
+    "sprite": "sceptre",
+    "kind": "EQUIPMENT",
+    "value": 620,
+    "slot": "MAIN_HAND",
+    "level_required": 18,
+    "weapon_skill": "MAGIC",
+    "attack": 17,
+    "vocations": [
+      "warden"
+    ],
+    "element": "HOLY",
+    "bonuses": {
+      "INTELLIGENCE": 4,
+      "MANA_LEECH": 1
+    },
+    "attack_range": 5,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "arrow",
+    "name": "Arrow",
+    "sprite": "arrow",
+    "kind": "EQUIPMENT",
+    "value": 1,
+    "slot": "AMMO",
+    "ammo": "ARROW",
+    "attack": 4,
+    "max_stack": 1000,
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "fire_arrow",
+    "name": "Fire Arrow",
+    "sprite": "fire_arrow",
+    "kind": "EQUIPMENT",
+    "value": 3,
+    "slot": "AMMO",
+    "level_required": 10,
+    "ammo": "ARROW",
+    "attack": 6,
+    "max_stack": 1000,
+    "element": "FIRE",
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "steel_arrow",
+    "name": "Steel Arrow",
+    "sprite": "steel_arrow",
+    "kind": "EQUIPMENT",
+    "value": 5,
+    "slot": "AMMO",
+    "level_required": 18,
+    "ammo": "ARROW",
+    "attack": 9,
+    "max_stack": 1000,
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "bolt",
+    "name": "Bolt",
+    "sprite": "bolt",
+    "kind": "EQUIPMENT",
+    "value": 3,
+    "slot": "AMMO",
+    "level_required": 10,
+    "ammo": "BOLT",
+    "attack": 8,
+    "max_stack": 1000,
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "wooden_shield",
+    "name": "Wooden Shield",
+    "sprite": "wooden_shield",
+    "kind": "EQUIPMENT",
+    "value": 8,
+    "slot": "OFF_HAND",
+    "armor": 3,
+    "tier_class": 1,
+    "most_plus": 7
+  },
+  {
+    "key": "iron_shield",
+    "name": "Iron Shield",
+    "sprite": "iron_shield",
+    "kind": "EQUIPMENT",
+    "value": 120,
+    "slot": "OFF_HAND",
+    "level_required": 10,
+    "armor": 7,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "tower_shield",
+    "name": "Tower Shield",
+    "sprite": "tower_shield",
+    "kind": "EQUIPMENT",
+    "value": 650,
+    "slot": "OFF_HAND",
+    "level_required": 20,
+    "armor": 12,
+    "bonuses": {
+      "DEFENSE": 4
+    },
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 2
+  },
+  {
+    "key": "spellbook",
+    "name": "Spellbook",
+    "sprite": "spellbook",
+    "kind": "EQUIPMENT",
+    "value": 10,
+    "slot": "OFF_HAND",
+    "armor": 1,
+    "vocations": [
+      "arcanist",
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 2
+    },
+    "tier_class": 1,
+    "most_plus": 7
+  },
+  {
+    "key": "red_book",
+    "name": "Crimson Grimoire",
+    "sprite": "red_book",
+    "kind": "EQUIPMENT",
+    "value": 280,
+    "slot": "OFF_HAND",
+    "level_required": 12,
+    "armor": 3,
+    "vocations": [
+      "arcanist",
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 7,
+      "MANA_LEECH": 1
+    },
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "leather_cap",
+    "name": "Leather Cap",
+    "sprite": "leather_cap",
+    "kind": "EQUIPMENT",
+    "value": 4,
+    "slot": "HEAD",
+    "armor": 1,
+    "tier_class": 1,
+    "most_plus": 7
+  },
+  {
+    "key": "leather_armor",
+    "name": "Leather Armor",
+    "sprite": "leather_armor",
+    "kind": "EQUIPMENT",
+    "value": 8,
+    "slot": "CHEST",
+    "armor": 4,
+    "tier_class": 1,
+    "most_plus": 7
+  },
+  {
+    "key": "leather_leggings",
+    "name": "Leather Leggings",
+    "sprite": "leather_legs",
+    "kind": "EQUIPMENT",
+    "value": 6,
+    "slot": "LEGS",
+    "armor": 2,
+    "tier_class": 1,
+    "most_plus": 7
+  },
+  {
+    "key": "leather_boots",
+    "name": "Leather Boots",
+    "sprite": "leather_boots",
+    "kind": "EQUIPMENT",
+    "value": 3,
+    "slot": "FEET",
+    "armor": 1,
+    "tier_class": 1,
+    "most_plus": 7
+  },
+  {
+    "key": "chain_helmet",
+    "name": "Chain Helmet",
+    "sprite": "iron_helmet",
+    "kind": "EQUIPMENT",
+    "value": 63,
+    "slot": "HEAD",
+    "level_required": 10,
+    "armor": 3,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "chain_armor",
+    "name": "Chain Armor",
+    "sprite": "chain_armor",
+    "kind": "EQUIPMENT",
+    "value": 144,
+    "slot": "CHEST",
+    "level_required": 10,
+    "armor": 9,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "chain_leggings",
+    "name": "Chain Leggings",
+    "sprite": "chain_legs",
+    "kind": "EQUIPMENT",
+    "value": 99,
+    "slot": "LEGS",
+    "level_required": 10,
+    "armor": 5,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "chain_boots",
+    "name": "Chain Boots",
+    "sprite": "steel_boots",
+    "kind": "EQUIPMENT",
+    "value": 54,
+    "slot": "FEET",
+    "level_required": 10,
+    "armor": 3,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "plate_helmet",
+    "name": "Plate Helmet",
+    "sprite": "steel_helmet",
+    "kind": "EQUIPMENT",
+    "value": 336,
+    "slot": "HEAD",
+    "level_required": 20,
+    "armor": 6,
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 2
+  },
+  {
+    "key": "plate_armor",
+    "name": "Plate Armor",
+    "sprite": "plate_armor",
+    "kind": "EQUIPMENT",
+    "value": 768,
+    "slot": "CHEST",
+    "level_required": 20,
+    "armor": 14,
+    "bonuses": {
+      "VITALITY": 4
+    },
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 2
+  },
+  {
+    "key": "plate_leggings",
+    "name": "Plate Leggings",
+    "sprite": "plate_legs",
+    "kind": "EQUIPMENT",
+    "value": 528,
+    "slot": "LEGS",
+    "level_required": 20,
+    "armor": 9,
+    "bonuses": {
+      "DEFENSE": 3
+    },
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 2
+  },
+  {
+    "key": "scout_hood",
+    "name": "Scout Hood",
+    "sprite": "hood",
+    "kind": "EQUIPMENT",
+    "value": 63,
+    "slot": "HEAD",
+    "level_required": 10,
+    "armor": 2,
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 2
+    },
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "scout_coat",
+    "name": "Scout Coat",
+    "sprite": "scout_armor",
+    "kind": "EQUIPMENT",
+    "value": 144,
+    "slot": "CHEST",
+    "level_required": 10,
+    "armor": 7,
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 4
+    },
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "scout_trousers",
+    "name": "Scout Trousers",
+    "sprite": "scout_legs",
+    "kind": "EQUIPMENT",
+    "value": 99,
+    "slot": "LEGS",
+    "level_required": 10,
+    "armor": 4,
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 2
+    },
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "scout_boots",
+    "name": "Scout Boots",
+    "sprite": "green_boots",
+    "kind": "EQUIPMENT",
+    "value": 54,
+    "slot": "FEET",
+    "level_required": 10,
+    "armor": 2,
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 2
+    },
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "mystic_hat",
+    "name": "Mystic Hat",
+    "sprite": "violet_hat",
+    "kind": "EQUIPMENT",
+    "value": 63,
+    "slot": "HEAD",
+    "level_required": 10,
+    "armor": 2,
+    "vocations": [
+      "arcanist",
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 3
+    },
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "mystic_robe",
+    "name": "Mystic Robe",
+    "sprite": "blue_robe",
+    "kind": "EQUIPMENT",
+    "value": 144,
+    "slot": "CHEST",
+    "level_required": 10,
+    "armor": 5,
+    "vocations": [
+      "arcanist",
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 5
+    },
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "mystic_trousers",
+    "name": "Mystic Trousers",
+    "sprite": "blue_trousers",
+    "kind": "EQUIPMENT",
+    "value": 99,
+    "slot": "LEGS",
+    "level_required": 10,
+    "armor": 3,
+    "vocations": [
+      "arcanist",
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 2
+    },
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "mystic_slippers",
+    "name": "Mystic Slippers",
+    "sprite": "blue_boots",
+    "kind": "EQUIPMENT",
+    "value": 54,
+    "slot": "FEET",
+    "level_required": 10,
+    "armor": 2,
+    "vocations": [
+      "arcanist",
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 2
+    },
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "satchel",
+    "name": "Bag",
+    "sprite": "satchel",
+    "kind": "EQUIPMENT",
+    "value": 10,
+    "slot": "BACKPACK",
+    "room": 8
+  },
+  {
+    "key": "backpack",
+    "name": "Backpack",
+    "sprite": "backpack",
+    "kind": "EQUIPMENT",
+    "value": 15,
+    "slot": "BACKPACK",
+    "room": 20
+  },
+  {
+    "key": "travel_backpack",
+    "name": "Traveller's Backpack",
+    "sprite": "travel_backpack",
+    "kind": "EQUIPMENT",
+    "value": 500,
+    "slot": "BACKPACK",
+    "room": 20,
+    "bonuses": {
+      "VITALITY": 5,
+      "LUCK": 3
+    }
+  },
+  {
+    "key": "copper_ring",
+    "name": "Copper Ring",
+    "sprite": "copper_ring",
+    "kind": "EQUIPMENT",
+    "value": 30,
+    "slot": "RING",
+    "bonuses": {
+      "VITALITY": 2
+    },
+    "most_plus": 7
+  },
+  {
+    "key": "silver_ring",
+    "name": "Lucky Ring",
+    "sprite": "silver_ring",
+    "kind": "EQUIPMENT",
+    "value": 220,
+    "slot": "RING",
+    "level_required": 8,
+    "bonuses": {
+      "LUCK": 6
+    },
+    "most_plus": 15,
+    "sockets": 1
+  },
+  {
+    "key": "gem_ring",
+    "name": "Ring of Embers",
+    "sprite": "gem_ring",
+    "kind": "EQUIPMENT",
+    "value": 1500,
+    "slot": "RING",
+    "level_required": 20,
+    "bonuses": {
+      "STRENGTH": 4,
+      "INTELLIGENCE": 4,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 1
+    },
+    "resist": {
+      "FIRE": 15
+    },
+    "most_plus": 15,
+    "sockets": 1,
+    "most_stage": 1
+  },
+  {
+    "key": "fang_necklace",
+    "name": "Fang Necklace",
+    "sprite": "fang_necklace",
+    "kind": "EQUIPMENT",
+    "value": 70,
+    "slot": "NECK",
+    "level_required": 5,
+    "bonuses": {
+      "STRENGTH": 3,
+      "DEXTERITY": 3,
+      "LIFE_LEECH": 1
+    },
+    "most_plus": 15,
+    "sockets": 1
+  },
+  {
+    "key": "ward_pendant",
+    "name": "Pendant of Warding",
+    "sprite": "pendant",
+    "kind": "EQUIPMENT",
+    "value": 380,
+    "slot": "NECK",
+    "level_required": 12,
+    "resist": {
+      "FIRE": 10,
+      "ICE": 10,
+      "ARCANE": 10
+    },
+    "most_plus": 15,
+    "sockets": 1,
+    "bonuses": {
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "small_health_potion",
+    "name": "Small Health Potion",
+    "sprite": "small_red_potion",
+    "kind": "POTION",
+    "value": 5,
+    "max_stack": 100,
+    "use": {
+      "effect": "HEAL",
+      "power": 50,
+      "cooldown_ms": 1000
+    }
+  },
+  {
+    "key": "health_potion",
+    "name": "Health Potion",
+    "sprite": "red_potion",
+    "kind": "POTION",
+    "value": 18,
+    "level_required": 10,
+    "max_stack": 100,
+    "use": {
+      "effect": "HEAL",
+      "power": 130,
+      "cooldown_ms": 1000
+    }
+  },
+  {
+    "key": "large_health_potion",
+    "name": "Large Health Potion",
+    "sprite": "large_red_potion",
+    "kind": "POTION",
+    "value": 45,
+    "level_required": 22,
+    "max_stack": 100,
+    "use": {
+      "effect": "HEAL",
+      "power": 260,
+      "cooldown_ms": 1000
+    }
+  },
+  {
+    "key": "small_mana_potion",
+    "name": "Small Mana Potion",
+    "sprite": "small_blue_potion",
+    "kind": "POTION",
+    "value": 5,
+    "max_stack": 100,
+    "use": {
+      "effect": "MANA",
+      "power": 45,
+      "cooldown_ms": 1000
+    }
+  },
+  {
+    "key": "mana_potion",
+    "name": "Mana Potion",
+    "sprite": "blue_potion",
+    "kind": "POTION",
+    "value": 18,
+    "level_required": 10,
+    "max_stack": 100,
+    "use": {
+      "effect": "MANA",
+      "power": 110,
+      "cooldown_ms": 1000
+    }
+  },
+  {
+    "key": "meat",
+    "name": "Roast Meat",
+    "description": "Filling, but it takes a while to eat.",
+    "sprite": "meat",
+    "kind": "POTION",
+    "value": 2,
+    "max_stack": 100,
+    "use": {
+      "effect": "HEAL",
+      "power": 20,
+      "cooldown_ms": 4000
+    }
+  },
+  {
+    "key": "ice_rune",
+    "name": "Ice Shard Rune",
+    "sprite": "ice_rune",
+    "kind": "RUNE",
+    "value": 8,
+    "level_required": 6,
+    "max_stack": 100,
+    "use": {
+      "effect": "DAMAGE",
+      "magic_required": 1,
+      "target": "SINGLE",
+      "element": "ICE",
+      "power": 34,
+      "range_tiles": 7,
+      "cooldown_ms": 2000
+    }
+  },
+  {
+    "key": "fire_rune",
+    "name": "Fireball Rune",
+    "sprite": "fire_rune",
+    "kind": "RUNE",
+    "value": 14,
+    "level_required": 10,
+    "max_stack": 100,
+    "use": {
+      "effect": "DAMAGE",
+      "magic_required": 3,
+      "target": "SPOT",
+      "element": "FIRE",
+      "power": 28,
+      "range_tiles": 6,
+      "size": 1,
+      "cooldown_ms": 2000
+    }
+  },
+  {
+    "key": "nature_rune",
+    "name": "Bramble Rune",
+    "sprite": "nature_rune",
+    "kind": "RUNE",
+    "value": 14,
+    "level_required": 10,
+    "max_stack": 100,
+    "use": {
+      "effect": "DAMAGE",
+      "magic_required": 3,
+      "target": "AROUND",
+      "element": "NATURE",
+      "power": 26,
+      "size": 2,
+      "cooldown_ms": 2000
+    }
+  },
+  {
+    "key": "arcane_rune",
+    "name": "Rift Rune",
+    "sprite": "arcane_rune",
+    "kind": "RUNE",
+    "value": 35,
+    "level_required": 18,
+    "max_stack": 100,
+    "use": {
+      "effect": "DAMAGE",
+      "magic_required": 5,
+      "target": "SPOT",
+      "element": "ARCANE",
+      "power": 34,
+      "range_tiles": 6,
+      "size": 2,
+      "cooldown_ms": 2000
+    }
+  },
+  {
+    "key": "worm",
+    "name": "Worm",
+    "sprite": "worm",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 100
+  },
+  {
+    "key": "hide",
+    "name": "Boar Hide",
+    "sprite": "hide",
+    "kind": "GOODS",
+    "value": 6,
+    "max_stack": 100
+  },
+  {
+    "key": "stinger",
+    "name": "Wasp Stinger",
+    "sprite": "stinger",
+    "kind": "GOODS",
+    "value": 9,
+    "max_stack": 100
+  },
+  {
+    "key": "claw",
+    "name": "Centipede Claw",
+    "sprite": "claw",
+    "kind": "GOODS",
+    "value": 8,
+    "max_stack": 100
+  },
+  {
+    "key": "copper_ore",
+    "name": "Copper Ore",
+    "sprite": "copper_ore",
+    "kind": "GOODS",
+    "value": 14,
+    "max_stack": 100
+  },
+  {
+    "key": "iron_bar",
+    "name": "Iron Bar",
+    "sprite": "iron_bar",
+    "kind": "GOODS",
+    "value": 45,
+    "max_stack": 100
+  },
+  {
+    "key": "ember",
+    "name": "Living Ember",
+    "description": "Warm to the touch, forever.",
+    "sprite": "ember",
+    "kind": "GOODS",
+    "value": 60,
+    "max_stack": 100
+  },
+  {
+    "key": "dragon_scale",
+    "name": "Dragon Scale",
+    "sprite": "scale",
+    "kind": "GOODS",
+    "value": 250,
+    "max_stack": 100
+  },
+  {
+    "key": "amber",
+    "name": "Amber",
+    "sprite": "amber",
+    "kind": "GOODS",
+    "value": 80,
+    "max_stack": 100,
+    "gem": {
+      "family": "amber",
+      "grade": 2,
+      "weapon": {
+        "effect": "ATTRIBUTE",
+        "target": "STRENGTH",
+        "value": 7
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "VITALITY",
+        "value": 7
+      }
+    }
+  },
+  {
+    "key": "sapphire",
+    "name": "Sapphire",
+    "sprite": "sapphire",
+    "kind": "GOODS",
+    "value": 160,
+    "max_stack": 100,
+    "gem": {
+      "family": "sapphire",
+      "grade": 2,
+      "weapon": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 2
+      },
+      "armor": {
+        "effect": "RESIST",
+        "target": "ICE",
+        "value": 4
+      }
+    }
+  },
+  {
+    "key": "emerald",
+    "name": "Emerald",
+    "sprite": "emerald",
+    "kind": "GOODS",
+    "value": 160,
+    "max_stack": 100,
+    "gem": {
+      "family": "emerald",
+      "grade": 2,
+      "weapon": {
+        "effect": "DAMAGE",
+        "target": "NATURE",
+        "value": 5
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "DEXTERITY",
+        "value": 7
+      }
+    }
+  },
+  {
+    "key": "ruby",
+    "name": "Ruby",
+    "sprite": "ruby",
+    "kind": "GOODS",
+    "value": 200,
+    "max_stack": 100,
+    "gem": {
+      "family": "ruby",
+      "grade": 2,
+      "weapon": {
+        "effect": "DAMAGE",
+        "target": "FIRE",
+        "value": 5
+      },
+      "armor": {
+        "effect": "RESIST",
+        "target": "FIRE",
+        "value": 4
+      }
+    }
+  },
+  {
+    "key": "diamond",
+    "name": "Diamond",
+    "sprite": "diamond",
+    "kind": "GOODS",
+    "value": 900,
+    "max_stack": 100,
+    "gem": {
+      "family": "diamond",
+      "grade": 2,
+      "weapon": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 2
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "INTELLIGENCE",
+        "value": 7
+      }
+    }
+  },
+  {
+    "key": "rope",
+    "name": "Rope",
+    "description": "Climb out of a pit: use it on a patch of trodden earth.",
+    "sprite": "rope",
+    "kind": "GOODS",
+    "value": 20,
+    "max_stack": 1
+  },
+  {
+    "key": "bone_key",
+    "name": "Bone Key",
+    "description": "Opens the Sunken Crypt. It crumbles in the lock.",
+    "sprite": "bone_key",
+    "kind": "GOODS",
+    "value": 5,
+    "max_stack": 10
+  },
+  {
+    "key": "mine_ledger",
+    "name": "Miners' Ledger",
+    "description": "Water-stained. The last entry is only three words long.",
+    "sprite": "red_book",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 1
+  },
+  {
+    "key": "cave_crystal",
+    "name": "Cave Crystal",
+    "description": "It hums when you hold it still.",
+    "sprite": "star_crystal",
+    "kind": "GOODS",
+    "value": 90,
+    "max_stack": 100
+  },
+  {
+    "key": "shell_plate",
+    "name": "Shell Plate",
+    "sprite": "shell",
+    "kind": "GOODS",
+    "value": 16,
+    "max_stack": 100
+  },
+  {
+    "key": "king_seal",
+    "name": "Seal of the Hollow King",
+    "description": "Cold, however long you hold it.",
+    "sprite": "crown",
+    "kind": "GOODS",
+    "value": 50,
+    "max_stack": 10
+  },
+  {
+    "key": "crypt_blade",
+    "name": "Crypt Warden's Blade",
+    "sprite": "rune_sword",
+    "kind": "EQUIPMENT",
+    "value": 3200,
+    "slot": "MAIN_HAND",
+    "level_required": 30,
+    "weapon_skill": "SWORD",
+    "attack": 36,
+    "element": "ICE",
+    "bonuses": {
+      "STRENGTH": 6,
+      "LIFE_LEECH": 2
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "hollow_bow",
+    "name": "Hollow Bow",
+    "sprite": "silver_bow",
+    "kind": "EQUIPMENT",
+    "value": 3200,
+    "slot": "MAIN_HAND",
+    "level_required": 30,
+    "weapon_skill": "DISTANCE",
+    "attack": 26,
+    "attack_range": 9,
+    "two_handed": true,
+    "ammo": "ARROW",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 7,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 1
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3
+  },
+  {
+    "key": "mourning_staff",
+    "name": "Mourning Wand",
+    "sprite": "skull_staff",
+    "kind": "EQUIPMENT",
+    "value": 3200,
+    "slot": "MAIN_HAND",
+    "level_required": 30,
+    "weapon_skill": "MAGIC",
+    "attack": 25,
+    "attack_range": 5,
+    "element": "ARCANE",
+    "vocations": [
+      "arcanist"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 8,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 2
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3
+  },
+  {
+    "key": "bone_shield",
+    "name": "Bone Shield",
+    "sprite": "bone_shield",
+    "kind": "EQUIPMENT",
+    "value": 1500,
+    "slot": "OFF_HAND",
+    "level_required": 26,
+    "armor": 14,
+    "resist": {
+      "ARCANE": 8
+    },
+    "bonuses": {
+      "DEFENSE": 6
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 3
+  },
+  {
+    "key": "crypt_plate",
+    "name": "Crypt Plate",
+    "sprite": "dark_armor",
+    "kind": "EQUIPMENT",
+    "value": 2600,
+    "slot": "CHEST",
+    "level_required": 30,
+    "armor": 21,
+    "resist": {
+      "ICE": 8,
+      "ARCANE": 8
+    },
+    "bonuses": {
+      "VITALITY": 6
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3
+  },
+  {
+    "key": "hollow_crown",
+    "name": "Hollow Crown",
+    "sprite": "crown",
+    "kind": "EQUIPMENT",
+    "value": 4200,
+    "slot": "HEAD",
+    "level_required": 30,
+    "armor": 9,
+    "resist": {
+      "ARCANE": 10
+    },
+    "bonuses": {
+      "LUCK": 6,
+      "VITALITY": 4
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 3
+  },
+  {
+    "key": "star_shard",
+    "name": "Star Shard",
+    "description": "A splinter of something that fell from the sky. Smiths need them to raise the tier of equipment.",
+    "sprite": "amethyst",
+    "kind": "GOODS",
+    "value": 20,
+    "max_stack": 100
+  },
+  {
+    "key": "star_core",
+    "name": "Star Core",
+    "description": "Still warm. It steadies a fusion, and carries a tier from one item to another.",
+    "sprite": "aquamarine",
+    "kind": "GOODS",
+    "value": 900,
+    "max_stack": 100
+  },
+  {
+    "key": "iron_ore",
+    "name": "Iron Ore",
+    "description": "Dig it out of the rock in a mine. A smith can melt it into bars.",
+    "sprite": "iron_ore",
+    "kind": "GOODS",
+    "value": 12,
+    "max_stack": 100
+  },
+  {
+    "key": "coal",
+    "name": "Coal",
+    "description": "Every forge needs it.",
+    "sprite": "coal",
+    "kind": "GOODS",
+    "value": 4,
+    "max_stack": 100
+  },
+  {
+    "key": "copper_bar",
+    "name": "Copper Bar",
+    "description": "Soft, but good for charms and fittings.",
+    "sprite": "copper_bar",
+    "kind": "GOODS",
+    "value": 45,
+    "max_stack": 100
+  },
+  {
+    "key": "scrap",
+    "name": "Scrap Metal",
+    "description": "What is left of equipment after melting it.",
+    "sprite": "silver_coins",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 1000
+  },
+  {
+    "key": "vivid_essence",
+    "name": "Vivid Essence",
+    "description": "The special part of a rare item, bottled. It gives other items new bonuses.",
+    "sprite": "violet_potion",
+    "kind": "GOODS",
+    "value": 10,
+    "max_stack": 100
+  },
+  {
+    "key": "guardian_charm",
+    "name": "Guardian Charm",
+    "description": "Keeps an item from harm if refining it fails. It is used up either way.",
+    "sprite": "amulet",
+    "kind": "GOODS",
+    "value": 300,
+    "max_stack": 100
+  },
+  {
+    "key": "dragon_heart",
+    "name": "Dragon Heart",
+    "description": "It still beats. Only the oldest dragons leave one behind.",
+    "sprite": "large_ruby",
+    "kind": "GOODS",
+    "value": 1500,
+    "max_stack": 100
+  },
+  {
+    "key": "kings_locket",
+    "name": "King's Locket",
+    "description": "Whoever is in the picture has been forgotten for a long time.",
+    "sprite": "moon_necklace",
+    "kind": "GOODS",
+    "value": 1500,
+    "max_stack": 100
+  },
+  {
+    "key": "awakening_relic",
+    "name": "Relic of Awakening",
+    "description": "Old, light and warm. What it touches remembers what it could have been.",
+    "sprite": "ankh",
+    "kind": "GOODS",
+    "value": 10000,
+    "max_stack": 10
+  },
+  {
+    "key": "cat_treat",
+    "name": "Smelly Cheese",
+    "description": "No mouse would touch it. Cats seem to think it means dinner.",
+    "sprite": "cheese",
+    "kind": "GOODS",
+    "value": 50,
+    "max_stack": 10
+  },
+  {
+    "key": "bat_whistle",
+    "name": "Bat Whistle",
+    "description": "You hear nothing when you blow into it. Bats do.",
+    "sprite": "horn",
+    "kind": "GOODS",
+    "value": 400,
+    "max_stack": 10
+  },
+  {
+    "key": "ember_leash",
+    "name": "Ember Leash",
+    "description": "Something small and hot has chewed on it.",
+    "sprite": "gold_ring",
+    "kind": "GOODS",
+    "value": 2500,
+    "max_stack": 10
+  },
+  {
+    "key": "ghost_light",
+    "name": "Pale Phial",
+    "description": "A lost soul follows whoever carries it.",
+    "sprite": "flask",
+    "kind": "GOODS",
+    "value": 2500,
+    "max_stack": 10
+  },
+  {
+    "key": "boar_saddle",
+    "name": "Boar Saddle",
+    "description": "Thick hide, stitched twice. Hold on tight.",
+    "sprite": "satchel",
+    "kind": "GOODS",
+    "value": 300,
+    "max_stack": 10
+  },
+  {
+    "key": "bear_honey",
+    "name": "Bear Bait",
+    "description": "Meat in amber honey. A bear would carry you for this.",
+    "sprite": "drumstick",
+    "kind": "GOODS",
+    "value": 1500,
+    "max_stack": 10
+  },
+  {
+    "key": "drake_horn",
+    "name": "Drake Horn",
+    "description": "One long note, and a shadow comes down from the sky.",
+    "sprite": "winged_potion",
+    "kind": "GOODS",
+    "value": 20000,
+    "max_stack": 10
+  },
+  {
+    "key": "chipped_ruby",
+    "name": "Chipped Ruby",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "ruby",
+    "kind": "GOODS",
+    "value": 50,
+    "max_stack": 100,
+    "gem": {
+      "family": "ruby",
+      "grade": 1,
+      "weapon": {
+        "effect": "DAMAGE",
+        "target": "FIRE",
+        "value": 3
+      },
+      "armor": {
+        "effect": "RESIST",
+        "target": "FIRE",
+        "value": 2
+      }
+    }
+  },
+  {
+    "key": "flawless_ruby",
+    "name": "Flawless Ruby",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "ruby",
+    "kind": "GOODS",
+    "value": 600,
+    "max_stack": 100,
+    "gem": {
+      "family": "ruby",
+      "grade": 3,
+      "weapon": {
+        "effect": "DAMAGE",
+        "target": "FIRE",
+        "value": 8
+      },
+      "armor": {
+        "effect": "RESIST",
+        "target": "FIRE",
+        "value": 6
+      }
+    }
+  },
+  {
+    "key": "radiant_ruby",
+    "name": "Radiant Ruby",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "ruby",
+    "kind": "GOODS",
+    "value": 1800,
+    "max_stack": 100,
+    "gem": {
+      "family": "ruby",
+      "grade": 4,
+      "weapon": {
+        "effect": "DAMAGE",
+        "target": "FIRE",
+        "value": 12
+      },
+      "armor": {
+        "effect": "RESIST",
+        "target": "FIRE",
+        "value": 9
+      }
+    }
+  },
+  {
+    "key": "chipped_sapphire",
+    "name": "Chipped Sapphire",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "sapphire",
+    "kind": "GOODS",
+    "value": 40,
+    "max_stack": 100,
+    "gem": {
+      "family": "sapphire",
+      "grade": 1,
+      "weapon": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 1
+      },
+      "armor": {
+        "effect": "RESIST",
+        "target": "ICE",
+        "value": 2
+      }
+    }
+  },
+  {
+    "key": "flawless_sapphire",
+    "name": "Flawless Sapphire",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "sapphire",
+    "kind": "GOODS",
+    "value": 480,
+    "max_stack": 100,
+    "gem": {
+      "family": "sapphire",
+      "grade": 3,
+      "weapon": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 3
+      },
+      "armor": {
+        "effect": "RESIST",
+        "target": "ICE",
+        "value": 6
+      }
+    }
+  },
+  {
+    "key": "radiant_sapphire",
+    "name": "Radiant Sapphire",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "sapphire",
+    "kind": "GOODS",
+    "value": 1440,
+    "max_stack": 100,
+    "gem": {
+      "family": "sapphire",
+      "grade": 4,
+      "weapon": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 5
+      },
+      "armor": {
+        "effect": "RESIST",
+        "target": "ICE",
+        "value": 9
+      }
+    }
+  },
+  {
+    "key": "chipped_emerald",
+    "name": "Chipped Emerald",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "emerald",
+    "kind": "GOODS",
+    "value": 40,
+    "max_stack": 100,
+    "gem": {
+      "family": "emerald",
+      "grade": 1,
+      "weapon": {
+        "effect": "DAMAGE",
+        "target": "NATURE",
+        "value": 3
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "DEXTERITY",
+        "value": 3
+      }
+    }
+  },
+  {
+    "key": "flawless_emerald",
+    "name": "Flawless Emerald",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "emerald",
+    "kind": "GOODS",
+    "value": 480,
+    "max_stack": 100,
+    "gem": {
+      "family": "emerald",
+      "grade": 3,
+      "weapon": {
+        "effect": "DAMAGE",
+        "target": "NATURE",
+        "value": 8
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "DEXTERITY",
+        "value": 14
+      }
+    }
+  },
+  {
+    "key": "radiant_emerald",
+    "name": "Radiant Emerald",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "emerald",
+    "kind": "GOODS",
+    "value": 1440,
+    "max_stack": 100,
+    "gem": {
+      "family": "emerald",
+      "grade": 4,
+      "weapon": {
+        "effect": "DAMAGE",
+        "target": "NATURE",
+        "value": 12
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "DEXTERITY",
+        "value": 26
+      }
+    }
+  },
+  {
+    "key": "chipped_amber",
+    "name": "Chipped Amber",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "amber",
+    "kind": "GOODS",
+    "value": 20,
+    "max_stack": 100,
+    "gem": {
+      "family": "amber",
+      "grade": 1,
+      "weapon": {
+        "effect": "ATTRIBUTE",
+        "target": "STRENGTH",
+        "value": 3
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "VITALITY",
+        "value": 3
+      }
+    }
+  },
+  {
+    "key": "flawless_amber",
+    "name": "Flawless Amber",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "amber",
+    "kind": "GOODS",
+    "value": 240,
+    "max_stack": 100,
+    "gem": {
+      "family": "amber",
+      "grade": 3,
+      "weapon": {
+        "effect": "ATTRIBUTE",
+        "target": "STRENGTH",
+        "value": 14
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "VITALITY",
+        "value": 14
+      }
+    }
+  },
+  {
+    "key": "radiant_amber",
+    "name": "Radiant Amber",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "amber",
+    "kind": "GOODS",
+    "value": 720,
+    "max_stack": 100,
+    "gem": {
+      "family": "amber",
+      "grade": 4,
+      "weapon": {
+        "effect": "ATTRIBUTE",
+        "target": "STRENGTH",
+        "value": 26
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "VITALITY",
+        "value": 26
+      }
+    }
+  },
+  {
+    "key": "chipped_diamond",
+    "name": "Chipped Diamond",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "diamond",
+    "kind": "GOODS",
+    "value": 225,
+    "max_stack": 100,
+    "gem": {
+      "family": "diamond",
+      "grade": 1,
+      "weapon": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 1
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "INTELLIGENCE",
+        "value": 3
+      }
+    }
+  },
+  {
+    "key": "flawless_diamond",
+    "name": "Flawless Diamond",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "diamond",
+    "kind": "GOODS",
+    "value": 2700,
+    "max_stack": 100,
+    "gem": {
+      "family": "diamond",
+      "grade": 3,
+      "weapon": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 4
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "INTELLIGENCE",
+        "value": 14
+      }
+    }
+  },
+  {
+    "key": "radiant_diamond",
+    "name": "Radiant Diamond",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "diamond",
+    "kind": "GOODS",
+    "value": 8100,
+    "max_stack": 100,
+    "gem": {
+      "family": "diamond",
+      "grade": 4,
+      "weapon": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 6
+      },
+      "armor": {
+        "effect": "ATTRIBUTE",
+        "target": "INTELLIGENCE",
+        "value": 26
+      }
+    }
+  },
+  {
+    "key": "chipped_bloodstone",
+    "name": "Chipped Bloodstone",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "bloodstone",
+    "kind": "GOODS",
+    "value": 60,
+    "max_stack": 100,
+    "gem": {
+      "family": "bloodstone",
+      "grade": 1,
+      "weapon": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 2
+      },
+      "armor": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 1
+      }
+    }
+  },
+  {
+    "key": "bloodstone",
+    "name": "Bloodstone",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "bloodstone",
+    "kind": "GOODS",
+    "value": 240,
+    "max_stack": 100,
+    "gem": {
+      "family": "bloodstone",
+      "grade": 2,
+      "weapon": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 3
+      },
+      "armor": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 2
+      }
+    }
+  },
+  {
+    "key": "flawless_bloodstone",
+    "name": "Flawless Bloodstone",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "bloodstone",
+    "kind": "GOODS",
+    "value": 720,
+    "max_stack": 100,
+    "gem": {
+      "family": "bloodstone",
+      "grade": 3,
+      "weapon": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 4
+      },
+      "armor": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 3
+      }
+    }
+  },
+  {
+    "key": "radiant_bloodstone",
+    "name": "Radiant Bloodstone",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "bloodstone",
+    "kind": "GOODS",
+    "value": 2160,
+    "max_stack": 100,
+    "gem": {
+      "family": "bloodstone",
+      "grade": 4,
+      "weapon": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 6
+      },
+      "armor": {
+        "effect": "LIFE_LEECH",
+        "target": "",
+        "value": 4
+      }
+    }
+  },
+  {
+    "key": "chipped_moonstone",
+    "name": "Chipped Moonstone",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "moonstone",
+    "kind": "GOODS",
+    "value": 50,
+    "max_stack": 100,
+    "gem": {
+      "family": "moonstone",
+      "grade": 1,
+      "weapon": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 2
+      },
+      "armor": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 1
+      }
+    }
+  },
+  {
+    "key": "moonstone",
+    "name": "Moonstone",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "moonstone",
+    "kind": "GOODS",
+    "value": 200,
+    "max_stack": 100,
+    "gem": {
+      "family": "moonstone",
+      "grade": 2,
+      "weapon": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 3
+      },
+      "armor": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 2
+      }
+    }
+  },
+  {
+    "key": "flawless_moonstone",
+    "name": "Flawless Moonstone",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "moonstone",
+    "kind": "GOODS",
+    "value": 600,
+    "max_stack": 100,
+    "gem": {
+      "family": "moonstone",
+      "grade": 3,
+      "weapon": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 4
+      },
+      "armor": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 3
+      }
+    }
+  },
+  {
+    "key": "radiant_moonstone",
+    "name": "Radiant Moonstone",
+    "description": "Set it into a socket. Three of a kind make a better one.",
+    "sprite": "moonstone",
+    "kind": "GOODS",
+    "value": 1800,
+    "max_stack": 100,
+    "gem": {
+      "family": "moonstone",
+      "grade": 4,
+      "weapon": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 6
+      },
+      "armor": {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 4
+      }
+    }
+  },
+  {
+    "key": "blood_pendant",
+    "name": "Blood Pendant",
+    "description": "Warm, and never quite dry.",
+    "sprite": "blood_pendant",
+    "value": 1400,
+    "kind": "EQUIPMENT",
+    "level_required": 20,
+    "most_plus": 15,
+    "sockets": 1,
+    "slot": "NECK",
+    "bonuses": {
+      "VITALITY": 4,
+      "LIFE_LEECH": 3
+    }
+  },
+  {
+    "key": "moon_pendant",
+    "name": "Moon Pendant",
+    "description": "It wanes when you do.",
+    "sprite": "moon_pendant",
+    "value": 1400,
+    "kind": "EQUIPMENT",
+    "level_required": 20,
+    "most_plus": 15,
+    "sockets": 1,
+    "slot": "NECK",
+    "bonuses": {
+      "INTELLIGENCE": 4,
+      "MANA_LEECH": 3
+    }
+  },
+  {
+    "key": "ascendant_blade",
+    "name": "Ascendant Blade",
+    "description": "It was meant for a god. You will have to do.",
+    "sprite": "ascendant_blade",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "SWORD",
+    "attack": 48,
+    "element": "ARCANE",
+    "vocations": [
+      "vanguard"
+    ],
+    "bonuses": {
+      "STRENGTH": 12,
+      "VITALITY": 6,
+      "LIFE_LEECH": 2,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "ascendant_axe",
+    "name": "Ascendant Axe",
+    "description": "Seven chains were cut with it. One held.",
+    "sprite": "ascendant_axe",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "AXE",
+    "attack": 59,
+    "element": "ARCANE",
+    "two_handed": true,
+    "vocations": [
+      "vanguard"
+    ],
+    "bonuses": {
+      "STRENGTH": 18,
+      "LIFE_LEECH": 3,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "ascendant_bow",
+    "name": "Ascendant Bow",
+    "description": "The string hums a note that nobody else can hear.",
+    "sprite": "ascendant_bow",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "DISTANCE",
+    "attack": 34,
+    "element": "ARCANE",
+    "two_handed": true,
+    "attack_range": 9,
+    "ammo": "ARROW",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 18,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "ascendant_staff",
+    "name": "Ascendant Wand",
+    "description": "It remembers every spell he forgot.",
+    "sprite": "ascendant_staff",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 34,
+    "element": "ARCANE",
+    "attack_range": 5,
+    "vocations": [
+      "arcanist"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 18,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 2
+    }
+  },
+  {
+    "key": "ascendant_fists",
+    "name": "Ascendant Fists",
+    "description": "Malvareth never used his hands. Somebody had to.",
+    "sprite": "ascendant_fists",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MELEE",
+    "attack": 59,
+    "element": "ARCANE",
+    "two_handed": true,
+    "vocations": [
+      "monk"
+    ],
+    "bonuses": {
+      "STRENGTH": 12,
+      "DEXTERITY": 6,
+      "LIFE_LEECH": 2,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "ascendant_plate",
+    "name": "Ascendant Plate",
+    "description": "Light on the shoulders, heavy on the soul.",
+    "sprite": "ascendant_plate",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "CHEST",
+    "armor": 27,
+    "resist": {
+      "ARCANE": 10,
+      "PHYSICAL": 4
+    },
+    "bonuses": {
+      "VITALITY": 12,
+      "DEFENSE": 6
+    }
+  },
+  {
+    "key": "ascendant_helm",
+    "name": "Ascendant Helm",
+    "description": "The wings are only for show. Mostly.",
+    "sprite": "ascendant_helm",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 3,
+    "slot": "HEAD",
+    "armor": 12,
+    "resist": {
+      "ARCANE": 8
+    },
+    "bonuses": {
+      "VITALITY": 6,
+      "LUCK": 6
+    }
+  },
+  {
+    "key": "ascendant_ring",
+    "name": "Ascendant Ring",
+    "description": "Seven stones, and room for one more.",
+    "sprite": "ascendant_ring",
+    "kind": "EQUIPMENT",
+    "value": 5100,
+    "slot": "RING",
+    "level_required": 40,
+    "bonuses": {
+      "STRENGTH": 6,
+      "DEXTERITY": 6,
+      "INTELLIGENCE": 6,
+      "LUCK": 6,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 1
+    },
+    "resist": {
+      "ARCANE": 12
+    },
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "riven_blade",
+    "name": "Riven Blade",
+    "description": "Split down the middle, and sharper for it.",
+    "sprite": "riven_blade",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "SWORD",
+    "attack": 65,
+    "element": "ICE",
+    "vocations": [
+      "vanguard"
+    ],
+    "bonuses": {
+      "STRENGTH": 17,
+      "VITALITY": 8,
+      "LIFE_LEECH": 3,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "riven_axe",
+    "name": "Riven Axe",
+    "description": "It wants to be two axes.",
+    "sprite": "riven_axe",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "AXE",
+    "attack": 80,
+    "element": "ICE",
+    "two_handed": true,
+    "vocations": [
+      "vanguard"
+    ],
+    "bonuses": {
+      "STRENGTH": 25,
+      "LIFE_LEECH": 4,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "riven_bow",
+    "name": "Riven Bow",
+    "description": "Every arrow leaves something of itself behind.",
+    "sprite": "riven_bow",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "DISTANCE",
+    "attack": 47,
+    "element": "ICE",
+    "two_handed": true,
+    "attack_range": 9,
+    "ammo": "ARROW",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 25,
+      "LIFE_LEECH": 2,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "riven_staff",
+    "name": "Riven Wand",
+    "description": "Five voices argue in it.",
+    "sprite": "riven_staff",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 46,
+    "element": "ICE",
+    "attack_range": 5,
+    "vocations": [
+      "arcanist"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 25,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 3
+    }
+  },
+  {
+    "key": "riven_fists",
+    "name": "Riven Fists",
+    "description": "The left one is kinder.",
+    "sprite": "riven_fists",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MELEE",
+    "attack": 80,
+    "element": "ICE",
+    "two_handed": true,
+    "vocations": [
+      "monk"
+    ],
+    "bonuses": {
+      "STRENGTH": 17,
+      "DEXTERITY": 8,
+      "LIFE_LEECH": 3,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "riven_plate",
+    "name": "Riven Plate",
+    "description": "Broken once, and never again.",
+    "sprite": "riven_plate",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "CHEST",
+    "armor": 36,
+    "resist": {
+      "ICE": 10,
+      "PHYSICAL": 4
+    },
+    "bonuses": {
+      "VITALITY": 17,
+      "DEFENSE": 8
+    }
+  },
+  {
+    "key": "riven_helm",
+    "name": "Riven Helm",
+    "description": "You think more clearly in it. And more often.",
+    "sprite": "riven_helm",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 3,
+    "slot": "HEAD",
+    "armor": 16,
+    "resist": {
+      "ICE": 8
+    },
+    "bonuses": {
+      "VITALITY": 8,
+      "LUCK": 8
+    }
+  },
+  {
+    "key": "riven_ring",
+    "name": "Riven Ring",
+    "description": "A soul fits through it, just.",
+    "sprite": "riven_ring",
+    "kind": "EQUIPMENT",
+    "value": 9700,
+    "slot": "RING",
+    "level_required": 55,
+    "bonuses": {
+      "STRENGTH": 8,
+      "DEXTERITY": 8,
+      "INTELLIGENCE": 8,
+      "LUCK": 8,
+      "LIFE_LEECH": 2,
+      "MANA_LEECH": 2
+    },
+    "resist": {
+      "ICE": 12
+    },
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "bloodroot_blade",
+    "name": "Bloodroot Blade",
+    "description": "It grows back.",
+    "sprite": "bloodroot_blade",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "SWORD",
+    "attack": 82,
+    "element": "NATURE",
+    "vocations": [
+      "vanguard"
+    ],
+    "bonuses": {
+      "STRENGTH": 22,
+      "VITALITY": 11,
+      "LIFE_LEECH": 4,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "bloodroot_axe",
+    "name": "Bloodroot Axe",
+    "description": "Water it, but not with water.",
+    "sprite": "bloodroot_axe",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "AXE",
+    "attack": 101,
+    "element": "NATURE",
+    "two_handed": true,
+    "vocations": [
+      "vanguard"
+    ],
+    "bonuses": {
+      "STRENGTH": 33,
+      "LIFE_LEECH": 5,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "bloodroot_bow",
+    "name": "Bloodroot Bow",
+    "description": "Still alive, and rather fond of you.",
+    "sprite": "bloodroot_bow",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "DISTANCE",
+    "attack": 60,
+    "element": "NATURE",
+    "two_handed": true,
+    "attack_range": 9,
+    "ammo": "ARROW",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 33,
+      "LIFE_LEECH": 3,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "bloodroot_staff",
+    "name": "Bloodroot Wand",
+    "description": "Its roots tighten when you are afraid.",
+    "sprite": "bloodroot_staff",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 59,
+    "element": "NATURE",
+    "attack_range": 5,
+    "vocations": [
+      "arcanist"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 33,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 4
+    }
+  },
+  {
+    "key": "bloodroot_fists",
+    "name": "Bloodroot Fists",
+    "description": "They have a pulse.",
+    "sprite": "bloodroot_fists",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MELEE",
+    "attack": 101,
+    "element": "NATURE",
+    "two_handed": true,
+    "vocations": [
+      "monk"
+    ],
+    "bonuses": {
+      "STRENGTH": 22,
+      "DEXTERITY": 11,
+      "LIFE_LEECH": 4,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "bloodroot_plate",
+    "name": "Bloodroot Plate",
+    "description": "It closes its own wounds, and sometimes yours.",
+    "sprite": "bloodroot_plate",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "CHEST",
+    "armor": 45,
+    "resist": {
+      "NATURE": 10,
+      "PHYSICAL": 4
+    },
+    "bonuses": {
+      "VITALITY": 22,
+      "DEFENSE": 11
+    }
+  },
+  {
+    "key": "bloodroot_helm",
+    "name": "Bloodroot Helm",
+    "description": "Best not to ask what it drinks.",
+    "sprite": "bloodroot_helm",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 3,
+    "slot": "HEAD",
+    "armor": 21,
+    "resist": {
+      "NATURE": 8
+    },
+    "bonuses": {
+      "VITALITY": 11,
+      "LUCK": 11
+    }
+  },
+  {
+    "key": "bloodroot_ring",
+    "name": "Bloodroot Ring",
+    "description": "It beats, very slowly.",
+    "sprite": "bloodroot_ring",
+    "kind": "EQUIPMENT",
+    "value": 16000,
+    "slot": "RING",
+    "level_required": 70,
+    "bonuses": {
+      "STRENGTH": 11,
+      "DEXTERITY": 11,
+      "INTELLIGENCE": 11,
+      "LUCK": 11,
+      "LIFE_LEECH": 3,
+      "MANA_LEECH": 3
+    },
+    "resist": {
+      "NATURE": 12
+    },
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "ascendant_crossbow",
+    "name": "Ascendant Crossbow",
+    "description": "It aims a little before you do.",
+    "sprite": "ascendant_crossbow",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "DISTANCE",
+    "attack": 36,
+    "element": "ARCANE",
+    "two_handed": true,
+    "attack_range": 9,
+    "ammo": "BOLT",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 18,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "ascendant_rod",
+    "name": "Ascendant Rod",
+    "description": "He planted it once, to see what a god would grow.",
+    "sprite": "ascendant_rod",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 34,
+    "element": "ARCANE",
+    "attack_range": 5,
+    "vocations": [
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 18,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 2
+    }
+  },
+  {
+    "key": "riven_crossbow",
+    "name": "Riven Crossbow",
+    "description": "Two strings, and only one of them is there.",
+    "sprite": "riven_crossbow",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "DISTANCE",
+    "attack": 48,
+    "element": "ICE",
+    "two_handed": true,
+    "attack_range": 9,
+    "ammo": "BOLT",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 25,
+      "LIFE_LEECH": 2,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "riven_rod",
+    "name": "Riven Rod",
+    "description": "The sixth voice, which only hums.",
+    "sprite": "riven_rod",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 46,
+    "element": "ICE",
+    "attack_range": 5,
+    "vocations": [
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 25,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 3
+    }
+  },
+  {
+    "key": "bloodroot_crossbow",
+    "name": "Bloodroot Crossbow",
+    "description": "It winds itself, if you feed it.",
+    "sprite": "bloodroot_crossbow",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "DISTANCE",
+    "attack": 61,
+    "element": "NATURE",
+    "two_handed": true,
+    "attack_range": 9,
+    "ammo": "BOLT",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 33,
+      "LIFE_LEECH": 3,
+      "MANA_LEECH": 1
+    }
+  },
+  {
+    "key": "bloodroot_rod",
+    "name": "Bloodroot Rod",
+    "description": "Leave it in the ground overnight and it will be longer.",
+    "sprite": "bloodroot_rod",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 59,
+    "element": "NATURE",
+    "attack_range": 5,
+    "vocations": [
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 33,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 4
+    }
+  },
+  {
+    "key": "heavy_crossbow",
+    "name": "Heavy Crossbow",
+    "sprite": "heavy_crossbow",
+    "kind": "EQUIPMENT",
+    "value": 700,
+    "slot": "MAIN_HAND",
+    "level_required": 22,
+    "weapon_skill": "DISTANCE",
+    "attack": 18,
+    "ammo": "BOLT",
+    "two_handed": true,
+    "attack_range": 9,
+    "tier_class": 3,
+    "enchant_slots": 2,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 2,
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "hollow_crossbow",
+    "name": "Hollow Crossbow",
+    "sprite": "hollow_crossbow",
+    "kind": "EQUIPMENT",
+    "value": 3200,
+    "slot": "MAIN_HAND",
+    "level_required": 30,
+    "weapon_skill": "DISTANCE",
+    "attack": 27,
+    "attack_range": 9,
+    "two_handed": true,
+    "ammo": "BOLT",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 7,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 1
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3
+  },
+  {
+    "key": "mourning_rod",
+    "name": "Mourning Rod",
+    "sprite": "mourning_rod",
+    "kind": "EQUIPMENT",
+    "value": 3200,
+    "slot": "MAIN_HAND",
+    "level_required": 30,
+    "weapon_skill": "MAGIC",
+    "attack": 25,
+    "attack_range": 5,
+    "element": "NATURE",
+    "vocations": [
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 8,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 2
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3
+  },
+  {
+    "key": "fire_bolt",
+    "name": "Fire Bolt",
+    "sprite": "fire_bolt",
+    "kind": "EQUIPMENT",
+    "value": 4,
+    "slot": "AMMO",
+    "level_required": 16,
+    "ammo": "BOLT",
+    "attack": 10,
+    "max_stack": 1000,
+    "element": "FIRE",
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "steel_bolt",
+    "name": "Steel Bolt",
+    "sprite": "steel_bolt",
+    "kind": "EQUIPMENT",
+    "value": 7,
+    "slot": "AMMO",
+    "level_required": 24,
+    "ammo": "BOLT",
+    "attack": 13,
+    "max_stack": 1000,
+    "vocations": [
+      "ranger"
+    ]
+  }
+]

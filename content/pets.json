@@ -1,0 +1,159 @@
+[
+  {
+    "key": "cat",
+    "name": "Alley Cat",
+    "look": {
+      "sprite": "cat",
+      "scale": 80
+    },
+    "item": "cat_treat",
+    "mount": false,
+    "most_level": 30,
+    "bonuses": [
+      {
+        "effect": "ATTRIBUTE",
+        "target": "LUCK",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "key": "bat",
+    "name": "Cave Bat",
+    "look": {
+      "sprite": "bird",
+      "tint": "#4a3f55",
+      "strength": 80,
+      "scale": 70
+    },
+    "item": "bat_whistle",
+    "mount": false,
+    "most_level": 30,
+    "bonuses": [
+      {
+        "effect": "CRIT",
+        "target": "",
+        "value": 4
+      },
+      {
+        "effect": "ATTRIBUTE",
+        "target": "DEXTERITY",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "key": "imp",
+    "name": "Ember Imp",
+    "look": {
+      "sprite": "imp",
+      "scale": 75
+    },
+    "item": "ember_leash",
+    "mount": false,
+    "most_level": 30,
+    "bonuses": [
+      {
+        "effect": "DAMAGE",
+        "target": "FIRE",
+        "value": 8
+      },
+      {
+        "effect": "RESIST",
+        "target": "FIRE",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "key": "wisp",
+    "name": "Lost Soul",
+    "look": {
+      "sprite": "ghost",
+      "scale": 75
+    },
+    "item": "ghost_light",
+    "mount": false,
+    "most_level": 30,
+    "bonuses": [
+      {
+        "effect": "MANA",
+        "target": "",
+        "value": 8
+      },
+      {
+        "effect": "MANA_LEECH",
+        "target": "",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "key": "boar",
+    "name": "Riding Boar",
+    "look": {
+      "sprite": "boar"
+    },
+    "item": "boar_saddle",
+    "mount": true,
+    "most_level": 30,
+    "bonuses": [
+      {
+        "effect": "RIDE",
+        "target": "",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "key": "bear",
+    "name": "Brown Bear",
+    "look": {
+      "sprite": "brown_bear"
+    },
+    "item": "bear_honey",
+    "mount": true,
+    "most_level": 30,
+    "bonuses": [
+      {
+        "effect": "RIDE",
+        "target": "",
+        "value": 20
+      },
+      {
+        "effect": "HEALTH",
+        "target": "",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "key": "drake",
+    "name": "Cinder Drake",
+    "look": {
+      "sprite": "dragon",
+      "tint": "#c04a2c",
+      "strength": 35
+    },
+    "item": "drake_horn",
+    "mount": true,
+    "most_level": 40,
+    "bonuses": [
+      {
+        "effect": "RIDE",
+        "target": "",
+        "value": 30
+      },
+      {
+        "effect": "GUARD",
+        "target": "",
+        "value": 3
+      },
+      {
+        "effect": "ATTRIBUTE",
+        "target": "STRENGTH",
+        "value": 12
+      }
+    ]
+  }
+]

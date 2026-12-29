@@ -1,0 +1,447 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Atlas } from "../src/game/atlas";
+import { Bot } from "../src/game/bot";
+import { caves, places } from "../src/game/caves";
+import { CollisionMap } from "../src/game/movement";
+import type { GameClient } from "../src/game/GameClient";
+import type { Guide, GuideLink, Spot } from "../src/net/api";
+
+const link = (slot: number, x: number, to: Spot, more: Partial<GuideLink> = {}): GuideLink => ({ slot, x, y: 0, to, use: false, level: 1, item: "", quest: "", ...more });
+const spawn = (slot: number, x: number, monster: string) => ({ slot, x, y: 10, monster, radius: 2, amount: 1, seconds: 60 });
+
+/** A town (0), a cave (1) with a floor below it (2), and a boss in a dungeon (3) behind that; and a crypt (4) that takes a key. */
+const guide: Guide = {
+  bots: true, people: [], chests: [], places: [], quests: [],
+  maps: ["OVERWORLD", "CAVE", "CAVE", "DUNGEON", "DUNGEON"].map((kind, slot) => ({ slot, key: `m${slot}`, name: `Map ${slot}`, kind: kind as "CAVE", level: 1 })),
+  towns: [{ slot: 0, x: 5, y: 5, name: "Town" }],
+  links: [
+    link(0, 20, { slot: 1, x: 1, y: 2 }), link(1, 0, { slot: 0, x: 20, y: 2 }),
+    link(1, 38, { slot: 2, x: 1, y: 2 }), link(2, 0, { slot: 1, x: 36, y: 2 }),
+    link(2, 38, { slot: 3, x: 1, y: 2 }), link(3, 0, { slot: 2, x: 36, y: 2 }),
+    link(0, 30, { slot: 4, x: 1, y: 2 }, { item: "key" }), link(4, 0, { slot: 0, x: 30, y: 2 }),
+  ],
+  spawns: [spawn(1, 10, "rat"), spawn(1, 30, "rat"), spawn(2, 10, "bat"), spawn(2, 30, "bat"), spawn(3, 20, "king"), spawn(4, 10, "ghost"), spawn(4, 30, "ghost")],
+  monsters: Object.fromEntries([["rat", 5], ["bat", 7], ["king", 40], ["ghost", 9]].map(([key, level]) => [key, { name: `${key}`, level: Number(level), xp: 9, boss: key === "king", loot: [] }])),
+}; // prettier-ignore
+
+function player(level: number, bag: string[] = [], known: Guide = guide) {
+  const heard = new Map<string, (value: never) => void>();
+  const at: Spot = { slot: 0, x: 5, y: 5 };
+  const maps = new Map(known.maps.map(({ slot }) => [slot, new CollisionMap(40, 20, new Array(800).fill(false))]));
+  const client = {
+    atlas: new Atlas(known, maps), travelling: false, sheet: { level, xp: 0, skills: Array.from({ length: 7 }, () => [10, 0]) }, vitals: [100, 100, 100, 100, 200, false],
+    gold: 0, bank: 0, owned: new Map(), others: new Map(), fights: new Map(), piles: new Map(), spells: new Map(), kinds: new Map(), quests: new Map(), workshop: null, target: null,
+    on: (event: string, listener: (value: never) => void) => (heard.set(event, listener), () => undefined),
+    loadAtlas: async () => client.atlas, at: (_place: number) => new Map(), slots: () => Array(10).fill(0), count: (_key: string) => 0, spare: (item: string) => (bag.includes(item) ? 1 : 0),
+    cooldown: () => null, mastered: () => true, setTarget: () => undefined, sees: () => true, isMarked: () => false, isLocked: (_: { id: number }) => false, makeTrips: (_: boolean) => undefined, autosell: { full: true, percent: 80 },
+    get ground() { return maps.get(at.slot); },
+    here: () => ({ ...at }), position: () => ({ x: at.x, y: at.y }), spotOf: (x: number, y: number) => ({ slot: at.slot, x, y }), onPlane: ({ x, y }: Spot) => [x, y],
+  }; // prettier-ignore
+  const bot = new Bot(client as unknown as GameClient);
+  Object.assign(bot.settings, { trips: false });
+  /** Goes to where the bot wants to be, again and again, and says which maps that led to. */
+  const walk = (steps: number, each: () => void = () => undefined): number[] => {
+    const slots: number[] = [];
+    for (let i = 0; i < steps && bot.running; i++) {
+      vi.advanceTimersByTime(100);
+      bot.tick();
+      const { pass, errand } = bot as unknown as { pass: () => boolean; errand: { failed?: () => void } | null };
+      if (bot.running && bot.goal) {
+        if (client.atlas.way({ ...at }, bot.goal, 0, pass)) Object.assign(at, { slot: bot.goal.slot, x: bot.goal.x, y: bot.goal.y });
+        else errand?.failed?.(); // a closed door
+      }
+      if (slots.at(-1) !== at.slot) slots.push(at.slot);
+      each();
+    }
+    return slots;
+  };
+  return { bot, client, at, walk, say: (text: string) => heard.get("hint")!(text as never) };
+}
+const monster = (name: string, x: number, more = {}) => ({ info: { id: x, name, x, y: 10, level: 5, hp: 1000, monster: true, ...more } });
+
+describe("a cavebot in a whole place", () => {
+  beforeEach(() => void vi.useFakeTimers({ toFake: ["performance", "setTimeout", "Date"] }));
+  afterEach(() => void vi.useRealTimers());
+
+  it("walks all floors, and a dungeon only until it is empty", async () => {
+    const { bot, walk } = player(5);
+    bot.settings.cave = "all m1";
+    await bot.start("route");
+    expect(walk(400).slice(0, 8)).toEqual([1, 2, 3, 1, 2, 1, 2, 1]);
+    expect(bot.running).toBe(true);
+    expect(bot.closedFloors).toEqual([{ slot: 3, why: "Map 3 is empty." }]);
+  });
+  it("walks a dungeon again as long as there was somebody", async () => {
+    const { bot, client, at, walk } = player(5, ["key"]);
+    bot.settings.cave = "all m4";
+    await bot.start("route");
+    let rounds = 0;
+    walk(400, () => {
+      const there = at.slot === 4 && at.x > 25;
+      if (there && !client.others.size && rounds < 2) client.others.set(1, monster("ghost", at.x, { y: at.y }));
+      else if (client.others.size) (client.others.clear(), rounds++);
+    });
+    expect(rounds).toBe(2);
+    expect(bot.running).toBe(false);
+    expect(bot.doing).toBe("Map 4 is empty.");
+  });
+  it("walks to where you click, and then goes on with its round", async () => {
+    const { bot, at, walk } = player(5);
+    const live = bot as unknown as { steer: (pressed: number | null) => number | null };
+    bot.settings.cave = "all m1";
+    await bot.start("route");
+    walk(4);
+    const stop = bot.stopNumber;
+    const target = { slot: at.slot, x: at.x + 3, y: at.y };
+    let done = 0;
+    bot.lead(target, 0, () => done++);
+    for (let i = 0; i < 3; i++) {
+      vi.advanceTimersByTime(300);
+      bot.tick();
+      expect(bot.goal).toEqual(target);
+      expect(live.steer(null)).toBe(2); // to the right
+      at.x++;
+    }
+    expect(live.steer(null)).toBe(null);
+    expect([done, bot.mode, bot.goal]).toEqual([1, "route", null]);
+    vi.advanceTimersByTime(3000);
+    bot.tick();
+    expect(bot.stopNumber).toBe(stop);
+    expect(bot.goal).not.toBeNull();
+    // A key you press ends it at once.
+    bot.lead(target);
+    expect(live.steer(6)).toBe(6);
+    expect(live.steer(null)).toBe(null);
+  });
+  it("walks to where you click when it is off, and does not come back through a portal", async () => {
+    const { bot, at } = player(5);
+    Object.assign(at, { slot: 0, x: 18, y: 0 });
+    bot.lead({ slot: 0, x: 20, y: 0 });
+    expect(bot.mode).toBe("walk");
+    expect(bot.steer(null)).toBe(2);
+    at.x++;
+    expect(bot.steer(null)).toBe(2);
+    expect(bot.mode).toBe("off");
+  });
+  it("says what it takes to get in", async () => {
+    const { bot, walk } = player(5);
+    bot.settings.cave = "all m4";
+    await bot.start("route");
+    walk(3);
+    expect(bot.doing).toBe("You need this to go there: key.");
+  });
+  it("leaves out a floor that the server keeps closed", async () => {
+    const { bot, at, walk, say } = player(5);
+    bot.settings.cave = "all m1";
+    await bot.start("route");
+    walk(2);
+    Object.assign(at, { slot: 2, x: 38, y: 0 });
+    Object.assign(bot, { entering: guide.links[4] });
+    say("You have cleared Map 3. You can go in again in 19 hours.");
+    walk(2);
+    expect(bot.closedFloors[0].why).toContain("19 hours");
+    expect(walk(200)).not.toContain(3);
+  });
+  it("does not begin again when it looks for something better meanwhile", async () => {
+    const { bot, at, client, walk } = player(5);
+    bot.settings.cave = "all m1";
+    await bot.start("route");
+    while (at.slot !== 2) walk(1);
+    walk(3);
+    const [round, stop] = [bot.route, bot.stopNumber];
+    vi.advanceTimersByTime(10 * 60_000);
+    client.sheet.level = 6;
+    expect(bot.chooseCave()).toBe(true);
+    expect([bot.route, bot.stopNumber]).toEqual([round, stop]);
+  });
+  it("goes on where it was after a visit to the town", async () => {
+    const { bot, at, client, walk } = player(5);
+    bot.settings.cave = "all m1";
+    await bot.start("route");
+    while (at.slot !== 2) walk(1);
+    const stop = bot.stopNumber;
+    client.vitals[0] = 10; // hurt
+    walk(3);
+    expect(at.slot).toBe(0);
+    client.vitals[0] = 100;
+    walk(1);
+    expect(bot.stopNumber).toBe(stop);
+    expect(bot.goal?.slot).toBe(2);
+  });
+  it("runs from what kills with one blow, and leaves out that corner for a while", async () => {
+    const { bot, at, client, walk } = player(30);
+    bot.settings.cave = "all m1";
+    await bot.start("route");
+    while (at.slot !== 1 || at.x < 20) walk(1);
+    const [corner, stop] = [{ ...at }, bot.stopNumber];
+    client.others.set(7, monster("Infernal rat", at.x, { y: at.y, level: 5, strain: ["Infernal", 10] }));
+    walk(1);
+    expect(bot.doing).toContain("Running from Infernal rat");
+    client.others.clear();
+    client.vitals[5] = true as never;
+    vi.advanceTimersByTime(60_000);
+    walk(1);
+    client.vitals[5] = false as never;
+    walk(1);
+    expect(bot.stopNumber).not.toBe(stop);
+    walk(60, () => expect(bot.goal && bot.goal.slot === 1 && Math.abs(bot.goal.x - corner.x) <= 16).toBeFalsy());
+    // An elite of the same kind is no reason to run.
+    client.others.set(8, monster("Elite rat", at.x, { y: at.y, level: 5, strain: ["Elite", 3] }));
+    walk(1);
+    expect(bot.doing).toBe("Fighting Elite rat");
+  });
+  it("keeps the chosen haste spell going, but not on the mana for healing", () => {
+    const { bot, client } = player(30);
+    const spell = (id: number, key: string, effect: string, mana_cost: number, level_required = 1) => [key, { id, key, effect, mana_cost, level_required, magic_required: 0, duration_ms: 12_000, group: effect === "HEAL" ? "HEAL" : "SUPPORT" }];
+    const cast: string[] = [];
+    let ready = 0;
+    Object.assign(client, {
+      spells: new Map([spell(1, "slow", "HASTE", 20), spell(2, "fast", "HASTE", 40), spell(3, "faster", "HASTE", 40, 99), spell(4, "mend", "HEAL", 30)] as never),
+      cooldown: ({ id }: { id: number }) => (id === 2 && performance.now() < ready ? { until: ready, total: 5000 } : null),
+      useHotkey: ({ steps }: { steps: { spell: string }[] }) => (cast.push(steps[0].spell), (ready = performance.now() + 5000)),
+    });
+    bot.start("hunt");
+    const wait = (ms: number) => {
+      for (let i = 0; i < ms / 100; i++) (vi.advanceTimersByTime(100), bot.tick());
+    };
+    wait(2000);
+    expect(cast).toEqual([]); // none until you choose one
+    bot.change({ haste: "fast" });
+    wait(11_000);
+    expect(cast).toEqual(["fast"]); // it still lasts, although it could be cast again
+    wait(2000);
+    expect(cast).toEqual(["fast", "fast"]);
+    client.vitals = [100, 100, 60, 100, 200, false];
+    wait(20_000);
+    expect(cast.length).toBe(2);
+    client.vitals = [100, 100, 100, 100, 200, false];
+    bot.change({ haste: "faster" }); // not learned yet
+    wait(3000);
+    expect(cast.length).toBe(2);
+  });
+  it("sells all plain loot when there is no room, and buys backpacks up to the limit", async () => {
+    const { bot, client, at, walk } = player(30);
+    const kinds = { hide: { kind: "GOODS", value: 6 }, ruby: { kind: "GOODS", value: 200, gem: {} }, heart: { kind: "GOODS", value: 1500 }, mace: { kind: "EQUIPMENT", slot: "MAIN_HAND", value: 95 },
+      seal: { kind: "GOODS", value: 1 }, backpack: { kind: "EQUIPMENT", slot: "BACKPACK", room: 20, value: 15 }, bag: { kind: "EQUIPMENT", slot: "BACKPACK", room: 8, value: 10 } }; // prettier-ignore
+    let next = 0;
+    const owned = new Map<number, Record<string, unknown>>();
+    const add = (key: string, quantity = 1, more = {}) => void owned.set(++next, { id: next, key, quantity, place: 0, slot: next, test: false, tier: 0, enchants: [], craft: null, ...more });
+    const merchant = { key: "ann", name: "Ann", slot: 0, x: 6, y: 6, buys: true, bank: false, sells: [["bag", 30], ["backpack", 100]] as [string, number][] };
+    guide.people = [merchant];
+    guide.quests = [{ key: "q", name: "Q", level: 1, giver: "ann", receiver: "ann", requires: "", repeat: "NEVER", stages: [[{ kind: "DELIVER", target: "seal", npc: "ann", amount: 2 }]] } as never];
+    Object.assign(client, {
+      gold: 1550, kinds: new Map(Object.entries(kinds).map(([key, kind]) => [key, { key, name: key, level_required: 1, vocations: [], ...kind }])), workshop: { recipes: ["heart", "hide"] }, owned,
+      at: (place: number) => new Map([...owned.values()].filter((item) => item.place === place).map((item) => [item.slot, item])),
+      slots: () => Array(9).fill(0), count: (key: string) => [...owned.values()].filter((item) => item.key === key).reduce((sum, item) => sum + (item.quantity as number), 0),
+      sell: (_: unknown, id: number, quantity: number) => { const item = owned.get(id)!; if ((item.quantity as number) > quantity) item.quantity = (item.quantity as number) - quantity; else owned.delete(id); },
+      sellMany: (_: unknown, ids: number[]) => ids.forEach((id) => owned.delete(id)),
+      buy: (_: unknown, key: string) => (add(key, 1, { place: 3 }), (client.gold -= 100)),
+    }); // prettier-ignore
+    client.others.set(50, { info: { id: 50, name: "Ann", npc: true, x: 6, y: 6 } });
+    add("mace"); // they had this one already
+    add("mace", 1, { place: 1, craft: [0, 1, 0, [], [], 1] }); // and this one, which they wear
+    Object.assign(bot.settings, { trips: true, everything: false, stock: 0, cave: "all m1" });
+    await bot.start("route");
+    for (const key of ["hide", "hide", "ruby", "heart", "mace", "mace"]) add(key);
+    add("mace", 1, { tier: 1 });
+    add("seal", 5);
+    expect([...owned.values()].filter(({ place }) => place === 0).length).toBe(9);
+    walk(300);
+    expect([...owned.values()].filter(({ place }) => place === 0).map(({ key, quantity }) => `${quantity} ${key}`).sort()).toEqual(["1 heart", "1 mace", "1 mace", "1 ruby", "2 seal"]);
+    expect(client.count("backpack")).toBe(15); // as many as the gold was enough for
+    expect(client.count("bag")).toBe(0);
+    client.gold = 5000;
+    add("mace", 1, { craft: [0, 2, 0, [], [], 9] }); // rare
+    for (const craft of [[0, 3, 0, [], [], 9], [0, 1, 0, [], [], 90], [1, 1, 0, [], [], 9]]) add("mace", 1, { craft }); // epic, for later, refined
+    walk(300);
+    expect([...owned.values()].filter(({ craft, place }) => craft && place === 0).length).toBe(3);
+    expect(client.count("backpack")).toBe(20);
+    expect(client.gold).toBe(4500);
+    expect(at.slot).not.toBe(0); // and on it goes
+    [guide.people, guide.quests] = [[], []];
+  });
+  it("sells everything that is not locked when there is no room, and goes back", async () => {
+    const { bot, client, at, walk } = player(30);
+    const kinds = { ruby: { kind: "GOODS", value: 200, gem: {} }, heart: { kind: "GOODS", value: 1500 }, mace: { kind: "EQUIPMENT", slot: "MAIN_HAND", value: 95 }, relic: { kind: "GOODS", value: 0 },
+      key: { kind: "GOODS", value: 5 }, seal: { kind: "GOODS", value: 1 }, potion: { kind: "POTION", value: 5, use: { effect: "HEAL", power: 50, cooldown_ms: 1000 } } }; // prettier-ignore
+    let next = 0;
+    const owned = new Map<number, Record<string, unknown>>();
+    const add = (key: string, quantity = 1, more = {}) => void owned.set(++next, { id: next, key, quantity, place: 0, slot: next, test: false, tier: 0, enchants: [], craft: null, ...more });
+    guide.people = [{ key: "ann", name: "Ann", slot: 0, x: 6, y: 6, buys: true, bank: false, sells: [["potion", 10]] }];
+    guide.quests = [{ key: "q", name: "Q", level: 1, giver: "ann", receiver: "ann", requires: "", repeat: "NEVER", stages: [[{ kind: "DELIVER", target: "seal", npc: "ann", amount: 2 }]] } as never];
+    const told: boolean[] = [];
+    const kept: [string, number][][] = [];
+    const all: boolean[] = [];
+    Object.assign(client, {
+      gold: 1000, kinds: new Map(Object.entries(kinds).map(([key, kind]) => [key, { key, name: key, level_required: 1, vocations: [], ...kind }])), owned, isLocked: ({ id }: { id: number }) => id === 1,
+      at: (place: number) => new Map([...owned.values()].filter((item) => item.place === place).map((item) => [item.slot, item])),
+      slots: () => Array(9).fill(0), count: (key: string) => [...owned.values()].filter((item) => item.key === key).reduce((sum, item) => sum + (item.quantity as number), 0),
+      sell: (_: unknown, id: number, quantity: number) => { const item = owned.get(id)!; if ((item.quantity as number) > quantity) item.quantity = (item.quantity as number) - quantity; else owned.delete(id); client.gold += 1; },
+      sellMany: (_: unknown, ids: number[], everything: boolean) => (all.push(everything), (client.gold += 1), ids.forEach((id) => owned.delete(id))), makeTrips: (on: boolean, keeps: [string, number][]) => (told.push(on), kept.push(keeps)),
+    }); // prettier-ignore
+    client.others.set(50, { info: { id: 50, name: "Ann", npc: true, x: 6, y: 6 } });
+    add("mace", 1, { craft: [0, 4, 0, [], [], 9] }); // locked
+    add("relic"); // nobody buys it
+    for (const key of ["ruby", "heart", "key"]) add(key, 3);
+    add("mace", 1, { tier: 2, craft: [3, 4, 0, [], ["ruby"], 9] });
+    add("seal", 2);
+    add("potion", 100);
+    Object.assign(bot.settings, { trips: true, town: true, stock: 30, packs: false, cave: "all m1" });
+    await bot.start("route");
+    walk(20);
+    expect(owned.size).toBe(8); // there is still room
+    add("heart", 50);
+    walk(100);
+    expect([...owned.values()].map(({ key, quantity }) => `${quantity} ${key}`).sort()).toEqual(["1 mace", "1 relic", "3 key", "30 potion"]);
+    expect(new Set(all)).toEqual(new Set([true]));
+    expect(at.slot).not.toBe(0); // back in its cave
+    expect(bot.running).toBe(true);
+    expect(told).toEqual([true]);
+    const people = guide.people;
+    guide.people = []; // nobody left to sell to: then it is sold on the spot, and it goes on
+    add("heart", 50);
+    for (let i = 0; i < 5; i++) add("heart", 50);
+    walk(20);
+    expect(told).toEqual([true, false]);
+    expect(bot.running).toBe(true);
+    guide.people = people;
+    vi.advanceTimersByTime(6 * 60_000);
+    walk(100);
+    expect(told.at(-1)).toBe(true); // it tries again later
+    expect(client.count("heart")).toBe(0);
+    bot.change({ town: false }); // on the spot from now on: the server does it, and leaves what it needs
+    for (let i = 0; i < 6; i++) add("heart", 50);
+    walk(100);
+    expect([told.at(-1), kept.at(-1)]).toEqual([false, [["potion", 30], ["key", 1_000_000]]]); // prettier-ignore
+    expect(client.count("heart")).toBe(300);
+    expect(at.slot).not.toBe(0);
+    client.autosell.full = false; // not wanted, so it has to walk after all
+    walk(100);
+    expect(told.at(-1)).toBe(true);
+    expect(client.count("heart")).toBe(0);
+    bot.stop();
+    bot.tick();
+    expect([told.at(-1), kept.at(-1)]).toEqual([false, []]);
+    [guide.people, guide.quests] = [[], []];
+  });
+  it("comes back into its dungeon without another key, for a few minutes", async () => {
+    const bag = ["key"];
+    const { bot, client, at, walk } = player(5, bag);
+    bot.settings.cave = "all m4";
+    await bot.start("route");
+    while (at.slot !== 4) walk(1);
+    bag.length = 0; // the door took it
+    client.vitals[0] = 10;
+    walk(3);
+    expect(at.slot).toBe(0);
+    client.vitals[0] = 100;
+    walk(3);
+    expect(at.slot).toBe(4);
+    client.vitals[0] = 10;
+    walk(3);
+    vi.advanceTimersByTime(6 * 60_000);
+    client.vitals[0] = 100;
+    walk(3);
+    walk(400);
+    expect(at.slot).toBe(0);
+    expect([bot.running, bot.doing]).toEqual([false, "You need this to go there: key."]);
+  });
+  it("fights the boss there, but not one that it comes across on the way", async () => {
+    const { bot, client, walk } = player(5);
+    bot.settings.cave = "all m1";
+    await bot.start("route");
+    const king = monster("king", 0, { boss: true, level: 40 });
+    client.others.set(0, king);
+    Object.assign(king.info, { x: 6, y: 5 });
+    vi.advanceTimersByTime(100);
+    bot.tick();
+    expect(bot.doing).toBe("Running from king, far too strong for you");
+    client.others.clear();
+    client.vitals[5] = true as never; // in town
+    vi.advanceTimersByTime(60_000);
+    bot.tick();
+    client.vitals[5] = false as never;
+    const fought: number[] = [];
+    walk(60, () => {
+      const { x, y, slot } = client.here();
+      Object.assign(king.info, { x: x + 1, y });
+      client.others.set(0, king);
+      if (bot.doing === "Fighting king") (fought.push(slot), client.others.clear());
+    });
+    expect(new Set(fought)).toEqual(new Set([1, 2, 3]));
+    bot.stop();
+    expect(bot.running).toBe(false);
+  });
+});
+
+describe("a cavebot where the tide turns", () => {
+  beforeEach(() => void vi.useFakeTimers({ toFake: ["performance", "setTimeout", "Date"] }));
+  afterEach(() => void vi.useRealTimers());
+
+  /** A town (0) with a door to a cave at low water (1), the same at high water (2), and a boss (3) that is reached from both. */
+  const tidal: Guide = {
+    ...guide,
+    maps: ["OVERWORLD", "CAVE", "CAVE", "CAVE"].map((kind, slot) => ({ slot, key: `m${slot}`, name: `Map ${slot}`, kind: kind as "CAVE", level: 1 })),
+    links: [
+      link(0, 20, { slot: 1, x: 1, y: 2 }), link(1, 0, { slot: 0, x: 20, y: 2 }), link(2, 0, { slot: 0, x: 20, y: 2 }),
+      link(1, 38, { slot: 3, x: 1, y: 2 }), link(2, 38, { slot: 3, x: 1, y: 2 }), link(3, 0, { slot: 1, x: 36, y: 2 }),
+      link(1, 1, { slot: 2, x: 1, y: 2 }, { y: 2, tide: 120 }), link(2, 1, { slot: 1, x: 1, y: 2 }, { y: 2, tide: 120 }),
+    ],
+    spawns: [spawn(1, 10, "rat"), spawn(1, 30, "rat"), spawn(2, 10, "bat"), spawn(2, 30, "bat"), spawn(3, 20, "king")],
+  }; // prettier-ignore
+  /** Runs it while the water turns every so many steps, and tells which waypoints it wanted. */
+  async function run(cave: string, steps: number, every: number, waypoints: Spot[] = []) {
+    const made = player(8, [], tidal);
+    const { bot, client, at } = made;
+    bot.settings.cave = cave;
+    bot.settings.waypoints = waypoints.map((spot) => ({ ...spot, stay: 0 }));
+    let high = false;
+    const wanted: Spot[] = [];
+    const said = new Set<string>();
+    await bot.start("route");
+    for (let i = 0; i < steps && bot.running; i++) {
+      if (i && i % every === 0) high = !high;
+      const settle = () => void (at.slot === (high ? 1 : 2) && (at.slot = high ? 2 : 1));
+      settle();
+      vi.advanceTimersByTime(100);
+      bot.tick();
+      said.add(bot.doing);
+      const { pass } = bot as unknown as { pass: () => boolean };
+      const { goal } = bot;
+      if (goal && goal.slot === client.atlas.otherSide(at.slot)) wanted.push({ slot: -1, x: 0, y: 0 }); // it would have to wait
+      else if (goal && client.atlas.way({ ...at }, goal, 0, pass)) Object.assign(at, { slot: goal.slot, x: goal.x, y: goal.y });
+      settle();
+      if (goal) wanted.push({ ...goal });
+    }
+    return { ...made, wanted, said };
+  }
+
+  it("is one place with both sides and what is behind them", async () => {
+    const { client } = player(5, [], tidal);
+    expect(places(client.atlas).map(({ name, floors }) => [name, [...floors].sort()])).toEqual([["Map 1", [1, 2, 3]]]);
+    expect(caves(client.atlas).map(({ name, floors, monsters }) => [name, floors, monsters])).toEqual([["Map 1", [1, 2], ["rat", "bat"]]]);
+  });
+  it("goes on with the waypoints of the side that is open, and gets everywhere", async () => {
+    const { bot, wanted } = await run("all m1", 400, 7);
+    expect(bot.running).toBe(true);
+    expect(wanted.some(({ slot }) => slot === -1)).toBe(false);
+    for (const { slot, x } of tidal.spawns) expect(wanted.some((spot) => spot.slot === slot && Math.abs(spot.x - x) <= 3), `${slot},${x}`).toBe(true);
+  });
+  it("finds the cave by itself, and hunts there without waypoints too", async () => {
+    const { bot, wanted } = await run("auto", 200, 9);
+    expect(bot.running).toBe(true);
+    expect(new Set(wanted.map(({ slot }) => slot))).toEqual(new Set([1, 2]));
+  });
+  it("does not go out and in again to get to the other side", () => {
+    const { atlas } = player(5, [], tidal).client;
+    expect(atlas.way({ slot: 2, x: 2, y: 2 }, { slot: 1, x: 2, y: 2 })?.link?.tide).toBe(120);
+    expect(atlas.way({ slot: 2, x: 37, y: 2 }, { slot: 2, x: 3, y: 2 })?.link).toBeNull();
+    expect(atlas.way({ slot: 0, x: 19, y: 2 }, { slot: 2, x: 10, y: 10 })?.link?.to.slot).toBe(1);
+    expect(atlas.way({ slot: 3, x: 1, y: 2 }, { slot: 2, x: 10, y: 10 })?.link?.to.slot).toBe(1);
+  });
+  it("waits if all of its own waypoints are under water", async () => {
+    const { bot, said } = await run("own", 60, 20, [{ slot: 1, x: 10, y: 10 }, { slot: 1, x: 30, y: 10 }]); // prettier-ignore
+    expect(bot.running).toBe(true);
+    expect(said).toContain("Waiting for the tide");
+  });
+});

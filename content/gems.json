@@ -1,0 +1,29 @@
+{
+  "combine": 3,
+  "grades": [
+    {
+      "gold": 250,
+      "chance": 100,
+      "shatter": 20,
+      "safe_gold": 100
+    },
+    {
+      "gold": 500,
+      "chance": 90,
+      "shatter": 35,
+      "safe_gold": 800
+    },
+    {
+      "gold": 2500,
+      "chance": 75,
+      "shatter": 50,
+      "safe_gold": 4000
+    },
+    {
+      "gold": 0,
+      "chance": 100,
+      "shatter": 60,
+      "safe_gold": 20000
+    }
+  ]
+}

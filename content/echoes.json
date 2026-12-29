@@ -1,0 +1,62 @@
+{
+  "chance_bp": 40,
+  "from_level": 4,
+  "seconds": 180,
+  "minutes": 8,
+  "radius": 5,
+  "counts": 2,
+  "reward": 10,
+  "groups": [
+    {
+      "name": "A horde",
+      "weight": 70,
+      "strain": "",
+      "waves": [
+        {
+          "after": 0,
+          "amount": 6
+        },
+        {
+          "after": 45,
+          "amount": 6
+        },
+        {
+          "after": 90,
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "name": "A chosen few",
+      "weight": 30,
+      "strain": "elite",
+      "waves": [
+        {
+          "after": 0,
+          "amount": 6
+        },
+        {
+          "after": 60,
+          "amount": 6
+        }
+      ]
+    }
+  ],
+  "warden": {
+    "name": "Warden",
+    "chance": 10,
+    "chance_known": 20,
+    "damage": 200,
+    "health": 1200,
+    "xp": 2000,
+    "gold": 800,
+    "loot": 800,
+    "rolls": 4,
+    "scale": 130,
+    "aura": "#dd0e56",
+    "item_levels": 8,
+    "stronger": 50,
+    "reach": 7,
+    "points": 5
+  }
+}

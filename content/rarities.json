@@ -1,0 +1,626 @@
+{
+  "boss_rolls": 4,
+  "scrap": "scrap",
+  "scrap_levels": 5,
+  "essence": "vivid_essence",
+  "ranks": [
+    {
+      "affixes": 0,
+      "weight": 7000,
+      "power": 0,
+      "essence": 0,
+      "gold": 15,
+      "items": [
+        {
+          "item": "vivid_essence",
+          "quantity": 1
+        }
+      ],
+      "rise": 25,
+      "levels": 0,
+      "from_level": 1
+    },
+    {
+      "affixes": 1,
+      "weight": 2000,
+      "power": 3,
+      "essence": 1,
+      "gold": 20,
+      "items": [
+        {
+          "item": "vivid_essence",
+          "quantity": 1
+        }
+      ],
+      "rise": 15,
+      "levels": 0,
+      "from_level": 1
+    },
+    {
+      "affixes": 2,
+      "weight": 750,
+      "power": 6,
+      "essence": 2,
+      "gold": 40,
+      "items": [
+        {
+          "item": "vivid_essence",
+          "quantity": 2
+        }
+      ],
+      "rise": 10,
+      "levels": 2,
+      "from_level": 4
+    },
+    {
+      "affixes": 3,
+      "weight": 200,
+      "power": 10,
+      "essence": 5,
+      "gold": 80,
+      "items": [
+        {
+          "item": "vivid_essence",
+          "quantity": 4
+        }
+      ],
+      "rise": 5,
+      "levels": 4,
+      "from_level": 8
+    },
+    {
+      "affixes": 4,
+      "weight": 45,
+      "power": 15,
+      "essence": 12,
+      "gold": 160,
+      "items": [
+        {
+          "item": "vivid_essence",
+          "quantity": 8
+        }
+      ],
+      "rise": 2,
+      "levels": 7,
+      "from_level": 14
+    },
+    {
+      "affixes": 5,
+      "weight": 5,
+      "power": 22,
+      "essence": 30,
+      "gold": 320,
+      "items": [
+        {
+          "item": "vivid_essence",
+          "quantity": 15
+        }
+      ],
+      "rise": 0,
+      "levels": 10,
+      "from_level": 20
+    }
+  ],
+  "affixes": [
+    {
+      "key": "strength",
+      "name": "of the Bull",
+      "effect": "ATTRIBUTE",
+      "target": "STRENGTH",
+      "slots": [
+        "HEAD",
+        "NECK",
+        "MAIN_HAND",
+        "CHEST",
+        "OFF_HAND",
+        "RING",
+        "LEGS",
+        "FEET"
+      ],
+      "rank": 1,
+      "low": 1,
+      "high": 3,
+      "growth": 10,
+      "weight": 100
+    },
+    {
+      "key": "dexterity",
+      "name": "of the Fox",
+      "effect": "ATTRIBUTE",
+      "target": "DEXTERITY",
+      "slots": [
+        "HEAD",
+        "NECK",
+        "MAIN_HAND",
+        "CHEST",
+        "OFF_HAND",
+        "RING",
+        "LEGS",
+        "FEET"
+      ],
+      "rank": 1,
+      "low": 1,
+      "high": 3,
+      "growth": 10,
+      "weight": 100
+    },
+    {
+      "key": "intelligence",
+      "name": "of the Owl",
+      "effect": "ATTRIBUTE",
+      "target": "INTELLIGENCE",
+      "slots": [
+        "HEAD",
+        "NECK",
+        "MAIN_HAND",
+        "CHEST",
+        "OFF_HAND",
+        "RING",
+        "LEGS",
+        "FEET"
+      ],
+      "rank": 1,
+      "low": 1,
+      "high": 3,
+      "growth": 10,
+      "weight": 100
+    },
+    {
+      "key": "vitality",
+      "name": "of the Bear",
+      "effect": "ATTRIBUTE",
+      "target": "VITALITY",
+      "slots": [
+        "HEAD",
+        "NECK",
+        "MAIN_HAND",
+        "CHEST",
+        "OFF_HAND",
+        "RING",
+        "LEGS",
+        "FEET"
+      ],
+      "rank": 1,
+      "low": 1,
+      "high": 3,
+      "growth": 10,
+      "weight": 100
+    },
+    {
+      "key": "defense",
+      "name": "of the Turtle",
+      "effect": "ATTRIBUTE",
+      "target": "DEFENSE",
+      "slots": [
+        "HEAD",
+        "NECK",
+        "MAIN_HAND",
+        "CHEST",
+        "OFF_HAND",
+        "RING",
+        "LEGS",
+        "FEET"
+      ],
+      "rank": 1,
+      "low": 1,
+      "high": 3,
+      "growth": 10,
+      "weight": 100
+    },
+    {
+      "key": "luck",
+      "name": "of the Clover",
+      "effect": "ATTRIBUTE",
+      "target": "LUCK",
+      "slots": [
+        "HEAD",
+        "NECK",
+        "MAIN_HAND",
+        "CHEST",
+        "OFF_HAND",
+        "RING",
+        "LEGS",
+        "FEET"
+      ],
+      "rank": 1,
+      "low": 1,
+      "high": 3,
+      "growth": 10,
+      "weight": 100
+    },
+    {
+      "key": "fire_ward",
+      "name": "Flame Ward",
+      "effect": "RESIST",
+      "target": "FIRE",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "OFF_HAND",
+        "LEGS",
+        "FEET",
+        "NECK",
+        "RING"
+      ],
+      "rank": 1,
+      "low": 2,
+      "high": 5,
+      "growth": 0,
+      "weight": 45
+    },
+    {
+      "key": "ice_ward",
+      "name": "Frost Ward",
+      "effect": "RESIST",
+      "target": "ICE",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "OFF_HAND",
+        "LEGS",
+        "FEET",
+        "NECK",
+        "RING"
+      ],
+      "rank": 1,
+      "low": 2,
+      "high": 5,
+      "growth": 0,
+      "weight": 45
+    },
+    {
+      "key": "nature_ward",
+      "name": "Venom Ward",
+      "effect": "RESIST",
+      "target": "NATURE",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "OFF_HAND",
+        "LEGS",
+        "FEET",
+        "NECK",
+        "RING"
+      ],
+      "rank": 1,
+      "low": 2,
+      "high": 5,
+      "growth": 0,
+      "weight": 45
+    },
+    {
+      "key": "arcane_ward",
+      "name": "Spell Ward",
+      "effect": "RESIST",
+      "target": "ARCANE",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "OFF_HAND",
+        "LEGS",
+        "FEET",
+        "NECK",
+        "RING"
+      ],
+      "rank": 1,
+      "low": 2,
+      "high": 5,
+      "growth": 0,
+      "weight": 45
+    },
+    {
+      "key": "holy_ward",
+      "name": "Light Ward",
+      "effect": "RESIST",
+      "target": "HOLY",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "OFF_HAND",
+        "LEGS",
+        "FEET",
+        "NECK",
+        "RING"
+      ],
+      "rank": 1,
+      "low": 2,
+      "high": 5,
+      "growth": 0,
+      "weight": 45
+    },
+    {
+      "key": "fire_strike",
+      "name": "Burning Strike",
+      "effect": "DAMAGE",
+      "target": "FIRE",
+      "slots": [
+        "MAIN_HAND"
+      ],
+      "rank": 2,
+      "low": 3,
+      "high": 7,
+      "growth": 0,
+      "weight": 60
+    },
+    {
+      "key": "ice_strike",
+      "name": "Freezing Strike",
+      "effect": "DAMAGE",
+      "target": "ICE",
+      "slots": [
+        "MAIN_HAND"
+      ],
+      "rank": 2,
+      "low": 3,
+      "high": 7,
+      "growth": 0,
+      "weight": 60
+    },
+    {
+      "key": "nature_strike",
+      "name": "Venomous Strike",
+      "effect": "DAMAGE",
+      "target": "NATURE",
+      "slots": [
+        "MAIN_HAND"
+      ],
+      "rank": 2,
+      "low": 3,
+      "high": 7,
+      "growth": 0,
+      "weight": 60
+    },
+    {
+      "key": "arcane_strike",
+      "name": "Arcane Strike",
+      "effect": "DAMAGE",
+      "target": "ARCANE",
+      "slots": [
+        "MAIN_HAND"
+      ],
+      "rank": 2,
+      "low": 3,
+      "high": 7,
+      "growth": 0,
+      "weight": 60
+    },
+    {
+      "key": "holy_strike",
+      "name": "Radiant Strike",
+      "effect": "DAMAGE",
+      "target": "HOLY",
+      "slots": [
+        "MAIN_HAND"
+      ],
+      "rank": 2,
+      "low": 3,
+      "high": 7,
+      "growth": 0,
+      "weight": 60
+    },
+    {
+      "key": "precision",
+      "name": "Precision",
+      "effect": "CRIT",
+      "target": "",
+      "slots": [
+        "MAIN_HAND",
+        "NECK",
+        "RING"
+      ],
+      "rank": 2,
+      "low": 1,
+      "high": 3,
+      "growth": 0,
+      "weight": 70
+    },
+    {
+      "key": "hunger",
+      "name": "Hunger",
+      "effect": "LIFE_LEECH",
+      "target": "",
+      "slots": [
+        "MAIN_HAND",
+        "NECK",
+        "RING"
+      ],
+      "rank": 3,
+      "low": 1,
+      "high": 3,
+      "growth": 0,
+      "weight": 50
+    },
+    {
+      "key": "thirst",
+      "name": "Thirst",
+      "effect": "MANA_LEECH",
+      "target": "",
+      "slots": [
+        "MAIN_HAND",
+        "NECK",
+        "RING"
+      ],
+      "rank": 3,
+      "low": 1,
+      "high": 2,
+      "growth": 0,
+      "weight": 50
+    },
+    {
+      "key": "haste",
+      "name": "Swiftness",
+      "effect": "SPEED",
+      "target": "",
+      "slots": [
+        "FEET"
+      ],
+      "rank": 2,
+      "low": 2,
+      "high": 5,
+      "growth": 0,
+      "weight": 120
+    },
+    {
+      "key": "health",
+      "name": "Endurance",
+      "effect": "HEALTH",
+      "target": "",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "OFF_HAND",
+        "LEGS",
+        "FEET",
+        "NECK",
+        "RING"
+      ],
+      "rank": 3,
+      "low": 1,
+      "high": 3,
+      "growth": 0,
+      "weight": 60
+    },
+    {
+      "key": "mana",
+      "name": "Clarity of Mind",
+      "effect": "MANA",
+      "target": "",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "OFF_HAND",
+        "LEGS",
+        "FEET",
+        "NECK",
+        "RING"
+      ],
+      "rank": 3,
+      "low": 1,
+      "high": 3,
+      "growth": 0,
+      "weight": 60
+    },
+    {
+      "key": "guard",
+      "name": "Bulwark",
+      "effect": "GUARD",
+      "target": "",
+      "slots": [
+        "CHEST",
+        "OFF_HAND"
+      ],
+      "rank": 4,
+      "low": 1,
+      "high": 3,
+      "growth": 0,
+      "weight": 60
+    },
+    {
+      "key": "blades",
+      "name": "Blade Mastery",
+      "effect": "SKILL",
+      "target": "SWORD",
+      "slots": [
+        "MAIN_HAND",
+        "RING"
+      ],
+      "rank": 2,
+      "low": 1,
+      "high": 4,
+      "growth": 0,
+      "weight": 25
+    },
+    {
+      "key": "axes",
+      "name": "Axe Mastery",
+      "effect": "SKILL",
+      "target": "AXE",
+      "slots": [
+        "MAIN_HAND",
+        "RING"
+      ],
+      "rank": 2,
+      "low": 1,
+      "high": 4,
+      "growth": 0,
+      "weight": 25
+    },
+    {
+      "key": "clubs",
+      "name": "Club Mastery",
+      "effect": "SKILL",
+      "target": "CLUB",
+      "slots": [
+        "MAIN_HAND",
+        "RING"
+      ],
+      "rank": 2,
+      "low": 1,
+      "high": 4,
+      "growth": 0,
+      "weight": 25
+    },
+    {
+      "key": "fists",
+      "name": "Fist Mastery",
+      "effect": "SKILL",
+      "target": "MELEE",
+      "slots": [
+        "MAIN_HAND",
+        "RING"
+      ],
+      "rank": 2,
+      "low": 1,
+      "high": 4,
+      "growth": 0,
+      "weight": 25
+    },
+    {
+      "key": "aim",
+      "name": "Steady Aim",
+      "effect": "SKILL",
+      "target": "DISTANCE",
+      "slots": [
+        "MAIN_HAND",
+        "RING"
+      ],
+      "rank": 2,
+      "low": 1,
+      "high": 4,
+      "growth": 0,
+      "weight": 25
+    },
+    {
+      "key": "magic",
+      "name": "Magic Mastery",
+      "effect": "SKILL",
+      "target": "MAGIC",
+      "slots": [
+        "MAIN_HAND",
+        "RING"
+      ],
+      "rank": 3,
+      "low": 1,
+      "high": 2,
+      "growth": 0,
+      "weight": 25
+    },
+    {
+      "key": "shields",
+      "name": "Shield Mastery",
+      "effect": "SKILL",
+      "target": "SHIELDING",
+      "slots": [
+        "OFF_HAND"
+      ],
+      "rank": 1,
+      "low": 1,
+      "high": 4,
+      "growth": 0,
+      "weight": 60
+    }
+  ],
+  "boss_levels": 5,
+  "level_power": 1,
+  "ahead": 10
+}

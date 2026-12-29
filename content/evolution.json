@@ -1,0 +1,189 @@
+{
+  "stages": [
+    {
+      "plus": 10,
+      "gold": 25000,
+      "items": [
+        {
+          "item": "dragon_heart",
+          "quantity": 1
+        },
+        {
+          "item": "vivid_essence",
+          "quantity": 10
+        }
+      ],
+      "power": 40
+    },
+    {
+      "plus": 12,
+      "gold": 100000,
+      "items": [
+        {
+          "item": "dragon_heart",
+          "quantity": 2
+        },
+        {
+          "item": "kings_locket",
+          "quantity": 2
+        },
+        {
+          "item": "vivid_essence",
+          "quantity": 25
+        }
+      ],
+      "power": 90
+    },
+    {
+      "plus": 15,
+      "gold": 500000,
+      "items": [
+        {
+          "item": "awakening_relic",
+          "quantity": 1
+        },
+        {
+          "item": "kings_locket",
+          "quantity": 4
+        },
+        {
+          "item": "dragon_heart",
+          "quantity": 4
+        }
+      ],
+      "power": 160
+    }
+  ],
+  "pets": [
+    {
+      "gold": 10000,
+      "items": [
+        {
+          "item": "dragon_heart",
+          "quantity": 1
+        }
+      ],
+      "power": 60
+    },
+    {
+      "gold": 50000,
+      "items": [
+        {
+          "item": "kings_locket",
+          "quantity": 2
+        }
+      ],
+      "power": 130
+    },
+    {
+      "gold": 200000,
+      "items": [
+        {
+          "item": "awakening_relic",
+          "quantity": 1
+        }
+      ],
+      "power": 220
+    }
+  ],
+  "ascensions": [
+    {
+      "level": 100,
+      "back_to": 60,
+      "gold": 250000,
+      "items": [
+        {
+          "item": "dragon_heart",
+          "quantity": 3
+        },
+        {
+          "item": "kings_locket",
+          "quantity": 3
+        }
+      ],
+      "points": 100,
+      "powers": [
+        {
+          "effect": "HEALTH",
+          "percent": 5
+        },
+        {
+          "effect": "MANA",
+          "percent": 5
+        },
+        {
+          "effect": "POWER",
+          "percent": 5
+        }
+      ]
+    },
+    {
+      "level": 130,
+      "back_to": 80,
+      "gold": 1000000,
+      "items": [
+        {
+          "item": "dragon_heart",
+          "quantity": 8
+        },
+        {
+          "item": "kings_locket",
+          "quantity": 8
+        }
+      ],
+      "points": 150,
+      "powers": [
+        {
+          "effect": "HEALTH",
+          "percent": 7
+        },
+        {
+          "effect": "MANA",
+          "percent": 7
+        },
+        {
+          "effect": "POWER",
+          "percent": 7
+        }
+      ]
+    },
+    {
+      "level": 160,
+      "back_to": 100,
+      "gold": 5000000,
+      "items": [
+        {
+          "item": "awakening_relic",
+          "quantity": 3
+        },
+        {
+          "item": "dragon_heart",
+          "quantity": 15
+        },
+        {
+          "item": "kings_locket",
+          "quantity": 15
+        }
+      ],
+      "points": 250,
+      "powers": [
+        {
+          "effect": "HEALTH",
+          "percent": 10
+        },
+        {
+          "effect": "MANA",
+          "percent": 10
+        },
+        {
+          "effect": "POWER",
+          "percent": 10
+        },
+        {
+          "effect": "GUARD",
+          "percent": 5
+        }
+      ]
+    }
+  ]
+}

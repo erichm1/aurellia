@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self'" />
+    <title>Aurellia</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d1411; color: #e8e4da; font: 16px/1.5 system-ui, sans-serif; }
+      main { width: min(26rem, 90vw); display: grid; gap: 1rem; justify-items: start; }
+      img { width: 72px; justify-self: center; }
+      h1 { margin: 0; font: 600 1.6rem/1.2 Georgia, serif; }
+      p { margin: 0; }
+      form { width: 100%; display: grid; gap: 0.75rem; }
+      label { display: grid; gap: 0.3rem; font-size: 0.9rem; }
+      input { font: inherit; color: inherit; background: #0a0f0c; border: 1px solid #35443b; border-radius: 4px; padding: 0.55rem 0.7rem; }
+      button { font: inherit; font-weight: 600; justify-self: start; padding: 0.55rem 1.2rem; background: #d9a441; color: #1d1503; border: 0; border-radius: 4px; cursor: pointer; }
+      :focus-visible { outline: 2px solid #d9a441; outline-offset: 2px; }
+      #problem { color: #ff8a73; min-height: 1.5rem; }
+      .muted { color: #9aa79f; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="../build/icon.png" alt="" />
+      <h1>The server does not answer</h1>
+      <p class="muted">It may be restarting, or you may be offline. The game opens by itself as soon as the server is back.</p>
+      <form>
+        <label>Server <input name="server" spellcheck="false" autocomplete="off" required /></label>
+        <p id="problem" role="alert"></p>
+        <button>Connect</button>
+      </form>
+    </main>
+    <script src="offline.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6873 @@
+{
+  "maps": [
+    {
+      "key": "starter",
+      "name": "Rivermeet",
+      "kind": "OVERWORLD",
+      "file": "maps/starter.json",
+      "towns": [
+        {
+          "name": "Rivermeet",
+          "x": 48,
+          "y": 46
+        }
+      ],
+      "zones": [
+        {
+          "key": "rivermeet_town",
+          "kind": "SAFE",
+          "x1": 28,
+          "y1": 27,
+          "x2": 64,
+          "y2": 60
+        },
+        {
+          "key": "rivermeet_jail",
+          "kind": "JAIL",
+          "x1": 52,
+          "y1": 30,
+          "x2": 56,
+          "y2": 32
+        },
+        {
+          "key": "crypt_gate",
+          "kind": "QUEST",
+          "x1": 81,
+          "y1": 79,
+          "x2": 85,
+          "y2": 83
+        }
+      ],
+      "spawns": [
+        {
+          "monster": "meadow_larva",
+          "x": 20,
+          "y": 47,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 20
+        },
+        {
+          "monster": "meadow_larva",
+          "x": 47,
+          "y": 20,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 20
+        },
+        {
+          "monster": "meadow_larva",
+          "x": 48,
+          "y": 68,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 20
+        },
+        {
+          "monster": "meadow_larva",
+          "x": 78,
+          "y": 47,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 20
+        },
+        {
+          "monster": "wild_boar",
+          "x": 11,
+          "y": 30,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 30
+        },
+        {
+          "monster": "wild_boar",
+          "x": 9,
+          "y": 62,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 30
+        },
+        {
+          "monster": "wild_boar",
+          "x": 28,
+          "y": 12,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 30
+        },
+        {
+          "monster": "giant_wasp",
+          "x": 52,
+          "y": 85,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 35
+        },
+        {
+          "monster": "giant_wasp",
+          "x": 57,
+          "y": 12,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 35
+        },
+        {
+          "monster": "giant_wasp",
+          "x": 10,
+          "y": 88,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 35
+        },
+        {
+          "monster": "goblin",
+          "x": 84,
+          "y": 20,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 40
+        },
+        {
+          "monster": "goblin_firethrower",
+          "x": 84,
+          "y": 20,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 40
+        },
+        {
+          "monster": "goblin_shaman",
+          "x": 84,
+          "y": 16,
+          "radius": 2,
+          "amount": 1,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "skeleton_knight",
+          "x": 83,
+          "y": 78,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 50
+        },
+        {
+          "monster": "wood_centipede",
+          "x": 10,
+          "y": 60,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 35
+        },
+        {
+          "monster": "cinderheart",
+          "x": 11,
+          "y": 10,
+          "radius": 2,
+          "amount": 1,
+          "respawn_seconds": 900
+        }
+      ],
+      "npcs": [
+        {
+          "key": "brann",
+          "name": "Brann",
+          "look": {
+            "sprite": "knight",
+            "colors": [
+              "#3a2a1c",
+              "#5a4632",
+              "#3c3c40",
+              "#6b4a2e"
+            ]
+          },
+          "x": 53,
+          "y": 50,
+          "direction": 4,
+          "greeting": "Steel, leather and arrows. Bring me what you find out there and I will pay a fair price.",
+          "bank": false,
+          "buys": true,
+          "sells": [
+            {
+              "item": "training_sword",
+              "price": 24
+            },
+            {
+              "item": "short_sword",
+              "price": 120
+            },
+            {
+              "item": "soldier_sword",
+              "price": 420
+            },
+            {
+              "item": "hand_axe",
+              "price": 24
+            },
+            {
+              "item": "hatchet",
+              "price": 165
+            },
+            {
+              "item": "wooden_club",
+              "price": 18
+            },
+            {
+              "item": "mace",
+              "price": 285
+            },
+            {
+              "item": "hand_wraps",
+              "price": 24
+            },
+            {
+              "item": "leather_knuckles",
+              "price": 150
+            },
+            {
+              "item": "iron_knuckles",
+              "price": 510
+            },
+            {
+              "item": "short_bow",
+              "price": 36
+            },
+            {
+              "item": "hunting_bow",
+              "price": 330
+            },
+            {
+              "item": "arrow",
+              "price": 3
+            },
+            {
+              "item": "fire_arrow",
+              "price": 9
+            },
+            {
+              "item": "bolt",
+              "price": 9
+            },
+            {
+              "item": "crossbow",
+              "price": 900
+            },
+            {
+              "item": "wooden_shield",
+              "price": 24
+            },
+            {
+              "item": "iron_shield",
+              "price": 360
+            },
+            {
+              "item": "leather_cap",
+              "price": 12
+            },
+            {
+              "item": "leather_armor",
+              "price": 24
+            },
+            {
+              "item": "leather_leggings",
+              "price": 18
+            },
+            {
+              "item": "leather_boots",
+              "price": 9
+            },
+            {
+              "item": "chain_helmet",
+              "price": 189
+            },
+            {
+              "item": "chain_armor",
+              "price": 432
+            },
+            {
+              "item": "chain_leggings",
+              "price": 297
+            },
+            {
+              "item": "chain_boots",
+              "price": 162
+            },
+            {
+              "item": "scout_hood",
+              "price": 189
+            },
+            {
+              "item": "scout_coat",
+              "price": 432
+            },
+            {
+              "item": "scout_trousers",
+              "price": 297
+            },
+            {
+              "item": "scout_boots",
+              "price": 162
+            },
+            {
+              "item": "satchel",
+              "price": 30
+            },
+            {
+              "item": "backpack",
+              "price": 180
+            },
+            {
+              "item": "travel_backpack",
+              "price": 1500
+            },
+            {
+              "item": "rope",
+              "price": 60
+            },
+            {
+              "item": "coal",
+              "price": 10
+            },
+            {
+              "item": "guardian_charm",
+              "price": 4000
+            },
+            {
+              "item": "heavy_crossbow",
+              "price": 1400
+            },
+            {
+              "item": "fire_bolt",
+              "price": 12
+            }
+          ],
+          "topics": [
+            {
+              "ask": "What sells best?",
+              "say": "Arrows. Nobody ever brings one back."
+            },
+            {
+              "ask": "Have you heard any news?",
+              "say": "The mine west of town has gone quiet. Ask Old Tam, he used to be foreman there. And buy a rope before you go: what goes down has to come up."
+            },
+            {
+              "ask": "What is a tier?",
+              "say": "Bring me two of the same thing and some star shards, and I fuse them into one that is better. It works about half of the time. When it does not, you lose one of the two, so bring a star core if you cannot bear that."
+            },
+            {
+              "ask": "What else can you do at the anvil?",
+              "say": "I refine things, from +1 up to +15. The first three steps always work. Later ones may fail, and from +8 on the whole thing can break, so buy a charm for what you love. I also melt what you do not need, and with the scrap, some ore and coal I make you something new."
+            },
+            {
+              "ask": "Why do some things have coloured names?",
+              "say": "Because they are rare. Rare things have bonuses, and no two are alike. If you do not like them, bring me vivid essence and I forge them anew. You get the essence by melting other rare things."
+            },
+            {
+              "ask": "Can something get better than +15?",
+              "say": "It can evolve. Take a good piece as far as it needs, bring me the heart of a dragon, and it comes back stronger, but starts from +0 again. Do that three times and it awakens. I have only seen one."
+            }
+          ],
+          "smith": true
+        },
+        {
+          "key": "mirelle",
+          "name": "Mirelle",
+          "look": {
+            "sprite": "violet_mage"
+          },
+          "x": 43,
+          "y": 50,
+          "direction": 4,
+          "greeting": "Potions, runes and a little wisdom. The potions are the part you pay for.",
+          "bank": false,
+          "buys": true,
+          "sells": [
+            {
+              "item": "small_health_potion",
+              "price": 15
+            },
+            {
+              "item": "health_potion",
+              "price": 54
+            },
+            {
+              "item": "large_health_potion",
+              "price": 135
+            },
+            {
+              "item": "small_mana_potion",
+              "price": 15
+            },
+            {
+              "item": "mana_potion",
+              "price": 54
+            },
+            {
+              "item": "ice_rune",
+              "price": 24
+            },
+            {
+              "item": "fire_rune",
+              "price": 42
+            },
+            {
+              "item": "nature_rune",
+              "price": 42
+            },
+            {
+              "item": "arcane_rune",
+              "price": 105
+            },
+            {
+              "item": "apprentice_wand",
+              "price": 30
+            },
+            {
+              "item": "ember_wand",
+              "price": 390
+            },
+            {
+              "item": "oak_staff",
+              "price": 30
+            },
+            {
+              "item": "vine_staff",
+              "price": 390
+            },
+            {
+              "item": "spellbook",
+              "price": 30
+            },
+            {
+              "item": "mystic_hat",
+              "price": 189
+            },
+            {
+              "item": "mystic_robe",
+              "price": 432
+            },
+            {
+              "item": "mystic_trousers",
+              "price": 297
+            },
+            {
+              "item": "mystic_slippers",
+              "price": 162
+            },
+            {
+              "item": "vivid_essence",
+              "price": 600
+            }
+          ],
+          "topics": [
+            {
+              "ask": "What do the runes do?",
+              "say": "Anyone can use one, once. The magic is mine; the aiming is yours."
+            },
+            {
+              "ask": "What do your enchantments do?",
+              "say": "A little fire on a blade, a little hunger in an axe. They take hold every time, but they burn away while you fight, so bring me what I need and I will renew them."
+            },
+            {
+              "ask": "What are sockets for?",
+              "say": "For gems. A ruby burns in a sword and keeps you from burning in a helmet. Three of the same kind make a better one. I can take them out again: for gold they stay whole, for nothing they may shatter."
+            }
+          ],
+          "enchanter": true
+        },
+        {
+          "key": "aldous",
+          "name": "Aldous",
+          "look": {
+            "sprite": "noble",
+            "colors": [
+              "#c9c2b4",
+              "#23406e",
+              "#2b2f3a",
+              "#2a2320"
+            ]
+          },
+          "x": 52,
+          "y": 42,
+          "direction": 4,
+          "greeting": "Your gold is safer here than in your pocket. The chests beside me keep everything else.",
+          "bank": true,
+          "buys": false,
+          "sells": []
+        },
+        {
+          "key": "rhea",
+          "name": "Captain Rhea",
+          "look": {
+            "sprite": "warrior",
+            "colors": [
+              "#3a2a1c",
+              "#23406e",
+              "#3c3c40",
+              "#c9ccd2"
+            ]
+          },
+          "x": 45,
+          "y": 42,
+          "direction": 4,
+          "greeting": "The watch is four people and a dog. If you can hold a weapon, I have work.",
+          "bank": false,
+          "buys": false,
+          "sells": [],
+          "topics": [
+            {
+              "ask": "What is out there?",
+              "say": "Larvae in the meadows, boars in the woods. Goblins across the river. After that it gets worse.",
+              "topics": [
+                {
+                  "ask": "Worse than goblins?",
+                  "say": "The graveyard in the south-east does not stay buried. And something with wings sleeps in the north-west. Do not wake it alone."
+                },
+                {
+                  "ask": "How do I go with others?",
+                  "say": "Hold Ctrl, click somebody and ask them into your group. You share the credit for every kill, and you enter the crypt together."
+                }
+              ]
+            },
+            {
+              "ask": "Is there work every day?",
+              "say": "There is. I start a new list at midnight, by the clock of the capital."
+            }
+          ]
+        },
+        {
+          "key": "tam",
+          "name": "Old Tam",
+          "look": {
+            "sprite": "farmer",
+            "colors": [
+              "#d8d4cc",
+              "#5d4a30",
+              "#3e3a34",
+              "#4a3a28"
+            ]
+          },
+          "x": 42,
+          "y": 46,
+          "direction": 4,
+          "greeting": "Thirty years I ran that mine. Thirty years, and not one of them quiet.",
+          "bank": false,
+          "buys": false,
+          "sells": [
+            {
+              "item": "cat_treat",
+              "price": 500
+            }
+          ],
+          "topics": [
+            {
+              "ask": "How do I find my way in the mine?",
+              "say": "Stairs lead in from the west end of the road. Holes drop you to the lower floor. Down there, one ladder goes back up, and a rope gets you up through the pit in the middle."
+            },
+            {
+              "ask": "That cat follows you around.",
+              "say": "She follows my cheese. It works on any cat in town. They bring luck, they say. The big animals want more: Brann stitches a saddle that holds on a boar."
+            }
+          ]
+        },
+        {
+          "key": "edda",
+          "name": "Sister Edda",
+          "look": {
+            "sprite": "sage"
+          },
+          "x": 44,
+          "y": 31,
+          "direction": 4,
+          "greeting": "The dead are my duty. Lately they are my problem.",
+          "bank": false,
+          "buys": false,
+          "sells": [
+            {
+              "item": "bone_key",
+              "price": 250
+            }
+          ],
+          "topics": [
+            {
+              "ask": "What is the Sunken Crypt?",
+              "say": "A king had himself buried under our graveyard with all his servants. They were not dead at the time. The stairs are between the graves.",
+              "topics": [
+                {
+                  "ask": "What do I need to enter?",
+                  "say": "A bone key. It crumbles when you use it. You have forty-five minutes before the stones settle again, and once the king falls the crypt stays shut to you until the next day."
+                },
+                {
+                  "ask": "Can I go with friends?",
+                  "say": "Up to five of you, in one group. Each of you needs a key."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "orin",
+          "name": "Master Orin",
+          "look": {
+            "sprite": "wizard"
+          },
+          "x": 43,
+          "y": 33,
+          "direction": 4,
+          "greeting": "Everyone who comes here asks how to become stronger. Few ask what for.",
+          "bank": false,
+          "buys": false,
+          "sells": [],
+          "trainer": true,
+          "topics": [
+            {
+              "ask": "How does a promotion work?",
+              "say": "At level 20 and again at level 60 you may take a higher name. You heal faster, lose less when you die, get more out of every attribute and learn something nobody else can. First you pass a trial, then you pay for the ceremony."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 8,
+          "y": 43,
+          "to_map": "mine_upper",
+          "to_x": 10,
+          "to_y": 9
+        },
+        {
+          "kind": "STAIRS",
+          "x": 83,
+          "y": 82,
+          "to_map": "crypt",
+          "to_x": 24,
+          "to_y": 65,
+          "item": "bone_key",
+          "consumes": true,
+          "level": 20
+        },
+        {
+          "kind": "PORTAL",
+          "x": 46,
+          "y": 46,
+          "to_map": "crossing",
+          "to_x": 25,
+          "to_y": 28,
+          "level": 1
+        },
+        {
+          "kind": "PORTAL",
+          "x": 50,
+          "y": 36,
+          "to_map": "threshold",
+          "to_x": 22,
+          "to_y": 25,
+          "level": 30
+        },
+        {
+          "kind": "PORTAL",
+          "x": 50,
+          "y": 44,
+          "to_map": "endless_stair",
+          "to_x": 17,
+          "to_y": 25,
+          "level": 8
+        }
+      ],
+      "chests": [
+        {
+          "key": "goblin_stash",
+          "x": 79,
+          "y": 16,
+          "gold": 120,
+          "items": [
+            {
+              "item": "health_potion",
+              "quantity": 3
+            },
+            {
+              "item": "copper_ring",
+              "quantity": 1
+            }
+          ],
+          "level": 8
+        },
+        {
+          "key": "chapel_alms",
+          "x": 41,
+          "y": 29,
+          "gold": 40,
+          "items": [
+            {
+              "item": "small_health_potion",
+              "quantity": 5
+            }
+          ],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "key": "mine_upper",
+      "name": "Old Mine",
+      "kind": "CAVE",
+      "file": "maps/mine_upper.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "mine_entrance",
+          "kind": "QUEST",
+          "x1": 7,
+          "y1": 7,
+          "x2": 14,
+          "y2": 13
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 10,
+          "y": 7,
+          "to_map": "starter",
+          "to_x": 8,
+          "to_y": 45
+        },
+        {
+          "kind": "HOLE",
+          "x": 46,
+          "y": 53,
+          "to_map": "mine_lower",
+          "to_x": 45,
+          "to_y": 50
+        },
+        {
+          "kind": "HOLE",
+          "x": 34,
+          "y": 33,
+          "to_map": "mine_lower",
+          "to_x": 34,
+          "to_y": 35
+        }
+      ],
+      "chests": [
+        {
+          "key": "mine_toolbox",
+          "x": 18,
+          "y": 55,
+          "gold": 30,
+          "items": [
+            {
+              "item": "rope",
+              "quantity": 1
+            },
+            {
+              "item": "health_potion",
+              "quantity": 2
+            }
+          ],
+          "level": 8
+        },
+        {
+          "key": "foremans_desk",
+          "x": 52,
+          "y": 10,
+          "gold": 0,
+          "items": [
+            {
+              "item": "mine_ledger",
+              "quantity": 1
+            }
+          ],
+          "hours": 1
+        }
+      ],
+      "spawns": [
+        {
+          "monster": "mine_bat",
+          "x": 27,
+          "y": 11,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 30
+        },
+        {
+          "monster": "cave_beetle",
+          "x": 47,
+          "y": 14,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 40
+        },
+        {
+          "monster": "cave_beetle",
+          "x": 13,
+          "y": 31,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 40
+        },
+        {
+          "monster": "mine_bat",
+          "x": 33,
+          "y": 31,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 30
+        },
+        {
+          "monster": "cave_beetle",
+          "x": 35,
+          "y": 35,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 40
+        },
+        {
+          "monster": "cave_beetle",
+          "x": 54,
+          "y": 33,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 40
+        },
+        {
+          "monster": "mine_bat",
+          "x": 17,
+          "y": 52,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 30
+        },
+        {
+          "monster": "tunnel_lizard",
+          "x": 45,
+          "y": 54,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        }
+      ],
+      "npcs": [
+        {
+          "key": "joss",
+          "name": "Joss",
+          "look": {
+            "sprite": "wanderer"
+          },
+          "x": 40,
+          "y": 13,
+          "direction": 4,
+          "greeting": "Keep your voice down. They hear better than they see.",
+          "bank": false,
+          "buys": false,
+          "sells": [],
+          "topics": [
+            {
+              "ask": "Why do you not leave?",
+              "say": "With that leg? I have water, and the beetles do not like my cooking. Tell Tam I am alive."
+            }
+          ]
+        }
+      ],
+      "veins": [
+        {
+          "x": 6,
+          "y": 11,
+          "item": "copper_ore",
+          "least": 1,
+          "most": 3,
+          "minutes": 4,
+          "level": 1
+        },
+        {
+          "x": 12,
+          "y": 18,
+          "item": "coal",
+          "least": 2,
+          "most": 4,
+          "minutes": 4,
+          "level": 1
+        },
+        {
+          "x": 14,
+          "y": 32,
+          "item": "iron_ore",
+          "least": 1,
+          "most": 3,
+          "minutes": 6,
+          "level": 8
+        },
+        {
+          "x": 37,
+          "y": 32,
+          "item": "iron_ore",
+          "least": 1,
+          "most": 3,
+          "minutes": 6,
+          "level": 8
+        },
+        {
+          "x": 39,
+          "y": 33,
+          "item": "coal",
+          "least": 2,
+          "most": 4,
+          "minutes": 4,
+          "level": 1
+        },
+        {
+          "x": 14,
+          "y": 49,
+          "item": "copper_ore",
+          "least": 1,
+          "most": 3,
+          "minutes": 4,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "key": "mine_lower",
+      "name": "Old Mine, lower floor",
+      "kind": "CAVE",
+      "file": "maps/mine_lower.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "crystal_hollow",
+          "kind": "QUEST",
+          "x1": 8,
+          "y1": 9,
+          "x2": 20,
+          "y2": 18
+        }
+      ],
+      "links": [
+        {
+          "kind": "LADDER",
+          "x": 45,
+          "y": 48,
+          "to_map": "mine_upper",
+          "to_x": 45,
+          "to_y": 55
+        },
+        {
+          "kind": "ROPE",
+          "x": 34,
+          "y": 33,
+          "to_map": "mine_upper",
+          "to_x": 33,
+          "to_y": 35,
+          "item": "rope"
+        }
+      ],
+      "chests": [
+        {
+          "key": "deep_hoard",
+          "x": 10,
+          "y": 11,
+          "gold": 900,
+          "items": [
+            {
+              "item": "cave_crystal",
+              "quantity": 3
+            },
+            {
+              "item": "large_health_potion",
+              "quantity": 5
+            }
+          ],
+          "level": 18
+        },
+        {
+          "key": "lost_packs",
+          "x": 52,
+          "y": 10,
+          "gold": 200,
+          "items": [
+            {
+              "item": "iron_bar",
+              "quantity": 4
+            },
+            {
+              "item": "fire_arrow",
+              "quantity": 100
+            }
+          ],
+          "level": 14
+        }
+      ],
+      "spawns": [
+        {
+          "monster": "tunnel_lizard",
+          "x": 45,
+          "y": 53,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "tunnel_lizard",
+          "x": 34,
+          "y": 32,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "cave_troll",
+          "x": 48,
+          "y": 14,
+          "radius": 7,
+          "amount": 4,
+          "respawn_seconds": 75
+        },
+        {
+          "monster": "cave_troll",
+          "x": 14,
+          "y": 14,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 75
+        },
+        {
+          "monster": "tunnel_lizard",
+          "x": 16,
+          "y": 48,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "tunnel_lizard",
+          "x": 54,
+          "y": 34,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "cave_troll",
+          "x": 13,
+          "y": 32,
+          "radius": 4,
+          "amount": 2,
+          "respawn_seconds": 75
+        },
+        {
+          "monster": "ulgrath",
+          "x": 14,
+          "y": 50,
+          "radius": 2,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "veins": [
+        {
+          "x": 14,
+          "y": 9,
+          "item": "iron_ore",
+          "least": 3,
+          "most": 6,
+          "minutes": 8,
+          "level": 15
+        },
+        {
+          "x": 46,
+          "y": 9,
+          "item": "iron_ore",
+          "least": 3,
+          "most": 6,
+          "minutes": 8,
+          "level": 15
+        },
+        {
+          "x": 30,
+          "y": 30,
+          "item": "coal",
+          "least": 4,
+          "most": 8,
+          "minutes": 6,
+          "level": 15
+        },
+        {
+          "x": 10,
+          "y": 50,
+          "item": "iron_ore",
+          "least": 3,
+          "most": 6,
+          "minutes": 8,
+          "level": 15
+        },
+        {
+          "x": 18,
+          "y": 11,
+          "item": "cave_crystal",
+          "least": 1,
+          "most": 2,
+          "minutes": 30,
+          "level": 18
+        },
+        {
+          "x": 11,
+          "y": 15,
+          "item": "cave_crystal",
+          "least": 1,
+          "most": 2,
+          "minutes": 30,
+          "level": 18
+        },
+        {
+          "x": 43,
+          "y": 17,
+          "item": "cave_crystal",
+          "least": 1,
+          "most": 2,
+          "minutes": 30,
+          "level": 18
+        }
+      ]
+    },
+    {
+      "key": "crypt",
+      "name": "The Sunken Crypt",
+      "kind": "DUNGEON",
+      "file": "maps/crypt.json",
+      "towns": [],
+      "zones": [],
+      "dungeon": {
+        "level": 20,
+        "max_players": 5,
+        "minutes": 45,
+        "lockout_minutes": 1200
+      },
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 24,
+          "y": 67,
+          "to_map": "starter",
+          "to_x": 83,
+          "to_y": 80
+        },
+        {
+          "kind": "PORTAL",
+          "x": 32,
+          "y": 6,
+          "to_map": "starter",
+          "to_x": 83,
+          "to_y": 80
+        }
+      ],
+      "chests": [
+        {
+          "key": "kings_hoard",
+          "x": 24,
+          "y": 4,
+          "gold": 1200,
+          "items": [
+            {
+              "item": "large_health_potion",
+              "quantity": 5
+            },
+            {
+              "item": "arcane_rune",
+              "quantity": 10
+            },
+            {
+              "item": "star_core",
+              "quantity": 1
+            }
+          ],
+          "level": 20,
+          "hours": 20
+        }
+      ],
+      "spawns": [
+        {
+          "monster": "skeleton_knight",
+          "x": 20,
+          "y": 49,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "skeleton_knight",
+          "x": 28,
+          "y": 49,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "crypt_cultist",
+          "x": 9,
+          "y": 39,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "restless_ghost",
+          "x": 10,
+          "y": 42,
+          "radius": 4,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "crypt_cultist",
+          "x": 39,
+          "y": 39,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "restless_ghost",
+          "x": 40,
+          "y": 42,
+          "radius": 4,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "skeleton_knight",
+          "x": 24,
+          "y": 30,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "restless_ghost",
+          "x": 24,
+          "y": 29,
+          "radius": 5,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "hollow_king",
+          "x": 24,
+          "y": 10,
+          "radius": 1,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "threshold",
+      "name": "The Threshold",
+      "kind": "CAVE",
+      "file": "maps/threshold.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "threshold_hall",
+          "kind": "SAFE",
+          "x1": 9,
+          "y1": 9,
+          "x2": 35,
+          "y2": 29
+        }
+      ],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 15,
+          "y": 11,
+          "to_map": "seven_vaults",
+          "to_x": 54,
+          "to_y": 57,
+          "level": 34
+        },
+        {
+          "kind": "PORTAL",
+          "x": 22,
+          "y": 11,
+          "to_map": "soulfields",
+          "to_x": 54,
+          "to_y": 57,
+          "level": 48
+        },
+        {
+          "kind": "PORTAL",
+          "x": 29,
+          "y": 11,
+          "to_map": "rotten_deep",
+          "to_x": 54,
+          "to_y": 57,
+          "level": 63
+        },
+        {
+          "kind": "STAIRS",
+          "x": 22,
+          "y": 27,
+          "to_map": "starter",
+          "to_x": 50,
+          "to_y": 37
+        }
+      ],
+      "chests": [],
+      "spawns": [],
+      "npcs": [
+        {
+          "key": "sorrel",
+          "name": "Sorrel",
+          "look": {
+            "sprite": "wizard"
+          },
+          "x": 17,
+          "y": 14,
+          "direction": 4,
+          "greeting": "I was his pupil once. I would rather be his mistake.",
+          "bank": false,
+          "buys": false,
+          "sells": [],
+          "topics": [
+            {
+              "ask": "Who is Malvareth?",
+              "say": "The best of us. He cut his death into seven pieces and locked each one away with something that would never let go. Then he began to climb."
+            },
+            {
+              "ask": "How is he beaten?",
+              "say": "Break the seven seals first, in any order. Then his souls: as long as one of them is near him, nothing you do will count."
+            }
+          ]
+        },
+        {
+          "key": "ysolde",
+          "name": "Ysolde",
+          "look": {
+            "sprite": "crimson_mage"
+          },
+          "x": 24,
+          "y": 14,
+          "direction": 4,
+          "greeting": "Speak softly. Parts of him can hear us.",
+          "bank": false,
+          "buys": false,
+          "sells": [],
+          "topics": [
+            {
+              "ask": "What are the taints?",
+              "say": "Every piece of him that you kill clings to you. The first makes his creatures jump at you, the last eats you alive. But they also draw treasure to you, and killing him whole washes them all off."
+            },
+            {
+              "ask": "Which one should I start with?",
+              "say": "Malice, some say: kill the cages first. Others leave Hatred for last. The taints come in the same order whomever you kill, so choose what you fear least."
+            }
+          ]
+        },
+        {
+          "key": "harrow",
+          "name": "Harrow",
+          "look": {
+            "sprite": "druid"
+          },
+          "x": 31,
+          "y": 14,
+          "direction": 4,
+          "greeting": "Put your ear to the floor. No? Wise.",
+          "bank": false,
+          "buys": false,
+          "sells": [],
+          "topics": [
+            {
+              "ask": "What is down there?",
+              "say": "A heart. I do not know whose, and I would rather nobody told me. It rots, and everything the roots touch rots with it."
+            },
+            {
+              "ask": "Is it worth the danger?",
+              "say": "Every taint in your blood draws treasure to you, a fifth more each. That is the trouble with it: the worse it gets, the less people want to stop."
+            }
+          ]
+        },
+        {
+          "key": "corvin",
+          "name": "Corvin",
+          "look": {
+            "sprite": "noble"
+          },
+          "x": 31,
+          "y": 24,
+          "direction": 6,
+          "greeting": "Buying, selling, burying. I do two of those.",
+          "bank": true,
+          "buys": true,
+          "sells": [
+            {
+              "item": "health_potion",
+              "price": 54
+            },
+            {
+              "item": "large_health_potion",
+              "price": 135
+            },
+            {
+              "item": "mana_potion",
+              "price": 54
+            },
+            {
+              "item": "steel_arrow",
+              "price": 15
+            },
+            {
+              "item": "fire_arrow",
+              "price": 9
+            },
+            {
+              "item": "bolt",
+              "price": 9
+            },
+            {
+              "item": "fire_bolt",
+              "price": 12
+            },
+            {
+              "item": "steel_bolt",
+              "price": 21
+            },
+            {
+              "item": "arcane_rune",
+              "price": 105
+            }
+          ],
+          "topics": [
+            {
+              "ask": "Why do you trade here, of all places?",
+              "say": "Because nobody haggles on the way down, and nobody counts on the way up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "seven_vaults",
+      "name": "The Seven Vaults",
+      "kind": "CAVE",
+      "file": "maps/seven_vaults.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "vault_of_fire",
+          "kind": "QUEST",
+          "x1": 48,
+          "y1": 11,
+          "x2": 60,
+          "y2": 23
+        },
+        {
+          "key": "vault_of_brood",
+          "kind": "QUEST",
+          "x1": 77,
+          "y1": 25,
+          "x2": 89,
+          "y2": 37
+        },
+        {
+          "key": "vault_of_chains",
+          "kind": "QUEST",
+          "x1": 84,
+          "y1": 56,
+          "x2": 96,
+          "y2": 68
+        },
+        {
+          "key": "vault_of_eyes",
+          "kind": "QUEST",
+          "x1": 64,
+          "y1": 81,
+          "x2": 76,
+          "y2": 93
+        },
+        {
+          "key": "vault_of_winter",
+          "kind": "QUEST",
+          "x1": 32,
+          "y1": 81,
+          "x2": 44,
+          "y2": 93
+        },
+        {
+          "key": "vault_of_lies",
+          "kind": "QUEST",
+          "x1": 12,
+          "y1": 56,
+          "x2": 24,
+          "y2": 68
+        },
+        {
+          "key": "vault_of_stars",
+          "kind": "QUEST",
+          "x1": 19,
+          "y1": 25,
+          "x2": 31,
+          "y2": 37
+        }
+      ],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 54,
+          "y": 9,
+          "to_map": "lair_tharzun",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "ascension_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 89,
+          "y": 26,
+          "to_map": "lair_gulmora",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "ascension_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 98,
+          "y": 64,
+          "to_map": "lair_ophirax",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "ascension_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 73,
+          "y": 94,
+          "to_map": "lair_vexiel",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "ascension_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 35,
+          "y": 94,
+          "to_map": "lair_skarn",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "ascension_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 10,
+          "y": 64,
+          "to_map": "lair_mordrin",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "ascension_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 26,
+          "to_map": "lair_azhkar",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "ascension_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 54,
+          "y": 49,
+          "to_map": "ascendant_spire",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "ascension_call"
+        },
+        {
+          "kind": "STAIRS",
+          "x": 54,
+          "y": 59,
+          "to_map": "threshold",
+          "to_x": 15,
+          "to_y": 14
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "vault_flayer",
+          "x": 54,
+          "y": 17,
+          "radius": 9,
+          "amount": 8,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "vault_flayer",
+          "x": 83,
+          "y": 31,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "vault_zealot",
+          "x": 83,
+          "y": 31,
+          "radius": 9,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "vault_jailer",
+          "x": 90,
+          "y": 62,
+          "radius": 9,
+          "amount": 7,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "vault_gazer",
+          "x": 70,
+          "y": 87,
+          "radius": 9,
+          "amount": 7,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "vault_jailer",
+          "x": 38,
+          "y": 87,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "vault_gazer",
+          "x": 38,
+          "y": 87,
+          "radius": 9,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "vault_zealot",
+          "x": 18,
+          "y": 62,
+          "radius": 9,
+          "amount": 7,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "vault_gazer",
+          "x": 25,
+          "y": 31,
+          "radius": 9,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "vault_flayer",
+          "x": 25,
+          "y": 31,
+          "radius": 9,
+          "amount": 4,
+          "respawn_seconds": 60
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "lair_tharzun",
+      "name": "The Lashing Pit",
+      "kind": "DUNGEON",
+      "file": "maps/lair_tharzun.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "seven_vaults",
+          "to_x": 54,
+          "to_y": 12
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "tharzun",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 34,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_gulmora",
+      "name": "The Brood Cellar",
+      "kind": "DUNGEON",
+      "file": "maps/lair_gulmora.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "seven_vaults",
+          "to_x": 87,
+          "to_y": 28
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "gulmora",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 34,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_ophirax",
+      "name": "The Chain Hall",
+      "kind": "DUNGEON",
+      "file": "maps/lair_ophirax.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "seven_vaults",
+          "to_x": 95,
+          "to_y": 63
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "ophirax",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 34,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_vexiel",
+      "name": "The Gallery of Eyes",
+      "kind": "DUNGEON",
+      "file": "maps/lair_vexiel.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "seven_vaults",
+          "to_x": 72,
+          "to_y": 92
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "vexiel",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 34,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_skarn",
+      "name": "The Frozen Oubliette",
+      "kind": "DUNGEON",
+      "file": "maps/lair_skarn.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "seven_vaults",
+          "to_x": 36,
+          "to_y": 92
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "skarn",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 34,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_mordrin",
+      "name": "The Broken Chapel",
+      "kind": "DUNGEON",
+      "file": "maps/lair_mordrin.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "seven_vaults",
+          "to_x": 13,
+          "to_y": 63
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "mordrin",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 34,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_azhkar",
+      "name": "The Seventh Door",
+      "kind": "DUNGEON",
+      "file": "maps/lair_azhkar.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "seven_vaults",
+          "to_x": 21,
+          "to_y": 28
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "azhkar",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 34,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "ascendant_spire",
+      "name": "The Ascendant's Spire",
+      "kind": "DUNGEON",
+      "file": "maps/ascendant_spire.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "seven_vaults",
+          "to_x": 54,
+          "to_y": 51
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "malvareth",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 34,
+        "max_players": 5,
+        "minutes": 45,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "soulfields",
+      "name": "The Soulfields",
+      "kind": "CAVE",
+      "file": "maps/soulfields.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "burning_cells",
+          "kind": "QUEST",
+          "x1": 48,
+          "y1": 11,
+          "x2": 60,
+          "y2": 23
+        },
+        {
+          "key": "mirror_dunes",
+          "kind": "QUEST",
+          "x1": 83,
+          "y1": 37,
+          "x2": 95,
+          "y2": 49
+        },
+        {
+          "key": "drowned_hall",
+          "kind": "QUEST",
+          "x1": 70,
+          "y1": 78,
+          "x2": 82,
+          "y2": 90
+        },
+        {
+          "key": "broken_crater",
+          "kind": "QUEST",
+          "x1": 26,
+          "y1": 78,
+          "x2": 38,
+          "y2": 90
+        },
+        {
+          "key": "rotting_waste",
+          "kind": "QUEST",
+          "x1": 13,
+          "y1": 37,
+          "x2": 25,
+          "y2": 49
+        }
+      ],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 54,
+          "y": 9,
+          "to_map": "lair_malice",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "soulwar_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 97,
+          "y": 41,
+          "to_map": "lair_avarice",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "soulwar_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 81,
+          "y": 90,
+          "to_map": "lair_spite",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "soulwar_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 27,
+          "y": 90,
+          "to_map": "lair_cruelty",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "soulwar_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 11,
+          "y": 41,
+          "to_map": "lair_hatred",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "soulwar_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 54,
+          "y": 49,
+          "to_map": "undivided_hall",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "soulwar_call"
+        },
+        {
+          "kind": "STAIRS",
+          "x": 54,
+          "y": 59,
+          "to_map": "threshold",
+          "to_x": 22,
+          "to_y": 14
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "cell_burner",
+          "x": 54,
+          "y": 17,
+          "radius": 9,
+          "amount": 6,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "cell_warden",
+          "x": 54,
+          "y": 17,
+          "radius": 9,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "mirror_stalker",
+          "x": 89,
+          "y": 43,
+          "radius": 9,
+          "amount": 6,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "mirror_twin",
+          "x": 89,
+          "y": 43,
+          "radius": 9,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "drowned_soul",
+          "x": 76,
+          "y": 84,
+          "radius": 9,
+          "amount": 6,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "tide_caller",
+          "x": 76,
+          "y": 84,
+          "radius": 9,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "crater_brute",
+          "x": 32,
+          "y": 84,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "crater_hound",
+          "x": 32,
+          "y": 84,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rotting_husk",
+          "x": 19,
+          "y": 43,
+          "radius": 9,
+          "amount": 6,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "waste_reaper",
+          "x": 19,
+          "y": 43,
+          "radius": 9,
+          "amount": 4,
+          "respawn_seconds": 60
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "lair_malice",
+      "name": "The Cage of Malice",
+      "kind": "DUNGEON",
+      "file": "maps/lair_malice.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "soulfields",
+          "to_x": 54,
+          "to_y": 12
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "malice",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 48,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_avarice",
+      "name": "The Hall of Mirrors",
+      "kind": "DUNGEON",
+      "file": "maps/lair_avarice.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "soulfields",
+          "to_x": 94,
+          "to_y": 41
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "avarice",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 48,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_spite",
+      "name": "The Flooded Sanctum",
+      "kind": "DUNGEON",
+      "file": "maps/lair_spite.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "soulfields",
+          "to_x": 79,
+          "to_y": 88
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "spite",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 48,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_cruelty",
+      "name": "The Crater's Heart",
+      "kind": "DUNGEON",
+      "file": "maps/lair_cruelty.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "soulfields",
+          "to_x": 29,
+          "to_y": 88
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "cruelty",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 48,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_hatred",
+      "name": "The Pit of Hatred",
+      "kind": "DUNGEON",
+      "file": "maps/lair_hatred.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "soulfields",
+          "to_x": 14,
+          "to_y": 41
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "hatred",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 48,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "undivided_hall",
+      "name": "The Undivided Hall",
+      "kind": "DUNGEON",
+      "file": "maps/undivided_hall.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "soulfields",
+          "to_x": 54,
+          "to_y": 51
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "veshnar",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 48,
+        "max_players": 5,
+        "minutes": 45,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "rotten_deep",
+      "name": "The Rotten Deep",
+      "kind": "CAVE",
+      "file": "maps/rotten_deep.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "withered_roots",
+          "kind": "QUEST",
+          "x1": 48,
+          "y1": 11,
+          "x2": 60,
+          "y2": 23
+        },
+        {
+          "key": "rendering_works",
+          "kind": "QUEST",
+          "x1": 85,
+          "y1": 48,
+          "x2": 97,
+          "y2": 60
+        },
+        {
+          "key": "gloom_pillars",
+          "kind": "QUEST",
+          "x1": 48,
+          "y1": 85,
+          "x2": 60,
+          "y2": 97
+        },
+        {
+          "key": "pale_core",
+          "kind": "QUEST",
+          "x1": 11,
+          "y1": 48,
+          "x2": 23,
+          "y2": 60
+        }
+      ],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 54,
+          "y": 9,
+          "to_map": "lair_murgoth",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "rottenblood_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 99,
+          "y": 54,
+          "to_map": "lair_ichora",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "rottenblood_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 54,
+          "y": 99,
+          "to_map": "lair_chargoth",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "rottenblood_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 9,
+          "y": 54,
+          "to_map": "lair_vhemia",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "rottenblood_call"
+        },
+        {
+          "kind": "PORTAL",
+          "x": 54,
+          "y": 49,
+          "to_map": "rotten_heart",
+          "to_x": 19,
+          "to_y": 36,
+          "quest": "rottenblood_call"
+        },
+        {
+          "kind": "STAIRS",
+          "x": 54,
+          "y": 59,
+          "to_map": "threshold",
+          "to_x": 29,
+          "to_y": 14
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "root_walker",
+          "x": 54,
+          "y": 17,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "root_seer",
+          "x": 54,
+          "y": 17,
+          "radius": 9,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "render_hulk",
+          "x": 91,
+          "y": 54,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rendered_thing",
+          "x": 91,
+          "y": 54,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "gloom_lurker",
+          "x": 54,
+          "y": 91,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "gloom_chanter",
+          "x": 54,
+          "y": 91,
+          "radius": 9,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "pale_warden",
+          "x": 17,
+          "y": 54,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "pale_wisp",
+          "x": 17,
+          "y": 54,
+          "radius": 9,
+          "amount": 5,
+          "respawn_seconds": 60
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "lair_murgoth",
+      "name": "Where the Roots End",
+      "kind": "DUNGEON",
+      "file": "maps/lair_murgoth.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "rotten_deep",
+          "to_x": 54,
+          "to_y": 12
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "murgoth",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 63,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_ichora",
+      "name": "The Rendering Vat",
+      "kind": "DUNGEON",
+      "file": "maps/lair_ichora.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "rotten_deep",
+          "to_x": 96,
+          "to_y": 54
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "ichora",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 63,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_chargoth",
+      "name": "The Pillar of Gloom",
+      "kind": "DUNGEON",
+      "file": "maps/lair_chargoth.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "rotten_deep",
+          "to_x": 54,
+          "to_y": 96
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "chargoth",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 63,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "lair_vhemia",
+      "name": "The Core of Light",
+      "kind": "DUNGEON",
+      "file": "maps/lair_vhemia.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "rotten_deep",
+          "to_x": 12,
+          "to_y": 54
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "vhemia",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 63,
+        "max_players": 5,
+        "minutes": 30,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "rotten_heart",
+      "name": "The Rotten Heart",
+      "kind": "DUNGEON",
+      "file": "maps/rotten_heart.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 39,
+          "to_map": "rotten_deep",
+          "to_x": 54,
+          "to_y": 51
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "orrakhar",
+          "x": 19,
+          "y": 13,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        }
+      ],
+      "npcs": [],
+      "dungeon": {
+        "level": 63,
+        "max_players": 5,
+        "minutes": 45,
+        "lockout_minutes": 1200
+      }
+    },
+    {
+      "key": "crossing",
+      "name": "The Wayfarers' Crossing",
+      "kind": "CAVE",
+      "file": "maps/crossing.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "crossing_hall",
+          "kind": "SAFE",
+          "x1": 8,
+          "y1": 8,
+          "x2": 42,
+          "y2": 32
+        }
+      ],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 13,
+          "y": 12,
+          "to_map": "tanglewood",
+          "to_x": 12,
+          "to_y": 40,
+          "level": 4
+        },
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 12,
+          "to_map": "hive",
+          "to_x": 14,
+          "to_y": 40,
+          "level": 10
+        },
+        {
+          "kind": "PORTAL",
+          "x": 25,
+          "y": 12,
+          "to_map": "troll_warrens",
+          "to_x": 14,
+          "to_y": 40,
+          "level": 17
+        },
+        {
+          "kind": "PORTAL",
+          "x": 31,
+          "y": 12,
+          "to_map": "howling_glen",
+          "to_x": 12,
+          "to_y": 41,
+          "level": 25
+        },
+        {
+          "kind": "PORTAL",
+          "x": 37,
+          "y": 12,
+          "to_map": "scaled_depths",
+          "to_x": 13,
+          "to_y": 40,
+          "level": 33
+        },
+        {
+          "kind": "PORTAL",
+          "x": 13,
+          "y": 21,
+          "to_map": "bone_catacombs",
+          "to_x": 12,
+          "to_y": 39,
+          "level": 42
+        },
+        {
+          "kind": "PORTAL",
+          "x": 19,
+          "y": 21,
+          "to_map": "hexers_maze",
+          "to_x": 12,
+          "to_y": 41,
+          "level": 52
+        },
+        {
+          "kind": "PORTAL",
+          "x": 25,
+          "y": 21,
+          "to_map": "abyss_mouth",
+          "to_x": 12,
+          "to_y": 40,
+          "level": 63
+        },
+        {
+          "kind": "PORTAL",
+          "x": 31,
+          "y": 21,
+          "to_map": "fallen_choir",
+          "to_x": 12,
+          "to_y": 41,
+          "level": 76
+        },
+        {
+          "kind": "PORTAL",
+          "x": 37,
+          "y": 21,
+          "to_map": "worlds_end",
+          "to_x": 14,
+          "to_y": 40,
+          "level": 90
+        },
+        {
+          "kind": "STAIRS",
+          "x": 25,
+          "y": 30,
+          "to_map": "starter",
+          "to_x": 46,
+          "to_y": 47
+        },
+        {
+          "kind": "PORTAL",
+          "x": 18,
+          "y": 28,
+          "to_map": "rathmoor",
+          "to_x": 67,
+          "to_y": 97,
+          "level": 295
+        },
+        {
+          "kind": "PORTAL",
+          "x": 32,
+          "y": 28,
+          "to_map": "tidewrack",
+          "to_x": 28,
+          "to_y": 18,
+          "level": 355
+        }
+      ],
+      "chests": [],
+      "spawns": [],
+      "npcs": [
+        {
+          "key": "odalys",
+          "name": "Odalys",
+          "look": {
+            "sprite": "hunter"
+          },
+          "x": 31,
+          "y": 28,
+          "direction": 6,
+          "greeting": "Ten doors, and I have been through eight. Ask me about the other two when I am braver.",
+          "bank": true,
+          "buys": true,
+          "sells": [
+            {
+              "item": "small_health_potion",
+              "price": 15
+            },
+            {
+              "item": "health_potion",
+              "price": 54
+            },
+            {
+              "item": "large_health_potion",
+              "price": 135
+            },
+            {
+              "item": "small_mana_potion",
+              "price": 15
+            },
+            {
+              "item": "mana_potion",
+              "price": 54
+            },
+            {
+              "item": "arrow",
+              "price": 3
+            },
+            {
+              "item": "fire_arrow",
+              "price": 9
+            },
+            {
+              "item": "steel_arrow",
+              "price": 15
+            },
+            {
+              "item": "bolt",
+              "price": 9
+            },
+            {
+              "item": "fire_bolt",
+              "price": 12
+            },
+            {
+              "item": "steel_bolt",
+              "price": 21
+            }
+          ],
+          "topics": [
+            {
+              "ask": "Where do the doors lead?",
+              "say": "The weakest first, from the upper left: The Tanglewood, from level 6; The Hollow Hive, from level 12; The Troll Warrens, from level 19; The Howling Glen, from level 27; The Scaled Depths, from level 35; The Bone Catacombs, from level 44; The Hexers' Maze, from level 54; The Mouth of the Abyss, from level 65; The Fallen Choir, from level 78; World's End, from level 92."
+            },
+            {
+              "ask": "Are there bosses?",
+              "say": "Five behind every door, each at the end of a way that leads nowhere else. If you walk into a dead end, you were warned."
+            },
+            {
+              "ask": "What is under World's End?",
+              "say": "More of it. 5 floors, one under the other: The Buried Host, from level 116; The Drowned Library, from level 141; The Broken Heaven, from level 171; The Wyrm Roots, from level 206; The Last Dark, from level 251. The stairs are at the far end of each, and turn away whoever would only die there."
+            },
+            {
+              "ask": "Is there anything worse than World's End?",
+              "say": "The single door in the south. The Catacombs of Rathmoor, from level 305. Come back with a team, or come back very strong."
+            },
+            {
+              "ask": "Why is the floor wet over there?",
+              "say": "That door leads to the Tidewrack, from level 365. The sea goes in and out of that town every two minutes. Fight in the streets while you can, and on the roofs when you must."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tanglewood",
+      "name": "The Tanglewood",
+      "kind": "CAVE",
+      "file": "maps/tanglewood.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 10,
+          "y": 40,
+          "to_map": "crossing",
+          "to_x": 13,
+          "to_y": 14
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "blight_barkbeetle",
+          "x": 15,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "thorned_treant",
+          "x": 40,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "stone_woodwitch",
+          "x": 63,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "moss_treant",
+          "x": 88,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "mossy_woodwitch",
+          "x": 113,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "stone_barkbeetle",
+          "x": 112,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "moonlit_treant",
+          "x": 88,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "thorned_woodwitch",
+          "x": 63,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "rotten_barkbeetle",
+          "x": 40,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "rotten_treant",
+          "x": 16,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "othgath_the_plaguebearer",
+          "x": 15,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "vormir_the_plaguebearer",
+          "x": 65,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "skarumordh_the_butcher",
+          "x": 113,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "ulzegoth_the_butcher",
+          "x": 88,
+          "y": 89,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "xanrarok_thornfather",
+          "x": 40,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "hive",
+      "name": "The Hollow Hive",
+      "kind": "CAVE",
+      "file": "maps/hive.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 12,
+          "y": 40,
+          "to_map": "crossing",
+          "to_x": 19,
+          "to_y": 14
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "barbed_larva",
+          "x": 17,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "swollen_centipede",
+          "x": 41,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "bramble_larva",
+          "x": 65,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "dust_wasp",
+          "x": 89,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "stone_centipede",
+          "x": 111,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "crawling_beetle",
+          "x": 113,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "hollow_wasp",
+          "x": 87,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "blood_centipede",
+          "x": 64,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "crawling_wasp",
+          "x": 40,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "blood_larva",
+          "x": 17,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "thraomir_venomheart",
+          "x": 16,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "belazar_the_colossus",
+          "x": 63,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "skarthul_the_butcher",
+          "x": 113,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "xanragoth_the_colossus",
+          "x": 89,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "thrairok_the_unbroken",
+          "x": 41,
+          "y": 89,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "troll_warrens",
+      "name": "The Troll Warrens",
+      "kind": "CAVE",
+      "file": "maps/troll_warrens.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 12,
+          "y": 40,
+          "to_map": "crossing",
+          "to_x": 25,
+          "to_y": 14
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "quarrelsome_troll",
+          "x": 17,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "greedy_troll",
+          "x": 39,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "toothless_goblin",
+          "x": 65,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "stone_troll",
+          "x": 88,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "venom_troll",
+          "x": 112,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "blood_troll",
+          "x": 113,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "moss_goblin",
+          "x": 88,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "molten_goblin",
+          "x": 64,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "stone_goblin",
+          "x": 40,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "blight_goblin",
+          "x": 17,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ullorok_thornfather",
+          "x": 16,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "gorganak_the_unbroken",
+          "x": 65,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "keldros_the_butcher",
+          "x": 113,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "nyrakas_venomheart",
+          "x": 89,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "gorugoth_the_rotting",
+          "x": 39,
+          "y": 89,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "howling_glen",
+      "name": "The Howling Glen",
+      "kind": "CAVE",
+      "file": "maps/howling_glen.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 10,
+          "y": 41,
+          "to_map": "crossing",
+          "to_x": 31,
+          "to_y": 14
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "stone_bear",
+          "x": 15,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "stone_hog",
+          "x": 40,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "moss_hog",
+          "x": 65,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "iron_boar",
+          "x": 89,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "hungry_bear",
+          "x": 113,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "stone_boar",
+          "x": 113,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "blight_raven",
+          "x": 89,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "bramble_raven",
+          "x": 63,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "bristling_raven",
+          "x": 41,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "wild_hog",
+          "x": 16,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "skarthul_the_unbroken",
+          "x": 15,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "xanagath_venomheart",
+          "x": 65,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "othlozar_venomheart",
+          "x": 113,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "skarthemir_thornfather",
+          "x": 88,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "azganak_venomheart",
+          "x": 40,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "scaled_depths",
+      "name": "The Scaled Depths",
+      "kind": "CAVE",
+      "file": "maps/scaled_depths.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 11,
+          "y": 40,
+          "to_map": "crossing",
+          "to_x": 37,
+          "to_y": 14
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "sunbaked_lizardman",
+          "x": 16,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ember_serpent",
+          "x": 40,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "venomous_dragon",
+          "x": 65,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "scaled_serpent",
+          "x": 88,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ashen_lizardman",
+          "x": 111,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ember_lizardman",
+          "x": 113,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "cinder_lizardman",
+          "x": 87,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "venomous_serpent",
+          "x": 63,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "frost_dragon",
+          "x": 39,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ancient_serpent",
+          "x": 16,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "malolith_the_rotting",
+          "x": 15,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "morogoth_cinderheart",
+          "x": 64,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "skaromordh_the_rotting",
+          "x": 112,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "zarthemir_the_rotting",
+          "x": 87,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "ulithul_venomheart",
+          "x": 39,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "bone_catacombs",
+      "name": "The Bone Catacombs",
+      "kind": "CAVE",
+      "file": "maps/bone_catacombs.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 10,
+          "y": 39,
+          "to_map": "crossing",
+          "to_x": 13,
+          "to_y": 23
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "iron_bonewyrm",
+          "x": 15,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "rattling_bonewyrm",
+          "x": 39,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "astral_wraith",
+          "x": 64,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "gloom_bonewyrm",
+          "x": 88,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "astral_gravecaller",
+          "x": 111,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "frost_wraith",
+          "x": 111,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "rattling_skeleton",
+          "x": 89,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "blood_skeleton",
+          "x": 63,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "astral_bonewyrm",
+          "x": 41,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "rattling_wraith",
+          "x": 17,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "othzenak_frostmourner",
+          "x": 15,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "thraumordh_star_eater",
+          "x": 63,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "belzegath_the_pale",
+          "x": 111,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "vorgakas_the_colossus",
+          "x": 89,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "othamordh_the_pale",
+          "x": 39,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "hexers_maze",
+      "name": "The Hexers' Maze",
+      "kind": "CAVE",
+      "file": "maps/hexers_maze.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 10,
+          "y": 41,
+          "to_map": "crossing",
+          "to_x": 19,
+          "to_y": 23
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "whispering_sage",
+          "x": 15,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "gloom_wizard",
+          "x": 41,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "exiled_wizard",
+          "x": 63,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "cinder_stargazer",
+          "x": 89,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "exiled_hexer",
+          "x": 111,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ashen_wizard",
+          "x": 112,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "molten_hexer",
+          "x": 89,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "glacial_sage",
+          "x": 63,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "hex_hexer",
+          "x": 39,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "glacial_stargazer",
+          "x": 16,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "gorgamir_star_eater",
+          "x": 15,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "gorazar_flamecaller",
+          "x": 64,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "skarorok_the_ashen",
+          "x": 111,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "nythezar_winterborn",
+          "x": 88,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "azugoth_the_pyre",
+          "x": 39,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "abyss_mouth",
+      "name": "The Mouth of the Abyss",
+      "kind": "CAVE",
+      "file": "maps/abyss_mouth.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 10,
+          "y": 40,
+          "to_map": "crossing",
+          "to_x": 25,
+          "to_y": 23
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "gloom_warlock",
+          "x": 15,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ember_warlock",
+          "x": 41,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "vile_dreadmaw",
+          "x": 65,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "abyssal_dreadmaw",
+          "x": 88,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "branded_watcher",
+          "x": 113,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "cinder_dreadmaw",
+          "x": 112,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "cinder_imp",
+          "x": 89,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "cruel_imp",
+          "x": 64,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "void_imp",
+          "x": 41,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ashen_watcher",
+          "x": 15,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "xanamir_flamecaller",
+          "x": 16,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "zarthedros_flamecaller",
+          "x": 64,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "belithul_star_eater",
+          "x": 113,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "draamordh_the_unseen",
+          "x": 88,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "gorgazar_the_ashen",
+          "x": 40,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "fallen_choir",
+      "name": "The Fallen Choir",
+      "kind": "CAVE",
+      "file": "maps/fallen_choir.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 10,
+          "y": 41,
+          "to_map": "crossing",
+          "to_x": 31,
+          "to_y": 23
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "iron_valkyrie",
+          "x": 15,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "iron_seraph",
+          "x": 39,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "halo_seraph",
+          "x": 64,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "stone_valkyrie",
+          "x": 88,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "oath_valkyrie",
+          "x": 113,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "sun_valkyrie",
+          "x": 113,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "blood_seraph",
+          "x": 89,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "sun_seraph",
+          "x": 65,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "silent_valkyrie",
+          "x": 41,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "merciless_seraph",
+          "x": 16,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "vorikas_oathkeeper",
+          "x": 15,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "xannak_the_blinding",
+          "x": 63,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "kelovex_oathkeeper",
+          "x": 112,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "belugoth_the_blinding",
+          "x": 88,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "othalith_bonebreaker",
+          "x": 41,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "worlds_end",
+      "name": "World's End",
+      "kind": "CAVE",
+      "file": "maps/worlds_end.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 12,
+          "y": 40,
+          "to_map": "crossing",
+          "to_x": 37,
+          "to_y": 23
+        },
+        {
+          "kind": "STAIRS",
+          "x": 116,
+          "y": 41,
+          "to_map": "worlds_end_2",
+          "to_x": 14,
+          "to_y": 41,
+          "level": 106
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "molten_warlock",
+          "x": 17,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "astral_imp",
+          "x": 41,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "howling_dreadmaw",
+          "x": 65,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "cruel_watcher",
+          "x": 89,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "cruel_dreadmaw",
+          "x": 111,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "branded_imp",
+          "x": 112,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "molten_dreadmaw",
+          "x": 89,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "astral_watcher",
+          "x": 63,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "abyssal_warlock",
+          "x": 40,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "astral_dreadmaw",
+          "x": 16,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "azukas_the_ashen",
+          "x": 17,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "zarugoth_the_unseen",
+          "x": 64,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "xanrakas_the_ashen",
+          "x": 112,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "morthegath_flamecaller",
+          "x": 89,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "zarthul_the_hollow",
+          "x": 39,
+          "y": 89,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "endless_stair",
+      "name": "The Endless Stair",
+      "kind": "DUNGEON",
+      "file": "maps/endless_stair.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 17,
+          "y": 8,
+          "to_map": "endless_stair",
+          "to_x": 47,
+          "to_y": 25
+        },
+        {
+          "kind": "STAIRS",
+          "x": 14,
+          "y": 26,
+          "to_map": "starter",
+          "to_x": 50,
+          "to_y": 45
+        },
+        {
+          "kind": "PORTAL",
+          "x": 47,
+          "y": 8,
+          "to_map": "endless_stair",
+          "to_x": 77,
+          "to_y": 25
+        },
+        {
+          "kind": "STAIRS",
+          "x": 44,
+          "y": 26,
+          "to_map": "starter",
+          "to_x": 50,
+          "to_y": 45
+        },
+        {
+          "kind": "PORTAL",
+          "x": 77,
+          "y": 8,
+          "to_map": "endless_stair",
+          "to_x": 107,
+          "to_y": 25
+        },
+        {
+          "kind": "STAIRS",
+          "x": 74,
+          "y": 26,
+          "to_map": "starter",
+          "to_x": 50,
+          "to_y": 45
+        },
+        {
+          "kind": "PORTAL",
+          "x": 107,
+          "y": 8,
+          "to_map": "endless_stair",
+          "to_x": 17,
+          "to_y": 55
+        },
+        {
+          "kind": "STAIRS",
+          "x": 104,
+          "y": 26,
+          "to_map": "starter",
+          "to_x": 50,
+          "to_y": 45
+        },
+        {
+          "kind": "PORTAL",
+          "x": 17,
+          "y": 38,
+          "to_map": "endless_stair",
+          "to_x": 47,
+          "to_y": 55
+        },
+        {
+          "kind": "STAIRS",
+          "x": 14,
+          "y": 56,
+          "to_map": "starter",
+          "to_x": 50,
+          "to_y": 45
+        },
+        {
+          "kind": "PORTAL",
+          "x": 47,
+          "y": 38,
+          "to_map": "endless_stair",
+          "to_x": 77,
+          "to_y": 55
+        },
+        {
+          "kind": "STAIRS",
+          "x": 44,
+          "y": 56,
+          "to_map": "starter",
+          "to_x": 50,
+          "to_y": 45
+        },
+        {
+          "kind": "PORTAL",
+          "x": 77,
+          "y": 38,
+          "to_map": "endless_stair",
+          "to_x": 107,
+          "to_y": 55
+        },
+        {
+          "kind": "STAIRS",
+          "x": 74,
+          "y": 56,
+          "to_map": "starter",
+          "to_x": 50,
+          "to_y": 45
+        },
+        {
+          "kind": "PORTAL",
+          "x": 107,
+          "y": 38,
+          "to_map": "endless_stair",
+          "to_x": 17,
+          "to_y": 25
+        },
+        {
+          "kind": "STAIRS",
+          "x": 104,
+          "y": 56,
+          "to_map": "starter",
+          "to_x": 50,
+          "to_y": 45
+        }
+      ],
+      "chests": [],
+      "spawns": [],
+      "npcs": [],
+      "dungeon": {
+        "level": 8,
+        "max_players": 1,
+        "minutes": 240,
+        "lockout_minutes": 0
+      }
+    },
+    {
+      "key": "worlds_end_2",
+      "name": "World's End: The Buried Host",
+      "kind": "CAVE",
+      "file": "maps/worlds_end_2.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 12,
+          "y": 41,
+          "to_map": "worlds_end",
+          "to_x": 114,
+          "to_y": 41
+        },
+        {
+          "kind": "STAIRS",
+          "x": 116,
+          "y": 39,
+          "to_map": "worlds_end_3",
+          "to_x": 14,
+          "to_y": 41,
+          "level": 131
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "withered_bonewyrm",
+          "x": 17,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "glacial_gravecaller",
+          "x": 39,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "rime_wraith",
+          "x": 64,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "glacial_bonewyrm",
+          "x": 88,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "winter_gravecaller",
+          "x": 111,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "blood_bonewyrm",
+          "x": 113,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "void_wraith",
+          "x": 88,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "pale_gravecaller",
+          "x": 65,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "hex_gravecaller",
+          "x": 40,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "withered_skeleton",
+          "x": 15,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "kelthenak_the_pale",
+          "x": 17,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "othramordh_the_pale",
+          "x": 65,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "kelivex_the_frozen",
+          "x": 111,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "morranak_the_pale",
+          "x": 89,
+          "y": 89,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "belthemordh_the_unseen",
+          "x": 39,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "worlds_end_3",
+      "name": "World's End: The Drowned Library",
+      "kind": "CAVE",
+      "file": "maps/worlds_end_3.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 12,
+          "y": 41,
+          "to_map": "worlds_end_2",
+          "to_x": 114,
+          "to_y": 39
+        },
+        {
+          "kind": "STAIRS",
+          "x": 116,
+          "y": 41,
+          "to_map": "worlds_end_4",
+          "to_x": 12,
+          "to_y": 41,
+          "level": 161
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "void_sage",
+          "x": 17,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "whispering_hexer",
+          "x": 40,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "hooded_stargazer",
+          "x": 63,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "glacial_wizard",
+          "x": 88,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "frost_hexer",
+          "x": 111,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "hooded_hexer",
+          "x": 113,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "void_wizard",
+          "x": 87,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "whispering_stargazer",
+          "x": 64,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "mad_sage",
+          "x": 39,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "cinder_wizard",
+          "x": 16,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "gorathul_the_frozen",
+          "x": 17,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "nylozar_the_pyre",
+          "x": 65,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "malagath_cinderheart",
+          "x": 112,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "uludros_cinderheart",
+          "x": 89,
+          "y": 89,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "xanthethul_flamecaller",
+          "x": 41,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "worlds_end_4",
+      "name": "World's End: The Broken Heaven",
+      "kind": "CAVE",
+      "file": "maps/worlds_end_4.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 10,
+          "y": 41,
+          "to_map": "worlds_end_3",
+          "to_x": 114,
+          "to_y": 41
+        },
+        {
+          "kind": "STAIRS",
+          "x": 117,
+          "y": 40,
+          "to_map": "worlds_end_5",
+          "to_x": 13,
+          "to_y": 39,
+          "level": 196
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "blood_valkyrie",
+          "x": 15,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "radiant_seraph",
+          "x": 39,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "oath_seraph",
+          "x": 65,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "radiant_valkyrie",
+          "x": 87,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "fallen_valkyrie",
+          "x": 112,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "halo_valkyrie",
+          "x": 113,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "gilded_valkyrie",
+          "x": 89,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "silent_seraph",
+          "x": 63,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "dawn_seraph",
+          "x": 39,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "stone_seraph",
+          "x": 16,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "zaragoth_oathkeeper",
+          "x": 16,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "zarlith_the_fallen",
+          "x": 64,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "morlodros_the_butcher",
+          "x": 112,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "othunak_last_light",
+          "x": 89,
+          "y": 89,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "zarnak_bonebreaker",
+          "x": 40,
+          "y": 89,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "worlds_end_5",
+      "name": "World's End: The Wyrm Roots",
+      "kind": "CAVE",
+      "file": "maps/worlds_end_5.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 11,
+          "y": 39,
+          "to_map": "worlds_end_4",
+          "to_x": 115,
+          "to_y": 40
+        },
+        {
+          "kind": "STAIRS",
+          "x": 117,
+          "y": 39,
+          "to_map": "worlds_end_6",
+          "to_x": 13,
+          "to_y": 40,
+          "level": 241
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "coiled_dragon",
+          "x": 16,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ancient_lizardman",
+          "x": 40,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "scaled_lizardman",
+          "x": 65,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "rime_dragon",
+          "x": 89,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "sunbaked_serpent",
+          "x": 112,
+          "y": 39,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "bramble_serpent",
+          "x": 111,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "moss_dragon",
+          "x": 88,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ancient_dragon",
+          "x": 63,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "bramble_dragon",
+          "x": 41,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "coiled_serpent",
+          "x": 15,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "xangathul_the_plaguebearer",
+          "x": 17,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "skarnak_thornfather",
+          "x": 64,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "thrauvex_frostmourner",
+          "x": 112,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "mallothul_flamecaller",
+          "x": 88,
+          "y": 87,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "skaranak_winterborn",
+          "x": 39,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "worlds_end_6",
+      "name": "World's End: The Last Dark",
+      "kind": "CAVE",
+      "file": "maps/worlds_end_6.json",
+      "towns": [],
+      "zones": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 11,
+          "y": 40,
+          "to_map": "worlds_end_5",
+          "to_x": 115,
+          "to_y": 39
+        }
+      ],
+      "chests": [],
+      "npcs": [],
+      "spawns": [
+        {
+          "monster": "howling_watcher",
+          "x": 16,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "hex_watcher",
+          "x": 39,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ember_watcher",
+          "x": 64,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ember_dreadmaw",
+          "x": 88,
+          "y": 41,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "molten_imp",
+          "x": 112,
+          "y": 40,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "gloom_dreadmaw",
+          "x": 111,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "ashen_imp",
+          "x": 87,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "branded_dreadmaw",
+          "x": 65,
+          "y": 65,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "vile_imp",
+          "x": 41,
+          "y": 64,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "void_warlock",
+          "x": 16,
+          "y": 63,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "othranak_the_pyre",
+          "x": 17,
+          "y": 16,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 3600
+        },
+        {
+          "monster": "moranak_voidspeaker",
+          "x": 63,
+          "y": 17,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 4500
+        },
+        {
+          "monster": "thratherok_flamecaller",
+          "x": 113,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "skardros_star_eater",
+          "x": 87,
+          "y": 89,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 6300
+        },
+        {
+          "monster": "azuvex_the_unseen",
+          "x": 39,
+          "y": 88,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    },
+    {
+      "key": "rathmoor",
+      "name": "The Catacombs of Rathmoor",
+      "kind": "CAVE",
+      "file": "maps/rathmoor.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "rathmoor_gate",
+          "kind": "SAFE",
+          "x1": 62,
+          "y1": 88,
+          "x2": 72,
+          "y2": 103
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 67,
+          "y": 101,
+          "to_map": "crossing",
+          "to_x": 18,
+          "to_y": 30
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "rathmoor_lamplighter",
+          "x": 9,
+          "y": 95,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_lamplighter",
+          "x": 125,
+          "y": 95,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_crawler",
+          "x": 23,
+          "y": 95,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_crawler",
+          "x": 111,
+          "y": 95,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_guard",
+          "x": 38,
+          "y": 95,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_guard",
+          "x": 96,
+          "y": 95,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_hound",
+          "x": 52,
+          "y": 95,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_hound",
+          "x": 82,
+          "y": 95,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_reaper",
+          "x": 19,
+          "y": 60,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_reaper",
+          "x": 115,
+          "y": 60,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_sister",
+          "x": 20,
+          "y": 40,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_sister",
+          "x": 114,
+          "y": 40,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_juggernaut",
+          "x": 38,
+          "y": 58,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_juggernaut",
+          "x": 96,
+          "y": 58,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_demon",
+          "x": 34,
+          "y": 8,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_demon",
+          "x": 100,
+          "y": 8,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_breaker",
+          "x": 12,
+          "y": 13,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_breaker",
+          "x": 122,
+          "y": 13,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_guard",
+          "x": 39,
+          "y": 30,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_guard",
+          "x": 95,
+          "y": 30,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_torturer",
+          "x": 63,
+          "y": 52,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_torturer",
+          "x": 71,
+          "y": 52,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_eye",
+          "x": 63,
+          "y": 38,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_eye",
+          "x": 71,
+          "y": 38,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_torturer",
+          "x": 63,
+          "y": 24,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_torturer",
+          "x": 71,
+          "y": 24,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "rathmoor_castellan",
+          "x": 12,
+          "y": 9,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "rathmoor_matron",
+          "x": 122,
+          "y": 9,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5400
+        },
+        {
+          "monster": "rathmoor_ravener",
+          "x": 67,
+          "y": 9,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ],
+      "npcs": [
+        {
+          "key": "tamsin",
+          "name": "Tamsin",
+          "look": {
+            "sprite": "sage"
+          },
+          "x": 64,
+          "y": 95,
+          "direction": 2,
+          "greeting": "Mind the step. And the hounds. And, well, everything after the hounds.",
+          "bank": true,
+          "buys": true,
+          "sells": [
+            {
+              "item": "health_potion",
+              "price": 54
+            },
+            {
+              "item": "large_health_potion",
+              "price": 135
+            },
+            {
+              "item": "small_mana_potion",
+              "price": 15
+            },
+            {
+              "item": "mana_potion",
+              "price": 54
+            },
+            {
+              "item": "arrow",
+              "price": 3
+            },
+            {
+              "item": "fire_arrow",
+              "price": 9
+            },
+            {
+              "item": "steel_arrow",
+              "price": 15
+            },
+            {
+              "item": "bolt",
+              "price": 9
+            },
+            {
+              "item": "fire_bolt",
+              "price": 12
+            },
+            {
+              "item": "steel_bolt",
+              "price": 21
+            },
+            {
+              "item": "arcane_rune",
+              "price": 105
+            }
+          ],
+          "topics": [
+            {
+              "ask": "What is this place?",
+              "say": "Rathmoor buried its dead here, then its secrets, then its machines. The city is gone. The machines still walk their rounds."
+            },
+            {
+              "ask": "Which way should I go?",
+              "say": "The cells left and right of us are the easy part. The wings get worse the further north you go. Straight ahead is the nave, and nobody goes straight ahead."
+            },
+            {
+              "ask": "Are there bosses?",
+              "say": "Three. Osric guards the north-western corner, Mother Cinder the north-eastern one. Ghorvax sleeps at the northern end of the nave. Bring friends for that one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tidewrack",
+      "name": "The Tidewrack",
+      "kind": "CAVE",
+      "file": "maps/tidewrack.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "tidewrack_gate",
+          "kind": "SAFE",
+          "x1": 13,
+          "y1": 12,
+          "x2": 46,
+          "y2": 23
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 28,
+          "y": 14,
+          "to_map": "crossing",
+          "to_x": 32,
+          "to_y": 30
+        },
+        {
+          "kind": "STAIRS",
+          "x": 78,
+          "y": 111,
+          "to_map": "undertow",
+          "to_x": 22,
+          "to_y": 36
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "tidewrack_crawler",
+          "x": 9,
+          "y": 20,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_crawler",
+          "x": 50,
+          "y": 23,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_crawler",
+          "x": 82,
+          "y": 34,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_brute",
+          "x": 50,
+          "y": 40,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_brute",
+          "x": 9,
+          "y": 42,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_kelp",
+          "x": 40,
+          "y": 66,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_kelp",
+          "x": 15,
+          "y": 66,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_brute",
+          "x": 81,
+          "y": 62,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_crawler",
+          "x": 49,
+          "y": 92,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_kelp",
+          "x": 80,
+          "y": 95,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_brute",
+          "x": 15,
+          "y": 112,
+          "radius": 3,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_crawler",
+          "x": 43,
+          "y": 134,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_kelp",
+          "x": 72,
+          "y": 124,
+          "radius": 3,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_sentinel",
+          "x": 66,
+          "y": 19,
+          "radius": 6,
+          "amount": 6,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_archivist",
+          "x": 30,
+          "y": 50,
+          "radius": 6,
+          "amount": 6,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_anchor",
+          "x": 66,
+          "y": 47,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_sentinel",
+          "x": 26,
+          "y": 72,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_archivist",
+          "x": 30,
+          "y": 85,
+          "radius": 6,
+          "amount": 6,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_anchor",
+          "x": 66,
+          "y": 76,
+          "radius": 7,
+          "amount": 6,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_sentinel",
+          "x": 31,
+          "y": 120,
+          "radius": 7,
+          "amount": 6,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_archivist",
+          "x": 57,
+          "y": 104,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_anchor",
+          "x": 57,
+          "y": 121,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        }
+      ],
+      "npcs": [
+        {
+          "key": "pell",
+          "name": "Pell the Ferryman",
+          "look": {
+            "sprite": "farmer",
+            "tint": "#5f8fa8",
+            "strength": 40
+          },
+          "x": 18,
+          "y": 18,
+          "direction": 2,
+          "greeting": "Mind your boots. It was water a moment ago, and it will be again.",
+          "bank": true,
+          "buys": true,
+          "sells": [
+            {
+              "item": "health_potion",
+              "price": 54
+            },
+            {
+              "item": "large_health_potion",
+              "price": 135
+            },
+            {
+              "item": "small_mana_potion",
+              "price": 15
+            },
+            {
+              "item": "mana_potion",
+              "price": 54
+            },
+            {
+              "item": "arrow",
+              "price": 3
+            },
+            {
+              "item": "fire_arrow",
+              "price": 9
+            },
+            {
+              "item": "steel_arrow",
+              "price": 15
+            },
+            {
+              "item": "bolt",
+              "price": 9
+            },
+            {
+              "item": "fire_bolt",
+              "price": 12
+            },
+            {
+              "item": "steel_bolt",
+              "price": 21
+            },
+            {
+              "item": "arcane_rune",
+              "price": 105
+            }
+          ],
+          "topics": [
+            {
+              "ask": "What is this place?",
+              "say": "A harbour town, once. Then the sea came for a visit, and now it comes every two minutes. You get used to it. The town did not."
+            },
+            {
+              "ask": "What happens when the water rises?",
+              "say": "It lifts you up to the nearest roof, and whatever lies on the ground with you. When it falls you are back down in the mud. It does you no harm. What lives up there will."
+            },
+            {
+              "ask": "How do I get across?",
+              "say": "At low water you walk, and go in through the doors. At high water you take my rafts, from roof to roof."
+            },
+            {
+              "ask": "Is there a boss?",
+              "say": "In the old well in the south-east, stairs lead down, whatever the water does. Nerith is what pulls at it. Bring friends."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tidewrack_high",
+      "name": "The Tidewrack at high water",
+      "kind": "CAVE",
+      "file": "maps/tidewrack_high.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "tidewrack_high_gate",
+          "kind": "SAFE",
+          "x1": 13,
+          "y1": 12,
+          "x2": 46,
+          "y2": 23
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 28,
+          "y": 14,
+          "to_map": "crossing",
+          "to_x": 32,
+          "to_y": 30
+        },
+        {
+          "kind": "STAIRS",
+          "x": 78,
+          "y": 111,
+          "to_map": "undertow",
+          "to_x": 22,
+          "to_y": 36
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "tidewrack_gull",
+          "x": 61,
+          "y": 16,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_deckhand",
+          "x": 72,
+          "y": 22,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_phantom",
+          "x": 19,
+          "y": 41,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_deckhand",
+          "x": 25,
+          "y": 50,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_phantom",
+          "x": 40,
+          "y": 48,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_siren",
+          "x": 61,
+          "y": 46,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_harpooner",
+          "x": 71,
+          "y": 47,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_gull",
+          "x": 26,
+          "y": 70,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_harpooner",
+          "x": 34,
+          "y": 84,
+          "radius": 6,
+          "amount": 6,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_siren",
+          "x": 25,
+          "y": 96,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_serpent",
+          "x": 67,
+          "y": 70,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_harpooner",
+          "x": 66,
+          "y": 82,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_siren",
+          "x": 53,
+          "y": 76,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_phantom",
+          "x": 31,
+          "y": 115,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_serpent",
+          "x": 31,
+          "y": 125,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_gull",
+          "x": 57,
+          "y": 104,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 45
+        },
+        {
+          "monster": "tidewrack_serpent",
+          "x": 56,
+          "y": 121,
+          "radius": 5,
+          "amount": 5,
+          "respawn_seconds": 45
+        }
+      ],
+      "npcs": [
+        {
+          "key": "pell_high",
+          "name": "Pell the Ferryman",
+          "look": {
+            "sprite": "farmer",
+            "tint": "#5f8fa8",
+            "strength": 40
+          },
+          "x": 18,
+          "y": 18,
+          "direction": 2,
+          "greeting": "Up here, up here! Stay on the roofs and off the edge.",
+          "bank": true,
+          "buys": true,
+          "sells": [
+            {
+              "item": "health_potion",
+              "price": 54
+            },
+            {
+              "item": "large_health_potion",
+              "price": 135
+            },
+            {
+              "item": "small_mana_potion",
+              "price": 15
+            },
+            {
+              "item": "mana_potion",
+              "price": 54
+            },
+            {
+              "item": "arrow",
+              "price": 3
+            },
+            {
+              "item": "fire_arrow",
+              "price": 9
+            },
+            {
+              "item": "steel_arrow",
+              "price": 15
+            },
+            {
+              "item": "bolt",
+              "price": 9
+            },
+            {
+              "item": "fire_bolt",
+              "price": 12
+            },
+            {
+              "item": "steel_bolt",
+              "price": 21
+            },
+            {
+              "item": "arcane_rune",
+              "price": 105
+            }
+          ],
+          "topics": [
+            {
+              "ask": "What is this place?",
+              "say": "A harbour town, once. Then the sea came for a visit, and now it comes every two minutes. You get used to it. The town did not."
+            },
+            {
+              "ask": "What happens when the water rises?",
+              "say": "It lifts you up to the nearest roof, and whatever lies on the ground with you. When it falls you are back down in the mud. It does you no harm. What lives up there will."
+            },
+            {
+              "ask": "How do I get across?",
+              "say": "At low water you walk, and go in through the doors. At high water you take my rafts, from roof to roof."
+            },
+            {
+              "ask": "Is there a boss?",
+              "say": "In the old well in the south-east, stairs lead down, whatever the water does. Nerith is what pulls at it. Bring friends."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "undertow",
+      "name": "The Undertow",
+      "kind": "CAVE",
+      "file": "maps/undertow.json",
+      "towns": [],
+      "zones": [],
+      "chests": [],
+      "npcs": [],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 22,
+          "y": 38,
+          "to_map": "tidewrack",
+          "to_x": 78,
+          "to_y": 113
+        }
+      ],
+      "spawns": [
+        {
+          "monster": "tidewrack_nerith",
+          "x": 22,
+          "y": 15,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ]
+    }
+  ],
+  "vocations": [
+    {
+      "key": "vanguard",
+      "name": "Vanguard",
+      "description": "Front-line fighter. The most health and the strongest shield.",
+      "tier": 1,
+      "hp_per_level": 15,
+      "mp_per_level": 5,
+      "hp_regen_per_10s": 12,
+      "mp_regen_per_10s": 8,
+      "death_loss_bp": 1000,
+      "skill_factors": {
+        "MELEE": 1.1,
+        "SWORD": 1.1,
+        "AXE": 1.1,
+        "CLUB": 1.1,
+        "DISTANCE": 1.4,
+        "SHIELDING": 1.1,
+        "MAGIC": 3.0
+      },
+      "base_attributes": {
+        "STRENGTH": 15,
+        "DEXTERITY": 8,
+        "INTELLIGENCE": 5,
+        "VITALITY": 15,
+        "DEFENSE": 12,
+        "LUCK": 5
+      },
+      "look": {
+        "sprite": "knight",
+        "colors": [
+          "#8a5a2b",
+          "#a8322d",
+          "#5b5f66",
+          "#c9ccd2"
+        ]
+      },
+      "starting_items": [
+        {
+          "item": "training_sword",
+          "quantity": 1
+        },
+        {
+          "item": "wooden_shield",
+          "quantity": 1
+        },
+        {
+          "item": "leather_cap",
+          "quantity": 1
+        },
+        {
+          "item": "leather_armor",
+          "quantity": 1
+        },
+        {
+          "item": "leather_leggings",
+          "quantity": 1
+        },
+        {
+          "item": "leather_boots",
+          "quantity": 1
+        },
+        {
+          "item": "backpack",
+          "quantity": 1
+        },
+        {
+          "item": "small_health_potion",
+          "quantity": 10
+        }
+      ]
+    },
+    {
+      "key": "ranger",
+      "name": "Ranger",
+      "description": "Fights from a distance with bows and thrown weapons.",
+      "tier": 1,
+      "hp_per_level": 10,
+      "mp_per_level": 15,
+      "hp_regen_per_10s": 10,
+      "mp_regen_per_10s": 11,
+      "death_loss_bp": 1000,
+      "skill_factors": {
+        "MELEE": 1.2,
+        "SWORD": 1.2,
+        "AXE": 1.2,
+        "CLUB": 1.2,
+        "DISTANCE": 1.1,
+        "SHIELDING": 1.15,
+        "MAGIC": 1.4
+      },
+      "base_attributes": {
+        "STRENGTH": 8,
+        "DEXTERITY": 16,
+        "INTELLIGENCE": 8,
+        "VITALITY": 10,
+        "DEFENSE": 8,
+        "LUCK": 10
+      },
+      "look": {
+        "sprite": "hunter"
+      },
+      "starting_items": [
+        {
+          "item": "short_bow",
+          "quantity": 1
+        },
+        {
+          "item": "arrow",
+          "quantity": 200
+        },
+        {
+          "item": "leather_cap",
+          "quantity": 1
+        },
+        {
+          "item": "leather_armor",
+          "quantity": 1
+        },
+        {
+          "item": "leather_leggings",
+          "quantity": 1
+        },
+        {
+          "item": "leather_boots",
+          "quantity": 1
+        },
+        {
+          "item": "backpack",
+          "quantity": 1
+        },
+        {
+          "item": "small_health_potion",
+          "quantity": 10
+        },
+        {
+          "item": "small_mana_potion",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "key": "arcanist",
+      "name": "Arcanist",
+      "description": "Fragile caster with the highest spell damage.",
+      "tier": 1,
+      "hp_per_level": 5,
+      "mp_per_level": 30,
+      "hp_regen_per_10s": 7,
+      "mp_regen_per_10s": 20,
+      "death_loss_bp": 1000,
+      "skill_factors": {
+        "MELEE": 1.5,
+        "SWORD": 2.0,
+        "AXE": 2.0,
+        "CLUB": 2.0,
+        "DISTANCE": 2.0,
+        "SHIELDING": 1.5,
+        "MAGIC": 1.1
+      },
+      "base_attributes": {
+        "STRENGTH": 5,
+        "DEXTERITY": 8,
+        "INTELLIGENCE": 20,
+        "VITALITY": 10,
+        "DEFENSE": 9,
+        "LUCK": 8
+      },
+      "look": {
+        "sprite": "mage"
+      },
+      "starting_items": [
+        {
+          "item": "apprentice_wand",
+          "quantity": 1
+        },
+        {
+          "item": "spellbook",
+          "quantity": 1
+        },
+        {
+          "item": "leather_armor",
+          "quantity": 1
+        },
+        {
+          "item": "leather_leggings",
+          "quantity": 1
+        },
+        {
+          "item": "leather_boots",
+          "quantity": 1
+        },
+        {
+          "item": "backpack",
+          "quantity": 1
+        },
+        {
+          "item": "small_health_potion",
+          "quantity": 10
+        },
+        {
+          "item": "small_mana_potion",
+          "quantity": 10
+        }
+      ]
+    },
+    {
+      "key": "warden",
+      "name": "Warden",
+      "description": "Nature caster who heals allies and controls the field.",
+      "tier": 1,
+      "hp_per_level": 6,
+      "mp_per_level": 28,
+      "hp_regen_per_10s": 8,
+      "mp_regen_per_10s": 20,
+      "death_loss_bp": 1000,
+      "skill_factors": {
+        "MELEE": 1.5,
+        "SWORD": 1.8,
+        "AXE": 1.8,
+        "CLUB": 1.8,
+        "DISTANCE": 1.8,
+        "SHIELDING": 1.5,
+        "MAGIC": 1.1
+      },
+      "base_attributes": {
+        "STRENGTH": 5,
+        "DEXTERITY": 8,
+        "INTELLIGENCE": 18,
+        "VITALITY": 12,
+        "DEFENSE": 11,
+        "LUCK": 6
+      },
+      "look": {
+        "sprite": "druid"
+      },
+      "starting_items": [
+        {
+          "item": "oak_staff",
+          "quantity": 1
+        },
+        {
+          "item": "spellbook",
+          "quantity": 1
+        },
+        {
+          "item": "leather_armor",
+          "quantity": 1
+        },
+        {
+          "item": "leather_leggings",
+          "quantity": 1
+        },
+        {
+          "item": "leather_boots",
+          "quantity": 1
+        },
+        {
+          "item": "backpack",
+          "quantity": 1
+        },
+        {
+          "item": "small_health_potion",
+          "quantity": 10
+        },
+        {
+          "item": "small_mana_potion",
+          "quantity": 10
+        }
+      ]
+    },
+    {
+      "key": "warlord",
+      "name": "Warlord",
+      "description": "A vanguard whose shield others hide behind.",
+      "tier": 2,
+      "promotes_from": "vanguard",
+      "required_level": 20,
+      "promotion_gold": 2500,
+      "promotion_quest": "trial_of_ascension",
+      "hp_per_level": 18,
+      "mp_per_level": 6,
+      "hp_regen_per_10s": 18,
+      "mp_regen_per_10s": 12,
+      "death_loss_bp": 700,
+      "scaling": {
+        "STRENGTH": 115,
+        "VITALITY": 115
+      },
+      "skill_factors": {
+        "MELEE": 1.1,
+        "SWORD": 1.1,
+        "AXE": 1.1,
+        "CLUB": 1.1,
+        "DISTANCE": 1.4,
+        "SHIELDING": 1.1,
+        "MAGIC": 3.0
+      },
+      "look": {
+        "sprite": "champion",
+        "colors": [
+          "#8a5a2b",
+          "#7c1f24",
+          "#3f4248",
+          "#d9b45a"
+        ]
+      }
+    },
+    {
+      "key": "marksman",
+      "name": "Marksman",
+      "description": "A ranger who no longer misses.",
+      "tier": 2,
+      "promotes_from": "ranger",
+      "required_level": 20,
+      "promotion_gold": 2500,
+      "promotion_quest": "trial_of_ascension",
+      "hp_per_level": 12,
+      "mp_per_level": 18,
+      "hp_regen_per_10s": 15,
+      "mp_regen_per_10s": 16,
+      "death_loss_bp": 700,
+      "scaling": {
+        "DEXTERITY": 120
+      },
+      "skill_factors": {
+        "MELEE": 1.2,
+        "SWORD": 1.2,
+        "AXE": 1.2,
+        "CLUB": 1.2,
+        "DISTANCE": 1.1,
+        "SHIELDING": 1.15,
+        "MAGIC": 1.4
+      },
+      "look": {
+        "sprite": "hunter",
+        "tint": "#3f7d52",
+        "strength": 35
+      }
+    },
+    {
+      "key": "archmage",
+      "name": "Archmage",
+      "description": "An arcanist who has stopped asking permission.",
+      "tier": 2,
+      "promotes_from": "arcanist",
+      "required_level": 20,
+      "promotion_gold": 2500,
+      "promotion_quest": "trial_of_ascension",
+      "hp_per_level": 6,
+      "mp_per_level": 36,
+      "hp_regen_per_10s": 10,
+      "mp_regen_per_10s": 30,
+      "death_loss_bp": 700,
+      "scaling": {
+        "INTELLIGENCE": 120
+      },
+      "skill_factors": {
+        "MELEE": 1.5,
+        "SWORD": 2.0,
+        "AXE": 2.0,
+        "CLUB": 2.0,
+        "DISTANCE": 2.0,
+        "SHIELDING": 1.5,
+        "MAGIC": 1.1
+      },
+      "look": {
+        "sprite": "violet_mage"
+      }
+    },
+    {
+      "key": "archdruid",
+      "name": "Archdruid",
+      "description": "A warden the forest answers to.",
+      "tier": 2,
+      "promotes_from": "warden",
+      "required_level": 20,
+      "promotion_gold": 2500,
+      "promotion_quest": "trial_of_ascension",
+      "hp_per_level": 7,
+      "mp_per_level": 34,
+      "hp_regen_per_10s": 12,
+      "mp_regen_per_10s": 30,
+      "death_loss_bp": 700,
+      "scaling": {
+        "INTELLIGENCE": 115,
+        "VITALITY": 110
+      },
+      "skill_factors": {
+        "MELEE": 1.5,
+        "SWORD": 1.8,
+        "AXE": 1.8,
+        "CLUB": 1.8,
+        "DISTANCE": 1.8,
+        "SHIELDING": 1.5,
+        "MAGIC": 1.1
+      },
+      "look": {
+        "sprite": "sage"
+      }
+    },
+    {
+      "key": "titan",
+      "name": "Titan",
+      "description": "Armies walk around this one.",
+      "tier": 3,
+      "promotes_from": "warlord",
+      "required_level": 60,
+      "promotion_gold": 100000,
+      "promotion_quest": "trial_of_the_deep",
+      "hp_per_level": 22,
+      "mp_per_level": 7,
+      "hp_regen_per_10s": 26,
+      "mp_regen_per_10s": 18,
+      "death_loss_bp": 400,
+      "scaling": {
+        "STRENGTH": 135,
+        "VITALITY": 130,
+        "DEFENSE": 120
+      },
+      "skill_factors": {
+        "MELEE": 1.1,
+        "SWORD": 1.1,
+        "AXE": 1.1,
+        "CLUB": 1.1,
+        "DISTANCE": 1.4,
+        "SHIELDING": 1.1,
+        "MAGIC": 3.0
+      },
+      "look": {
+        "sprite": "champion",
+        "colors": [
+          "#e8d9b0",
+          "#1f2a44",
+          "#20242c",
+          "#f0cf6a"
+        ],
+        "aura": "#f0cf6a"
+      }
+    },
+    {
+      "key": "windlord",
+      "name": "Windlord",
+      "description": "The arrow is there before the sound of it.",
+      "tier": 3,
+      "promotes_from": "marksman",
+      "required_level": 60,
+      "promotion_gold": 100000,
+      "promotion_quest": "trial_of_the_deep",
+      "hp_per_level": 14,
+      "mp_per_level": 22,
+      "hp_regen_per_10s": 22,
+      "mp_regen_per_10s": 24,
+      "death_loss_bp": 400,
+      "scaling": {
+        "DEXTERITY": 145,
+        "LUCK": 120
+      },
+      "skill_factors": {
+        "MELEE": 1.2,
+        "SWORD": 1.2,
+        "AXE": 1.2,
+        "CLUB": 1.2,
+        "DISTANCE": 1.1,
+        "SHIELDING": 1.15,
+        "MAGIC": 1.4
+      },
+      "look": {
+        "sprite": "hunter",
+        "tint": "#5aa7c9",
+        "strength": 40,
+        "aura": "#8fd6ff"
+      }
+    },
+    {
+      "key": "astral_sage",
+      "name": "Astral Sage",
+      "description": "Reads the stars, and tells them where to go.",
+      "tier": 3,
+      "promotes_from": "archmage",
+      "required_level": 60,
+      "promotion_gold": 100000,
+      "promotion_quest": "trial_of_the_deep",
+      "hp_per_level": 7,
+      "mp_per_level": 44,
+      "hp_regen_per_10s": 15,
+      "mp_regen_per_10s": 44,
+      "death_loss_bp": 400,
+      "scaling": {
+        "INTELLIGENCE": 145
+      },
+      "skill_factors": {
+        "MELEE": 1.5,
+        "SWORD": 2.0,
+        "AXE": 2.0,
+        "CLUB": 2.0,
+        "DISTANCE": 2.0,
+        "SHIELDING": 1.5,
+        "MAGIC": 1.1
+      },
+      "look": {
+        "sprite": "wizard",
+        "aura": "#c79bff"
+      }
+    },
+    {
+      "key": "lifebinder",
+      "name": "Lifebinder",
+      "description": "Death asks this one first.",
+      "tier": 3,
+      "promotes_from": "archdruid",
+      "required_level": 60,
+      "promotion_gold": 100000,
+      "promotion_quest": "trial_of_the_deep",
+      "hp_per_level": 9,
+      "mp_per_level": 41,
+      "hp_regen_per_10s": 18,
+      "mp_regen_per_10s": 44,
+      "death_loss_bp": 400,
+      "scaling": {
+        "INTELLIGENCE": 135,
+        "VITALITY": 125
+      },
+      "skill_factors": {
+        "MELEE": 1.5,
+        "SWORD": 1.8,
+        "AXE": 1.8,
+        "CLUB": 1.8,
+        "DISTANCE": 1.8,
+        "SHIELDING": 1.5,
+        "MAGIC": 1.1
+      },
+      "look": {
+        "sprite": "druid",
+        "aura": "#9be06a"
+      }
+    },
+    {
+      "key": "monk",
+      "name": "Monk",
+      "description": "Fights with bare hands and claws: quick on their feet, and able to heal those nearby.",
+      "tier": 1,
+      "hp_per_level": 12,
+      "mp_per_level": 12,
+      "hp_regen_per_10s": 12,
+      "mp_regen_per_10s": 12,
+      "death_loss_bp": 1000,
+      "skill_factors": {
+        "MELEE": 1.1,
+        "SWORD": 1.4,
+        "AXE": 1.4,
+        "CLUB": 1.3,
+        "DISTANCE": 1.4,
+        "SHIELDING": 1.2,
+        "MAGIC": 1.5
+      },
+      "base_attributes": {
+        "STRENGTH": 13,
+        "DEXTERITY": 14,
+        "INTELLIGENCE": 6,
+        "VITALITY": 12,
+        "DEFENSE": 8,
+        "LUCK": 7
+      },
+      "look": {
+        "sprite": "noble",
+        "colors": [
+          "#3a2a1c",
+          "#d9822b",
+          "#8c3b1e",
+          "#5a3a22"
+        ]
+      },
+      "starting_items": [
+        {
+          "item": "hand_wraps",
+          "quantity": 1
+        },
+        {
+          "item": "leather_cap",
+          "quantity": 1
+        },
+        {
+          "item": "leather_armor",
+          "quantity": 1
+        },
+        {
+          "item": "leather_leggings",
+          "quantity": 1
+        },
+        {
+          "item": "leather_boots",
+          "quantity": 1
+        },
+        {
+          "item": "backpack",
+          "quantity": 1
+        },
+        {
+          "item": "small_health_potion",
+          "quantity": 10
+        },
+        {
+          "item": "small_mana_potion",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "key": "zen_master",
+      "name": "Zen Master",
+      "description": "A monk who strikes before the thought of it.",
+      "tier": 2,
+      "promotes_from": "monk",
+      "required_level": 20,
+      "promotion_gold": 2500,
+      "promotion_quest": "trial_of_ascension",
+      "hp_per_level": 14,
+      "mp_per_level": 15,
+      "hp_regen_per_10s": 18,
+      "mp_regen_per_10s": 17,
+      "death_loss_bp": 700,
+      "scaling": {
+        "STRENGTH": 115,
+        "DEXTERITY": 110
+      },
+      "skill_factors": {
+        "MELEE": 1.1,
+        "SWORD": 1.4,
+        "AXE": 1.4,
+        "CLUB": 1.3,
+        "DISTANCE": 1.4,
+        "SHIELDING": 1.2,
+        "MAGIC": 1.5
+      },
+      "look": {
+        "sprite": "noble",
+        "colors": [
+          "#2b2b30",
+          "#8c1f24",
+          "#3a1518",
+          "#d9b45a"
+        ]
+      }
+    },
+    {
+      "key": "transcendent",
+      "name": "Transcendent",
+      "description": "Stands still, and the world moves around them.",
+      "tier": 3,
+      "promotes_from": "zen_master",
+      "required_level": 60,
+      "promotion_gold": 100000,
+      "promotion_quest": "trial_of_the_deep",
+      "hp_per_level": 17,
+      "mp_per_level": 18,
+      "hp_regen_per_10s": 25,
+      "mp_regen_per_10s": 25,
+      "death_loss_bp": 400,
+      "scaling": {
+        "STRENGTH": 135,
+        "DEXTERITY": 120,
+        "VITALITY": 115
+      },
+      "skill_factors": {
+        "MELEE": 1.1,
+        "SWORD": 1.4,
+        "AXE": 1.4,
+        "CLUB": 1.3,
+        "DISTANCE": 1.4,
+        "SHIELDING": 1.2,
+        "MAGIC": 1.5
+      },
+      "look": {
+        "sprite": "noble",
+        "colors": [
+          "#e8e4d8",
+          "#f2ead2",
+          "#c9b27a",
+          "#f0cf6a"
+        ],
+        "aura": "#ffdf8a"
+      }
+    }
+  ]
+}

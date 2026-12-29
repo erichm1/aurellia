@@ -1,0 +1,150 @@
+[
+  {
+    "key": "ascension",
+    "name": "The Ascendant",
+    "text": "The mage Malvareth hid his death in seven vaults and is about to become a god. Break the seven seals. They stay broken, and his door stays open.",
+    "opened": "The seventh seal is broken. The door to Malvareth's spire stands open.",
+    "level": 34,
+    "days": 0,
+    "keeps": true,
+    "loot": 0,
+    "final": "malvareth",
+    "stalker": "",
+    "taints": [],
+    "maps": [
+      "seven_vaults",
+      "lair_tharzun",
+      "lair_gulmora",
+      "lair_ophirax",
+      "lair_vexiel",
+      "lair_skarn",
+      "lair_mordrin",
+      "lair_azhkar",
+      "ascendant_spire"
+    ],
+    "throne": "ascendant_spire",
+    "bosses": [
+      "tharzun",
+      "gulmora",
+      "ophirax",
+      "vexiel",
+      "skarn",
+      "mordrin",
+      "azhkar"
+    ]
+  },
+  {
+    "key": "soulwar",
+    "name": "The War of Souls",
+    "text": "Veshnar tore his soul into five pieces, and each of them went to war. Each one you beat leaves a taint on you. Beat all five within 14 days to face him whole.",
+    "opened": "Five pieces want to be one again. The way to Veshnar is open.",
+    "level": 48,
+    "days": 14,
+    "keeps": false,
+    "loot": 12,
+    "final": "veshnar",
+    "stalker": "soulbane",
+    "taints": [
+      {
+        "name": "Taint of Malice",
+        "text": "A creature you hit from afar may suddenly stand next to you.",
+        "effect": "BLINK",
+        "percent": 10
+      },
+      {
+        "name": "Taint of Avarice",
+        "text": "When you kill something, a Soulbane may come for you.",
+        "effect": "AMBUSH",
+        "percent": 2
+      },
+      {
+        "name": "Taint of Spite",
+        "text": "Everything there hurts you 15% more.",
+        "effect": "FRAIL",
+        "percent": 15
+      },
+      {
+        "name": "Taint of Cruelty",
+        "text": "A creature may refuse to die, and heal completely.",
+        "effect": "UNDYING",
+        "percent": 10
+      },
+      {
+        "name": "Taint of Hatred",
+        "text": "Every ten seconds of a fight take a tenth of your health and mana.",
+        "effect": "DRAIN",
+        "percent": 10
+      }
+    ],
+    "maps": [
+      "soulfields",
+      "lair_malice",
+      "lair_avarice",
+      "lair_spite",
+      "lair_cruelty",
+      "lair_hatred",
+      "undivided_hall"
+    ],
+    "throne": "undivided_hall",
+    "bosses": [
+      "malice",
+      "avarice",
+      "spite",
+      "cruelty",
+      "hatred"
+    ]
+  },
+  {
+    "key": "rottenblood",
+    "name": "Blood of the Deep",
+    "text": "Something under the world has a heartbeat, and it is rotten. Four things feed it. Each one you beat taints your blood, and tainted blood finds better treasure. Beat all four within 14 days to reach the heart.",
+    "opened": "Nothing feeds it any more. The way to the Rotten Heart is open.",
+    "level": 63,
+    "days": 14,
+    "keeps": false,
+    "loot": 20,
+    "final": "orrakhar",
+    "stalker": "bloodjaw",
+    "taints": [
+      {
+        "name": "Tainted Blood",
+        "text": "A creature you hit from afar may suddenly stand next to you.",
+        "effect": "BLINK",
+        "percent": 15
+      },
+      {
+        "name": "Scent of Blood",
+        "text": "When you kill something, a Bloodjaw may come for you.",
+        "effect": "AMBUSH",
+        "percent": 3
+      },
+      {
+        "name": "Heavy Blood",
+        "text": "A hit may root you, so that you walk at half speed for three seconds. A haste spell frees you.",
+        "effect": "SNARE",
+        "percent": 15
+      },
+      {
+        "name": "Thin Blood",
+        "text": "Everything there hurts you 25% more.",
+        "effect": "FRAIL",
+        "percent": 25
+      }
+    ],
+    "maps": [
+      "rotten_deep",
+      "lair_murgoth",
+      "lair_ichora",
+      "lair_chargoth",
+      "lair_vhemia",
+      "rotten_heart"
+    ],
+    "throne": "rotten_heart",
+    "bosses": [
+      "murgoth",
+      "ichora",
+      "chargoth",
+      "vhemia"
+    ]
+  }
+]

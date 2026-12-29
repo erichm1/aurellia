@@ -1,0 +1,912 @@
+[
+  {
+    "key": "heavy_strike",
+    "name": "Heavy Strike",
+    "description": "One hard blow with your weapon.",
+    "words": "vash",
+    "icon": 0,
+    "vocations": [
+      "vanguard"
+    ],
+    "level_required": 1,
+    "mana_cost": 8,
+    "cooldown_ms": 4000,
+    "group": "ATTACK",
+    "range_tiles": 1,
+    "effect": "DAMAGE",
+    "target": "SINGLE",
+    "scaling": "WEAPON",
+    "power": 1.7,
+    "element": "PHYSICAL"
+  },
+  {
+    "key": "second_wind",
+    "name": "Second Wind",
+    "description": "Catch your breath and recover health.",
+    "words": "sana vir",
+    "icon": 1,
+    "vocations": [
+      "vanguard"
+    ],
+    "level_required": 3,
+    "mana_cost": 15,
+    "cooldown_ms": 6000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "SELF",
+    "power": 40,
+    "element": "HOLY"
+  },
+  {
+    "key": "charge",
+    "name": "Charge",
+    "description": "Move 40% faster for 8 seconds.",
+    "words": "veli vir",
+    "icon": 2,
+    "vocations": [
+      "vanguard"
+    ],
+    "level_required": 5,
+    "mana_cost": 20,
+    "cooldown_ms": 15000,
+    "group": "SUPPORT",
+    "effect": "HASTE",
+    "target": "SELF",
+    "power": 1.4,
+    "element": "HOLY",
+    "duration_ms": 8000
+  },
+  {
+    "key": "whirlwind",
+    "name": "Whirlwind",
+    "description": "Strike everything next to you.",
+    "words": "vash orbis",
+    "icon": 3,
+    "vocations": [
+      "vanguard"
+    ],
+    "level_required": 8,
+    "mana_cost": 25,
+    "cooldown_ms": 6000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "AROUND",
+    "size": 1,
+    "scaling": "WEAPON",
+    "power": 1.3,
+    "element": "PHYSICAL"
+  },
+  {
+    "key": "aimed_shot",
+    "name": "Aimed Shot",
+    "description": "A careful shot that hits much harder.",
+    "words": "sagit",
+    "icon": 4,
+    "vocations": [
+      "ranger"
+    ],
+    "level_required": 1,
+    "mana_cost": 10,
+    "cooldown_ms": 4000,
+    "group": "ATTACK",
+    "range_tiles": 9,
+    "effect": "DAMAGE",
+    "target": "SINGLE",
+    "scaling": "WEAPON",
+    "power": 1.6,
+    "element": "PHYSICAL"
+  },
+  {
+    "key": "field_dressing",
+    "name": "Field Dressing",
+    "description": "Bind your wounds.",
+    "words": "sana silva",
+    "icon": 1,
+    "vocations": [
+      "ranger"
+    ],
+    "level_required": 3,
+    "mana_cost": 20,
+    "cooldown_ms": 4000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "SELF",
+    "power": 38,
+    "element": "HOLY"
+  },
+  {
+    "key": "swift_feet",
+    "name": "Swift Feet",
+    "description": "Move 50% faster for 12 seconds.",
+    "words": "veli silva",
+    "icon": 2,
+    "vocations": [
+      "ranger"
+    ],
+    "level_required": 5,
+    "mana_cost": 25,
+    "cooldown_ms": 14000,
+    "group": "SUPPORT",
+    "effect": "HASTE",
+    "target": "SELF",
+    "power": 1.5,
+    "element": "HOLY",
+    "duration_ms": 12000
+  },
+  {
+    "key": "arrow_rain",
+    "name": "Arrow Rain",
+    "description": "Arrows fall on a small area.",
+    "words": "sagit pluvia",
+    "icon": 5,
+    "vocations": [
+      "ranger"
+    ],
+    "level_required": 8,
+    "mana_cost": 35,
+    "cooldown_ms": 5000,
+    "group": "ATTACK",
+    "range_tiles": 9,
+    "effect": "DAMAGE",
+    "target": "SPOT",
+    "size": 1,
+    "scaling": "WEAPON",
+    "power": 1.1,
+    "element": "PHYSICAL"
+  },
+  {
+    "key": "ember_bolt",
+    "name": "Ember Bolt",
+    "description": "A bolt of fire at one enemy.",
+    "words": "pyra",
+    "icon": 6,
+    "vocations": [
+      "arcanist"
+    ],
+    "level_required": 1,
+    "mana_cost": 12,
+    "cooldown_ms": 2000,
+    "group": "ATTACK",
+    "range_tiles": 7,
+    "effect": "DAMAGE",
+    "target": "SINGLE",
+    "power": 26,
+    "element": "FIRE"
+  },
+  {
+    "key": "mend",
+    "name": "Mend",
+    "description": "Close your wounds with magic.",
+    "words": "sana mens",
+    "icon": 1,
+    "vocations": [
+      "arcanist"
+    ],
+    "level_required": 3,
+    "mana_cost": 20,
+    "cooldown_ms": 2000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "SELF",
+    "power": 30,
+    "element": "HOLY"
+  },
+  {
+    "key": "frost_wave",
+    "name": "Frost Wave",
+    "description": "Freezing wind in front of you.",
+    "words": "krys unda",
+    "icon": 7,
+    "vocations": [
+      "arcanist"
+    ],
+    "level_required": 5,
+    "mana_cost": 30,
+    "cooldown_ms": 4000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "CONE",
+    "size": 3,
+    "power": 30,
+    "element": "ICE"
+  },
+  {
+    "key": "quicken",
+    "name": "Quicken",
+    "description": "Move 30% faster for 20 seconds.",
+    "words": "veli mens",
+    "icon": 2,
+    "vocations": [
+      "arcanist",
+      "warden"
+    ],
+    "level_required": 6,
+    "mana_cost": 30,
+    "cooldown_ms": 10000,
+    "group": "SUPPORT",
+    "effect": "HASTE",
+    "target": "SELF",
+    "power": 1.3,
+    "element": "HOLY",
+    "duration_ms": 20000
+  },
+  {
+    "key": "flame_burst",
+    "name": "Flame Burst",
+    "description": "An explosion around a tile you choose.",
+    "words": "pyra orbis",
+    "icon": 8,
+    "vocations": [
+      "arcanist"
+    ],
+    "level_required": 8,
+    "mana_cost": 50,
+    "cooldown_ms": 6000,
+    "group": "ATTACK",
+    "range_tiles": 6,
+    "effect": "DAMAGE",
+    "target": "SPOT",
+    "size": 2,
+    "power": 34,
+    "element": "FIRE"
+  },
+  {
+    "key": "thorn_lash",
+    "name": "Thorn Lash",
+    "description": "Whip one enemy with thorns.",
+    "words": "flor spina",
+    "icon": 9,
+    "vocations": [
+      "warden"
+    ],
+    "level_required": 1,
+    "mana_cost": 12,
+    "cooldown_ms": 2000,
+    "group": "ATTACK",
+    "range_tiles": 6,
+    "effect": "DAMAGE",
+    "target": "SINGLE",
+    "power": 23,
+    "element": "NATURE"
+  },
+  {
+    "key": "renew",
+    "name": "Renew",
+    "description": "Heal yourself, or the player you have targeted.",
+    "words": "sana flor",
+    "icon": 1,
+    "vocations": [
+      "warden"
+    ],
+    "level_required": 1,
+    "mana_cost": 18,
+    "cooldown_ms": 1000,
+    "group": "HEALING",
+    "range_tiles": 7,
+    "effect": "HEAL",
+    "target": "FRIEND",
+    "power": 34,
+    "element": "NATURE"
+  },
+  {
+    "key": "earthen_spikes",
+    "name": "Earthen Spikes",
+    "description": "Spikes burst out of the ground in front of you.",
+    "words": "terra unda",
+    "icon": 10,
+    "vocations": [
+      "warden"
+    ],
+    "level_required": 5,
+    "mana_cost": 30,
+    "cooldown_ms": 4000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "CONE",
+    "size": 3,
+    "power": 27,
+    "element": "NATURE"
+  },
+  {
+    "key": "healing_bloom",
+    "name": "Healing Bloom",
+    "description": "Heal everyone around you.",
+    "words": "sana flor orbis",
+    "icon": 11,
+    "vocations": [
+      "warden"
+    ],
+    "level_required": 8,
+    "mana_cost": 55,
+    "cooldown_ms": 6000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "AROUND",
+    "size": 3,
+    "power": 42,
+    "element": "NATURE"
+  },
+  {
+    "key": "sunder",
+    "name": "Sunder",
+    "description": "A blow that goes straight through armor and bone.",
+    "words": "vash fractum",
+    "icon": 12,
+    "vocations": [
+      "warlord"
+    ],
+    "level_required": 20,
+    "mana_cost": 45,
+    "cooldown_ms": 8000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "SINGLE",
+    "power": 3.2,
+    "element": "PHYSICAL",
+    "range_tiles": 1,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "earthshaker",
+    "name": "Earthshaker",
+    "description": "The ground breaks open around you.",
+    "words": "terra tremor",
+    "icon": 13,
+    "vocations": [
+      "titan"
+    ],
+    "level_required": 60,
+    "mana_cost": 120,
+    "cooldown_ms": 10000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "AROUND",
+    "power": 2.6,
+    "element": "PHYSICAL",
+    "size": 3,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "piercing_volley",
+    "name": "Piercing Volley",
+    "description": "Arrows fan out in front of you.",
+    "words": "sagit unda",
+    "icon": 14,
+    "vocations": [
+      "marksman"
+    ],
+    "level_required": 20,
+    "mana_cost": 50,
+    "cooldown_ms": 6000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "CONE",
+    "power": 1.7,
+    "element": "PHYSICAL",
+    "size": 5,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "storm_shot",
+    "name": "Storm Shot",
+    "description": "One arrow, carried by a storm.",
+    "words": "sagit fulgor",
+    "icon": 15,
+    "vocations": [
+      "windlord"
+    ],
+    "level_required": 60,
+    "mana_cost": 130,
+    "cooldown_ms": 9000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "SPOT",
+    "power": 2.7,
+    "element": "PHYSICAL",
+    "range_tiles": 9,
+    "size": 2,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "glacial_lance",
+    "name": "Glacial Lance",
+    "description": "A spear of ice that nothing stops.",
+    "words": "krys hasta",
+    "icon": 16,
+    "vocations": [
+      "archmage"
+    ],
+    "level_required": 20,
+    "mana_cost": 70,
+    "cooldown_ms": 5000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "SINGLE",
+    "power": 68,
+    "element": "ICE",
+    "range_tiles": 8
+  },
+  {
+    "key": "starfall",
+    "name": "Starfall",
+    "description": "Call down a burning star.",
+    "words": "astra pluvia",
+    "icon": 17,
+    "vocations": [
+      "astral_sage"
+    ],
+    "level_required": 60,
+    "mana_cost": 220,
+    "cooldown_ms": 12000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "SPOT",
+    "power": 105,
+    "element": "ARCANE",
+    "range_tiles": 7,
+    "size": 3
+  },
+  {
+    "key": "strangling_roots",
+    "name": "Strangling Roots",
+    "description": "Roots crush everything around a tile.",
+    "words": "flor vincla",
+    "icon": 18,
+    "vocations": [
+      "archdruid"
+    ],
+    "level_required": 20,
+    "mana_cost": 75,
+    "cooldown_ms": 6000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "SPOT",
+    "power": 46,
+    "element": "NATURE",
+    "range_tiles": 7,
+    "size": 2
+  },
+  {
+    "key": "rebirth",
+    "name": "Rebirth",
+    "description": "A wave of life for everyone near you.",
+    "words": "sana vita nova",
+    "icon": 19,
+    "vocations": [
+      "lifebinder"
+    ],
+    "level_required": 60,
+    "mana_cost": 240,
+    "cooldown_ms": 12000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "AROUND",
+    "power": 120,
+    "element": "HOLY",
+    "size": 5
+  },
+  {
+    "key": "iron_resolve",
+    "name": "Iron Resolve",
+    "description": "Grit your teeth and recover a lot of health.",
+    "words": "sana vir gran",
+    "icon": 1,
+    "vocations": [
+      "vanguard"
+    ],
+    "level_required": 16,
+    "mana_cost": 45,
+    "cooldown_ms": 6000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "SELF",
+    "power": 95,
+    "element": "HOLY"
+  },
+  {
+    "key": "battle_rush",
+    "name": "Battle Rush",
+    "description": "Move 60% faster for 12 seconds.",
+    "words": "veli vir gran",
+    "icon": 2,
+    "vocations": [
+      "vanguard"
+    ],
+    "level_required": 18,
+    "mana_cost": 60,
+    "cooldown_ms": 16000,
+    "group": "SUPPORT",
+    "effect": "HASTE",
+    "target": "SELF",
+    "power": 1.6,
+    "element": "HOLY",
+    "duration_ms": 12000
+  },
+  {
+    "key": "cataclysm",
+    "name": "Cataclysm",
+    "description": "Your ultimate: break the ground under everything around you.",
+    "words": "vash maxima",
+    "icon": 44,
+    "vocations": [
+      "vanguard"
+    ],
+    "level_required": 30,
+    "mana_cost": 130,
+    "cooldown_ms": 30000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "AROUND",
+    "power": 3.4,
+    "element": "PHYSICAL",
+    "size": 3,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "deep_mending",
+    "name": "Deep Mending",
+    "description": "Close even deep wounds.",
+    "words": "sana silva gran",
+    "icon": 1,
+    "vocations": [
+      "ranger"
+    ],
+    "level_required": 16,
+    "mana_cost": 55,
+    "cooldown_ms": 4000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "SELF",
+    "power": 90,
+    "element": "HOLY"
+  },
+  {
+    "key": "gale_step",
+    "name": "Gale Step",
+    "description": "Move 70% faster for 16 seconds.",
+    "words": "veli silva gran",
+    "icon": 2,
+    "vocations": [
+      "ranger"
+    ],
+    "level_required": 18,
+    "mana_cost": 70,
+    "cooldown_ms": 18000,
+    "group": "SUPPORT",
+    "effect": "HASTE",
+    "target": "SELF",
+    "power": 1.7,
+    "element": "HOLY",
+    "duration_ms": 16000
+  },
+  {
+    "key": "hail_of_arrows",
+    "name": "Hail of Arrows",
+    "description": "Your ultimate: arrows fall on a wide area, one after another.",
+    "words": "sagit maxima",
+    "icon": 45,
+    "vocations": [
+      "ranger"
+    ],
+    "level_required": 30,
+    "mana_cost": 200,
+    "cooldown_ms": 30000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "SPOT",
+    "power": 3.0,
+    "element": "PHYSICAL",
+    "range_tiles": 9,
+    "size": 3,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "greater_mend",
+    "name": "Greater Mend",
+    "description": "Close deep wounds with magic.",
+    "words": "sana mens gran",
+    "icon": 1,
+    "vocations": [
+      "arcanist"
+    ],
+    "level_required": 16,
+    "mana_cost": 60,
+    "cooldown_ms": 2000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "SELF",
+    "power": 75,
+    "element": "HOLY"
+  },
+  {
+    "key": "time_warp",
+    "name": "Time Warp",
+    "description": "Move 60% faster for 22 seconds.",
+    "words": "veli mens gran",
+    "icon": 2,
+    "vocations": [
+      "arcanist"
+    ],
+    "level_required": 18,
+    "mana_cost": 90,
+    "cooldown_ms": 14000,
+    "group": "SUPPORT",
+    "effect": "HASTE",
+    "target": "SELF",
+    "power": 1.6,
+    "element": "HOLY",
+    "duration_ms": 22000
+  },
+  {
+    "key": "inferno",
+    "name": "Inferno",
+    "description": "Your ultimate: everything around a tile goes up in flames.",
+    "words": "pyra maxima",
+    "icon": 46,
+    "vocations": [
+      "arcanist"
+    ],
+    "level_required": 30,
+    "mana_cost": 300,
+    "cooldown_ms": 30000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "SPOT",
+    "power": 120,
+    "element": "FIRE",
+    "range_tiles": 7,
+    "size": 3
+  },
+  {
+    "key": "greater_renew",
+    "name": "Greater Renew",
+    "description": "Heal yourself, or the player you have targeted, a great deal.",
+    "words": "sana flor gran",
+    "icon": 1,
+    "vocations": [
+      "warden"
+    ],
+    "level_required": 16,
+    "mana_cost": 55,
+    "cooldown_ms": 2000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "FRIEND",
+    "power": 82,
+    "element": "NATURE",
+    "range_tiles": 7
+  },
+  {
+    "key": "wild_stride",
+    "name": "Wild Stride",
+    "description": "Move 60% faster for 20 seconds.",
+    "words": "veli flor gran",
+    "icon": 2,
+    "vocations": [
+      "warden"
+    ],
+    "level_required": 18,
+    "mana_cost": 90,
+    "cooldown_ms": 14000,
+    "group": "SUPPORT",
+    "effect": "HASTE",
+    "target": "SELF",
+    "power": 1.6,
+    "element": "HOLY",
+    "duration_ms": 20000
+  },
+  {
+    "key": "natures_fury",
+    "name": "Nature's Fury",
+    "description": "Your ultimate: the forest strikes everything around you.",
+    "words": "flor maxima",
+    "icon": 47,
+    "vocations": [
+      "warden"
+    ],
+    "level_required": 30,
+    "mana_cost": 300,
+    "cooldown_ms": 30000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "AROUND",
+    "power": 110,
+    "element": "NATURE",
+    "size": 4
+  },
+  {
+    "key": "swift_jab",
+    "name": "Swift Jab",
+    "description": "A punch that is over before it hurts.",
+    "words": "pugna",
+    "icon": 36,
+    "vocations": [
+      "monk"
+    ],
+    "level_required": 1,
+    "mana_cost": 8,
+    "cooldown_ms": 3000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "SINGLE",
+    "power": 1.6,
+    "element": "PHYSICAL",
+    "range_tiles": 1,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "inner_peace",
+    "name": "Inner Peace",
+    "description": "Breathe, and let your wounds close.",
+    "words": "sana chi",
+    "icon": 1,
+    "vocations": [
+      "monk"
+    ],
+    "level_required": 3,
+    "mana_cost": 16,
+    "cooldown_ms": 4000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "SELF",
+    "power": 38,
+    "element": "HOLY"
+  },
+  {
+    "key": "flowing_step",
+    "name": "Flowing Step",
+    "description": "Move 50% faster for 12 seconds.",
+    "words": "veli chi",
+    "icon": 2,
+    "vocations": [
+      "monk"
+    ],
+    "level_required": 5,
+    "mana_cost": 20,
+    "cooldown_ms": 14000,
+    "group": "SUPPORT",
+    "effect": "HASTE",
+    "target": "SELF",
+    "power": 1.5,
+    "element": "HOLY",
+    "duration_ms": 12000
+  },
+  {
+    "key": "sweeping_kick",
+    "name": "Sweeping Kick",
+    "description": "Kick everything next to you.",
+    "words": "pugna orbis",
+    "icon": 37,
+    "vocations": [
+      "monk"
+    ],
+    "level_required": 8,
+    "mana_cost": 28,
+    "cooldown_ms": 5000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "AROUND",
+    "power": 1.2,
+    "element": "PHYSICAL",
+    "size": 1,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "chi_wave",
+    "name": "Chi Wave",
+    "description": "The force of your palm goes on in front of you.",
+    "words": "chi unda",
+    "icon": 38,
+    "vocations": [
+      "monk"
+    ],
+    "level_required": 12,
+    "mana_cost": 40,
+    "cooldown_ms": 6000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "CONE",
+    "power": 1.3,
+    "element": "HOLY",
+    "size": 4,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "mantra_of_healing",
+    "name": "Mantra of Healing",
+    "description": "Heal everyone around you.",
+    "words": "sana chi orbis",
+    "icon": 11,
+    "vocations": [
+      "monk"
+    ],
+    "level_required": 16,
+    "mana_cost": 60,
+    "cooldown_ms": 5000,
+    "group": "HEALING",
+    "effect": "HEAL",
+    "target": "AROUND",
+    "power": 70,
+    "element": "HOLY",
+    "size": 3
+  },
+  {
+    "key": "wind_walk",
+    "name": "Wind Walk",
+    "description": "Move 80% faster for 16 seconds.",
+    "words": "veli chi gran",
+    "icon": 2,
+    "vocations": [
+      "monk"
+    ],
+    "level_required": 18,
+    "mana_cost": 70,
+    "cooldown_ms": 18000,
+    "group": "SUPPORT",
+    "effect": "HASTE",
+    "target": "SELF",
+    "power": 1.8,
+    "element": "HOLY",
+    "duration_ms": 16000
+  },
+  {
+    "key": "thousand_fists",
+    "name": "Thousand Fists",
+    "description": "Your ultimate: everything around you is hit at once.",
+    "words": "pugna maxima",
+    "icon": 48,
+    "vocations": [
+      "monk"
+    ],
+    "level_required": 30,
+    "mana_cost": 180,
+    "cooldown_ms": 30000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "AROUND",
+    "power": 3.2,
+    "element": "HOLY",
+    "size": 3,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "flurry_of_blows",
+    "name": "Flurry of Blows",
+    "description": "More fists than anyone can count.",
+    "words": "pugna celer",
+    "icon": 39,
+    "vocations": [
+      "zen_master"
+    ],
+    "level_required": 20,
+    "mana_cost": 50,
+    "cooldown_ms": 7000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "SINGLE",
+    "power": 3.0,
+    "element": "PHYSICAL",
+    "range_tiles": 1,
+    "scaling": "WEAPON"
+  },
+  {
+    "key": "spirit_burst",
+    "name": "Spirit Burst",
+    "description": "What you held in breaks out on every side.",
+    "words": "chi maxima",
+    "icon": 38,
+    "vocations": [
+      "transcendent"
+    ],
+    "level_required": 60,
+    "mana_cost": 140,
+    "cooldown_ms": 10000,
+    "group": "ATTACK",
+    "effect": "DAMAGE",
+    "target": "AROUND",
+    "power": 2.6,
+    "element": "HOLY",
+    "size": 4,
+    "scaling": "WEAPON"
+  }
+]

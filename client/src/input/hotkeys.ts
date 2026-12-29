@@ -1,0 +1,72 @@
+import type { Hotkey, HotkeySetup, Spell } from "../net/api";
+import { isTyping } from "./keyboard";
+
+export interface Combo {
+  ctrl: boolean;
+  shift: boolean;
+  key: string;
+}
+
+/** How many spells and items one button or key can have. */
+export const MOST_STEPS = 3;
+/** On the action bar, in rows. The server knows the same number. */
+export const BUTTONS_IN_ROW = 12;
+export const BUTTON_ROWS = 3;
+
+const REPEAT_MS = 200;
+
+/** The combination being pressed, or null if it is not one that can be assigned. */
+export function comboOf(event: Pick<KeyboardEvent, "code" | "ctrlKey" | "shiftKey" | "altKey" | "metaKey">): Combo | null {
+  const key = /^(?:Key([A-Z])|Digit(\d)|(F(?:[1-9]|1[0-2])))$/.exec(event.code);
+  if (!key || event.altKey || event.metaKey) return null;
+  return { ctrl: event.ctrlKey, shift: event.shiftKey, key: key[1] ?? key[2] ?? key[3] };
+}
+
+/** Why a combination cannot be used, or null if it can. The server checks the same rules. */
+export function comboProblem({ ctrl, shift, key }: Combo): string | null {
+  if (!ctrl && !shift && "WASD".includes(key)) return "W, A, S and D are for walking. Add Shift or Ctrl.";
+  if (ctrl && "NTW".includes(key)) return `Browsers keep Ctrl+${key} for themselves.`;
+  return null;
+}
+
+export const comboLabel = ({ ctrl, shift, key }: Combo) => `${ctrl ? "Ctrl+" : ""}${shift ? "Shift+" : ""}${key}`;
+
+/** Puts what is on one button of the action bar onto another, and what was there onto the first. */
+export const swapped = (hotkeys: Hotkey[], from: number, to: number): Hotkey[] =>
+  hotkeys.map((hotkey) => (hotkey.place === from ? { ...hotkey, place: to } : hotkey.place === to ? { ...hotkey, place: from } : hotkey));
+
+/** Changes one button. A key can only be in one place, so whoever had it before loses it, and goes if it has no button either. Null clears it. */
+export function withButton(hotkeys: Hotkey[], place: number, button: Hotkey | null): Hotkey[] {
+  const others = hotkeys.filter((hotkey) => hotkey.place !== place);
+  if (!button) return others;
+  const taken = (hotkey: Hotkey) => !!button.key && comboLabel(hotkey) === comboLabel(button);
+  return [...others.map((hotkey) => (taken(hotkey) ? { ...hotkey, ctrl: false, shift: false, key: "" } : hotkey)).filter(({ key, place }) => key || place !== null), { ...button, place }];
+}
+
+export const freeButton = (hotkeys: Pick<Hotkey, "place">[]): number | null => {
+  for (let place = 0; place < BUTTONS_IN_ROW * BUTTON_ROWS; place++) if (!hotkeys.some((hotkey) => hotkey.place === place)) return place;
+  return null;
+};
+
+/** Spells that somebody of this level can cast and that have not been put on their action bar yet. `mastered` knows about the ultimates of the wheel. */
+export const newSpells = ({ spells, learned }: HotkeySetup, level: number, mastered: (spell: Spell) => boolean): string[] =>
+  spells.filter((spell) => spell.level_required <= level && mastered(spell) && !learned.includes(spell.key)).map(({ key }) => key);
+
+/** Calls `use` when an assigned key is pressed outside text boxes. Returns a function that stops listening. */
+export function listenForHotkeys(current: () => Hotkey[], use: (hotkey: Hotkey) => void): () => void {
+  let last = 0;
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (isTyping(event.target)) return;
+    const combo = comboOf(event);
+    const label = combo && comboLabel(combo);
+    const hotkey = current().find((h) => comboLabel(h) === label);
+    if (!hotkey) return;
+    event.preventDefault(); // F5 must not reload the page, and Shift+W must not also walk
+    if (event.repeat && event.timeStamp - last < REPEAT_MS) return;
+    last = event.timeStamp;
+    use(hotkey);
+  };
+  // Capture, so this runs before the movement keys.
+  window.addEventListener("keydown", onKeyDown, { capture: true });
+  return () => window.removeEventListener("keydown", onKeyDown, { capture: true });
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "low": "tidewrack",
+    "high": "tidewrack_high",
+    "seconds": 120,
+    "warn": 15,
+    "rises": "The water rises and carries you up to the roofs.",
+    "falls": "The water falls and sets you down on the bed of the sea."
+  }
+]
