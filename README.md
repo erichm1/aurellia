@@ -473,11 +473,12 @@ Without a certificate, Windows and Macs warn people the first time. On Windows t
 ## Tests and releases on GitHub
 
 `.github/workflows/ci.yml` runs all tests on every push to `main` and every pull request. `release.yml` builds the desktop
-program for Windows, Mac and Linux and starts each one to see that it works.
+program for Windows, Mac and Linux on every push to `main` and starts each one to see that it works.
 
 1. Once: on GitHub, under **Settings > Secrets and variables > Actions > Variables**, set `GAME_SERVER` to the address
    of your server, such as `https://play.example.com`. Without it the program looks for the game on the player's own computer.
-2. To try it, choose **Release** under **Actions** and press **Run workflow**. The files are at the bottom of the page of that run.
+2. To get the programs, open the newest **Release** run under **Actions**: the files are at the bottom of its page for two weeks.
+   You have to be logged in to GitHub. **Run workflow** builds them again.
 3. To publish, push a tag with the new version. When all tests have passed, the files are on the **Releases** page for everybody:
 
        git tag v1.0.0

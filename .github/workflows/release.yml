@@ -1,7 +1,8 @@
 # Builds the desktop program for Windows, Mac and Linux.
 #
+# Every push to main builds them: they are at the bottom of the page of that run for two weeks, for whoever is logged in to
+# GitHub. "Run workflow" on the Actions page does the same.
 # A tag such as v1.2.0 also puts the files on the Releases page, once all tests have passed and every program has started.
-# "Run workflow" on the Actions page only builds them: they are at the bottom of the page of that run for two weeks.
 #
 # Settings > Secrets and variables > Actions:
 #   Variable GAME_SERVER                 where people play, such as https://play.example.com
@@ -13,6 +14,7 @@ name: Release
 
 on:
   push:
+    branches: [main]
     tags: ["v[0-9]*"]
   workflow_dispatch:
 
@@ -21,6 +23,7 @@ permissions:
 
 concurrency:
   group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }} # only the newest programs of main matter
 
 jobs:
   plan:
@@ -60,6 +63,7 @@ jobs:
 
   tests:
     name: Tests
+    if: github.ref_type == 'tag' # ci.yml has them for main
     uses: ./.github/workflows/ci.yml
 
   build:
