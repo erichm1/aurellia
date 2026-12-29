@@ -2,7 +2,11 @@
 #
 # Every push to main does that: the programs are at the bottom of the page of that run for two weeks, for whoever is logged in to
 # GitHub. "Run workflow" on the Actions page does the same.
-# A tag such as v1.2.0 also puts the files on the Releases page, once every program has started.
+#
+# It also makes the next version, by the rules of semver.org: "feat: ..." in a commit message gives 1.5.0 after 1.4.2, "fix: ..."
+# or "perf: ..." gives 1.4.3, and "feat!: ..." gives 2.0.0. Once every program has started, the tag and the files are on the
+# Releases page. With only other commits, such as "docs: ..." or "ci: ...", nothing is released. See desktop/tools/version.js.
+# A tag made by hand is released too, such as v1.5.0-beta.1 for a test version.
 #
 # Settings > Secrets and variables > Actions:
 #   Variable GAME_SERVER                 where people play, such as https://play.example.com
@@ -23,7 +27,7 @@ permissions:
 
 concurrency:
   group: release-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref_type != 'tag' }} # only the newest state of main matters
+  cancel-in-progress: false # one after the other, because each version follows from the one before
 
 jobs:
   plan:
@@ -33,20 +37,18 @@ jobs:
     outputs:
       version: ${{ steps.plan.outputs.version }}
       server: ${{ steps.plan.outputs.server }}
+      release: ${{ steps.plan.outputs.release }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # the tags and commits before
           persist-credentials: false
       - id: plan
         env:
           GAME_SERVER: ${{ vars.GAME_SERVER }}
         run: |
-          version=$(node -p 'require("./desktop/package.json").version')
-          if [ "$GITHUB_REF_TYPE" = tag ]; then version=${GITHUB_REF_NAME#v}; fi
-          if ! [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
-            echo "::error::\"$version\" is no version. Name the tag like v1.2.0 or v1.2.0-beta.1."
-            exit 1
-          fi
+          node desktop/tools/version.js > plan.txt || { cat plan.txt; exit 1; }
+          cat plan.txt | tee -a "$GITHUB_OUTPUT"
           server=
           if [ -n "$GAME_SERVER" ]; then
             server=$(node -p 'require("./desktop/src/address").readServer(process.env.GAME_SERVER) ?? ""')
@@ -57,9 +59,10 @@ jobs:
           else
             echo "::warning::The variable GAME_SERVER is not set, so the program looks for the game on the player's own computer until they enter an address."
           fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "server=$server" >> "$GITHUB_OUTPUT"
-          echo "Version **$version** for ${server:-no server yet}" >> "$GITHUB_STEP_SUMMARY"
+          source plan.txt
+          if [ "$release" = true ]; then what="Release"; else what="No release, only the programs of"; fi
+          echo "$what **$version** for ${server:-no server yet}" >> "$GITHUB_STEP_SUMMARY"
 
   tests:
     name: Tests
@@ -142,15 +145,16 @@ jobs:
 
   publish:
     name: Publish
-    if: github.ref_type == 'tag'
+    if: needs.plan.outputs.release == 'true'
     needs: [plan, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write # to make the release
+      contents: write # to make the tag and the release
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -161,7 +165,8 @@ jobs:
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
           (cd files && sha256sum Aurellia-* > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          { echo "## What is new"; echo; node desktop/tools/version.js notes; echo; cat .github/release-notes.md; } > notes.md
           options=()
+          if [ "$GITHUB_REF_TYPE" = tag ]; then options+=(--verify-tag); else options+=(--target "$GITHUB_SHA"); fi
           if [[ $VERSION == *-* ]]; then options+=(--prerelease); fi
-          gh release create "$GITHUB_REF_NAME" files/* --verify-tag --title "Aurellia $VERSION" \
-            --notes-file .github/release-notes.md --generate-notes "${options[@]}"
+          gh release create "v$VERSION" files/* --title "Aurellia $VERSION" --notes-file notes.md "${options[@]}"

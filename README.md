@@ -479,12 +479,19 @@ Mac and Linux and starts each one to see that it works. The tests are in `ci.yml
    of your server, such as `https://play.example.com`. Without it the program looks for the game on the player's own computer.
 2. To get the programs, open the newest **Release** run under **Actions**: the files are at the bottom of its page for two weeks.
    You have to be logged in to GitHub. **Run workflow** builds them again.
-3. To publish, push a tag with the new version. When all tests have passed, the files are on the **Releases** page for everybody:
+3. Versions and tags come by themselves, by the rules of [semver.org](https://semver.org). What your commit messages begin with decides:
 
-       git tag v1.0.0
-       git push origin v1.0.0
+   | Commit message | Next version after 1.4.2 |
+   |---|---|
+   | `fix: ...` or `perf: ...` | 1.4.3 |
+   | `feat: ...` | 1.5.0 |
+   | `feat!: ...`, or a line `BREAKING CHANGE: ...` | 2.0.0 |
+   | anything else, such as `docs: ...` or `ci: ...` | no release |
 
-The tag is the version; `desktop/package.json` does not have to change. A tag such as `v1.1.0-beta.1` is marked as a test version. With
+   When all tests have passed and every program has started, the tag, the files and a list of what is new are on the **Releases**
+   page for everybody. For a test version, push a tag yourself: `git tag v1.5.0-beta.1`, then `git push origin v1.5.0-beta.1`.
+
+The first version is the one in `desktop/package.json`, which does not have to change after that. With
 certificates, the files are signed: the secrets for that are listed at the top of `release.yml`. It does not touch the server of the game.
 
 ## Setup on another computer
