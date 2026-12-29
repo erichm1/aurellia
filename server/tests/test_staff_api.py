@@ -12,7 +12,7 @@ from django.utils import timezone
 from apps import append_only
 from apps.accounts.models import Account, AccountToken, RefreshToken
 from apps.characters.models import CharacterQuest, DungeonLockout
-from apps.items.models import GoldLedger, Item, ItemLedger
+from apps.items.models import GoldLedger, GoldTotal, Item, ItemLedger, ItemTotal
 from apps.world import sync
 from apps.liveops.models import ChatMessage, RateEvent, RateStage, ServerCommand
 from apps.staff.models import AccountRole, AuditLog, Punishment, Report
@@ -394,6 +394,14 @@ def test_logs(staff, make_character):
     rest = rows("gold", character=b.pk, before=first["rows"][-1]["id"])
     assert [r["balance"] for r in rest["rows"]] == list(range(10, 0, -1)) and not rest["more"]
     assert [line["name"] for line in rows("chat", q="hello")["rows"]] == ["Two"]
+
+    ItemLedger.objects.create(operation="l", kind="LOOT", item_id=90, item_def_id=kind.pk, quantity_delta=3, to_character_id=a.pk, detail={"ids": [70, 80, 90]})
+    assert [len(rows("items", item=item)["rows"]) for item in (70, 75, 80, 90, 91)] == [1, 0, 1, 1, 0]
+    ItemTotal.objects.create(day="2026-12-20", kind="LOOT", item_def_id=kind.pk, from_character_id=0, to_character_id=a.pk, quantity=12, times=4)
+    GoldTotal.objects.create(day="2026-12-20", character_id=a.pk, purse="GOLD", reason="NPC_SELL", gained=50, paid=0, times=4)
+    [day] = rows("itemdays", character=a.pk)["rows"]
+    assert (day["day"], day["name"], day["quantity"], day["character_name"]) == ("2026-12-20", kind.name, 12, "One")
+    assert rows("golddays")["rows"][0]["gained"] == 50 and rows("golddays", character=b.pk)["rows"] == rows("itemdays", character=b.pk)["rows"] == []
 
 
 def test_addresses_of_staff_are_only_for_gods(staff):

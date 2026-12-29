@@ -242,6 +242,25 @@ export interface GoldRow {
   reason: string;
   operation: string;
 }
+/** What is left of the older entries: the total of one day. */
+export interface ItemDay {
+  id: number;
+  day: string;
+  kind: string;
+  name: string;
+  quantity: number;
+  character: number;
+  character_name: string | null;
+}
+export interface GoldDay {
+  id: number;
+  day: string;
+  character: number;
+  character_name: string | null;
+  reason: string;
+  gained: number;
+  paid: number;
+}
 
 export interface MarketOffer {
   id: number;

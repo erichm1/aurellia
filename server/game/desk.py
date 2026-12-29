@@ -34,6 +34,7 @@ PLAN_SECONDS = 5  # how often to look for changes to planned restarts and backup
 SETTLING = 600  # a game that has just started neither restarts by plan nor makes a backup for this long
 BACKUP_RETRY = 900
 TIDY_SECONDS = 3600
+SETTLE_SECONDS = 1  # between two steps through the old rows of the ledgers, so that nobody waits for it
 HISTORY = 360  # one entry every ten seconds: an hour
 
 SWITCH = "The computer plays that character. You can switch computer players off in the panel, under Maintenance."
@@ -90,7 +91,7 @@ class Desk:
 
     async def run(self) -> None:
         write_at = status_at = plan_at = 0.0
-        tidy_at = time.monotonic() + SETTLING
+        tidy_at, settle_at, settled = time.monotonic() + SETTLING, 0.0, None  # rows of the ledgers looked at so far, while there are more
         while not self.closing:
             try:
                 for command in await self.server.db.claim_commands():
@@ -107,6 +108,14 @@ class Desk:
                 if now >= tidy_at:
                     tidy_at = now + TIDY_SECONDS
                     log.info("threw away %d old rows", await self.server.db.tidy())
+                    settled = 0
+                if settled is not None and now >= settle_at:
+                    settle_at = now + SETTLE_SECONDS
+                    before, settled = settled, None  # if it fails, it goes on in an hour
+                    if done := await self.server.db.settle():
+                        settled = before + done
+                    elif before:
+                        log.info("added %d old rows of the ledgers to the totals", before)
                 if now >= write_at:
                     write_at = now + WRITE_SECONDS
                     await self.write()

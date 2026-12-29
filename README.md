@@ -118,6 +118,9 @@ In the chat, click a name to write to that player, invite, ignore or report them
 **All** shows every channel and talks to those nearby. Group and guild have a tab
 while you are in one.
 
+The first time you play in a browser with a character below level 8, a **quick tour** shows the screen: what is where, how to walk and fight, quests, the tree and
+the cavebot. You can go on playing meanwhile, and end it with Skip or Escape. **Tour** in the menu starts it again. Its texts are in `client/src/ui/tour.ts`.
+
 ### The world
 
 Stairs, holes, ladders, ropes and portals lead to other maps. The Sunken Crypt is a
@@ -508,7 +511,7 @@ The load test uses its own temporary database.
 |---|---|
 | `server/apps` | Accounts, characters, maps and login tickets (Django) |
 | `server/game` | Game loop, movement, combat, items, trading, protocol, saving |
-| `server/apps/items` | Who owns what, and the ledgers of every item and gold change |
+| `server/apps/items` | Who owns what, the ledgers of every item and gold change, and what becomes of old ones (`ledgers.py`) |
 | `client/src/game` | Movement prediction and drawing |
 | `client/src/ui` | Login, character, outfit and in-game screens |
 | `client/src/admin`, `server/apps/staff` | The staff panel, roles, punishments, reports and logs |
@@ -552,3 +555,6 @@ on the login screen; see `content/CREDITS.md`.
 The game server is the only program allowed to change a character that is
 online. Everything else has to ask it. The same goes for items and gold; the
 database refuses changes to the ledgers of items, gold and crowns, and to the staff log.
+The one exception: after `LEDGER_DAYS` days (7, see `.env.example`), what was looted, bought from and sold to merchants, or used up becomes one total
+for each day, and the database only lets go of rows that are in there. Trades, the market, crafting, quests and what staff did stay for good. **Logs** in
+the staff panel shows both. The space is used again, and given back to the disk when the game starts if it is a lot.

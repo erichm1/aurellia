@@ -13,6 +13,8 @@ from datetime import date
 from . import arrange, ordeals
 
 CONSUMED_SECONDS = 60  # arrows and potions are logged once a minute, not one by one
+ALIKE = frozenset(("LOOT", "NPC_SELL"))  # of these, several alike in one operation are one row: a cavebot finds and sells hundreds of thousands a day
+SPAN = 2000  # the ids of the items in one row are closer together than this, so that one of them can be found
 
 
 @dataclass(slots=True)
@@ -81,6 +83,7 @@ class Journal:
         self._guilds: dict[int, object] = {}
         self._item_log: list[tuple] = []
         self._gold_log: list[tuple] = []
+        self._alike: dict[tuple, tuple[int, list[int]]] = {}  # where in the item log such a row is, and which items are in it
         self._consumed: dict[tuple[int, int, int], int] = {}
         self._consumed_since = 0.0
         # Computer players never deal with people and hunt day and night, so what they own is stored but not written into the ledgers.
@@ -147,11 +150,31 @@ class Journal:
 
     def log_item(self, operation, kind, item_id, item_def, delta, giver=None, taker=None, **detail) -> None:
         if {giver, taker} - {None} - self.unlogged or giver is taker is None:
+            if kind in ALIKE and self._joins((operation, kind, item_id, item_def.id, delta, giver, taker, detail)):
+                return
             self._item_log.append((operation, kind, item_id, item_def.id, delta, giver, taker, detail))
 
+    def _joins(self, row: tuple) -> bool:
+        """Adds it to the row of others like it, if there is one."""
+        operation, kind, item_id, def_id, delta, giver, taker, detail = row
+        key = operation, kind, def_id, delta, giver, taker, *detail.items()
+        at, ids = self._alike.get(key, (0, ()))
+        if not ids or max(*ids, item_id) - min(*ids, item_id) >= SPAN:
+            self._alike[key] = len(self._item_log), [item_id]
+            return False
+        ids.append(item_id)
+        self._item_log[at] = operation, kind, max(ids), def_id, delta * len(ids), giver, taker, detail | {"ids": list(ids)}
+        return True
+
     def log_gold(self, operation, player, purse, delta, reason) -> None:
-        if player.id not in self.unlogged:
-            self._gold_log.append((operation, player.id, purse, delta, player.gold if purse == "GOLD" else player.bank, reason))
+        if player.id in self.unlogged:
+            return
+        if reason in ALIKE and self._gold_log:  # what is sold together is paid together
+            *same, before, _, why = self._gold_log[-1]
+            if same == [operation, player.id, purse] and why == reason and (before > 0) == (delta > 0):
+                self._gold_log.pop()
+                delta += before
+        self._gold_log.append((operation, player.id, purse, delta, player.gold if purse == "GOLD" else player.bank, reason))
 
     def consumed(self, player, item, amount: int) -> None:
         if player.id in self.unlogged:
@@ -254,7 +277,7 @@ class Journal:
         self._progress = {}
         self._quests, self._chests, self._lockouts, self._classes = {}, {}, {}, {}
         self._offers, self._parcels, self._crowns, self._boosts, self._crown_log = {}, {}, {}, {}, []
-        self._items, self._purses, self._kits, self._item_log, self._gold_log = {}, {}, set(), [], []
+        self._items, self._purses, self._kits, self._item_log, self._gold_log, self._alike = {}, {}, set(), [], [], {}
         return batch
 
     def restore(self, batch: Batch) -> None:
@@ -286,5 +309,5 @@ class Journal:
         self._items = items | self._items
         self._purses = purses | self._purses
         self._kits |= kits
-        self._item_log = batch.item_log + self._item_log
+        self._item_log, self._alike = batch.item_log + self._item_log, {}
         self._gold_log = batch.gold_log + self._gold_log

@@ -46,9 +46,10 @@ class Item(models.Model):
 
 
 class ItemLedger(models.Model):
-    """Every item that was created, handed over or used up. Rows can never be changed or deleted.
+    """Every item that was created, handed over or used up. Rows can never be changed, and only deleted once they are in the totals.
 
     The ids are plain numbers on purpose: the ledger outlives what it is about.
+    Several alike from one monster or in one sale are one row: then `item_id` is the last of them, and `detail` has all in "ids".
     """
 
     operation = models.CharField(max_length=32, db_index=True)  # the same for everything in one trade or sale
@@ -79,6 +80,49 @@ class GoldLedger(models.Model):
     class Meta:
         db_table = "gold_ledger"
         indexes = [models.Index(fields=["character_id", "id"], name="gold_ledger_by_character")]
+
+
+class ItemTotal(models.Model):
+    """What is left of the item ledger after some days, see ledgers.py."""
+
+    day = models.DateField()  # by the clock of the server
+    kind = models.CharField(max_length=10)
+    item_def_id = models.BigIntegerField()
+    from_character_id = models.BigIntegerField()  # 0: nobody
+    to_character_id = models.BigIntegerField()  # likewise
+    quantity = models.BigIntegerField()
+    times = models.PositiveBigIntegerField()  # how many rows it was
+
+    class Meta:
+        db_table = "item_totals"
+        constraints = [models.UniqueConstraint(fields=["day", "kind", "item_def_id", "from_character_id", "to_character_id"], name="one_item_total")]
+
+
+class GoldTotal(models.Model):
+    """What is left of the gold ledger after some days."""
+
+    day = models.DateField()
+    character_id = models.BigIntegerField()
+    purse = models.CharField(max_length=4)
+    reason = models.CharField(max_length=10)
+    gained = models.PositiveBigIntegerField()
+    paid = models.PositiveBigIntegerField()
+    times = models.PositiveBigIntegerField()
+
+    class Meta:
+        db_table = "gold_totals"
+        constraints = [models.UniqueConstraint(fields=["day", "character_id", "purse", "reason"], name="one_gold_total")]
+
+
+class LedgerMark(models.Model):
+    """How far a ledger has been added to the totals. The database does not let go of any row after that."""
+
+    ledger = models.CharField(max_length=20, primary_key=True)  # the name of its table
+    last_id = models.PositiveBigIntegerField()
+    last_item = models.PositiveBigIntegerField()  # the highest id of an item up to there, so that no id is ever used twice
+
+    class Meta:
+        db_table = "ledger_marks"
 
 
 class CrownLedger(models.Model):

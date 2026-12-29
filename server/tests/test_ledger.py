@@ -1,21 +1,28 @@
 """Items and gold in the real database: saving, crashes and the ledgers."""
 
 import asyncio
+import random
+from datetime import timedelta
+from types import SimpleNamespace
 
 import pytest
 from asgiref.sync import sync_to_async
 from django.db import DatabaseError, connection, transaction
+from django.utils import timezone
 
 from apps import append_only
 from apps.characters.models import Character
+from apps.items import checks, ledgers
 from apps.items.checks import find_problems
-from apps.items.models import GoldLedger, Item, ItemLedger
+from apps.items.models import GoldLedger, GoldTotal, Item, ItemLedger, ItemTotal, LedgerMark
 from apps.world import sync
 from apps.world.models import ItemDef
 from game import items as things
 from game import pets
 from game import protocol as p
 from game.gear import BAG, WORN
+from game.journal import SPAN, Journal
+from game.persistence import Persistence
 from tests.test_game_server import enter, let_go_of_the_database, running_server  # noqa: F401
 
 db = sync_to_async
@@ -33,6 +40,108 @@ def test_ledger_rows_cannot_be_changed(db):
             assert model.objects.count() == 1
     finally:
         append_only.remove(connection, append_only.LEDGERS)
+
+
+# ------------------------------------------------------------ after some days
+
+
+def found_and_sold(character, days, rng):
+    """What a cavebot leaves behind in so many days, and a trade each day. Returns what the character has at the end."""
+    kinds, has, gold = list(ItemDef.objects.values_list("pk", flat=True)[:4]), {}, 0
+    for ago in range(days - 1, -1, -1):
+        items, coins, at = [], [], timezone.now() - timedelta(days=ago, minutes=1)
+        for n in range(40):
+            kind, amount, same = rng.choice(kinds), rng.randint(1, 9), {"operation": f"{ago}-{n}", "item_id": 1000 * (days - ago) + n}
+            items.append(ItemLedger(kind="LOOT", item_def_id=kind, quantity_delta=amount, to_character_id=character.pk, **same))
+            sold = rng.randint(0, amount)
+            if sold:
+                items.append(ItemLedger(kind="NPC_SELL", item_def_id=kind, quantity_delta=-sold, from_character_id=character.pk, **same))
+                gold += sold
+                coins.append(GoldLedger(operation=same["operation"], character_id=character.pk, purse="GOLD", delta=sold, balance=gold, reason="NPC_SELL"))
+            has[kind] = has.get(kind, 0) + amount - sold
+        items.append(ItemLedger(operation=f"t{ago}", kind="TRADE", item_id=5, item_def_id=kinds[0], quantity_delta=1, from_character_id=character.pk, to_character_id=999))
+        has[kinds[0]] -= 1
+        for model, rows in ((ItemLedger, items), (GoldLedger, coins)):
+            made = model.objects.bulk_create(rows)
+            model.objects.filter(pk__in=[row.pk for row in made]).update(created_at=at)
+    return has, gold
+
+
+def test_old_rows_become_totals_and_everything_still_adds_up(make_account, make_character, settings, monkeypatch):
+    settings.LEDGER_DAYS = 7
+    monkeypatch.setattr(ledgers, "STEP", 50)
+    character = make_character(make_account())
+    has, gold = found_and_sold(character, 12, random.Random(1))
+    for slot, (kind, amount) in enumerate(has.items()):
+        Item.objects.create(id=slot + 1, character=character, item_def_id=kind, quantity=amount, place=BAG, slot=slot)
+    Character.objects.filter(pk=character.pk).update(gold=gold)
+    assert find_problems() == []
+
+    old = timezone.now() - timedelta(days=7)
+    young = [set(model.objects.filter(created_at__gte=old).values_list("pk", flat=True)) for model in (ItemLedger, GoldLedger)]
+    trades = set(ItemLedger.objects.filter(kind="TRADE").values_list("pk", flat=True))
+    next_id = Persistence._next_item_id()
+    append_only.install(connection, append_only.LEDGERS)
+    append_only.let_go(connection)
+    try:
+        steps = 0
+        while ledgers.settle():
+            steps += 1
+            assert find_problems() == []  # at any moment, whether read before or not
+            if steps % 2:
+                checks._totals.clear()
+        assert steps > 5
+        with pytest.raises(DatabaseError, match="append-only"), transaction.atomic():
+            ItemLedger.objects.filter(kind="LOOT").order_by("id")[0].delete()  # not in the totals yet
+        with pytest.raises(DatabaseError, match="append-only"), transaction.atomic():
+            ItemLedger.objects.filter(kind="TRADE").order_by("id")[0].delete()  # never goes there
+        with pytest.raises(DatabaseError, match="append-only"), transaction.atomic():
+            GoldLedger.objects.update(delta=1)
+    finally:
+        append_only.remove(connection, append_only.LEDGERS)
+    assert [set(model.objects.values_list("pk", flat=True)) for model in (ItemLedger, GoldLedger)] == [young[0] | trades, young[1]]
+    assert len(set(ItemTotal.objects.values_list("day", flat=True))) == 5 and GoldTotal.objects.count() == 5
+    checks._totals.clear()
+    assert find_problems() == []
+
+    # Everything gone, as after a month in which nobody played: no id may come back.
+    monkeypatch.setattr(ledgers.timezone, "now", lambda: old + timedelta(days=60))
+    while ledgers.settle():
+        pass
+    assert set(ItemLedger.objects.values_list("kind", flat=True)) == {"TRADE"} and not GoldLedger.objects.exists()
+    assert find_problems() == [] == find_problems()
+    assert Persistence._next_item_id() == next_id
+    Character.objects.filter(pk=character.pk).update(gold=gold + 5)
+    assert [problem["extra"] for problem in find_problems()] == [5]
+
+
+def test_logs_can_be_kept_for_good(content, settings):
+    settings.LEDGER_DAYS = 0
+    row = ItemLedger.objects.create(operation="x", kind="LOOT", item_id=1, item_def_id=1, quantity_delta=1)
+    ItemLedger.objects.filter(pk=row.pk).update(created_at=timezone.now() - timedelta(days=900))
+    assert ledgers.settle() == 0 and ItemLedger.objects.exists() and not LedgerMark.objects.exists()
+
+
+def test_several_alike_are_one_row():
+    journal, me = Journal(), SimpleNamespace(id=7, gold=0, bank=0)
+    sword, arrow = SimpleNamespace(id=1), SimpleNamespace(id=2)
+    for n, (operation, kind, thing, amount) in enumerate([
+        ("a", "LOOT", sword, 1), ("a", "LOOT", arrow, 40), ("a", "LOOT", sword, 1), ("a", "LOOT", sword, 2), ("b", "LOOT", sword, 1), ("a", "LOOT", sword, 1), ("a", "CHEST", sword, 1), ("a", "CHEST", sword, 1),
+    ]):  # fmt: skip
+        journal.log_item(operation, kind, 10 + n, thing, amount, taker=7, source="wolf")
+    journal.log_item("a", "LOOT", 10 + SPAN, sword, 1, taker=7, source="wolf")  # too far away to find the first one from it
+    for paid in (5, 6, -2, 7):
+        me.gold += paid
+        journal.log_gold("a", me, "GOLD", paid, "NPC_SELL")
+    batch = journal.take(0.0)
+    assert [(row[0], row[2], row[3], row[4], row[7].get("ids")) for row in batch.item_log] == [
+        ("a", 15, 1, 3, [10, 12, 15]), ("a", 11, 2, 40, None), ("a", 13, 1, 2, None), ("b", 14, 1, 1, None), ("a", 16, 1, 1, None), ("a", 17, 1, 1, None), ("a", 10 + SPAN, 1, 1, None),
+    ]  # fmt: skip
+    assert [row[3:5] for row in batch.gold_log] == [(11, 11), (-2, 9), (7, 16)]
+    journal.log_item("a", "LOOT", 20, sword, 1, taker=7, source="wolf")  # what is being saved does not change any more
+    journal.restore(batch)
+    journal.log_item("a", "LOOT", 21, sword, 1, taker=7, source="wolf")
+    assert sum(row[4] for row in journal.take(0.0).item_log if row[3] == 1) == 11
 
 
 def owned(character):

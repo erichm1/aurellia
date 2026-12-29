@@ -22,7 +22,8 @@ from apps.accounts.models import Account
 from apps.accounts.tokens import hash_token
 from apps.characters.models import Character, CharacterAttribute, CharacterChest, CharacterPet, CharacterQuest, CharacterSkill, DailyProgress, DungeonLockout, Guild as GuildRow, GuildMember, Spell, Vocation
 from apps.characters.services import computer_players
-from apps.items.models import CrownLedger, GoldLedger, Item as ItemRow, ItemLedger, MarketOffer, MarketParcel
+from apps.items.ledgers import settle
+from apps.items.models import CrownLedger, GoldLedger, Item as ItemRow, ItemLedger, LedgerMark, MarketOffer, MarketParcel
 from apps.liveops.cleanup import tidy
 from apps.liveops.commands import LIFETIME
 from apps.liveops.models import BossContribution, BossKill, ChatMessage, RateEvent, RateStage, ServerCommand, ServerStatus, Timer, Upkeep, WsTicket
@@ -221,6 +222,9 @@ class Persistence:
     async def tidy(self) -> int:
         return await self._run(tidy)
 
+    async def settle(self) -> int:
+        return await self._run(settle)
+
     async def redeem_ticket(self, raw: str) -> tuple[int, int] | None:
         return await self._tickets.ask(raw)
 
@@ -277,7 +281,7 @@ class Persistence:
     @staticmethod
     def _next_item_id() -> int:
         """Never one that was used before, or the ledger would mix up two items."""
-        rows = (ItemRow.objects.aggregate(last=Max("id")), ItemLedger.objects.aggregate(last=Max("item_id")))
+        rows = (ItemRow.objects.aggregate(last=Max("id")), ItemLedger.objects.aggregate(last=Max("item_id")), LedgerMark.objects.aggregate(last=Max("last_item")))
         return 1 + max(row["last"] or 0 for row in rows)
 
     @staticmethod

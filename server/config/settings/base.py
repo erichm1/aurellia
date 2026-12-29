@@ -92,6 +92,8 @@ CONNECTIONS_PER_ADDRESS = env.number("CONNECTIONS_PER_ADDRESS", 20)  # a househo
 API_PORT = env.number("API_PORT", 8100)
 CPU_PLAYERS = env.switch("CPU_PLAYERS", True)  # whether there can be players that the computer plays; staff switch them on and off
 BOTS_ALLOWED = env.switch("BOTS_ALLOWED", True)  # whether the client offers its cavebot and automatic quests
+# How long every single thing found, bought, sold and used is kept, before only the totals of each day are left. 0: for good.
+LEDGER_DAYS = (days := env.number("LEDGER_DAYS", 7)) and max(2, days)  # the economy page needs the last day
 CHAT_LOG_DAYS = 14  # how long staff can look back at what was said
 CONTENT_BACKUP_DIR = env.place("CONTENT_BACKUP_DIR", SERVER_DIR / "data" / "content-backups")  # earlier versions of edited files
 BACKUP_DIR = env.place("BACKUP_DIR", SERVER_DIR / "data" / "backups")  # copies of the database and the content

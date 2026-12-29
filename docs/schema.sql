@@ -534,9 +534,9 @@ CREATE TABLE character_hotkeys (
     macro         TEXT CHECK (json_valid(macro)),           -- short list of the actions above; no loops or conditions
     place         INTEGER CHECK (place BETWEEN 0 AND 35),   -- the button on the action bar; null is a key without one
     first         BOOLEAN NOT NULL DEFAULT FALSE,           -- of the list, only the first that is ready
+    target_mode   TEXT NOT NULL DEFAULT 'NONE' CHECK (target_mode IN ('NONE','SELF','CURRENT_TARGET','CROSSHAIR')),
     UNIQUE (character_id, place),
     CHECK (key <> '' OR place IS NOT NULL),
-    target_mode   TEXT NOT NULL DEFAULT 'NONE' CHECK (target_mode IN ('NONE','SELF','CURRENT_TARGET','CROSSHAIR')),
     PRIMARY KEY (character_id, ctrl, shift, key),
     CHECK (ctrl OR shift OR key NOT IN ('W','A','S','D')),  -- movement
     CHECK (NOT ctrl OR key NOT IN ('N','T','W')),           -- browsers never hand these to a page
@@ -937,6 +937,37 @@ CREATE TABLE gold_ledger (
 CREATE INDEX gold_ledger_character_id_id_idx ON gold_ledger (character_id, id);
 CREATE INDEX gold_ledger_operation_id_idx ON gold_ledger (operation_id);
 
+-- Old rows about hunting and shopping are added up here and then deleted, see server/apps/items/ledgers.py.
+CREATE TABLE item_totals (
+    id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+    day                TEXT NOT NULL,
+    kind               TEXT NOT NULL,
+    item_def_id        INTEGER NOT NULL,
+    from_character_id  INTEGER NOT NULL,                    -- 0 = nobody
+    to_character_id    INTEGER NOT NULL,
+    quantity           INTEGER NOT NULL,
+    times              INTEGER NOT NULL CHECK (times >= 0), -- how many rows of the ledger this was
+    UNIQUE (day, kind, item_def_id, from_character_id, to_character_id)
+);
+
+CREATE TABLE gold_totals (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    day           TEXT NOT NULL,
+    character_id  INTEGER NOT NULL,
+    purse         TEXT NOT NULL,
+    reason        TEXT NOT NULL,
+    gained        INTEGER NOT NULL CHECK (gained >= 0),
+    paid          INTEGER NOT NULL CHECK (paid >= 0),
+    times         INTEGER NOT NULL CHECK (times >= 0),
+    UNIQUE (day, character_id, purse, reason)
+);
+
+CREATE TABLE ledger_marks (                                -- how far that has got
+    ledger     TEXT PRIMARY KEY,
+    last_id    INTEGER NOT NULL CHECK (last_id >= 0),
+    last_item  INTEGER NOT NULL CHECK (last_item >= 0)      -- the highest item id among those rows, so that none is given twice
+);
+
 CREATE TABLE processed_operations (                         -- a retried client request can never run twice
     character_id  INTEGER NOT NULL REFERENCES characters ON DELETE CASCADE,
     request_id    TEXT NOT NULL,
@@ -952,8 +983,10 @@ BEGIN SELECT RAISE(ABORT, 'audit_logs is append-only'); END;
 CREATE TRIGGER item_ledger_no_update BEFORE UPDATE ON item_ledger
 BEGIN SELECT RAISE(ABORT, 'item_ledger is append-only'); END;
 CREATE TRIGGER item_ledger_no_delete BEFORE DELETE ON item_ledger
+WHEN OLD.kind NOT IN ('LOOT','NPC_SELL','NPC_BUY','CONSUME') OR OLD.id > coalesce((SELECT last_id FROM ledger_marks WHERE ledger = 'item_ledger'), 0)
 BEGIN SELECT RAISE(ABORT, 'item_ledger is append-only'); END;
 CREATE TRIGGER gold_ledger_no_update BEFORE UPDATE ON gold_ledger
 BEGIN SELECT RAISE(ABORT, 'gold_ledger is append-only'); END;
 CREATE TRIGGER gold_ledger_no_delete BEFORE DELETE ON gold_ledger
+WHEN OLD.reason NOT IN ('LOOT','NPC_SELL','NPC_BUY') OR OLD.id > coalesce((SELECT last_id FROM ledger_marks WHERE ledger = 'gold_ledger'), 0)
 BEGIN SELECT RAISE(ABORT, 'gold_ledger is append-only'); END;

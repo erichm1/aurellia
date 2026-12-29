@@ -10,7 +10,7 @@ from django.db.models import Sum
 from apps.characters.models import Character
 from apps.world.models import ItemDef
 
-from .models import GoldLedger, Item, ItemLedger
+from .models import GoldLedger, GoldTotal, Item, ItemLedger, ItemTotal, LedgerMark
 
 
 @contextmanager
@@ -31,7 +31,7 @@ def one_moment():
 
 
 class _Totals:
-    """The ledgers added up. Their rows never change, so the next check only has to add what is new."""
+    """Ledgers and totals added up. Rows never change, so the next check only has to add what is new."""
 
     def __init__(self):
         self.lock = threading.Lock()
@@ -43,10 +43,21 @@ class _Totals:
         self.read = {ItemLedger: None, GoldLedger: None}  # the last row that is in here: id, operation, time
 
     def catch_up(self) -> None:
+        marks = dict(LedgerMark.objects.values_list("ledger", "last_id"))
         for ledger, last in self.read.items():
-            if last and ledger.objects.filter(pk=last[0]).values_list("id", "operation", "created_at").first() != last:
-                self.clear()  # another database, for example a backup that was put back
+            # Another database, for example a backup that was put back, or rows that went into the totals before they were read here.
+            if (
+                last and ledger.objects.filter(pk=last[0]).values_list("id", "operation", "created_at").first() != last
+                or marks.get(ledger._meta.db_table, 0) > (last[0] if last else 0)
+            ):  # fmt: skip
+                self.clear()
                 break
+        if not any(self.read.values()):
+            for giver, taker, kind, n in ItemTotal.objects.values_list("from_character_id", "to_character_id", "item_def_id").annotate(n=Sum("quantity")):
+                for owner in {giver, taker} - {0}:  # only one of them, because trades are never in there
+                    self.items[owner, kind] += n
+            for owner, purse, gained, paid in GoldTotal.objects.values_list("character_id", "purse").annotate(a=Sum("gained"), b=Sum("paid")):
+                self.gold[owner, purse] += gained - paid
         items, gold = (model.objects.filter(pk__gt=last[0] if last else 0).order_by() for model, last in self.read.items())
         # A trade is one row with both sides; everything else has a sign and only one side.
         for row in items.filter(to_character_id__isnull=False).values("item_def_id", "to_character_id").annotate(n=Sum("quantity_delta")):

@@ -1,9 +1,9 @@
 import { type ReactNode, useEffect, useState } from "react";
-import { type ChatRow, getLog, type GoldRow, type ItemRow, type StaffRow } from "./api";
+import { type ChatRow, type GoldDay, getLog, type GoldRow, type ItemDay, type ItemRow, type StaffRow } from "./api";
 import { Card, CharacterLink, Page, Problem, usePages, useStaff } from "./parts";
 import { CAUSES, CHANNELS, describe, number, when } from "./words";
 
-const KINDS = { staff: "Staff", items: "Items", gold: "Gold", chat: "Chat" };
+const KINDS = { staff: "Staff", items: "Items", gold: "Gold", itemdays: "Items by day", golddays: "Gold by day", chat: "Chat" };
 export type LogKind = keyof typeof KINDS;
 export const isLog = (kind: string | undefined): kind is LogKind => kind !== undefined && kind in KINDS;
 
@@ -48,6 +48,8 @@ export function Logs({ kind, filter }: { kind: LogKind; filter: Record<string, s
       {kind === "staff" && <StaffLog filter={filter} />}
       {kind === "items" && <ItemLog filter={filter} />}
       {kind === "gold" && <GoldLog filter={filter} />}
+      {kind === "itemdays" && <ItemDays filter={filter} />}
+      {kind === "golddays" && <GoldDays filter={filter} />}
       {kind === "chat" && <ChatLog filter={filter} />}
     </Page>
   );
@@ -133,35 +135,103 @@ const Someone = ({ id, name }: { id: number | null; name: string | null }) =>
 /** Sales on the market have no giver or taker, because the market held the items meanwhile. */
 const about = (row: ItemRow, side: "seller" | "buyer") => (row.kind === "MARKETSALE" ? Number(row.detail[side]) || null : null);
 
+/** Several alike from one monster or one sale are one entry. */
+const pieces = (row: ItemRow) => (Array.isArray(row.detail.ids) ? row.detail.ids.length : 1);
+
+/** The entries go after some days, and their totals stay. */
+const Older = ({ days, filter }: { days: LogKind } & Filter) => (
+  <p className="text-body-secondary">
+    What players find, buy, sell and use up is here for some days, and after that as{" "}
+    <a href={`#/logs/${days}${filter.character ? `?character=${filter.character}` : ""}`}>totals of each day</a>. Everything else stays.
+  </p>
+);
+
 function ItemLog({ filter }: Filter) {
   const log = useLog<ItemRow>("items", filter);
   return (
+    <>
+      <Older days="itemdays" filter={filter} />
+      <Frame log={log}>
+        <Table heads={["When", "Item", ["Quantity", "number"], "How", "From", "To", ""]}>
+          {log.rows.map((row) => (
+            <tr key={row.id}>
+              <td>{when(row.at)}</td>
+              <td>
+                {row.item && pieces(row) === 1 ? (
+                  <a href={`#/logs/items?item=${row.item}`} title="Everything that happened to this stack">
+                    {row.name}
+                  </a>
+                ) : (
+                  row.name
+                )}
+                {row.detail.test === true && <span className="badge text-bg-info">test</span>}
+              </td>
+              <td className="number" title={pieces(row) > 1 ? `${pieces(row)} stacks alike` : undefined}>
+                {number(row.quantity)}
+              </td>
+              <td>{CAUSES[row.kind] ?? row.kind}</td>
+              <td>
+                <Someone id={row.from ?? about(row, "seller")} name={row.from_name} />
+              </td>
+              <td>
+                <Someone id={row.to ?? about(row, "buyer")} name={row.to_name} />
+              </td>
+              <td>
+                <a href={`#/logs/gold?operation=${row.operation}`}>Gold</a>
+              </td>
+            </tr>
+          ))}
+        </Table>
+      </Frame>
+    </>
+  );
+}
+
+function GoldLog({ filter }: Filter) {
+  const log = useLog<GoldRow>("gold", filter);
+  return (
+    <>
+      <Older days="golddays" filter={filter} />
+      <Frame log={log}>
+        <Table heads={["When", "Character", ["Change", "number"], ["Balance", "number"], "Where", "Why", ""]}>
+          {log.rows.map((row) => (
+            <tr key={row.id}>
+              <td>{when(row.at)}</td>
+              <td>
+                <CharacterLink id={row.character} name={row.name} />
+              </td>
+              <td className="number">
+                {row.delta > 0 ? "+" : ""}
+                {number(row.delta)}
+              </td>
+              <td className="number">{number(row.balance)}</td>
+              <td>{row.purse === "BANK" ? "Bank" : "Carried"}</td>
+              <td>{CAUSES[row.reason] ?? row.reason}</td>
+              <td>
+                <a href={`#/logs/items?operation=${row.operation}`}>Items</a>
+              </td>
+            </tr>
+          ))}
+        </Table>
+      </Frame>
+    </>
+  );
+}
+
+function ItemDays({ filter }: Filter) {
+  const log = useLog<ItemDay>("itemdays", filter);
+  return (
     <Frame log={log}>
-      <Table heads={["When", "Item", ["Quantity", "number"], "How", "From", "To", ""]}>
+      <Table heads={["Day", "Character", "Item", ["Quantity", "number"], "How"]}>
         {log.rows.map((row) => (
           <tr key={row.id}>
-            <td>{when(row.at)}</td>
+            <td>{row.day}</td>
             <td>
-              {row.item ? (
-                <a href={`#/logs/items?item=${row.item}`} title="Everything that happened to this stack">
-                  {row.name}
-                </a>
-              ) : (
-                row.name
-              )}
-              {row.detail.test === true && <span className="badge text-bg-info">test</span>}
+              <CharacterLink id={row.character} name={row.character_name} />
             </td>
+            <td>{row.name}</td>
             <td className="number">{number(row.quantity)}</td>
             <td>{CAUSES[row.kind] ?? row.kind}</td>
-            <td>
-              <Someone id={row.from ?? about(row, "seller")} name={row.from_name} />
-            </td>
-            <td>
-              <Someone id={row.to ?? about(row, "buyer")} name={row.to_name} />
-            </td>
-            <td>
-              <a href={`#/logs/gold?operation=${row.operation}`}>Gold</a>
-            </td>
           </tr>
         ))}
       </Table>
@@ -169,27 +239,20 @@ function ItemLog({ filter }: Filter) {
   );
 }
 
-function GoldLog({ filter }: Filter) {
-  const log = useLog<GoldRow>("gold", filter);
+function GoldDays({ filter }: Filter) {
+  const log = useLog<GoldDay>("golddays", filter);
   return (
     <Frame log={log}>
-      <Table heads={["When", "Character", ["Change", "number"], ["Balance", "number"], "Where", "Why", ""]}>
+      <Table heads={["Day", "Character", ["Received", "number"], ["Paid", "number"], "Why"]}>
         {log.rows.map((row) => (
           <tr key={row.id}>
-            <td>{when(row.at)}</td>
+            <td>{row.day}</td>
             <td>
-              <CharacterLink id={row.character} name={row.name} />
+              <CharacterLink id={row.character} name={row.character_name} />
             </td>
-            <td className="number">
-              {row.delta > 0 ? "+" : ""}
-              {number(row.delta)}
-            </td>
-            <td className="number">{number(row.balance)}</td>
-            <td>{row.purse === "BANK" ? "Bank" : "Carried"}</td>
+            <td className="number">{number(row.gained)}</td>
+            <td className="number">{number(row.paid)}</td>
             <td>{CAUSES[row.reason] ?? row.reason}</td>
-            <td>
-              <a href={`#/logs/items?operation=${row.operation}`}>Items</a>
-            </td>
           </tr>
         ))}
       </Table>

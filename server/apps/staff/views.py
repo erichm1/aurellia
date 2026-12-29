@@ -7,7 +7,7 @@ is a command that the game carries out and logs.
 from datetime import date, datetime, timedelta
 
 from django.db import transaction
-from django.db.models import Count, F, Max, Min, Q, Sum
+from django.db.models import Count, F, Q, Sum
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -22,11 +22,13 @@ from apps.accounts.tokens import revoke_everything
 from apps.characters.models import Character, DailyProgress, Guild, GuildMember, Vocation
 from apps.characters.serializers import CharacterNameField
 from apps.items import checks
-from apps.items.models import GoldLedger, Item, ItemLedger, MarketOffer
+from apps.items.ledgers import first_since
+from apps.items.models import GoldLedger, GoldTotal, Item, ItemLedger, ItemTotal, MarketOffer
 from apps.liveops import backups, commands
 from apps.liveops.models import BossKill, ChatMessage, RateEvent, RateKind, RateStage, ServerStatus, Upkeep
 from apps.world.models import GameRules, ItemDef, Zone
 from game import rules
+from game.journal import SPAN
 
 from . import serializers as inputs
 from . import services
@@ -670,7 +672,7 @@ class LogsView(PanelView):
     """?character= and ?account= narrow it down, ?before= goes further back."""
 
     permission = "logs.view"
-    KINDS = {"staff": "staff_log", "items": "item_log", "gold": "gold_log", "chat": "chat_log"}
+    KINDS = {"staff": "staff_log", "items": "item_log", "gold": "gold_log", "itemdays": "item_days", "golddays": "gold_days", "chat": "chat_log"}
 
     def get(self, request, kind):
         rows = getattr(self, self.one_of(self.KINDS, kind))()
@@ -697,7 +699,8 @@ class LogsView(PanelView):
         if character := number(self.request, "character"):
             rows = rows.filter(Q(from_character_id=character) | Q(to_character_id=character))
         if item := number(self.request, "item"):
-            rows = rows.filter(item_id=item)
+            near = ItemLedger.objects.filter(item_id__gte=item, item_id__lt=item + SPAN).values_list("pk", "item_id", "detail")
+            rows = rows.filter(pk__in=[pk for pk, last, detail in near if item in detail.get("ids", (last,))])  # several can be in one row
         if operation := self.request.query_params.get("operation"):
             rows = rows.filter(operation=operation)
         rows = list(page_before(self.request, rows)[:PAGE])
@@ -728,6 +731,33 @@ class LogsView(PanelView):
             }
             for r in rows
         ]  # fmt: skip
+
+    def item_days(self):
+        """What is left of the older rows, see items/ledgers.py."""
+        rows = ItemTotal.objects.order_by("-id")
+        if character := number(self.request, "character"):
+            rows = rows.filter(Q(from_character_id=character) | Q(to_character_id=character))
+        rows = list(page_before(self.request, rows)[:PAGE])
+        people = names_of(Character, [i for r in rows for i in (r.from_character_id, r.to_character_id)])
+        kinds = names_of(ItemDef, [r.item_def_id for r in rows])
+        return [
+            {
+                "id": r.pk, "day": r.day, "kind": r.kind, "name": kinds.get(r.item_def_id, "?"), "quantity": r.quantity,
+                "character": (who := r.to_character_id or r.from_character_id), "character_name": people.get(who),
+            }
+            for r in rows
+        ]  # fmt: skip
+
+    def gold_days(self):
+        rows = GoldTotal.objects.order_by("-id")
+        if character := number(self.request, "character"):
+            rows = rows.filter(character_id=character)
+        rows = list(page_before(self.request, rows)[:PAGE])
+        people = names_of(Character, [r.character_id for r in rows])
+        return [
+            {"id": r.pk, "day": r.day, "character": r.character_id, "character_name": people.get(r.character_id), "reason": r.reason, "gained": r.gained, "paid": r.paid}
+            for r in rows
+        ]
 
     def chat_log(self):
         rows = ChatMessage.objects.select_related("character").order_by("-id")
@@ -799,7 +829,7 @@ class EconomyView(PanelView):
     permission = "logs.view"
 
     def get(self, request):
-        day = GoldLedger.objects.filter(pk__gte=_first_since(GoldLedger, timezone.now() - timedelta(days=1))).exclude(reason="BANK")
+        day = GoldLedger.objects.filter(pk__gte=first_since(GoldLedger, timezone.now() - timedelta(days=1))).exclude(reason="BANK")
         flows, earned = {}, {}  # by reason: received and paid; by character: what is left of it and how many changes
         # One pass over the whole day for both, because a day can have a million rows.
         for row in day.values("reason", "character_id").annotate(got=Sum("delta", filter=Q(delta__gt=0)), paid=Sum("delta", filter=Q(delta__lt=0)), times=Count("id")):
@@ -819,19 +849,3 @@ class EconomyView(PanelView):
                 "problems": checks.find_problems(),
             }
         )  # fmt: skip
-
-
-def _first_since(ledger, moment: datetime) -> int:
-    """The first row that is not older. The rows are in the order of their time, which has no index of its own."""
-    ends = ledger.objects.aggregate(low=Min("pk"), high=Max("pk"))
-    if ends["low"] is None:
-        return 0
-    low, high = ends["low"], ends["high"] + 1
-    while low < high:
-        middle = (low + high) // 2
-        at = ledger.objects.filter(pk__gte=middle).order_by("pk").values_list("created_at", flat=True).first()
-        if at < moment:
-            low = middle + 1
-        else:
-            high = middle
-    return low
