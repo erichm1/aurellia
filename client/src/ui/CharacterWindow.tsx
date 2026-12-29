@@ -45,7 +45,7 @@ export function CharacterWindow({ client, onClose, onWheel }: { client: GameClie
                   {sheet.bonuses[i] !== 0 && <span className="bonus"> {sheet.bonuses[i] > 0 ? "+" : ""}{sheet.bonuses[i]}</span>}
                 </td>
                 <td className="steps">
-                  {[1, 10].map((step) => (
+                  {[1, 10, 100, 1000].map((step) => (
                     <button
                       key={step}
                       disabled={room < step}
