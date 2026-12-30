@@ -132,8 +132,8 @@ export function Chosen({ client, item }: { client: GameClient; item: Owned }) {
         </label>
       )}
       <div className="buttons">
-        {(kind?.kind !== "GOODS" || client.winsOver(item.key)) && (
-          <button onClick={() => client.useItem(item)}>{item.place === WORN ? "Take off" : kind?.slot ? "Wear" : "Use"}</button>
+        {(kind?.kind !== "GOODS" || kind.exercise || client.winsOver(item.key)) && (
+          <button onClick={() => client.useItem(item)}>{item.place === WORN ? "Take off" : kind?.slot ? "Wear" : kind?.exercise ? (client.sheet?.exercise === item.key ? "Stop" : "Exercise") : "Use"}</button>
         )}
         <button aria-pressed={locked} onClick={() => client.lock([item], !locked)} title="What is locked is not sold, dropped, traded, spent or melted, and stays on when something better turns up">
           {locked ? "Unlock" : "Lock"}

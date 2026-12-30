@@ -430,6 +430,7 @@ CREATURES = {
     "chain_warden": ("Chain warden", None),
     "nightmare_lord": ("Lord of nightmares", None),
     "training_dummy": ("Training dummy", None),
+    "exercise_dummy": ("Exercise dummy", None),
 }
 FLIES = {"bird", "wasp", "watcher"}  # their wings never rest
 
@@ -700,6 +701,44 @@ for name, label, *colors in (
 ):
     add_item(name, label, "Fist weapons", draw_fist(*colors))
 
+
+
+def draw_scythe(wood, blade, shine, glow=None, teeth=False):
+    """A long crooked handle, and a blade that reaches back over it."""
+    dark = tuple(c // 4 for c in wood)
+
+    def draw(d):
+        handle = [(4, 29), (10, 22), (17, 15), (25, 5)]
+        d.line(handle, fill=dark, width=5, joint="curve")
+        d.line(handle, fill=wood, width=3, joint="curve")
+        d.line([(x, y - 1) for x, y in handle], fill=tuple(min(255, c + 55) for c in wood), width=1)
+        for x, y in ((10, 22), (17, 15)):  # what the hands hold
+            d.line((x - 1, y - 2, x + 3, y + 2), fill=dark, width=3)
+        edge = [(28, 7), (26, 3), (20, 1), (13, 2), (7, 6), (3, 13), (9, 9), (15, 7), (21, 7), (25, 9)]
+        d.polygon(edge, fill=blade, outline=tuple(c // 4 for c in blade))
+        d.line([(24, 4), (19, 3), (13, 4), (8, 7), (5, 11)], fill=shine, width=1)
+        if teeth:
+            for x, y in ((8, 9), (13, 7), (18, 7)):
+                d.polygon([(x, y), (x + 3, y), (x, y + 4)], fill=shine)
+        if glow:
+            d.ellipse((23, 3, 28, 8), fill=glow, outline=tuple(c // 3 for c in glow))
+            d.point((25, 4), fill=(255, 255, 255))
+
+    return draw
+
+
+for name, label, *colors in (
+    ("bone_sickle", "Bone scythe", (120, 84, 50), (216, 206, 178), (250, 246, 230)),
+    ("grave_scythe", "Grave scythe", (92, 66, 46), (128, 138, 150), (214, 222, 232)),
+    ("soul_scythe", "Soul scythe", (58, 74, 92), (96, 196, 214), (214, 252, 255), (120, 240, 255)),
+    ("mourning_scythe", "Mourning scythe", (62, 48, 66), (142, 120, 172), (222, 206, 246), (186, 110, 255), True),
+    ("ascendant_scythe", "Ascendant scythe", (110, 66, 30), (236, 168, 64), (255, 236, 160), (255, 120, 50)),
+    ("riven_scythe", "Riven scythe", (52, 50, 96), (122, 116, 236), (214, 210, 255), (120, 220, 255), True),
+    ("bloodroot_scythe", "Bloodroot scythe", (72, 32, 28), (196, 38, 52), (255, 150, 140), (150, 255, 110), True),
+    ("dreamshard_scythe", "Dreamshard scythe", (60, 30, 84), (206, 96, 255), (250, 214, 255), (120, 255, 240), True),
+):
+    add_item(name, label, "Scythes", draw_scythe(*colors))
+
 # What the bosses of the ordeals leave: the same eight things in three colors.
 for prefix, title, tint in (
     ("ascendant", "Ascendant", (255, 176, 60)), ("riven", "Riven", (132, 120, 255)), ("bloodroot", "Bloodroot", (232, 40, 56)), ("dreamshard", "Dreamshard", (206, 96, 255)),
@@ -729,6 +768,11 @@ for prefix, title, tint in (
 add_tinted("heavy_crossbow", "Heavy crossbow", "Bows", "crossbow", (150, 158, 170), 0.8)
 add_tinted("fire_bolt", "Burning bolt", "Ammunition", "bolt", (255, 120, 40), 0.8)
 add_tinted("steel_bolt", "Steel bolt", "Ammunition", "bolt", (190, 202, 220), 0.8)
+
+# Exercise weapons: each in wood, steel, gold and crystal, by how many charges it has.
+for prefix, title, tint, share in (("", "Exercise", (206, 150, 92), 0.95), ("durable_", "Durable exercise", (150, 190, 236), 0.95), ("lasting_", "Lasting exercise", (255, 204, 70), 0.95), ("grand_", "Grand exercise", (212, 112, 255), 0.95)):
+    for thing, source in (("sword", "training_sword"), ("axe", "hand_axe"), ("club", "mace"), ("wraps", "hand_wraps"), ("shield", "round_shield"), ("bow", "bow"), ("wand", "wand")):
+        add_tinted(f"{prefix}exercise_{thing}", f"{title} {thing}", "Exercise weapons", source, tint, share)
 
 for name, label, item in (
     ("sign_weapons", "Sign of a smith", "sword"), ("sign_magic", "Sign of a potion shop", "red_potion"), ("sign_bank", "Sign of a bank", "coins"),

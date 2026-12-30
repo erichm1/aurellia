@@ -253,9 +253,15 @@ function MonsterForm({ monster, studio, onChange }: { monster: MonsterEntry; stu
             <input
               type="checkbox"
               checked={!!monster.is_dummy}
-              onChange={(e) => set(e.target.checked ? { is_dummy: true, xp_reward: 0, gold_min: 0, gold_max: 0, loot: [] } : { is_dummy: false })}
+              onChange={(e) => set(e.target.checked ? { is_dummy: true, xp_reward: 0, gold_min: 0, gold_max: 0, loot: [] } : { is_dummy: false, is_exercise: false })}
             />
             Training dummy: it stands still, cannot be destroyed, pays nothing, and hits back gently to teach shielding
+          </label>
+        )}
+        {monster.is_dummy && (
+          <label className="check">
+            <input type="checkbox" checked={!!monster.is_exercise} onChange={(e) => set({ is_exercise: e.target.checked })} />
+            Only for exercise weapons: it never hits back
           </label>
         )}
       </Section>

@@ -198,7 +198,7 @@ def test_there_is_one_of_each_class_and_it_stays_the_same_one(content):
     found = computer_players()
     assert computer_players() == found
     classes = list(Character.objects.filter(pk__in=[character for _, character in found]).values_list("vocation__key", flat=True))
-    assert sorted(classes) == ["arcanist", "monk", "ranger", "vanguard", "warden"]
+    assert sorted(classes) == ["arcanist", "monk", "necromancer", "ranger", "vanguard", "warden"]
 
 
 def test_names_that_are_taken_are_left_to_people(make_account, make_character):
@@ -220,12 +220,12 @@ async def test_the_server_plays_them_and_sends_them_home(content, unused_tcp_por
         await server.play(True)
         await server.play(True)
         players = [session.player for session in server.sessions.values()]
-        assert len(players) == 5 and all(player.cpu and player.title == cpu.TITLE for player in players)
+        assert len(players) == 6 and all(player.cpu and player.title == cpu.TITLE for player in players)
         assert server.people() == []
         assert all(entry["cpu"] and entry["connected"] for entry in server.desk.status()["players"])
         await server.play(False)
         assert not server.sessions and not server.world.minds
     assert not await db(Character.objects.exclude(lease_token=None).exists)()
     assert not await db(ItemLedger.objects.exists)() and not await db(GoldLedger.objects.exists)()
-    assert await db(Account.objects.exclude(cpu="").count)() == 5
-    assert await db(Character.objects.filter(has_kit=True).count)() == 5
+    assert await db(Account.objects.exclude(cpu="").count)() == 6
+    assert await db(Character.objects.filter(has_kit=True).count)() == 6

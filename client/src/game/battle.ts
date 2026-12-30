@@ -41,7 +41,7 @@ export const steps = (info: Pick<EntityInfo, "x" | "y">, from: { x: number; y: n
 export function inOrder<T extends { info: EntityInfo }>(all: T[], from: { x: number; y: number }, options: BattleOptions, group: number[]): T[] {
   const { sort } = options;
   const shown = all.filter(({ info }) => {
-    if (info.echo) return false;
+    if (info.echo || info.servant) return false;
     if (info.monster) return options.monsters;
     if (info.npc) return options.people;
     return options.players && (options.group || !group.includes(info.id));

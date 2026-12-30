@@ -240,6 +240,7 @@ class Player(Creature):
         self.combat_until = 0.0
         self.active_at = float("-inf")  # when they last hit a monster or healed somebody else
         self.drained_at = 0.0
+        self.exercise = None  # an exercise.Exercise, while they train with an exercise weapon
         self.trials: dict = {}  # ordeals.Trial, by the key of the ordeal
         self.endurance = 0  # the furthest room cleared, see endurance.py
         self.spell_ready: dict[int, float] = {}
@@ -508,6 +509,24 @@ class Echo(Creature):
         return super().describe() | {"monster": False, "echo": True}
 
 
+class Servant(Creature):
+    """What a necromancer has woken. It goes where its owner goes and blocks nobody's way; see legion.py."""
+
+    def __init__(self, id: int, name: str, look: dict, owner: Player, x: int, y: int, reach: int, element: str, power: float):
+        super().__init__(id, name, look, owner.level, x, y, 0)
+        self.owner = owner
+        self.reach = reach
+        self.element = element
+        self.power = power  # as that of a spell
+        self.until = 0.0
+        self.next_think_at = 0.0
+        self.next_attack_at = 0.0
+        self.path: deque[int] = deque()
+
+    def describe(self) -> dict:
+        return super().describe() | {"monster": False, "servant": self.owner.id}
+
+
 class Monster(Creature):
     def describe(self) -> dict:
         # The name of the strain, and how many times as hard it hits.
@@ -516,6 +535,8 @@ class Monster(Creature):
             info["strain"] = [self.strain.name, self.strain.damage]
         if self.kind.dummy:
             info["dummy"] = True
+        if self.kind.exercise:
+            info["exercise"] = True
         if self.kind.phases:
             info["phases"] = [round(phase.below * 100) for phase in self.kind.phases]
         return info

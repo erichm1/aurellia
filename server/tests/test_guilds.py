@@ -173,9 +173,9 @@ async def test_channels(make_account, make_character, enter, unused_tcp_port):  
         world = server.world
         first, second = world.players[a.pk], world.players[b.pk]
         await one.send(p.C_CHAT, p.CHAT_PARTY, "hello?")
-        assert await one.until(p.S_NOTICE) == ["You are not in a group."]
+        assert await one.until(p.S_NOTICE, lambda text: "appeared" not in text) == ["You are not in a group."]
         await one.send(p.C_CHAT, p.CHAT_GUILD, "hello?")
-        assert await one.until(p.S_NOTICE) == ["You are not in a guild."]
+        assert await one.until(p.S_NOTICE, lambda text: "appeared" not in text) == ["You are not in a guild."]
         party.ask(world, first, b.pk)
         party.ask(world, second, a.pk)
         first.level = 20

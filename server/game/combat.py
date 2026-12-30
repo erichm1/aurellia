@@ -3,7 +3,7 @@
 import time
 from dataclasses import dataclass
 
-from . import achievements, ai, bestiary, bosses, endurance, forge, hunt, items, ordeals, outfit, party, pets, quests, rules, training, wheel
+from . import achievements, ai, bestiary, bosses, endurance, exercise, forge, hunt, items, ordeals, outfit, party, pets, quests, rules, training, wheel
 from . import protocol as p
 from .content import AbilityDef, SpellDef
 from .creatures import Monster, Player
@@ -94,6 +94,8 @@ def update_player(world, player: Player) -> None:
         if player.jailed and time.time() >= player.jailed:
             world.release(player)
             player.events.append((p.E_NOTE, "Your time in jail is over."))
+    if player.exercise:
+        exercise.tick(world, player)
     if isinstance(player.target, Monster) and now >= player.next_attack_at:
         basic_attack(world, player, player.target)
 
@@ -289,6 +291,7 @@ def _leech(world, player: Player, damage: int) -> None:
 
 def _monster_dies(world, monster: Monster) -> None:
     world.show(monster.x, monster.y, p.E_DEATH, monster.x, monster.y)
+    world.legion.fell(monster)
     if monster.run:  # it pays nothing by itself
         pass
     elif monster.boss and monster.summoner is None:
@@ -337,6 +340,7 @@ def hurt_player(world, player: Player, power: float, element: str, monster: Mons
     times *= bestiary.bonus(world, player, monster.kind, "GUARD") * (world.echoes.strength(monster) if monster.echo else 1)
     times *= ordeals.harder(world, player)
     damage = max(1, round(rules.mitigate(power, armor) * times))
+    damage -= world.legion.shield(player, damage, element)
     if shield := min(player.mp, round(damage * player.powers.get("SHIELD", 0) / 100)):
         player.mp -= shield
         damage -= shield
@@ -365,6 +369,7 @@ def _player_dies(world, player: Player, killer: Monster) -> None:
     if not player.cpu:
         world.journal.death(player, killer.name, place, before, max(0, before - player.level), lost, time.time())
     player.haste, player.combat_until = 1.0, 0.0
+    world.legion.dismiss(player)
     player.recompute()
     player.hp, player.mp = player.max_hp, player.max_mp
     world.teleport(player, *player.town)
@@ -451,7 +456,7 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         return "Not enough mana."
     if blood >= player.hp:
         return "Not enough health."
-    if spell.effect == "DAMAGE" and world.is_safe(player.x, player.y):
+    if spell.effect in ("DAMAGE", "BURST") and world.is_safe(player.x, player.y):
         return "You cannot attack from a safe zone."
     if spell.effect == "HEAL" and spell.group == "POTION" and player.hp >= player.max_hp:
         return "You are already at full health."
@@ -466,6 +471,11 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
     # Work out where it lands before paying for it.
     single: Player | Monster | None = None
     x, y = player.x, player.y
+    corpses: list = []
+    if spell.effect in ("RAISE", "BURST"):
+        corpses, problem = world.legion.choose(player, spell)
+        if problem:
+            return problem
     if spell.target in ("SINGLE", "SPOT", "FRIEND"):
         aimed = player.target
         if spot:
@@ -511,6 +521,10 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         world.show(player.x, player.y, p.E_AREA, "HASTE", [(player.x, player.y)])
         return None
 
+    if spell.effect == "RAISE":
+        world.legion.wake(player, spell, corpses)
+        return None
+
     if spell.effect == "MANA":
         gained = min(player.max_mp - player.mp, round(spell.power * world.rng.uniform(0.8, 1)))
         player.mp += gained
@@ -529,6 +543,10 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
             spell.power, player.level, player.skill("MAGIC"), player.attribute("INTELLIGENCE"), player.scale("INTELLIGENCE")
         )
 
+    if spell.effect == "BURST":
+        world.legion.burst(player, spell, corpses[0], power)
+        return None
+
     if spell.effect == "HEAL":
         power *= max(0, 1 + player.powers.get("HEALING", 0) / 100)
     if spell.target in ("SINGLE", "FRIEND", "SELF"):
@@ -541,6 +559,8 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
             heal(world, single, power * world.rng.uniform(0.8, 1), player)
         else:
             hurt_monster(world, single, power, spell.element, player)
+            if spell.raises == "CORPSE" and not single.kind.dummy and (single.x, single.y) not in world.legion.corpses:
+                world.legion.leave(single.kind, single.x, single.y)
         return None
 
     if spell.target == "CONE":
@@ -560,4 +580,6 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         for monster in [world.monster_at[t] for t in tiles if t in world.monster_at]:
             if monster.id in world.monsters:  # not a minion that vanished with its boss a moment ago
                 hurt_monster(world, monster, power, spell.element, player)
+        if spell.raises in ("BONES", "MAGE"):
+            world.legion.wake_all(player, spell, spell.size + 3)
     return None

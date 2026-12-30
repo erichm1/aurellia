@@ -238,6 +238,38 @@
           "radius": 0,
           "amount": 1,
           "respawn_seconds": 5
+        },
+        {
+          "monster": "exercise_dummy",
+          "x": 61,
+          "y": 80,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "exercise_dummy",
+          "x": 65,
+          "y": 80,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "exercise_dummy",
+          "x": 61,
+          "y": 83,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "exercise_dummy",
+          "x": 65,
+          "y": 83,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
         }
       ],
       "npcs": [
@@ -529,6 +561,14 @@
             {
               "item": "vivid_essence",
               "price": 600
+            },
+            {
+              "item": "bone_sickle",
+              "price": 30
+            },
+            {
+              "item": "grave_scythe",
+              "price": 390
             }
           ],
           "topics": [
@@ -723,6 +763,10 @@
             {
               "ask": "Why does it hit me?",
               "say": "Because you would never learn to block otherwise. It strikes whoever trains on it, near or far, and every blow teaches shielding, with or without a shield. It holds back, so it will never knock you out."
+            },
+            {
+              "ask": "What is behind the yard?",
+              "say": "The court, with the blue dummies. They are for exercise weapons only, the ones the store sells for crowns. Use one there and it swings by itself, a charge every two seconds, and you learn seven times as fast as out here. They do not hit back, so bring a shield of that kind too, if you want to learn blocking."
             },
             {
               "ask": "Can I destroy one?",
@@ -10135,6 +10179,138 @@
           "#f0cf6a"
         ],
         "aura": "#ffdf8a"
+      }
+    },
+    {
+      "key": "necromancer",
+      "name": "Necromancer",
+      "description": "Wakes what has died: corpses rise as skeletons, mages and beasts that fight for their master, or burst.",
+      "tier": 1,
+      "hp_per_level": 6,
+      "mp_per_level": 29,
+      "hp_regen_per_10s": 7,
+      "mp_regen_per_10s": 20,
+      "death_loss_bp": 1000,
+      "skill_factors": {
+        "MELEE": 1.5,
+        "SWORD": 2.0,
+        "AXE": 2.0,
+        "CLUB": 2.0,
+        "DISTANCE": 2.0,
+        "SHIELDING": 1.5,
+        "MAGIC": 1.1
+      },
+      "base_attributes": {
+        "STRENGTH": 5,
+        "DEXTERITY": 7,
+        "INTELLIGENCE": 19,
+        "VITALITY": 12,
+        "DEFENSE": 9,
+        "LUCK": 8
+      },
+      "look": {
+        "sprite": "crimson_mage",
+        "tint": "#6fae7c",
+        "strength": 70
+      },
+      "starting_items": [
+        {
+          "item": "bone_sickle",
+          "quantity": 1
+        },
+        {
+          "item": "spellbook",
+          "quantity": 1
+        },
+        {
+          "item": "leather_armor",
+          "quantity": 1
+        },
+        {
+          "item": "leather_leggings",
+          "quantity": 1
+        },
+        {
+          "item": "leather_boots",
+          "quantity": 1
+        },
+        {
+          "item": "backpack",
+          "quantity": 1
+        },
+        {
+          "item": "small_health_potion",
+          "quantity": 10
+        },
+        {
+          "item": "small_mana_potion",
+          "quantity": 10
+        }
+      ]
+    },
+    {
+      "key": "gravelord",
+      "name": "Gravelord",
+      "description": "The graves know their name, and open.",
+      "tier": 2,
+      "promotes_from": "necromancer",
+      "required_level": 20,
+      "promotion_gold": 2500,
+      "promotion_quest": "trial_of_ascension",
+      "hp_per_level": 7,
+      "mp_per_level": 35,
+      "hp_regen_per_10s": 10,
+      "mp_regen_per_10s": 30,
+      "death_loss_bp": 700,
+      "scaling": {
+        "INTELLIGENCE": 120
+      },
+      "skill_factors": {
+        "MELEE": 1.5,
+        "SWORD": 2.0,
+        "AXE": 2.0,
+        "CLUB": 2.0,
+        "DISTANCE": 2.0,
+        "SHIELDING": 1.5,
+        "MAGIC": 1.1
+      },
+      "look": {
+        "sprite": "crimson_mage",
+        "tint": "#8f78c8",
+        "strength": 75
+      }
+    },
+    {
+      "key": "lich_lord",
+      "name": "Lich Lord",
+      "description": "Died once, did not care for it, and came back with an army.",
+      "tier": 3,
+      "promotes_from": "gravelord",
+      "required_level": 60,
+      "promotion_gold": 100000,
+      "promotion_quest": "trial_of_the_deep",
+      "hp_per_level": 8,
+      "mp_per_level": 43,
+      "hp_regen_per_10s": 15,
+      "mp_regen_per_10s": 44,
+      "death_loss_bp": 400,
+      "scaling": {
+        "INTELLIGENCE": 145
+      },
+      "skill_factors": {
+        "MELEE": 1.5,
+        "SWORD": 2.0,
+        "AXE": 2.0,
+        "CLUB": 2.0,
+        "DISTANCE": 2.0,
+        "SHIELDING": 1.5,
+        "MAGIC": 1.1
+      },
+      "look": {
+        "sprite": "crimson_mage",
+        "tint": "#d8d0b4",
+        "strength": 80,
+        "aura": "#7dffb0"
       }
     }
   ]

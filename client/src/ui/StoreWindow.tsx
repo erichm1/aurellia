@@ -1,11 +1,45 @@
 import { useEffect, useState } from "react";
 import type { GameClient } from "../game/GameClient";
 import { getStore, type Product } from "../net/api";
-import { itemName, KeyIcon, TipIcon } from "./items";
+import { longFor } from "./ExerciseBar";
+import { itemName, KeyIcon, SKILL_NAMES, TipIcon, unusable } from "./items";
 import { timeLeft } from "./tiers";
 import { useClientEvents } from "./useClient";
 import { Window } from "./Window";
 import { amount, BOOSTS } from "./words";
+
+/** One size of an exercise weapon after the other: what it costs, and after a click whether you are sure. */
+function Sizes({ client, products, sure, onSure }: { client: GameClient; products: Product[]; sure: string | null; onSure: (key: string | null) => void }) {
+  const kind = client.kinds.get(products[0].items![0].item)!;
+  const problem = unusable(client, kind);
+  return (
+    <li className="sizes">
+      <div>
+        <strong>{SKILL_NAMES[kind.exercise] ?? "Shielding"}</strong>
+        <small>{problem ?? "For you"}</small>
+      </div>
+      {products.map((product) => {
+        const { item, quantity } = product.items![0];
+        const buy = () => (client.buyProduct(product.key, product.price), onSure(null));
+        return (
+          <button
+            key={product.key}
+            className={sure === product.key ? "primary" : ""}
+            disabled={!!problem || client.crowns < product.price}
+            title={problem ?? (client.crowns < product.price ? "You do not have enough crowns" : `${product.name}: lasts ${longFor(quantity)}`)}
+            onBlur={() => sure === product.key && onSure(null)}
+            onMouseLeave={() => sure === product.key && onSure(null)}
+            onClick={() => (sure === product.key ? buy() : onSure(product.key))}
+          >
+            <TipIcon client={client} itemKey={item} />
+            <span>{amount(quantity)} charges</span>
+            <b>{sure === product.key ? "Buy it?" : `${amount(product.price)} crowns`}</b>
+          </button>
+        );
+      })}
+    </li>
+  );
+}
 
 export function StoreWindow({ client, onClose }: { client: GameClient; onClose: () => void }) {
   useClientEvents(client, "items", "sheet");
@@ -22,6 +56,12 @@ export function StoreWindow({ client, onClose }: { client: GameClient; onClose: 
   const category = chosen && categories.includes(chosen) ? chosen : categories[0];
   const now = Date.now() / 1000;
   const running = Object.entries(client.sheet?.boosts ?? {}).filter(([, [, until]]) => until > now);
+  const shown = products?.filter((product) => product.category === category) ?? [];
+  // Exercise weapons come in sizes: those for the same skill share a line, and what you can use comes first.
+  const skillOf = ({ items }: Product) => (items?.length === 1 && client.kinds.get(items[0].item)?.exercise) || "";
+  const skills = [...new Set(shown.map(skillOf).filter(Boolean))].map((skill) => shown.filter((product) => skillOf(product) === skill));
+  const useless = ([product]: Product[]) => Number(!!unusable(client, client.kinds.get(product.items![0].item)!));
+  skills.sort((a, b) => useless(a) - useless(b));
   return (
     <Window title="Store" onClose={onClose}>
       <p className="purse">
@@ -44,9 +84,13 @@ export function StoreWindow({ client, onClose }: { client: GameClient; onClose: 
           ))}
         </div>
       )}
+      {skills.length > 0 && <p className="muted">Use one near an exercise dummy, in the court behind the training yard. It goes on by itself, a charge every two seconds, and teaches seven times as much as a hit on a training dummy, or more in high skills.</p>}
       <ul className="products">
-        {products
-          ?.filter((product) => product.category === category)
+        {skills.map((sizes) => (
+          <Sizes key={skillOf(sizes[0])} client={client} products={sizes} sure={sure} onSure={setSure} />
+        ))}
+        {shown
+          .filter((product) => !skillOf(product))
           .map((product) => (
             <li key={product.key}>
               <KeyIcon client={client} sprite={product.sprite} />

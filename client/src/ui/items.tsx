@@ -49,6 +49,7 @@ export function facts(kind: ItemEntry, className = capital): string[] {
     use?.effect === "MANA" && `Restores about ${use.power} mana`,
     use?.effect === "DAMAGE" &&
       `${capital(use.element ?? "PHYSICAL")} damage, ${use.target === "SINGLE" ? "one target" : use.target === "SPOT" ? "around a tile" : "all around you"}`,
+    !!kind.exercise && `Trains ${SKILL_NAMES[kind.exercise] ?? "Shielding"} on an exercise dummy, one charge every 2 seconds`,
     !!use?.magic_required && `Needs magic level ${use.magic_required}`,
     (kind.level_required ?? 1) > 1 && `Needs level ${kind.level_required}`,
     !!kind.vocations?.length && `Only for ${kind.vocations.map(className).join(" and ")}`,

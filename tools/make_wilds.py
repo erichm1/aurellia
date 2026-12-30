@@ -220,7 +220,7 @@ def main() -> None:
     mine = {spawn["monster"] for entry in world["maps"] if entry["key"] in {region.key for region in (*REGIONS, *FLOORS)} for spawn in entry["spawns"]}
     known = [monster for monster in known if monster["key"] not in mine]
     special = (*(prefix for _, prefix, _ in RARE_GEAR), *TWINS.values(), *LATER)  # twinned() gives those out
-    goods = [(i["key"], i["value"], i["kind"], i.get("level_required", 1)) for i in items if not i["key"].startswith(special) and not i["key"].endswith(LEECHES) and i.get("slot") != "AMMO"]
+    goods = [(i["key"], i["value"], i["kind"], i.get("level_required", 1)) for i in items if not i["key"].startswith(special) and not i["key"].endswith(LEECHES) and i.get("slot") != "AMMO" and not i.get("exercise")]
     taken, monsters, maps, arrivals = {monster["key"] for monster in known}, [], [], []
     for number, region in enumerate(REGIONS):
         ordinary, bosses = inhabitants(region, number, taken, goods)

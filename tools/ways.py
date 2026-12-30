@@ -18,11 +18,18 @@ TWINS = {
     "long_bow": "heavy_crossbow", "hollow_bow": "hollow_crossbow", "mourning_staff": "mourning_rod",
     **{f"{prefix}_{one}": f"{prefix}_{other}" for prefix in ("ascendant", "riven", "bloodroot") for one, other in (("bow", "crossbow"), ("staff", "rod"))},
 }  # fmt: skip
+# And what leaves a wand leaves a scythe for necromancers.
+SCYTHES = {
+    "apprentice_wand": "bone_sickle", "ember_wand": "grave_scythe", "frost_staff": "soul_scythe",
+    **{f"{prefix}_staff": f"{prefix}_scythe" for prefix in ("mourning", "ascendant", "riven", "bloodroot", "dreamshard")},
+}  # fmt: skip
 
 
 def twinned(loot):
-    there = {row["item"] for row in loot}
-    return [new for row in loot for new in (row, row | {"item": TWINS.get(row["item"])}) if new is row or new["item"] and new["item"] not in there]
+    for twins in (TWINS, SCYTHES):
+        there = {row["item"] for row in loot}
+        loot = [new for row in loot for new in (row, row | {"item": twins.get(row["item"])}) if new is row or new["item"] and new["item"] not in there]
+    return loot
 
 
 def merged(old, new):

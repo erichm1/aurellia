@@ -296,6 +296,12 @@
         "quantity_max": 1
       },
       {
+        "item": "grave_scythe",
+        "chance_ppm": 8000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "ember",
         "chance_ppm": 20000,
         "quantity_min": 1,
@@ -799,6 +805,12 @@
       },
       {
         "item": "frost_staff",
+        "chance_ppm": 100000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "soul_scythe",
         "chance_ppm": 100000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -1648,6 +1660,12 @@
         "quantity_max": 1
       },
       {
+        "item": "mourning_scythe",
+        "chance_ppm": 110000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "mourning_rod",
         "chance_ppm": 110000,
         "quantity_min": 1,
@@ -2050,6 +2068,12 @@
         "quantity_max": 1
       },
       {
+        "item": "soul_scythe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "tower_shield",
         "chance_ppm": 120000,
         "quantity_min": 1,
@@ -2323,6 +2347,12 @@
       },
       {
         "item": "mourning_staff",
+        "chance_ppm": 100000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mourning_scythe",
         "chance_ppm": 100000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -5528,6 +5558,12 @@
         "quantity_max": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 25000,
         "quantity_min": 1,
@@ -5740,6 +5776,12 @@
         "quantity_max": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 25000,
         "quantity_min": 1,
@@ -5946,6 +5988,12 @@
       },
       {
         "item": "ascendant_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "ascendant_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -6166,6 +6214,12 @@
       },
       {
         "item": "ascendant_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "ascendant_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -6395,6 +6449,12 @@
         "quantity_max": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 25000,
         "quantity_min": 1,
@@ -6619,6 +6679,12 @@
       },
       {
         "item": "ascendant_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "ascendant_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -6859,6 +6925,12 @@
         "quantity_max": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 25000,
         "quantity_min": 1,
@@ -7089,6 +7161,12 @@
         "quantity_max": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 25000,
         "quantity_min": 1,
@@ -7295,6 +7373,12 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -7533,6 +7617,12 @@
         "quantity_max": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 25000,
         "quantity_min": 1,
@@ -7751,6 +7841,12 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -7978,6 +8074,12 @@
         "quantity_max": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 25000,
         "quantity_min": 1,
@@ -8193,6 +8295,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -8422,6 +8530,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 25000,
         "quantity_min": 1,
@@ -8641,6 +8755,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -8873,6 +8993,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -9139,6 +9265,12 @@
       },
       {
         "item": "ascendant_staff",
+        "chance_ppm": 130000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "ascendant_scythe",
         "chance_ppm": 130000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -9434,6 +9566,12 @@
         "quantity_max": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 130000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 130000,
         "quantity_min": 1,
@@ -9698,6 +9836,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 130000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 130000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -10095,6 +10239,12 @@
         "quantity_max": 1
       },
       {
+        "item": "grave_scythe",
+        "chance_ppm": 43000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "small_health_potion",
         "chance_ppm": 60000,
         "quantity_min": 1,
@@ -10469,6 +10619,12 @@
         "quantity_max": 1
       },
       {
+        "item": "grave_scythe",
+        "chance_ppm": 69000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "health_potion",
         "chance_ppm": 60000,
         "quantity_min": 1,
@@ -10800,6 +10956,12 @@
         "quantity_max": 1
       },
       {
+        "item": "grave_scythe",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "chain_armor",
         "chance_ppm": 800000,
         "quantity_min": 1,
@@ -10977,6 +11139,12 @@
       },
       {
         "item": "ember_wand",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "grave_scythe",
         "chance_ppm": 800000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -11867,6 +12035,12 @@
         "quantity_max": 1
       },
       {
+        "item": "grave_scythe",
+        "chance_ppm": 88000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "health_potion",
         "chance_ppm": 60000,
         "quantity_min": 1,
@@ -12302,6 +12476,12 @@
       },
       {
         "item": "ember_wand",
+        "chance_ppm": 130000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "grave_scythe",
         "chance_ppm": 130000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -14035,6 +14215,12 @@
         "quantity_max": 1
       },
       {
+        "item": "grave_scythe",
+        "chance_ppm": 170000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "large_health_potion",
         "chance_ppm": 60000,
         "quantity_min": 1,
@@ -15223,6 +15409,12 @@
         "quantity_max": 1
       },
       {
+        "item": "soul_scythe",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "scout_trousers",
         "chance_ppm": 800000,
         "quantity_min": 1,
@@ -15350,6 +15542,12 @@
       },
       {
         "item": "ember_wand",
+        "chance_ppm": 96000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "grave_scythe",
         "chance_ppm": 96000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -16178,6 +16376,12 @@
         "quantity_max": 1
       },
       {
+        "item": "mourning_scythe",
+        "chance_ppm": 6400,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "mourning_rod",
         "chance_ppm": 6400,
         "quantity_min": 1,
@@ -16821,6 +17025,12 @@
       },
       {
         "item": "mourning_staff",
+        "chance_ppm": 200000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mourning_scythe",
         "chance_ppm": 200000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -17968,6 +18178,12 @@
         "quantity_max": 1
       },
       {
+        "item": "mourning_scythe",
+        "chance_ppm": 13000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "mourning_rod",
         "chance_ppm": 13000,
         "quantity_min": 1,
@@ -18067,6 +18283,12 @@
       },
       {
         "item": "frost_staff",
+        "chance_ppm": 47000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "soul_scythe",
         "chance_ppm": 47000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -19404,6 +19626,12 @@
         "quantity_max": 1
       },
       {
+        "item": "soul_scythe",
+        "chance_ppm": 66000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "greatsword",
         "chance_ppm": 33000,
         "quantity_min": 1,
@@ -20569,6 +20797,13 @@
         "rank": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 15000,
         "quantity_min": 1,
@@ -20915,6 +21150,12 @@
       },
       {
         "item": "mourning_staff",
+        "chance_ppm": 630000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mourning_scythe",
         "chance_ppm": 630000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -21347,6 +21588,12 @@
       },
       {
         "item": "mourning_staff",
+        "chance_ppm": 750000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mourning_scythe",
         "chance_ppm": 750000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -22023,6 +22270,12 @@
         "quantity_max": 1
       },
       {
+        "item": "mourning_scythe",
+        "chance_ppm": 22000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "mourning_rod",
         "chance_ppm": 22000,
         "quantity_min": 1,
@@ -22222,6 +22475,12 @@
     "loot": [
       {
         "item": "mourning_staff",
+        "chance_ppm": 28000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mourning_scythe",
         "chance_ppm": 28000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -22826,6 +23085,12 @@
         "quantity_max": 1
       },
       {
+        "item": "mourning_scythe",
+        "chance_ppm": 420000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "mourning_rod",
         "chance_ppm": 420000,
         "quantity_min": 1,
@@ -23391,6 +23656,13 @@
         "rank": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 12000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 12000,
         "quantity_min": 1,
@@ -23617,6 +23889,13 @@
         "rank": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 15000,
         "quantity_min": 1,
@@ -23785,6 +24064,12 @@
     "loot": [
       {
         "item": "mourning_staff",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mourning_scythe",
         "chance_ppm": 30000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -24197,6 +24482,12 @@
         "quantity_max": 1
       },
       {
+        "item": "mourning_scythe",
+        "chance_ppm": 35000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "mourning_rod",
         "chance_ppm": 35000,
         "quantity_min": 1,
@@ -24490,6 +24781,12 @@
     "loot": [
       {
         "item": "mourning_staff",
+        "chance_ppm": 40000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mourning_scythe",
         "chance_ppm": 40000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -25225,6 +25522,12 @@
         "quantity_max": 1
       },
       {
+        "item": "mourning_scythe",
+        "chance_ppm": 720000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "mourning_rod",
         "chance_ppm": 720000,
         "quantity_min": 1,
@@ -25821,6 +26124,12 @@
     "loot": [
       {
         "item": "mourning_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mourning_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -26873,6 +27182,13 @@
         "rank": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 12000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 12000,
         "quantity_min": 1,
@@ -27299,6 +27615,13 @@
         "rank": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 10000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 10000,
         "quantity_min": 1,
@@ -27697,6 +28020,13 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 10000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 10000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -28783,6 +29113,13 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 12000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 12000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -31015,6 +31352,13 @@
         "rank": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 15000,
         "quantity_min": 1,
@@ -32044,6 +32388,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -32542,6 +32892,12 @@
         "quantity_max": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -32842,6 +33198,13 @@
         "rank": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 15000,
         "quantity_min": 1,
@@ -32850,6 +33213,13 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 12000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 12000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -33480,6 +33850,13 @@
         "rank": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 12000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 12000,
         "quantity_min": 1,
@@ -33677,6 +34054,13 @@
       },
       {
         "item": "ascendant_staff",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "ascendant_scythe",
         "chance_ppm": 15000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -34411,6 +34795,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -35522,6 +35912,13 @@
         "rank": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 15000,
         "quantity_min": 1,
@@ -35732,6 +36129,13 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 12000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 12000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -36039,6 +36443,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -36456,6 +36866,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -36767,6 +37183,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -37152,6 +37574,13 @@
         "rank": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 15000,
         "quantity_min": 1,
@@ -37167,6 +37596,13 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 10000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 10000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -37558,6 +37994,13 @@
         "rank": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 15000,
         "quantity_min": 1,
@@ -37566,6 +38009,13 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 12000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 12000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -38166,6 +38616,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -38462,6 +38918,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -38951,6 +39413,13 @@
       },
       {
         "item": "ascendant_staff",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "ascendant_scythe",
         "chance_ppm": 15000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -39942,6 +40411,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -40082,6 +40557,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -40792,6 +41273,12 @@
         "quantity_max": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -40799,6 +41286,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -41237,6 +41730,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -41385,6 +41884,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -41590,6 +42095,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 25000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -41847,6 +42358,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 25000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 25000,
         "quantity_min": 1,
@@ -41878,6 +42395,13 @@
       },
       {
         "item": "ascendant_staff",
+        "chance_ppm": 15000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "ascendant_scythe",
         "chance_ppm": 15000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -42150,6 +42674,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 130000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 130000,
         "quantity_min": 1,
@@ -42215,6 +42745,13 @@
         "rank": 1
       },
       {
+        "item": "ascendant_scythe",
+        "chance_ppm": 40000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
         "item": "ascendant_rod",
         "chance_ppm": 40000,
         "quantity_min": 1,
@@ -42258,6 +42795,13 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 40000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 40000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -43702,6 +44246,12 @@
         "quantity_max": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -44238,6 +44788,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 130000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 130000,
         "quantity_min": 1,
@@ -44282,6 +44838,13 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 12000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 12000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -44760,6 +45323,12 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -45645,6 +46214,12 @@
         "quantity_max": 1
       },
       {
+        "item": "riven_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "riven_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -46087,6 +46662,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -46227,6 +46808,12 @@
       },
       {
         "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -46821,6 +47408,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 4000,
         "quantity_min": 1,
@@ -47396,6 +47989,12 @@
       },
       {
         "item": "riven_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_scythe",
         "chance_ppm": 4000,
         "quantity_min": 1,
         "quantity_max": 1
@@ -48334,6 +48933,12 @@
         "quantity_max": 1
       },
       {
+        "item": "dreamshard_scythe",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "dreamshard_crossbow",
         "chance_ppm": 40,
         "quantity_min": 1,
@@ -48649,6 +49254,12 @@
       },
       {
         "item": "dreamshard_staff",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_scythe",
         "chance_ppm": 80,
         "quantity_min": 1,
         "quantity_max": 1
@@ -48993,6 +49604,12 @@
         "quantity_max": 1
       },
       {
+        "item": "dreamshard_scythe",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "dreamshard_blade",
         "chance_ppm": 150,
         "quantity_min": 1,
@@ -49153,6 +49770,12 @@
       },
       {
         "item": "dreamshard_staff",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_scythe",
         "chance_ppm": 150,
         "quantity_min": 1,
         "quantity_max": 1
@@ -49317,6 +49940,12 @@
       },
       {
         "item": "dreamshard_staff",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_scythe",
         "chance_ppm": 150,
         "quantity_min": 1,
         "quantity_max": 1
@@ -49631,6 +50260,12 @@
       },
       {
         "item": "dreamshard_staff",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_scythe",
         "chance_ppm": 300,
         "quantity_min": 1,
         "quantity_max": 1
@@ -50027,6 +50662,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 120000,
         "quantity_min": 1,
@@ -50080,6 +50721,13 @@
       },
       {
         "item": "dreamshard_staff",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_scythe",
         "chance_ppm": 5000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -50333,6 +50981,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 120000,
         "quantity_min": 1,
@@ -50386,6 +51040,13 @@
       },
       {
         "item": "dreamshard_staff",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_scythe",
         "chance_ppm": 20000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -50660,6 +51321,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 120000,
         "quantity_min": 1,
@@ -50713,6 +51380,13 @@
       },
       {
         "item": "dreamshard_staff",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_scythe",
         "chance_ppm": 50000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -50996,6 +51670,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 120000,
         "quantity_min": 1,
@@ -51049,6 +51729,13 @@
       },
       {
         "item": "dreamshard_staff",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_scythe",
         "chance_ppm": 90000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -51397,6 +52084,12 @@
         "quantity_max": 1
       },
       {
+        "item": "bloodroot_scythe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
         "item": "bloodroot_rod",
         "chance_ppm": 120000,
         "quantity_min": 1,
@@ -51450,6 +52143,13 @@
       },
       {
         "item": "dreamshard_staff",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_scythe",
         "chance_ppm": 300000,
         "quantity_min": 1,
         "quantity_max": 1,
@@ -51511,6 +52211,36 @@
     "abilities": [
       {
         "key": "swing_back",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1,
+        "power_max": 1,
+        "cooldown_ms": 2000
+      }
+    ],
+    "gold_min": 0,
+    "gold_max": 0,
+    "loot": []
+  },
+  {
+    "key": "exercise_dummy",
+    "name": "Exercise Dummy",
+    "look": {
+      "sprite": "exercise_dummy"
+    },
+    "level": 1,
+    "hp_max": 100000,
+    "xp_reward": 0,
+    "step_ms": 1000,
+    "armor": 0,
+    "aggro_range": 0,
+    "leash_range": 1,
+    "retarget_rule": "NEAREST",
+    "is_dummy": true,
+    "is_exercise": true,
+    "abilities": [
+      {
+        "key": "stand_still",
         "kind": "MELEE",
         "element": "PHYSICAL",
         "power_min": 1,

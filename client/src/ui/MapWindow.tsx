@@ -111,6 +111,7 @@ function draw(canvas: HTMLCanvasElement, client: GameClient, bot: Bot, map: Worl
   if (me.slot !== view.slot) return;
   const members = client.party?.members.map(([id]) => id) ?? [];
   for (const { info } of client.others.values()) {
+    if (info.servant) continue;
     if (info.npc) {
       const sign = client.marks.get(info.id);
       const { x, y } = client.spotOf(info.x, info.y);

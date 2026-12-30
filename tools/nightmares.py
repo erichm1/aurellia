@@ -224,6 +224,39 @@ PAINT = ramp("6a1410", "9a221a", "c43a2c", "e05a44")
 CHALK = ramp("a89c84", "d0c6ae", "f0e8d4")
 
 
+STEEL = ramp("20262e", "3a434f", "5a6674", "8492a2", "b4c0cc", "e2eaf0")
+CLOTH = ramp("141c44", "202e6a", "30469a", "4862c4", "7088e0", "a4b6f4")
+GILT = ramp("5a3a0a", "8c6014", "c08c22", "ecbc48", "ffe490")
+
+
+def exercise(m, step):
+    """For exercise weapons only: padded in blue on a stone foot, with an iron band, a golden target and a helmet without a face. Its arms are bare."""
+    m.ox, m.oy, m.lean = 42, 50, (0.3, 0.7)
+    swing, lean = SWING[step], SWING[step] * 1.3
+    foot = m.limb([(0, 0, 1.5, 9.5), (0, 0, 3, 9.2)], STEEL[:4], rough=0.8)
+    m.limb([(0, 0, 4, 6.4), (0, 0, 5.4, 6)], STEEL[1:5], foot, rough=0.8)
+    m.limb([(0, 0, 5, 2.8), (0, 0, 14, 2.8)], STEEL[1:], rough=0.3)
+    body = m.limb([(0, 0, 14, 7.2), (lean * 0.4, 0, 20, 8.6), (lean * 0.7, 0, 26, 8.6), (lean, 0, 30, 6.4)], CLOTH, rough=0.3)
+    for z, r, colors in ((14.4, 7.7, GILT), (20, 9, STEEL[2:]), (29.4, 7.2, GILT)):
+        m.limb([(math.cos(a * math.pi / 8) * r + lean * (z - 14) / 16, math.sin(a * math.pi / 8) * r, z, 1.1) for a in range(17)], colors, body, rough=0.3)
+    if m.face:
+        for i, (r, colors) in enumerate(((5.2, GILT), (3.6, CLOTH[:4]), (1.9, GILT[1:]))):
+            m.disc((9.4 + lean * 0.5 + i * 0.6, 0, 26.4), r, colors, body)
+    high = 27
+    m.limb([(lean * 0.8, -15, high - swing, 1.9), (lean * 0.8, 15, high + swing, 1.9)], STEEL[1:], rough=0.3)
+    mirrored(lambda side: m.limb([(lean * 0.8, 8.6 * side, high + swing * side, 3.4), (lean * 0.8, 13.4 * side, high + swing * side, 2.8)], CLOTH, rough=0.3))
+    mirrored(lambda side: m.ball((lean * 0.8, 16 * side, high + swing * side), 2.1, GILT))
+    neck = lean * 1.1
+    head = m.limb([(neck, 0, 34.4, 5.4), (neck, 0, 38, 6), (neck, 0, 41, 4.6)], STEEL[1:], rough=0.2)
+    m.limb([(math.cos(a * math.pi / 6) * 5.8 + neck, math.sin(a * math.pi / 6) * 5.8, 35, 1) for a in range(13)], GILT, head, rough=0.3)
+    m.limb([(neck - 3, 0, 43.4, 1.3), (neck, 0, 46, 1.6), (neck + 3.4, 0, 44, 1.2)], CLOTH[2:], head, rough=0.6)  # a crest
+    if m.face:
+        for s in range(-4, 5):  # the slit of the visor
+            m.dot((neck + 6, s, 39.4), (12, 14, 20), 9)
+        for z in (36.4, 34.8):
+            m.dot((neck + 6, 0, z), (12, 14, 20), 9)
+
+
 def dummy(m, step):
     """A sack of straw on a post, with a shield on one arm and a wooden sword on the other. It sways when it is hit."""
     m.ox, m.oy, m.lean = 42, 50, (0.3, 0.7)
@@ -266,6 +299,6 @@ def dummy(m, step):
 
 
 NIGHTMARES = {
-    "training_dummy": dummy,
+    "training_dummy": dummy, "exercise_dummy": exercise,
     "abyssal_maw": abyssal_maw, "infernal_maw": infernal_maw, "robotron": robotron, "husher": husher, "chain_warden": warden, "nightmare_lord": nightmare,
 }  # fmt: skip

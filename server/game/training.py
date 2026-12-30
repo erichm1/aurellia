@@ -29,6 +29,9 @@ def struck(world, dummy: "Monster", player: "Player", damage: int, element: str,
     world.show(dummy.x, dummy.y, p.E_HIT, dummy.x, dummy.y, damage, element, critical)
     world.health_changed(dummy)
     hunt.note(world, player, "damage", damage, "elements", element)
+    if dummy.kind.exercise:  # that one never strikes back
+        dummy.next_think_at = min(dummy.next_think_at, world.now + HEALS_EVERY)
+        return
     if player.id not in dummy.partners:
         dummy.partners[player.id] = [world.now, world.now + rules.ATTACK_INTERVAL / 2]
     dummy.partners[player.id][0] = world.now

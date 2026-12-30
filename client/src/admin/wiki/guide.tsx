@@ -201,6 +201,46 @@ export const ARTICLES: Article[] = [
     ),
   },
   {
+    key: "training", title: "Training and exercise weapons", icon: "bullseye", group: "Your character", about: "The yard, the court behind it, and what a charge is worth",
+    body: ({ content, link }) => (
+      <>
+        <p>
+          A <Go to={link.monster("training_dummy")} /> in the yard teaches whatever you hit it with, and shielding, for nothing. An <Go to={link.monster("exercise_dummy")} /> in the court behind it is only for exercise weapons
+          from the store.
+        </p>
+        <ul>
+          <li>Using one near such a dummy starts it: a charge every two seconds, until you walk away, attack something, use it again or run out. A bow or a wand reaches seven tiles, everything else has to touch the dummy.</li>
+          <li>A charge is worth seven hits on a training dummy, but never less than its share of a level: one level takes at most a hundred charges for each level of the skill, so 5,000 at 50 and 15,000 at 150. Boosts and rates for skills count as usual.</li>
+          <li>Wand and shield are for every class, the others only for the class that fights with such a weapon.</li>
+          <li>Selling everything, full backpacks and the cavebot leave them alone. A merchant takes them one by one.</li>
+        </ul>
+        <h5>Exercise weapons</h5>
+        <List links={content.items.filter(({ exercise }) => exercise).map(({ key }) => link.item(key))} />
+      </>
+    ),
+  },
+  {
+    key: "legion", title: "Necromancers and their servants", icon: "people", group: "Your character", about: "Corpses, who rises from them, and how many",
+    body: ({ content, link }) => {
+      const spells = content.spells.filter(({ effect, raises }) => effect === "BURST" || raises);
+      return (
+        <>
+          <p>
+            Whatever dies in sight of a <Go to={link.class("necromancer")} /> leaves a corpse for 25 seconds. Their spells wake it, or blow it up. The server has the last word on which corpse a spell takes: the closest one, for Revive the strongest, and for an explosion the one with the most enemies around it.
+          </p>
+          <ul>
+            <li>Two servants at first, and one more at level 10, 20, 35, 55 and 80. The passive tree has a field of graves beyond the last ring, with up to five more. If there are too many, the one that would fall apart first makes room.</li>
+            <li>They go for what their master attacks, or else for whatever attacks their master, and follow through every portal. What they do counts as done by their master, with the same critical hits and leeches.</li>
+            <li>A servant within four tiles takes 30% of every blow against its master. A skeleton has half of its master's health, a mage 35%, and a creature that was revived 80%.</li>
+            <li>They block nobody's way, nobody can attack them, and in a safe zone they rest. They are gone when their master dies or leaves.</li>
+          </ul>
+          <h5>Spells for corpses</h5>
+          <List links={spells.map(({ key }) => link.spell(key))} />
+        </>
+      );
+    },
+  },
+  {
     key: "tree", title: "Passive tree", icon: "diagram-3-fill", group: "Your character", about: "Two thousand nodes, and what the keystones do",
     body: ({ content: { tree } }) => (
       <>

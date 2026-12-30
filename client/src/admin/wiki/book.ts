@@ -26,6 +26,8 @@ export interface SpellEntry extends Omit<Ultimate, "words"> {
   level_required: number;
   group: string;
   duration_ms?: number;
+  /** What corpses become, or that it leaves one. */
+  raises?: string;
 }
 
 export interface Ordeal {

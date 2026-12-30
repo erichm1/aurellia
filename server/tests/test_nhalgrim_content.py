@@ -72,7 +72,7 @@ def test_the_last_one_is_the_hardest_there_is_and_leaves_the_best(world, monster
     assert len(lord["phases"]) >= 4 and lord["enrage_seconds"]
     items = {item["key"]: item for item in sync.read("items.json")}
     shards = [row for row in lord["loot"] if row["item"].startswith("dreamshard_")]
-    assert len(shards) == 10
+    assert len(shards) == 11
     for row in shards:
         mine, old = items[row["item"]], items[row["item"].replace("dreamshard", "bloodroot")]
         assert mine["slot"] == old["slot"] and mine["level_required"] > old["level_required"]

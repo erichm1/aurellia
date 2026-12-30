@@ -235,6 +235,38 @@ describe("a cavebot in a whole place", () => {
     wait(3000);
     expect(cast.length).toBe(2);
   });
+  it("wakes corpses as a necromancer until there is no room for more servants, and then blows them up", () => {
+    const { bot, client, at } = player(30);
+    const spell = (id: number, key: string, effect: string, mana_cost: number, size = 0) => [key, { id, key, effect, mana_cost, size, level_required: 1, magic_required: 0, group: "SUPPORT" }];
+    const cast: string[] = [];
+    const servants: number[] = [];
+    const corpses = new Map([["near", { x: at.x + 2, y: at.y, until: performance.now() + 60_000 }]]);
+    Object.assign(client, {
+      corpses, servants: () => servants, spells: new Map([spell(1, "wake", "RAISE", 20), spell(2, "blow", "BURST", 20, 3)] as never),
+      useHotkey: ({ steps }: { steps: { spell: string }[] }) => cast.push(steps[0].spell),
+    }); // prettier-ignore
+    const live = bot as unknown as { wake: () => void; bursts: (spell: unknown) => boolean };
+    const bursts = () => live.bursts((client.spells as Map<string, unknown>).get("blow"));
+    bot.start("hunt");
+    live.wake();
+    expect(cast).toEqual([]); // any other class has no servants
+    Object.assign(client.sheet, { servants: 2 });
+    client.others.set(9, monster("rat", at.x + 3, { y: at.y }) as never);
+    expect(bursts()).toBe(false); // it is still needed
+    live.wake();
+    expect(cast).toEqual(["wake"]);
+    servants.push(1, 2);
+    vi.advanceTimersByTime(3000);
+    live.wake();
+    expect(cast).toEqual(["wake"]);
+    expect(bursts()).toBe(true);
+    client.others.set(9, monster("rat", at.x + 9, { y: at.y }) as never);
+    expect(bursts()).toBe(false); // nobody stands beside it
+    servants.length = 0;
+    corpses.set("near", { x: at.x + 9, y: at.y, until: performance.now() + 60_000 });
+    live.wake();
+    expect(cast).toEqual(["wake"]); // too far away
+  });
   it("sells all plain loot when there is no room, and buys backpacks up to the limit", async () => {
     const { bot, client, at, walk } = player(30);
     const kinds = { hide: { kind: "GOODS", value: 6 }, ruby: { kind: "GOODS", value: 200, gem: {} }, heart: { kind: "GOODS", value: 1500 }, mace: { kind: "EQUIPMENT", slot: "MAIN_HAND", value: 95 },
@@ -278,7 +310,7 @@ describe("a cavebot in a whole place", () => {
   });
   it("sells everything that is not locked when there is no room, and goes back", async () => {
     const { bot, client, at, walk } = player(30);
-    const kinds = { ruby: { kind: "GOODS", value: 200, gem: {} }, heart: { kind: "GOODS", value: 1500 }, mace: { kind: "EQUIPMENT", slot: "MAIN_HAND", value: 95 }, relic: { kind: "GOODS", value: 0 },
+    const kinds = { ruby: { kind: "GOODS", value: 200, gem: {} }, heart: { kind: "GOODS", value: 1500 }, mace: { kind: "EQUIPMENT", slot: "MAIN_HAND", value: 95 }, relic: { kind: "GOODS", value: 0 }, wand: { kind: "GOODS", value: 1, exercise: "MAGIC" },
       key: { kind: "GOODS", value: 5 }, seal: { kind: "GOODS", value: 1 }, potion: { kind: "POTION", value: 5, use: { effect: "HEAL", power: 50, cooldown_ms: 1000 } } }; // prettier-ignore
     let next = 0;
     const owned = new Map<number, Record<string, unknown>>();
@@ -291,13 +323,14 @@ describe("a cavebot in a whole place", () => {
     Object.assign(client, {
       gold: 1000, kinds: new Map(Object.entries(kinds).map(([key, kind]) => [key, { key, name: key, level_required: 1, vocations: [], ...kind }])), owned, isLocked: ({ id }: { id: number }) => id === 1,
       at: (place: number) => new Map([...owned.values()].filter((item) => item.place === place).map((item) => [item.slot, item])),
-      slots: () => Array(9).fill(0), count: (key: string) => [...owned.values()].filter((item) => item.key === key).reduce((sum, item) => sum + (item.quantity as number), 0),
+      slots: () => Array(10).fill(0), count: (key: string) => [...owned.values()].filter((item) => item.key === key).reduce((sum, item) => sum + (item.quantity as number), 0),
       sell: (_: unknown, id: number, quantity: number) => { const item = owned.get(id)!; if ((item.quantity as number) > quantity) item.quantity = (item.quantity as number) - quantity; else owned.delete(id); client.gold += 1; },
       sellMany: (_: unknown, ids: number[], everything: boolean) => (all.push(everything), (client.gold += 1), ids.forEach((id) => owned.delete(id))), makeTrips: (on: boolean, keeps: [string, number][]) => (told.push(on), kept.push(keeps)),
     }); // prettier-ignore
     client.others.set(50, { info: { id: 50, name: "Ann", npc: true, x: 6, y: 6 } });
     add("mace", 1, { craft: [0, 4, 0, [], [], 9] }); // locked
     add("relic"); // nobody buys it
+    add("wand", 5000); // for exercise, bought with crowns
     for (const key of ["ruby", "heart", "key"]) add(key, 3);
     add("mace", 1, { tier: 2, craft: [3, 4, 0, [], ["ruby"], 9] });
     add("seal", 2);
@@ -305,10 +338,10 @@ describe("a cavebot in a whole place", () => {
     Object.assign(bot.settings, { trips: true, town: true, stock: 30, packs: false, cave: "all m1" });
     await bot.start("route");
     walk(20);
-    expect(owned.size).toBe(8); // there is still room
+    expect(owned.size).toBe(9); // there is still room
     add("heart", 50);
     walk(100);
-    expect([...owned.values()].map(({ key, quantity }) => `${quantity} ${key}`).sort()).toEqual(["1 mace", "1 relic", "3 key", "30 potion"]);
+    expect([...owned.values()].map(({ key, quantity }) => `${quantity} ${key}`).sort()).toEqual(["1 mace", "1 relic", "3 key", "30 potion", "5000 wand"]);
     expect(new Set(all)).toEqual(new Set([true]));
     expect(at.slot).not.toBe(0); // back in its cave
     expect(bot.running).toBe(true);

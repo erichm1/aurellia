@@ -406,10 +406,168 @@ def thousand_fists(d):
         fist(d, round(x) - 3, round(y) - 3, 7)
 
 
+# ----------------------------------------------------------- necromancers
+
+BONE, BONE_LIGHT, BONE_DARK = (222, 212, 184), (255, 250, 232), (140, 126, 98)
+GHOST, GHOST_LIGHT = (120, 226, 170), (214, 255, 226)
+
+
+def skull(d, x, y, r, fill=BONE, light=BONE_LIGHT, eyes=DARK):
+    d.ellipse((x - r, y - r, x + r, y + r - 1), fill=fill)
+    d.rectangle((x - r // 2, y + r // 2, x + r // 2, y + r + 1), fill=fill)
+    d.arc((x - r + 1, y - r + 1, x + r - 1, y + r - 2), 190, 280, fill=light)
+    e = max(1, r // 3)
+    for side in (-1, 1):
+        d.ellipse((x + side * r // 2 - e, y - e + 1, x + side * r // 2 + e, y + e + 1), fill=eyes)
+    for i in range(-1, 2):
+        d.line((x + i * r // 3, y + r - 1, x + i * r // 3, y + r + 1), fill=DARK)
+
+
+def bone(d, x1, y1, x2, y2, width=3, fill=BONE, light=BONE_LIGHT):
+    d.line((x1, y1, x2, y2), fill=fill, width=width)
+    way = math.degrees(math.atan2(y2 - y1, x2 - x1))
+    for x, y, turned in ((x1, y1, 180), (x2, y2, 0)):
+        for side in (45, -45):
+            dot(d, *around(x, y, 2, way + turned + side), 2, fill)
+    d.line((x1, y1 - 1, x2, y2 - 1), fill=light)
+
+
+def hand(d, x, y, fill=BONE, light=BONE_LIGHT, dark=BONE_DARK):
+    """A hand of bones that comes up out of the ground."""
+    d.line((x, y + 12, x, y + 5), fill=dark, width=4)
+    d.line((x, y + 12, x, y + 5), fill=fill, width=2)
+    d.ellipse((x - 4, y, x + 4, y + 7), fill=fill)
+    for degrees, length in ((-165, 7), (-120, 10), (-92, 11), (-64, 10), (-20, 7)):
+        d.line((x, y + 3, *around(x, y + 3, length, degrees)), fill=fill, width=2)
+        dot(d, *around(x, y + 3, length, degrees), 1, light)
+
+
+def bone_dart(d):
+    d.polygon([(27, 5), (17, 9), (22, 15)], fill=BONE_LIGHT)
+    d.line((8, 24, 22, 10), fill=BONE, width=4)
+    d.line((8, 23, 22, 9), fill=BONE_LIGHT)
+    for x, y in ((5, 20), (10, 27), (4, 27)):
+        dot(d, x, y, 2, BONE_DARK)
+
+
+def raise_skeleton(d):
+    d.pieslice((3, 21, 29, 35), 180, 360, fill=(82, 58, 40))
+    hand(d, 16, 9)
+    d.line((5, 25, 27, 25), fill=(128, 94, 62))
+
+
+def grave_mend(d):
+    heart(d, 16, 14, 9, GHOST, GHOST_LIGHT)
+    bone(d, 9, 26, 23, 26)
+    cross(d, 16, 13, 3, WHITE)
+
+
+def shadow_walk(d):
+    for i, shade in enumerate(((52, 38, 84), (96, 74, 150), (168, 142, 226))):
+        x = 5 + i * 6
+        d.polygon([(x + 4, 6), (x + 9, 10), (x + 8, 25), (x + 4, 22), (x, 26), (x + 1, 11)], fill=shade)
+    for x in (19, 23):
+        d.point((x, 12), fill=WHITE)
+
+
+def corpse_explosion(d):
+    for i in range(8):
+        d.polygon([around(16, 16, 14, i * 45), around(16, 16, 7, i * 45 - 18), around(16, 16, 7, i * 45 + 18)], fill=GREEN if i % 2 else GREEN_LIGHT)
+    skull(d, 16, 15, 7)
+
+
+def flay(d):
+    for i in range(3):
+        d.arc((3 + i * 6, -4 + i, 21 + i * 6, 34 + i), 110, 220, fill=RED if i != 1 else RED_LIGHT, width=3)
+    for x, y in ((24, 21), (27, 26), (22, 27)):
+        dot(d, x, y, 2, RED_DARK)
+
+
+def raise_mage(d):
+    d.polygon([(16, 2), (25, 13), (26, 29), (6, 29), (7, 13)], fill=VIOLET_DARK)
+    d.line((16, 3, 24, 13, 25, 28), fill=VIOLET)
+    skull(d, 16, 14, 6, eyes=VIOLET_LIGHT)
+    dot(d, 26, 7, 3, VIOLET_LIGHT)
+    dot(d, 26, 7, 1, WHITE)
+
+
+def soul_harvest(d):
+    d.line((7, 28, 22, 6), fill=WOOD_LIGHT, width=2)
+    d.polygon([(25, 8), (22, 3), (14, 2), (6, 7), (3, 14), (10, 9), (18, 8)], fill=STEEL_LIGHT)
+    heart(d, 23, 21, 6, GHOST, GHOST_LIGHT)
+
+
+def ghost_stride(d):
+    d.ellipse((13, 4, 27, 18), fill=GHOST)
+    d.polygon([(13, 11), (27, 11), (26, 26), (22, 22), (19, 27), (15, 22), (6, 27)], fill=GHOST)
+    for x in (18, 23):
+        dot(d, x, 11, 1, DARK)
+    for y, x in ((8, 5), (14, 3), (20, 5)):
+        d.line((x, y, x + 6, y), fill=GHOST_LIGHT, width=2)
+
+
+def revive(d):
+    d.rounded_rectangle((8, 5, 24, 28), 7, fill=STEEL_DARK)
+    d.rounded_rectangle((9, 6, 22, 28), 6, fill=STEEL)
+    for r, color in ((6, GREEN_DARK), (4, GHOST), (2, GHOST_LIGHT)):
+        dot(d, 16, 15, r, color)
+    d.line((16, 13, 16, 3), fill=GHOST_LIGHT, width=2)
+    d.polygon([(16, 1), (12, 6), (20, 6)], fill=GHOST_LIGHT)
+    d.line((5, 28, 27, 28), fill=GREEN, width=2)
+
+
+def legion(d):
+    for x, y, r in ((7, 11, 4), (25, 11, 4), (16, 8, 5)):
+        skull(d, x, y, r)
+    for x in (6, 16, 26):
+        d.line((x, 18, x, 28), fill=BONE, width=2)
+        for y in (20, 23):
+            d.line((x - 3, y, x + 3, y), fill=BONE_LIGHT)
+    d.line((3, 29, 29, 29), fill=GREEN_LIGHT, width=2)
+
+
+def reapers_toll(d):
+    d.arc((3, 3, 29, 29), 150, 60, fill=GHOST, width=3)
+    d.line((9, 28, 21, 8), fill=WOOD_LIGHT, width=2)
+    d.polygon([(24, 10), (21, 5), (14, 4), (7, 8), (3, 15), (10, 11), (17, 10)], fill=BONE_LIGHT)
+    for x, y in ((26, 17), (22, 23), (28, 24)):
+        dot(d, x, y, 2, GHOST_LIGHT)
+
+
+def army_of_the_dead(d):
+    d.pieslice((1, 20, 31, 38), 180, 360, fill=(62, 46, 36))
+    for x, y in ((8, 12), (24, 12), (16, 6)):
+        hand(d, x, y)
+
+
+def bone_spear(d):
+    bone(d, 6, 26, 19, 13, 4)
+    d.polygon([(29, 3), (15, 10), (22, 17)], fill=BONE_LIGHT)
+    d.line((28, 4, 19, 13), fill=BONE_DARK)
+    for degrees in (100, 170):
+        d.line((*around(12, 20, 5, degrees), *around(12, 20, 10, degrees)), fill=RED, width=2)
+
+
+def deaths_bargain(d):
+    skull(d, 11, 12, 7)
+    heart(d, 22, 21, 7)
+    d.line((5, 24, 10, 28), fill=GOLD_LIGHT, width=2)
+    d.line((22, 5, 27, 9), fill=GOLD_LIGHT, width=2)
+
+
+def plague_wind(d):
+    for y, size in ((8, 18), (15, 23), (22, 17)):
+        d.line((4, y, size, y), fill=GREEN_LIGHT, width=2)
+        d.arc((size - 5, y - 7, size + 5, y + 1), 270, 90, fill=GREEN_LIGHT, width=2)
+    skull(d, 9, 15, 5, GREEN_LIGHT, WHITE)
+    for x, y in ((24, 26), (28, 20), (14, 28)):
+        dot(d, x, y, 1, GREEN)
+
+
 #: What a tile is coloured like, where the spell belongs.
 BACKS = {
     "wood": (90, 58, 30), "steel": (62, 66, 78), "red": (96, 24, 26), "fire": (104, 44, 14), "gold": (96, 72, 16),
-    "green": (24, 72, 34), "blue": (22, 54, 98), "violet": (58, 28, 92), "teal": (16, 76, 82), "rose": (98, 34, 66),
+    "green": (24, 72, 34), "blue": (22, 54, 98), "violet": (58, 28, 92), "teal": (16, 76, 82), "rose": (98, 34, 66), "grave": (44, 58, 48), "dusk": (52, 40, 78),
 }  # fmt: skip
 
 
@@ -438,10 +596,13 @@ ULTIMATES = {
     32: (wrath_of_the_wild, "green"), 33: (world_tree, "gold"), 34: (mountain_rises, "teal"), 35: (miracle, "rose"),
     40: (dragons_fist, "red"), 41: (hundred_hands, "green"), 42: (perfect_harmony, "teal"), 43: (heavens_kick, "blue"),
     44: (cataclysm, "violet"), 45: (hail_of_arrows, "violet"), 46: (inferno, "fire"), 47: (natures_fury, "violet"), 48: (thousand_fists, "violet"),
+    77: (legion, "violet"), 78: (army_of_the_dead, "grave"), 79: (bone_spear, "red"), 80: (deaths_bargain, "rose"), 81: (plague_wind, "teal"),
 }  # fmt: skip
 LATER = {
     49: (renew, "green"), 50: (second_wind, "steel"), 51: (field_dressing, "green"), 52: (inner_peace, "teal"), 53: (iron_resolve, "red"),
     54: (deep_mending, "wood"), 55: (greater_mend, "violet"), 56: (greater_renew, "teal"), 57: (mantra_of_healing, "blue"),
     58: (swift_feet, "green"), 59: (flowing_step, "teal"), 60: (quicken, "violet"), 61: (battle_rush, "red"), 62: (gale_step, "teal"),
     63: (time_warp, "blue"), 64: (wild_stride, "green"), 65: (wind_walk, "steel"), 66: (spirit_burst, "violet"),
+    67: (bone_dart, "dusk"), 68: (raise_skeleton, "grave"), 69: (grave_mend, "grave"), 70: (shadow_walk, "steel"), 71: (corpse_explosion, "red"),
+    72: (flay, "dusk"), 73: (raise_mage, "steel"), 74: (soul_harvest, "dusk"), 75: (ghost_stride, "dusk"), 76: (revive, "dusk"), 82: (reapers_toll, "red"),
 }  # fmt: skip

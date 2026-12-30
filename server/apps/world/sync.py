@@ -38,6 +38,7 @@ ELEMENTS = ("PHYSICAL", "FIRE", "ICE", "NATURE", "ARCANE", "HOLY")
 PHASE = {"below": (1, 99), "power": (50, 500), "speed": (50, 300), "amount": (0, 8)}
 MAX_PHASES = 5
 # What using a potion or rune does. Healing and mana are for potions, the rest for runes.
+MOST_CHARGES = 100_000  # of an exercise weapon
 USE = {"effect", "target", "element", "power", "range_tiles", "size", "cooldown_ms", "magic_required"}
 RUNE_TARGETS = ("SINGLE", "SPOT", "AROUND")
 FILES = ("world.json", "items.json", "spells.json", "monsters.json", "quests.json", "tileset.json", "forge.json", "enchants.json", "store.json", "wheel.json", "strains.json", "raids.json", "tree.json", *endgame.FILES, *hunting.FILES, *ordeals.FILES, *endurance.FILES, *tides.FILES, *honors.FILES, drawings.FILE)
@@ -200,7 +201,7 @@ def _items(entries, classes: set[str]) -> dict[str, ItemDef]:
         if row.element not in ELEMENTS:
             raise ContentError(f"{name}: unknown element.")
         _whole(row.level_required, 1, 10_000, f"{name}: level")
-        _whole(row.max_stack, 1, 1000, f"{name}: stack size")
+        _whole(row.max_stack, 1, MOST_CHARGES if row.exercise else 1000, f"{name}: stack size")
         _whole(row.value, 0, 10**9, f"{name}: value")
         _whole(row.armor, 0, 10_000, f"{name}: armor")
         _whole(row.attack, 0, 10_000, f"{name}: attack")
@@ -250,6 +251,8 @@ def _item_kind(row: ItemDef, name: str) -> None:
         raise ContentError(f"{name}: only weapons, shields, helmets, armor, leggings and boots can be improved.")
     if (row.most_plus or row.sockets or row.most_stage) and row.slot not in endgame.WEARABLE:
         raise ContentError(f"{name}: only things you wear, except ammunition and backpacks, can be refined, evolve or hold gems.")
+    if row.exercise and (row.kind != "GOODS" or row.gem):
+        raise ContentError(f"{name}: an exercise weapon is of the kind goods, and no gem.")
     if (row.use is not None) != (row.kind in ("POTION", "RUNE")):
         raise ContentError(f"{name}: potions and runes, and nothing else, do something when used.")
     if row.use is None:
@@ -382,6 +385,8 @@ def _monsters(entries, items: dict[str, ItemDef]) -> None:
         _whole(entry.get("enrage_seconds", 0), 0, 7200, f"{name}: seconds until it is enraged")
         if entry.get("is_dummy") and (entry.get("is_boss") or entry.get("xp_reward") or entry.get("gold_max") or loot):
             raise ContentError(f"{name}: a training dummy is no boss, and leaves neither experience, gold nor items.")
+        if entry.get("is_exercise") and not entry.get("is_dummy"):
+            raise ContentError(f"{name}: only a training dummy can be for exercise weapons.")
         resist = entry.get("resist", {})
         if not isinstance(resist, dict) or set(resist) - set(ELEMENTS) or not all(
             type(v) is int and -200 <= v <= 100 for v in resist.values()
@@ -626,7 +631,8 @@ def _goods(entries, items: dict[str, ItemDef], where: str) -> list[dict]:
     if not isinstance(entries, list) or len(entries) > 8:
         raise ContentError(f"{where} can hold at most 8 kinds of items.")
     for entry in entries:
-        _whole(entry["quantity"], 1, 1000, f"{where}: how many {_item(items, entry['item'], where).name}")
+        item = _item(items, entry["item"], where)
+        _whole(entry["quantity"], 1, max(1000, item.max_stack), f"{where}: how many {item.name}")
     return [{"item": entry["item"], "quantity": entry["quantity"]} for entry in entries]
 
 

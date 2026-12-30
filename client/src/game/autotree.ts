@@ -17,7 +17,7 @@ const FOCUS: Record<Style, Record<Family, number>> = {
 /** What a small node gives of each: that much is worth one point. What is missing here is worth nothing by itself. */
 const SMALL: Record<string, number> = {
   POWER: 5, HEALTH: 5, MANA: 8, ARMOR: 9, GUARD: 2, HEALING: 6, REGEN: 16, CRIT: 1.5, DODGE: 1.5, DEADLY: 1.5, SWIFT: 3, SPEED: 1.5, CLARITY: 1.5, COOLDOWN: 1.5,
-  LIFE_LEECH: 1, MANA_LEECH: 1, DAMAGE: 3, RESIST: 3, SKILL: 2, ATTRIBUTE: 8, RAGE: 6, EXECUTE: 6, OPENING: 6,
+  LIFE_LEECH: 1, MANA_LEECH: 1, DAMAGE: 3, RESIST: 3, SKILL: 2, ATTRIBUTE: 8, RAGE: 6, EXECUTE: 6, OPENING: 6, LEGION: 5, SERVANTS: 0.5,
 }; // prettier-ignore
 
 /** What helps somebody: their class and weapon decide. */
@@ -27,12 +27,14 @@ export interface Taste {
   skill: string;
   element: string;
   shield: boolean;
+  /** Only for necromancers. */
+  servants?: boolean;
   /** What each attribute is worth, in the order of ATTRIBUTES, and how much more of it counts. */
   attributes: number[];
   room: number[];
 }
 
-export function tasteOf(client: Pick<GameClient, "at" | "kinds" | "sheet">, style: Style): Taste {
+export function tasteOf(client: Pick<GameClient, "at" | "kinds" | "sheet" | "line">, style: Style): Taste {
   const worn = (slot: string) => client.kinds.get(client.at(WORN).get(SLOTS.indexOf(slot))?.key ?? "");
   const weapon = worn("MAIN_HAND");
   const skill = weapon?.weapon_skill || "MELEE";
@@ -40,7 +42,7 @@ export function tasteOf(client: Pick<GameClient, "at" | "kinds" | "sheet">, styl
   const worth: Record<string, number> = { [main]: 1.2, Vitality: 0.9, Defense: 0.7, Luck: 0.5 };
   const { sheet } = client;
   return {
-    style, skill, element: weapon?.element || "PHYSICAL", shield: !!worn("OFF_HAND")?.armor,
+    style, skill, element: weapon?.element || "PHYSICAL", shield: !!worn("OFF_HAND")?.armor, servants: client.line.includes("necromancer"),
     attributes: ATTRIBUTES.map((name, i) => (worth[name] ?? 0.15) * (sheet?.scaling[i] ?? 1)),
     room: ATTRIBUTES.map((_, i) => Math.max(0, ATTRIBUTE_CAP - (sheet ? sheet.attributes[i] + sheet.bonuses[i] : 0))),
   }; // prettier-ignore
@@ -67,6 +69,7 @@ export function fillTree(web: Web, start: number, taken: Learned, points: number
         effect === "ATTRIBUTE" ? taste.attributes[ATTRIBUTES.findIndex((name) => name.toUpperCase() === target)]
         : effect === "DAMAGE" ? (target === taste.element ? 1 : taste.skill === "MAGIC" ? 0.5 : 0.25)
         : effect === "SKILL" ? (target === taste.skill ? 1.5 : target === "SHIELDING" && taste.shield ? 0.8 : target === "MAGIC" ? 0.4 : 0.05)
+        : effect === "LEGION" || effect === "SERVANTS" ? Number(!!taste.servants)
         : 1; // prettier-ignore
       const group = effect === "SKILL" && target === taste.skill ? "attack" : familyOf(effect);
       weights.set(key, (found = SMALL[effect] ? (fits * focus[group]) / SMALL[effect] : 0));

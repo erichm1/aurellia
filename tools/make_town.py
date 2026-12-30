@@ -170,6 +170,22 @@ for x in range(X2 + 1, yx2 + 1):
     town.put_wall(x, yy1, "castle")
 for x, y in DUMMIES:
     town.fill("dirt", x - 1, y - 1, x + 1, y + 1)
+# Behind it, through a gap in its wall, the court for exercise weapons.
+COURT = 59, yy2, 67, 85
+EXERCISE = [(x, y) for y in (80, 83) for x in (61, 65)]
+cx1, cy1, cx2, cy2 = COURT
+town.clear("flagstone", cx1, cy1, cx2, cy2)
+for x in range(cx1, cx2 + 1):
+    town.put_wall(x, cy1, "castle")
+    town.put_wall(x, cy2, "castle")
+for y in range(cy1, cy2 + 1):
+    town.put_wall(cx1, y, "castle")
+    town.put_wall(cx2, y, "castle")
+for x in (62, 63, 64):
+    town.objects[cy1][x] = ""
+for x, y in EXERCISE:
+    town.fill("planks", x - 1, y - 1, x + 1, y + 1)
+town.objects[84][63] = "brazier"
 town.gate(52, Y2 - 1, 55, Y2 + 1, "flagstone", upright=True)
 for x in range(49, 56):
     town.objects[Y2 - 3][x] = ""
@@ -222,6 +238,7 @@ DRILL_MASTER = {
         {"ask": "How do I train here?", "say": "Choose a dummy as your target and stay in reach. Swords, axes, clubs, fists, bows and crossbows all get better with every hit, exactly as in a real fight. Arrows and bolts are not lost, you pull them out again."},
         {"ask": "Can I train magic?", "say": "Hit a dummy with a wand or a rod and your magic grows. Casting spells works as well: it is the mana you spend that teaches you."},
         {"ask": "Why does it hit me?", "say": "Because you would never learn to block otherwise. It strikes whoever trains on it, near or far, and every blow teaches shielding, with or without a shield. It holds back, so it will never knock you out."},
+        {"ask": "What is behind the yard?", "say": "The court, with the blue dummies. They are for exercise weapons only, the ones the store sells for crowns. Use one there and it swings by itself, a charge every two seconds, and you learn seven times as fast as out here. They do not hit back, so bring a shield of that kind too, if you want to learn blocking."},
         {"ask": "Can I destroy one?", "say": "People tried. It mends itself in a second. There is no experience, gold or loot in straw either. For that you have to go outside."},
     ],
 }  # fmt: skip
@@ -233,8 +250,9 @@ MOVED = {(47, 20): (42, 12), (48, 68): (40, 74)}  # what used to live where the 
 for spawn in start["spawns"]:
     if spawn["monster"] == "meadow_larva":
         spawn["x"], spawn["y"] = MOVED.get((spawn["x"], spawn["y"]), (spawn["x"], spawn["y"]))
-start["spawns"] = [spawn for spawn in start["spawns"] if spawn["monster"] != "training_dummy"]
+start["spawns"] = [spawn for spawn in start["spawns"] if spawn["monster"] not in ("training_dummy", "exercise_dummy")]
 start["spawns"] += [{"monster": "training_dummy", "x": x, "y": y, "radius": 0, "amount": 1, "respawn_seconds": 5} for x, y in DUMMIES]
+start["spawns"] += [{"monster": "exercise_dummy", "x": x, "y": y, "radius": 0, "amount": 1, "respawn_seconds": 5} for x, y in EXERCISE]
 start["npcs"] = [npc for npc in start["npcs"] if npc["key"] != "harl"] + [DRILL_MASTER]
 start["links"] = [link for link in start["links"] if link["to_map"] != "rivermeet_upstairs"]
 back = []

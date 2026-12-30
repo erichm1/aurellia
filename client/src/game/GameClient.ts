@@ -99,7 +99,7 @@ export interface Action {
   item?: string;
 }
 
-/** What using a potion or rune is like, or null for anything else. */
+/** What using a potion, a rune or an exercise weapon is like, or null for anything else. */
 export const itemAction = (kind: ItemKind | undefined): Action | null =>
   kind?.use
     ? {
@@ -109,7 +109,9 @@ export const itemAction = (kind: ItemKind | undefined): Action | null =>
         target: kind.use.target ?? "SELF",
         item: kind.key,
       }
-    : null;
+    : kind?.exercise
+      ? { id: `item:${kind.key}`, name: kind.name, group: "EXERCISE", target: "SELF", item: kind.key }
+      : null;
 
 interface Events {
   chat: ChatLine;
@@ -185,6 +187,8 @@ const TALK_RANGE = 3;
 /** The connection and everything we know about the world around us. No rendering here. */
 export class GameClient {
   readonly others = new Map<number, Entity>();
+  /** What lies there dead and can be woken, by "x,y". */
+  readonly corpses = new Map<string, { x: number; y: number; until: number }>();
   me!: Entity;
   vitals: p.Vitals = [1, 1, 0, 1, 200, true];
   sheet: p.Sheet | null = null;
@@ -736,6 +740,11 @@ export class GameClient {
     else this.moveItem(item.id, item.place === p.WORN ? p.BAG : p.WORN);
   }
 
+  /** Uses one of a kind, wherever it is. */
+  useKind(key: string): void {
+    this.send(p.C_USE, key, null);
+  }
+
   /** Whether using it wins over a pet. */
   winsOver = (key: string): boolean => !!this.workshop?.pets.some((pet) => pet.item === key);
 
@@ -1243,11 +1252,22 @@ export class GameClient {
       this.emit("asked", { id: event[1], name: event[2], group: event[0] === p.E_INVITED });
     }
     else {
-      if (event[0] === p.E_WARNING) this.mark(event[1], event[2] + MARK_SPARE_MS);
+      if (event[0] === p.E_CORPSE) this.lay(event[1], event[2], event[3]);
+      else if (event[0] === p.E_WARNING) this.mark(event[1], event[2] + MARK_SPARE_MS);
       else if (event[0] === p.E_FIELD) this.mark(event[2], event[3] + MARK_SPARE_MS);
       this.emit("effect", event);
     }
   }
+
+  private lay(x: number, y: number, ms: number): void {
+    const now = performance.now();
+    for (const [key, { until }] of this.corpses) if (until < now) this.corpses.delete(key);
+    if (ms) this.corpses.set(`${x},${y}`, { x, y, until: now + ms });
+    else this.corpses.delete(`${x},${y}`);
+  }
+
+  /** Those you have woken. */
+  servants = (): Entity[] => [...this.others.values()].filter(({ info }) => info.servant === this.me.info.id);
 
   private mark(tiles: p.Tile[], ms: number): void {
     const now = performance.now();

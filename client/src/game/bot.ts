@@ -77,6 +77,8 @@ const SIGHT = 8;
 const MANY = 1_000_000;
 /** As many kinds of things the server lets it keep. */
 const MOST_KEPT = 60;
+/** How far away a necromancer reaches a corpse, as their spells say. */
+const CORPSE_REACH = 7;
 /** In a cave that it is to empty it goes for everything it sees. */
 const FAR_SIGHT = 12;
 /** What the server says when a dungeon does not let you in, and how long to believe it. */
@@ -466,6 +468,7 @@ export class Bot {
     if (client.atlas.guide.maps.find((map) => map.slot === slot)?.kind === "DUNGEON") this.insideAt.set(slot, now);
     this.settle(now);
     this.heal();
+    this.wake();
     if (this.led || now < this.handsOff || !this.armed()) return;
     this.hasten(now);
     if (this.mode === "stair") this.lookUp(now);
@@ -670,6 +673,31 @@ export class Bot {
     }
   }
 
+  /** Corpses that a spell of yours reaches. */
+  private corpses(): { x: number; y: number }[] {
+    const { client } = this;
+    const { x, y } = client.position();
+    const now = performance.now();
+    return [...client.corpses.values()].filter((it) => it.until > now && apart(x, y, it.x, it.y) <= CORPSE_REACH && client.sees(it.x, it.y));
+  }
+
+  /** For necromancers: as long as there is room for another servant, a corpse is woken. */
+  private wake(): void {
+    const { client } = this;
+    const most = client.sheet?.servants;
+    if (!most || client.servants().length >= most || !this.corpses().length) return;
+    const spell = this.spells("RAISE").find((s) => s.mana_cost + this.reserve() <= client.vitals[2] && !client.cooldown(s) && !this.ignored.has(s.id));
+    if (spell) this.use({ spell: spell.key }, spell.id, spell.group, "SELF");
+  }
+
+  /** Whether one of the corpses would hurt somebody. Those that are still needed as servants stay. */
+  private bursts(spell: Spell): boolean {
+    const { client } = this;
+    if (client.servants().length < (client.sheet?.servants ?? 0)) return false;
+    const monsters = [...client.others.values()].filter(({ info }) => info.monster && !info.dummy);
+    return this.corpses().some((it) => monsters.some(({ info }) => apart(info.x, info.y, it.x, it.y) < spell.size));
+  }
+
   /** Casts the chosen haste spell again whenever it has run out, if enough mana for healing is left. */
   private hasten(now: number): void {
     const { client, settings } = this;
@@ -809,7 +837,7 @@ export class Bot {
       if (far > 1 && !asked && lured(info.x, info.y)) return false; // it does not follow anything into the reach of a boss
       if (far > ((passing && entity !== this.foe) || (wanted && !asked) ? 2 : all ? FAR_SIGHT : SIGHT)) return false; // a fight it has begun it finishes
       // Somebody else is already fighting it.
-      return !(info.hp < 1000 && far > 1 && others.some((o) => !o.info.monster && !o.info.npc && !o.info.echo && apart(o.info.x, o.info.y, info.x, info.y) <= 2));
+      return !(info.hp < 1000 && far > 1 && others.some((o) => !o.info.monster && !o.info.npc && !o.info.echo && !o.info.servant && apart(o.info.x, o.info.y, info.x, info.y) <= 2));
     });
     // While its helpers protect a boss, nothing hurts it.
     const guarded = (entity: Entity) => !!client.fights.get(entity.info.id)?.guarded && monsters.some((other) => !other.info.boss);
@@ -886,6 +914,8 @@ export class Bot {
       if (s.target === "CONE") return far <= 2 && around(foe.info.x, foe.info.y) >= this.settings.crowd;
       return far <= s.range_tiles && (!isArea(s) || around(foe.info.x, foe.info.y) >= this.settings.crowd) && client.sees(foe.info.x, foe.info.y);
     });
+    const burst = this.spells("BURST").find((s) => s.mana_cost + reserve <= mana && !client.cooldown(s) && !this.ignored.has(s.id) && this.bursts(s));
+    if (burst && this.use({ spell: burst.key }, burst.id, burst.group, "SELF")) return;
     if (spell && client.target === foe) this.use({ spell: spell.key }, spell.id, spell.group, "CURRENT_TARGET");
   }
 
@@ -997,12 +1027,12 @@ export class Bot {
     return this.settings.everything;
   }
 
-  /** Everything that is not locked, but for what it needs. */
+  /** Everything that is not locked, but for what it needs and exercise weapons. */
   private all(): [item: Owned, quantity: number][] {
     const { client } = this;
     const keep = this.needs();
     return [...client.at(p.BAG).values()].flatMap((item): [Owned, number][] => {
-      if (!client.kinds.get(item.key)?.value || item.test || client.isLocked(item)) return [];
+      if (!client.kinds.get(item.key)?.value || client.kinds.get(item.key)?.exercise || item.test || client.isLocked(item)) return [];
       const kept = Math.min(item.quantity, keep.get(item.key) ?? 0);
       keep.set(item.key, (keep.get(item.key) ?? 0) - kept);
       return kept < item.quantity ? [[item, item.quantity - kept]] : [];
@@ -1016,7 +1046,7 @@ export class Bot {
     const left = new Map<string, number>();
     return [...client.at(p.BAG).values()].flatMap((item): [Owned, number][] => {
       const kind = client.kinds.get(item.key);
-      if (!kind?.value || kind.gem || client.isLocked(item) || (kind.kind !== "GOODS" && kind.kind !== "EQUIPMENT")) return [];
+      if (!kind?.value || kind.gem || kind.exercise || client.isLocked(item) || (kind.kind !== "GOODS" && kind.kind !== "EQUIPMENT")) return [];
       if (kind.slot === "AMMO") return [];
       if (improvedOrTest(item)) return this.spare(item) ? [[item, 1]] : [];
       const before = kind.kind === "EQUIPMENT" || this.settings.materials ? (this.owned.get(item.key) ?? 0) : 0;

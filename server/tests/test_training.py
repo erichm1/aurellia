@@ -151,7 +151,11 @@ def test_the_yard_of_rivermeet(content):
             if spot not in seen and tiles.walkable(*spot) and not inside:
                 seen.add(spot)
                 edge.append(spot)
-    assert Counter(51 < x < 67 and 66 < y < 78 for x, y in seen) == {True: len(seen)}
+    court = {(x, y) for x, y in seen if y >= 78}  # for exercise weapons
+    assert Counter(51 < x < 67 and 66 < y < 78 for x, y in seen - court) == {True: len(seen - court)}
+    assert all(59 < x < 67 and y < 85 for x, y in court)
+    blue = [(spawn["x"], spawn["y"]) for spawn in town["spawns"] if spawn["monster"] == "exercise_dummy"]
+    assert len(set(blue)) == 4 and all((x + a, y + b) in court for x, y in blue for a in (-1, 0, 1) for b in (-1, 0, 1))
 
 
 def test_bots_do_not_look_for_dummies(content):

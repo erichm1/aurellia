@@ -225,7 +225,7 @@ def test_mistakes_in_the_content(own_content):
     from apps.world import passive_tree
 
     data = read(own_content)
-    vocations = [{"key": key, "name": key} for key in ("vanguard", "ranger", "arcanist", "warden", "monk")]
+    vocations = [{"key": key, "name": key} for key in ("vanguard", "ranger", "arcanist", "warden", "monk", "necromancer")]
 
     def problem(change):
         broken = json.loads(json.dumps(data))

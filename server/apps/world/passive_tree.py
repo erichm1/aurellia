@@ -8,7 +8,7 @@ FIELDS = {
     "refund": (0, 10_000), "free_until": (0, 1000),
 }  # fmt: skip
 NODE = {"id", "kind", "name", "x", "y", "effects"}
-SPECIAL = ("RAGE", "EXECUTE", "OPENING", "SHIELD", "BLOOD")  # too strong for small nodes
+SPECIAL = ("RAGE", "EXECUTE", "OPENING", "SHIELD", "BLOOD", "SERVANTS")  # too strong for small nodes
 
 
 def check(sync, data: dict, vocations: list[dict]) -> dict:

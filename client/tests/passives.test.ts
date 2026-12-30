@@ -70,7 +70,7 @@ describe("the passive tree", () => {
     const real = content as unknown as TreeRules;
     const whole = new Web(real);
     for (const { effects } of real.nodes) {
-      for (const { effect, target, value } of effects) expect(bonusText(effect, target, value)).toMatch(target ? /[a-z]{3}/ : /% |instead/);
+      for (const { effect, target, value } of effects) expect(bonusText(effect, target, value)).toMatch(target ? /[a-z]{3}/ : /% |instead|servant/);
     }
     for (const which of real.nodes) if (which.kind !== "START") expect(whole.path(whole.start(["warden"])!, new Map(), which.id), which.name).not.toBeNull();
     expect(new Set(real.nodes.filter(({ effects }) => effects.length).map(family)).size).toBe(5);

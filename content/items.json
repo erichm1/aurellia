@@ -757,7 +757,8 @@
     "armor": 1,
     "vocations": [
       "arcanist",
-      "warden"
+      "warden",
+      "necromancer"
     ],
     "bonuses": {
       "INTELLIGENCE": 2
@@ -776,7 +777,8 @@
     "armor": 3,
     "vocations": [
       "arcanist",
-      "warden"
+      "warden",
+      "necromancer"
     ],
     "bonuses": {
       "INTELLIGENCE": 7,
@@ -1038,7 +1040,8 @@
     "armor": 2,
     "vocations": [
       "arcanist",
-      "warden"
+      "warden",
+      "necromancer"
     ],
     "bonuses": {
       "INTELLIGENCE": 3
@@ -1060,7 +1063,8 @@
     "armor": 5,
     "vocations": [
       "arcanist",
-      "warden"
+      "warden",
+      "necromancer"
     ],
     "bonuses": {
       "INTELLIGENCE": 5
@@ -1082,7 +1086,8 @@
     "armor": 3,
     "vocations": [
       "arcanist",
-      "warden"
+      "warden",
+      "necromancer"
     ],
     "bonuses": {
       "INTELLIGENCE": 2
@@ -1104,7 +1109,8 @@
     "armor": 2,
     "vocations": [
       "arcanist",
-      "warden"
+      "warden",
+      "necromancer"
     ],
     "bonuses": {
       "INTELLIGENCE": 2
@@ -3642,5 +3648,541 @@
     "most_plus": 15,
     "sockets": 2,
     "most_stage": 1
+  },
+  {
+    "key": "bone_sickle",
+    "name": "Bone Scythe",
+    "sprite": "bone_sickle",
+    "kind": "EQUIPMENT",
+    "value": 10,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 8,
+    "vocations": [
+      "necromancer"
+    ],
+    "element": "ARCANE",
+    "attack_range": 5,
+    "tier_class": 1,
+    "most_plus": 7
+  },
+  {
+    "key": "grave_scythe",
+    "name": "Grave Scythe",
+    "sprite": "grave_scythe",
+    "kind": "EQUIPMENT",
+    "value": 130,
+    "slot": "MAIN_HAND",
+    "level_required": 8,
+    "weapon_skill": "MAGIC",
+    "attack": 12,
+    "vocations": [
+      "necromancer"
+    ],
+    "element": "ARCANE",
+    "attack_range": 5,
+    "tier_class": 1,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 1
+  },
+  {
+    "key": "soul_scythe",
+    "name": "Soul Scythe",
+    "sprite": "soul_scythe",
+    "kind": "EQUIPMENT",
+    "value": 620,
+    "slot": "MAIN_HAND",
+    "level_required": 18,
+    "weapon_skill": "MAGIC",
+    "attack": 17,
+    "vocations": [
+      "necromancer"
+    ],
+    "element": "ICE",
+    "bonuses": {
+      "INTELLIGENCE": 4,
+      "MANA_LEECH": 1
+    },
+    "attack_range": 5,
+    "tier_class": 2,
+    "enchant_slots": 1,
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
+  },
+  {
+    "key": "mourning_scythe",
+    "name": "Mourning Scythe",
+    "sprite": "mourning_scythe",
+    "kind": "EQUIPMENT",
+    "value": 3200,
+    "slot": "MAIN_HAND",
+    "level_required": 30,
+    "weapon_skill": "MAGIC",
+    "attack": 25,
+    "attack_range": 5,
+    "element": "ARCANE",
+    "vocations": [
+      "necromancer"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 8,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 2
+    },
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3
+  },
+  {
+    "key": "ascendant_scythe",
+    "name": "Ascendant Scythe",
+    "description": "He kept it for the day his servants would leave him.",
+    "sprite": "ascendant_scythe",
+    "value": 5100,
+    "kind": "EQUIPMENT",
+    "level_required": 40,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 34,
+    "element": "ARCANE",
+    "attack_range": 5,
+    "vocations": [
+      "necromancer"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 18,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 2
+    }
+  },
+  {
+    "key": "riven_scythe",
+    "name": "Riven Scythe",
+    "description": "It counts under its breath.",
+    "sprite": "riven_scythe",
+    "value": 9700,
+    "kind": "EQUIPMENT",
+    "level_required": 55,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 46,
+    "element": "ICE",
+    "attack_range": 5,
+    "vocations": [
+      "necromancer"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 25,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 3
+    }
+  },
+  {
+    "key": "bloodroot_scythe",
+    "name": "Bloodroot Scythe",
+    "description": "What it cuts grows back wrong.",
+    "sprite": "bloodroot_scythe",
+    "value": 16000,
+    "kind": "EQUIPMENT",
+    "level_required": 70,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 59,
+    "element": "NATURE",
+    "attack_range": 5,
+    "vocations": [
+      "necromancer"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 33,
+      "LIFE_LEECH": 1,
+      "MANA_LEECH": 4
+    }
+  },
+  {
+    "key": "dreamshard_scythe",
+    "name": "Dreamshard Scythe",
+    "description": "Whoever it touches dreams of standing up again.",
+    "sprite": "dreamshard_scythe",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 103,
+    "element": "ARCANE",
+    "attack_range": 5,
+    "vocations": [
+      "necromancer"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 63,
+      "LIFE_LEECH": 2,
+      "MANA_LEECH": 6
+    }
+  },
+  {
+    "key": "exercise_sword",
+    "name": "Exercise Sword",
+    "sprite": "exercise_sword",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 5000,
+    "exercise": "SWORD",
+    "description": "Use it near an exercise dummy. Each charge trains sword skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "durable_exercise_sword",
+    "name": "Durable Exercise Sword",
+    "sprite": "durable_exercise_sword",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 7500,
+    "exercise": "SWORD",
+    "description": "Use it near an exercise dummy. Each charge trains sword skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "lasting_exercise_sword",
+    "name": "Lasting Exercise Sword",
+    "sprite": "lasting_exercise_sword",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 14000,
+    "exercise": "SWORD",
+    "description": "Use it near an exercise dummy. Each charge trains sword skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "grand_exercise_sword",
+    "name": "Grand Exercise Sword",
+    "sprite": "grand_exercise_sword",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 25000,
+    "exercise": "SWORD",
+    "description": "Use it near an exercise dummy. Each charge trains sword skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "exercise_axe",
+    "name": "Exercise Axe",
+    "sprite": "exercise_axe",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 5000,
+    "exercise": "AXE",
+    "description": "Use it near an exercise dummy. Each charge trains axe skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "durable_exercise_axe",
+    "name": "Durable Exercise Axe",
+    "sprite": "durable_exercise_axe",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 7500,
+    "exercise": "AXE",
+    "description": "Use it near an exercise dummy. Each charge trains axe skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "lasting_exercise_axe",
+    "name": "Lasting Exercise Axe",
+    "sprite": "lasting_exercise_axe",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 14000,
+    "exercise": "AXE",
+    "description": "Use it near an exercise dummy. Each charge trains axe skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "grand_exercise_axe",
+    "name": "Grand Exercise Axe",
+    "sprite": "grand_exercise_axe",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 25000,
+    "exercise": "AXE",
+    "description": "Use it near an exercise dummy. Each charge trains axe skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "exercise_club",
+    "name": "Exercise Club",
+    "sprite": "exercise_club",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 5000,
+    "exercise": "CLUB",
+    "description": "Use it near an exercise dummy. Each charge trains club skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "durable_exercise_club",
+    "name": "Durable Exercise Club",
+    "sprite": "durable_exercise_club",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 7500,
+    "exercise": "CLUB",
+    "description": "Use it near an exercise dummy. Each charge trains club skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "lasting_exercise_club",
+    "name": "Lasting Exercise Club",
+    "sprite": "lasting_exercise_club",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 14000,
+    "exercise": "CLUB",
+    "description": "Use it near an exercise dummy. Each charge trains club skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "grand_exercise_club",
+    "name": "Grand Exercise Club",
+    "sprite": "grand_exercise_club",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 25000,
+    "exercise": "CLUB",
+    "description": "Use it near an exercise dummy. Each charge trains club skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "vanguard"
+    ]
+  },
+  {
+    "key": "exercise_wraps",
+    "name": "Exercise Wraps",
+    "sprite": "exercise_wraps",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 5000,
+    "exercise": "MELEE",
+    "description": "Use it near an exercise dummy. Each charge trains fist skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "durable_exercise_wraps",
+    "name": "Durable Exercise Wraps",
+    "sprite": "durable_exercise_wraps",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 7500,
+    "exercise": "MELEE",
+    "description": "Use it near an exercise dummy. Each charge trains fist skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "lasting_exercise_wraps",
+    "name": "Lasting Exercise Wraps",
+    "sprite": "lasting_exercise_wraps",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 14000,
+    "exercise": "MELEE",
+    "description": "Use it near an exercise dummy. Each charge trains fist skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "grand_exercise_wraps",
+    "name": "Grand Exercise Wraps",
+    "sprite": "grand_exercise_wraps",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 25000,
+    "exercise": "MELEE",
+    "description": "Use it near an exercise dummy. Each charge trains fist skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "monk"
+    ]
+  },
+  {
+    "key": "exercise_shield",
+    "name": "Exercise Shield",
+    "sprite": "exercise_shield",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 5000,
+    "exercise": "SHIELDING",
+    "description": "Use it near an exercise dummy. Each charge trains shielding at least seven times as much as a hit on a training dummy."
+  },
+  {
+    "key": "durable_exercise_shield",
+    "name": "Durable Exercise Shield",
+    "sprite": "durable_exercise_shield",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 7500,
+    "exercise": "SHIELDING",
+    "description": "Use it near an exercise dummy. Each charge trains shielding at least seven times as much as a hit on a training dummy."
+  },
+  {
+    "key": "lasting_exercise_shield",
+    "name": "Lasting Exercise Shield",
+    "sprite": "lasting_exercise_shield",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 14000,
+    "exercise": "SHIELDING",
+    "description": "Use it near an exercise dummy. Each charge trains shielding at least seven times as much as a hit on a training dummy."
+  },
+  {
+    "key": "grand_exercise_shield",
+    "name": "Grand Exercise Shield",
+    "sprite": "grand_exercise_shield",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 25000,
+    "exercise": "SHIELDING",
+    "description": "Use it near an exercise dummy. Each charge trains shielding at least seven times as much as a hit on a training dummy."
+  },
+  {
+    "key": "exercise_bow",
+    "name": "Exercise Bow",
+    "sprite": "exercise_bow",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 5000,
+    "exercise": "DISTANCE",
+    "description": "Use it near an exercise dummy. Each charge trains distance skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "durable_exercise_bow",
+    "name": "Durable Exercise Bow",
+    "sprite": "durable_exercise_bow",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 7500,
+    "exercise": "DISTANCE",
+    "description": "Use it near an exercise dummy. Each charge trains distance skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "lasting_exercise_bow",
+    "name": "Lasting Exercise Bow",
+    "sprite": "lasting_exercise_bow",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 14000,
+    "exercise": "DISTANCE",
+    "description": "Use it near an exercise dummy. Each charge trains distance skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "grand_exercise_bow",
+    "name": "Grand Exercise Bow",
+    "sprite": "grand_exercise_bow",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 25000,
+    "exercise": "DISTANCE",
+    "description": "Use it near an exercise dummy. Each charge trains distance skill at least seven times as much as a hit on a training dummy.",
+    "vocations": [
+      "ranger"
+    ]
+  },
+  {
+    "key": "exercise_wand",
+    "name": "Exercise Wand",
+    "sprite": "exercise_wand",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 5000,
+    "exercise": "MAGIC",
+    "description": "Use it near an exercise dummy. Each charge trains magic level at least seven times as much as a hit on a training dummy."
+  },
+  {
+    "key": "durable_exercise_wand",
+    "name": "Durable Exercise Wand",
+    "sprite": "durable_exercise_wand",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 7500,
+    "exercise": "MAGIC",
+    "description": "Use it near an exercise dummy. Each charge trains magic level at least seven times as much as a hit on a training dummy."
+  },
+  {
+    "key": "lasting_exercise_wand",
+    "name": "Lasting Exercise Wand",
+    "sprite": "lasting_exercise_wand",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 14000,
+    "exercise": "MAGIC",
+    "description": "Use it near an exercise dummy. Each charge trains magic level at least seven times as much as a hit on a training dummy."
+  },
+  {
+    "key": "grand_exercise_wand",
+    "name": "Grand Exercise Wand",
+    "sprite": "grand_exercise_wand",
+    "kind": "GOODS",
+    "value": 1,
+    "max_stack": 25000,
+    "exercise": "MAGIC",
+    "description": "Use it near an exercise dummy. Each charge trains magic level at least seven times as much as a hit on a training dummy."
   }
 ]

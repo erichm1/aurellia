@@ -12,6 +12,7 @@ const NAMES: Record<string, string> = {
   POWER: "Damage", CRIT: "Critical hits", DEADLY: "Deadly hits", SWIFT: "Attack speed", RAGE: "Rage", EXECUTE: "Execute", OPENING: "First strike",
   ARMOR: "Armor", GUARD: "Damage taken", DODGE: "Dodge", HEALTH: "Health", REGEN: "Recovery", HEALING: "Healing", LIFE_LEECH: "Life leech",
   MANA: "Mana", MANA_LEECH: "Mana leech", CLARITY: "Mana cost", COOLDOWN: "Cooldowns", SHIELD: "Mana shield", BLOOD: "Blood magic", SPEED: "Walking speed",
+  LEGION: "Servants' strength", SERVANTS: "Servants",
 }; // prettier-ignore
 const LESS = ["GUARD", "CLARITY", "COOLDOWN"]; // the more of it, the less of what the name says
 
@@ -24,9 +25,9 @@ export interface Line {
 
 /** A bonus in two words and a number. */
 export function short(effect: string, target: string, value: number): Line {
-  const plain = effect === "SKILL" || effect === "ATTRIBUTE"; // the others are in percent
+  const plain = effect === "SKILL" || effect === "ATTRIBUTE" || effect === "SERVANTS"; // the others are in percent
   const size = Math.round((LESS.includes(effect) ? -value : value) * 10) / 10;
-  const name = plain ? capital(target) : effect === "DAMAGE" ? `${capital(target)} damage` : effect === "RESIST" ? `${capital(target)} resistance` : (NAMES[effect] ?? capital(effect));
+  const name = plain && target ? capital(target) : effect === "DAMAGE" ? `${capital(target)} damage` : effect === "RESIST" ? `${capital(target)} resistance` : (NAMES[effect] ?? capital(effect));
   return { name, value: `${size > 0 ? "+" : ""}${size}${plain ? "" : "%"}`.replace("-", "−"), text: bonusText(effect, target, value) };
 }
 

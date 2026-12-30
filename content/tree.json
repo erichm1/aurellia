@@ -26927,6 +26927,658 @@
           "value": -15
         }
       ]
+    },
+    {
+      "id": 6,
+      "kind": "START",
+      "name": "The Necromancer",
+      "x": -228,
+      "y": 74,
+      "effects": [],
+      "class": "necromancer"
+    },
+    {
+      "id": 195000,
+      "kind": "NOTABLE",
+      "name": "Call of the Grave",
+      "x": -365,
+      "y": 119,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 10
+        },
+        {
+          "effect": "SKILL",
+          "target": "MAGIC",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": 195001,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -324,
+      "y": 179,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": 195002,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -367,
+      "y": 45,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": 195010,
+      "kind": "ATTRIBUTE",
+      "name": "Attribute",
+      "x": -2882,
+      "y": 936,
+      "effects": []
+    },
+    {
+      "id": 195011,
+      "kind": "ATTRIBUTE",
+      "name": "Attribute",
+      "x": -3024,
+      "y": 983,
+      "effects": []
+    },
+    {
+      "id": 195012,
+      "kind": "SOCKET",
+      "name": "Augment Socket",
+      "x": -3167,
+      "y": 1029,
+      "effects": []
+    },
+    {
+      "id": 195101,
+      "kind": "SMALL",
+      "name": "Arcane damage",
+      "x": -3248,
+      "y": 1243,
+      "effects": [
+        {
+          "effect": "DAMAGE",
+          "target": "ARCANE",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195102,
+      "kind": "SMALL",
+      "name": "Arcane damage",
+      "x": -3198,
+      "y": 1304,
+      "effects": [
+        {
+          "effect": "DAMAGE",
+          "target": "ARCANE",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195103,
+      "kind": "SMALL",
+      "name": "Arcane damage",
+      "x": -3226,
+      "y": 1377,
+      "effects": [
+        {
+          "effect": "DAMAGE",
+          "target": "ARCANE",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195104,
+      "kind": "SMALL",
+      "name": "Arcane damage",
+      "x": -3303,
+      "y": 1389,
+      "effects": [
+        {
+          "effect": "DAMAGE",
+          "target": "ARCANE",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195105,
+      "kind": "SMALL",
+      "name": "Arcane damage",
+      "x": -3352,
+      "y": 1329,
+      "effects": [
+        {
+          "effect": "DAMAGE",
+          "target": "ARCANE",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195106,
+      "kind": "SMALL",
+      "name": "Arcane damage",
+      "x": -3325,
+      "y": 1256,
+      "effects": [
+        {
+          "effect": "DAMAGE",
+          "target": "ARCANE",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195100,
+      "kind": "NOTABLE",
+      "name": "Corpse Wind",
+      "x": -3275,
+      "y": 1316,
+      "effects": [
+        {
+          "effect": "DAMAGE",
+          "target": "ARCANE",
+          "value": 18
+        },
+        {
+          "effect": "POWER",
+          "target": "",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": 195111,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3283,
+      "y": 1067,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195112,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3299,
+      "y": 1143,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195113,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3373,
+      "y": 1167,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195114,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3431,
+      "y": 1115,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195115,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3415,
+      "y": 1039,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195116,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3341,
+      "y": 1015,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195110,
+      "kind": "NOTABLE",
+      "name": "Gravecaller",
+      "x": -3357,
+      "y": 1091,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 20
+        },
+        {
+          "effect": "SKILL",
+          "target": "MAGIC",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195121,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3358,
+      "y": 903,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195122,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3428,
+      "y": 938,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195123,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3493,
+      "y": 895,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195124,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3489,
+      "y": 817,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195125,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3419,
+      "y": 782,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195126,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3354,
+      "y": 825,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 195120,
+      "kind": "NOTABLE",
+      "name": "Commander of Bones",
+      "x": -3424,
+      "y": 860,
+      "effects": [
+        {
+          "effect": "SERVANTS",
+          "target": "",
+          "value": 1
+        },
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": 195201,
+      "kind": "SMALL",
+      "name": "Life leech",
+      "x": -3517,
+      "y": 1224,
+      "effects": [
+        {
+          "effect": "LIFE_LEECH",
+          "target": "",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": 195202,
+      "kind": "SMALL",
+      "name": "Life leech",
+      "x": -3488,
+      "y": 1296,
+      "effects": [
+        {
+          "effect": "LIFE_LEECH",
+          "target": "",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": 195203,
+      "kind": "SMALL",
+      "name": "Life leech",
+      "x": -3537,
+      "y": 1357,
+      "effects": [
+        {
+          "effect": "LIFE_LEECH",
+          "target": "",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": 195204,
+      "kind": "SMALL",
+      "name": "Life leech",
+      "x": -3614,
+      "y": 1346,
+      "effects": [
+        {
+          "effect": "LIFE_LEECH",
+          "target": "",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": 195205,
+      "kind": "SMALL",
+      "name": "Life leech",
+      "x": -3643,
+      "y": 1273,
+      "effects": [
+        {
+          "effect": "LIFE_LEECH",
+          "target": "",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": 195206,
+      "kind": "SMALL",
+      "name": "Life leech",
+      "x": -3594,
+      "y": 1212,
+      "effects": [
+        {
+          "effect": "LIFE_LEECH",
+          "target": "",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": 195200,
+      "kind": "NOTABLE",
+      "name": "Marrow Drinker",
+      "x": -3566,
+      "y": 1285,
+      "effects": [
+        {
+          "effect": "LIFE_LEECH",
+          "target": "",
+          "value": 4
+        },
+        {
+          "effect": "MANA_LEECH",
+          "target": "",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": 195211,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3565,
+      "y": 1078,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": 195212,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3620,
+      "y": 1132,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": 195213,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3696,
+      "y": 1111,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": 195214,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3715,
+      "y": 1035,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": 195215,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3659,
+      "y": 981,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": 195216,
+      "kind": "SMALL",
+      "name": "Stronger servants",
+      "x": -3584,
+      "y": 1002,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": 195210,
+      "kind": "NOTABLE",
+      "name": "Endless Ranks",
+      "x": -3640,
+      "y": 1056,
+      "effects": [
+        {
+          "effect": "SERVANTS",
+          "target": "",
+          "value": 1
+        },
+        {
+          "effect": "HEALTH",
+          "target": "",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": 195900,
+      "kind": "KEYSTONE",
+      "name": "The Lonely Grave",
+      "x": -3722,
+      "y": 1436,
+      "effects": [
+        {
+          "effect": "POWER",
+          "target": "",
+          "value": 45
+        },
+        {
+          "effect": "SERVANTS",
+          "target": "",
+          "value": -3
+        }
+      ]
+    },
+    {
+      "id": 195901,
+      "kind": "KEYSTONE",
+      "name": "Lord of the Legion",
+      "x": -3795,
+      "y": 1233,
+      "effects": [
+        {
+          "effect": "SERVANTS",
+          "target": "",
+          "value": 3
+        },
+        {
+          "effect": "POWER",
+          "target": "",
+          "value": -25
+        }
+      ]
+    },
+    {
+      "id": 195902,
+      "kind": "KEYSTONE",
+      "name": "Grave Pact",
+      "x": -3856,
+      "y": 1026,
+      "effects": [
+        {
+          "effect": "LEGION",
+          "target": "",
+          "value": 80
+        },
+        {
+          "effect": "HEALTH",
+          "target": "",
+          "value": -20
+        }
+      ]
     }
   ],
   "links": [
@@ -26989,6 +27641,18 @@
     [
       5,
       101004
+    ],
+    [
+      6,
+      195000
+    ],
+    [
+      6,
+      195001
+    ],
+    [
+      6,
+      195002
     ],
     [
       100099,
@@ -27595,8 +28259,16 @@
       110064
     ],
     [
+      101013,
+      195001
+    ],
+    [
       101014,
       101015
+    ],
+    [
+      101014,
+      195000
     ],
     [
       101015,
@@ -27605,6 +28277,10 @@
     [
       101015,
       110071
+    ],
+    [
+      101015,
+      195002
     ],
     [
       101016,
@@ -30129,6 +30805,10 @@
     [
       107070,
       107071
+    ],
+    [
+      107070,
+      195010
     ],
     [
       107071,
@@ -36701,6 +37381,186 @@
     [
       190090,
       190590
+    ],
+    [
+      195010,
+      195011
+    ],
+    [
+      195011,
+      195012
+    ],
+    [
+      195012,
+      195101
+    ],
+    [
+      195012,
+      195111
+    ],
+    [
+      195012,
+      195121
+    ],
+    [
+      195100,
+      195104
+    ],
+    [
+      195101,
+      195102
+    ],
+    [
+      195101,
+      195106
+    ],
+    [
+      195102,
+      195103
+    ],
+    [
+      195103,
+      195104
+    ],
+    [
+      195104,
+      195105
+    ],
+    [
+      195105,
+      195106
+    ],
+    [
+      195110,
+      195114
+    ],
+    [
+      195111,
+      195112
+    ],
+    [
+      195111,
+      195116
+    ],
+    [
+      195112,
+      195113
+    ],
+    [
+      195113,
+      195114
+    ],
+    [
+      195114,
+      195115
+    ],
+    [
+      195114,
+      195201
+    ],
+    [
+      195114,
+      195211
+    ],
+    [
+      195115,
+      195116
+    ],
+    [
+      195120,
+      195124
+    ],
+    [
+      195121,
+      195122
+    ],
+    [
+      195121,
+      195126
+    ],
+    [
+      195122,
+      195123
+    ],
+    [
+      195123,
+      195124
+    ],
+    [
+      195124,
+      195125
+    ],
+    [
+      195125,
+      195126
+    ],
+    [
+      195200,
+      195204
+    ],
+    [
+      195201,
+      195202
+    ],
+    [
+      195201,
+      195206
+    ],
+    [
+      195202,
+      195203
+    ],
+    [
+      195203,
+      195204
+    ],
+    [
+      195204,
+      195205
+    ],
+    [
+      195204,
+      195900
+    ],
+    [
+      195204,
+      195901
+    ],
+    [
+      195205,
+      195206
+    ],
+    [
+      195210,
+      195214
+    ],
+    [
+      195211,
+      195212
+    ],
+    [
+      195211,
+      195216
+    ],
+    [
+      195212,
+      195213
+    ],
+    [
+      195213,
+      195214
+    ],
+    [
+      195214,
+      195215
+    ],
+    [
+      195214,
+      195902
+    ],
+    [
+      195215,
+      195216
     ]
   ]
 }

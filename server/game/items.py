@@ -6,7 +6,7 @@ Each one first checks everything and only then changes anything.
 
 from collections import Counter
 
-from . import combat, hunt, packs, pets
+from . import combat, exercise, hunt, packs, pets
 from .content import SLOTS, ItemDef
 from .creatures import Npc, Player
 from .gear import AMMO, BACKPACK, BAG, DEPOT, MAIN_HAND, OFF_HAND, PACKS, WORN, Item, improved, refits, unusable
@@ -377,6 +377,8 @@ def use(world, player: Player, key: str, spot: tuple[int, int] | None) -> str | 
         return f"You have no {kind.name}."
     if pet := next((pet for pet in world.content.workshop.pets.values() if pet.item is kind), None):
         return pets.adopt(world, player, pet)
+    if kind.exercise:
+        return exercise.begin(world, player, kind)
     if kind.use is None:
         return "You cannot use that."
     if problem := unusable(player.level, player.vocation, kind) or combat.perform(world, player, kind.use, spot):

@@ -14,7 +14,7 @@ from game import rules
 from .models import Character, CharacterAttribute, CharacterSkill, Vocation
 from .serializers import CharacterNameField
 
-COMPUTER_NAMES = {"vanguard": "Bram", "ranger": "Sylva", "arcanist": "Merric", "warden": "Orla", "monk": "Dorin"}
+COMPUTER_NAMES = {"vanguard": "Bram", "ranger": "Sylva", "arcanist": "Merric", "warden": "Orla", "monk": "Dorin", "necromancer": "Morwen"}
 MORE_NAMES = ("Corwin", "Tamsin", "Osric", "Hedda", "Fenn", "Isolde", "Joren", "Maelis", "Radek", "Ylva")
 
 

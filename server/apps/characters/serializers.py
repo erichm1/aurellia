@@ -28,7 +28,7 @@ class SpellSerializer(serializers.ModelSerializer):
         model = Spell
         fields = [
             "id", "key", "name", "description", "words", "icon", "level_required", "magic_required", "mana_cost", "cooldown_ms", "duration_ms",
-            "group", "range_tiles", "effect", "target", "mastery",
+            "group", "range_tiles", "effect", "target", "size", "mastery",
         ]  # fmt: skip
 
 

@@ -294,7 +294,7 @@ function MonsterPage({ monster: it }: { monster: MonsterEntry }) {
             <Fact name="Level">{it.level}</Fact>
             <Fact name="Health">{number(it.hp_max)}</Fact>
             <Fact name="Experience">{number(it.xp_reward)}</Fact>
-            {it.is_dummy && <Fact name="Training dummy">It cannot be destroyed, and hits back gently</Fact>}
+            {it.is_dummy && <Fact name="Training dummy">{it.is_exercise ? "Only for exercise weapons. It cannot be destroyed and never hits back" : "It cannot be destroyed, and hits back gently"}</Fact>}
             <Fact name="Armor">{number(it.armor ?? 0)}</Fact>
             <Fact name="Time for a step">{seconds(it.step_ms)}</Fact>
             <Fact name="Notices you from">{it.aggro_range ? `${it.aggro_range} tiles` : "It leaves you alone"}</Fact>
@@ -575,7 +575,7 @@ function ItemPage({ item }: { item: ItemEntry }) {
 // ------------------------------------------------------- classes and spells
 
 const TARGETS: Record<string, string> = { SINGLE: "One target", SPOT: "Around a tile you choose", AROUND: "All around you", CONE: "In front of you", SELF: "Yourself", FRIEND: "You or a friend" };
-const EFFECTS: Record<string, string> = { DAMAGE: "Damage", HEAL: "Healing", HASTE: "Speed", MANA: "Mana" };
+const EFFECTS: Record<string, string> = { DAMAGE: "Damage", HEAL: "Healing", HASTE: "Speed", MANA: "Mana", RAISE: "Wakes corpses", BURST: "Blows up a corpse" };
 
 function Spells() {
   const book = useBook();
@@ -657,12 +657,12 @@ function SpellPage({ id }: { id: string }) {
         {!!it.range_tiles && <Fact name="Reach">{it.range_tiles} {it.range_tiles === 1 ? "tile" : "tiles"}</Fact>}
         {!!it.size && <Fact name="Size">{it.size} {it.size === 1 ? "tile" : "tiles"}</Fact>}
         {!!it.duration_ms && <Fact name="Lasts">{seconds(it.duration_ms)}</Fact>}
-        {it.effect === "DAMAGE" && (
+        {(it.effect === "DAMAGE" || it.effect === "BURST") && (
           <Fact name="Element">
             <Of element={it.element} />
           </Fact>
         )}
-        {(it.effect === "DAMAGE" || it.effect === "HEAL") && <Fact name="Strength">{it.scaling === "WEAPON" ? `${it.power}× a hit of your weapon` : `${it.power}, grows with level, magic and intelligence`}</Fact>}
+        {["DAMAGE", "HEAL", "RAISE", "BURST"].includes(it.effect) && <Fact name="Strength">{it.scaling === "WEAPON" ? `${it.power}× a hit of your weapon` : `${it.power}, grows with level, magic and intelligence`}</Fact>}
         <Fact name="Comes with">
           <List links={it.vocations.map(book.link.class)} />
         </Fact>

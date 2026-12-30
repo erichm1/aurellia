@@ -187,7 +187,7 @@ export function ActionBar({ client, character, setup, onSaved, onEdit }: BarProp
     const item = client.owned.get(id);
     const kind = item && client.kinds.get(item.key);
     if (!kind) return;
-    if (kind.kind === "GOODS") return client.explain("That cannot be used.");
+    if (kind.kind === "GOODS" && !kind.exercise) return client.explain("That cannot be used.");
     const button = setup.hotkeys.find((hotkey) => hotkey.place === place) ?? empty(place);
     if (button.steps.some((step) => step.item === kind.key)) return;
     if (button.steps.length >= MOST_STEPS) return client.explain(`A button can have ${MOST_STEPS} actions. Right-click it to remove one.`);

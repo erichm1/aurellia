@@ -427,6 +427,85 @@
           "level_required": 1
         }
       }
+    ],
+    "necromancer": [
+      {
+        "attribute": "INTELLIGENCE",
+        "spell": {
+          "key": "army_of_the_dead",
+          "name": "Army of the Dead",
+          "description": "The ground opens around a tile, and every corpse near you rises.",
+          "words": "mort legio",
+          "icon": 78,
+          "level_required": 1,
+          "mana_cost": 600,
+          "cooldown_ms": 40000,
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "target": "SPOT",
+          "power": 230,
+          "element": "ARCANE",
+          "range_tiles": 8,
+          "size": 4,
+          "raises": "BONES"
+        }
+      },
+      {
+        "attribute": "LUCK",
+        "spell": {
+          "key": "bone_spear",
+          "name": "Bone Spear",
+          "description": "Somebody's whole spine, thrown very hard.",
+          "words": "mort hasta",
+          "icon": 79,
+          "level_required": 1,
+          "mana_cost": 500,
+          "cooldown_ms": 30000,
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "target": "SINGLE",
+          "power": 470,
+          "element": "PHYSICAL",
+          "range_tiles": 9
+        }
+      },
+      {
+        "attribute": "VITALITY",
+        "spell": {
+          "key": "deaths_bargain",
+          "name": "Death's Bargain",
+          "description": "You are not dying today. Somebody else will.",
+          "words": "sana mort aeterna",
+          "icon": 80,
+          "level_required": 1,
+          "mana_cost": 500,
+          "cooldown_ms": 45000,
+          "group": "HEALING",
+          "effect": "HEAL",
+          "target": "SELF",
+          "power": 480,
+          "element": "NATURE"
+        }
+      },
+      {
+        "attribute": "DEFENSE",
+        "spell": {
+          "key": "plague_wind",
+          "name": "Plague Wind",
+          "description": "The breath of a hundred opened graves.",
+          "words": "flor mort",
+          "icon": 81,
+          "level_required": 1,
+          "mana_cost": 480,
+          "cooldown_ms": 25000,
+          "group": "ATTACK",
+          "effect": "DAMAGE",
+          "target": "CONE",
+          "power": 245,
+          "element": "NATURE",
+          "size": 6
+        }
+      }
     ]
   }
 }

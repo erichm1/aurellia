@@ -139,7 +139,7 @@ export function BotWindow({ client, bot, onClose }: { client: GameClient; bot: B
     </div>
   );
   const level = client.sheet?.level ?? 1;
-  const spells = [...client.spells.values()].filter((spell) => spell.level_required <= level && client.mastered(spell) && ["DAMAGE", "HEAL"].includes(spell.effect));
+  const spells = [...client.spells.values()].filter((spell) => spell.level_required <= level && client.mastered(spell) && ["DAMAGE", "HEAL", "RAISE", "BURST"].includes(spell.effect));
   const hastes = [...client.spells.values()].filter((spell) => spell.level_required <= level && client.mastered(spell) && spell.effect === "HASTE").sort((a, b) => b.level_required - a.level_required);
   const haste = hastes.find(({ key }) => key === settings.haste);
   const near = client.atlas ? [...new Set(Object.values(client.atlas.guide.monsters).filter((m) => !m.boss && m.xp).sort((a, b) => a.level - b.level).map((m) => m.name))] : []; // prettier-ignore

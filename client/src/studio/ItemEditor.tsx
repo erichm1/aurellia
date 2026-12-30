@@ -8,6 +8,7 @@ import { Choice, ELEMENTS, NumberField, Section, same, slug } from "./fields";
 import { KINDS } from "./ItemList";
 
 const WEAPONS = SKILL_NAMES;
+const EXERCISES = { NONE: "Nothing", ...SKILL_NAMES, SHIELDING: "Shielding" };
 const AMMO = { ARROW: "Arrows", BOLT: "Bolts" };
 const RUNES = { SINGLE: "One target", SPOT: "Around a tile you pick", AROUND: "All around you" };
 
@@ -197,7 +198,7 @@ function ItemForm({ item, studio, fresh, onChange }: FormProps) {
           <NumberField label="Merchants pay" value={item.value ?? 0} max={1e9} hint="0 means they do not want it" onChange={(value) => set({ value })} />
           <NumberField label="Level needed" value={item.level_required ?? 1} min={1} max={10000} onChange={(level_required) => set({ level_required })} />
           {(kind !== "EQUIPMENT" || slot === "AMMO") && (
-            <NumberField label="Most in one stack" value={item.max_stack ?? 1} min={1} max={1000} onChange={(max_stack) => set({ max_stack })} />
+            <NumberField label="Most in one stack" value={item.max_stack ?? 1} min={1} max={item.exercise ? 100000 : 1000} hint={item.exercise ? "How many charges it has when it is new" : undefined} onChange={(max_stack) => set({ max_stack })} />
           )}
         </div>
         {!fresh && <p className="muted">An item keeps its kind and its place on the body, because players may own it already.</p>}
@@ -285,7 +286,13 @@ function ItemForm({ item, studio, fresh, onChange }: FormProps) {
           </Section>
         </>
       )}
-      {kind === "GOODS" && (
+      {kind === "GOODS" && !item.gem && (
+        <Section title="As an exercise weapon">
+          <Choice label="Trains" value={item.exercise || "NONE"} options={EXERCISES} onChange={(skill) => set(skill === "NONE" ? { exercise: "", max_stack: Math.min(item.max_stack ?? 1, 1000) } : { exercise: skill })} />
+          <p className="muted">It is used on an exercise dummy, one charge every two seconds. Charges are how many there are in a stack.</p>
+        </Section>
+      )}
+      {kind === "GOODS" && !item.exercise && (
         <Section title="As a gem">
           <label className="check">
             <input

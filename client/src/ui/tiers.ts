@@ -68,7 +68,7 @@ export const gemEffect = (gem: ItemEntry, slot: string | undefined): Bonus => ge
 
 /** The attributes and skills that go with each kind of weapon, and what each class is good at. */
 const WEAPONS: Record<string, string[]> = { SWORD: ["STRENGTH", "SWORD"], AXE: ["STRENGTH", "AXE"], CLUB: ["STRENGTH", "CLUB"], MELEE: ["STRENGTH", "DEXTERITY", "MELEE"], DISTANCE: ["DEXTERITY", "DISTANCE"], MAGIC: ["INTELLIGENCE", "MAGIC"] };
-const GOOD_AT: Record<string, string[]> = { vanguard: ["STRENGTH", "SWORD", "AXE", "CLUB", "SHIELDING"], ranger: WEAPONS.DISTANCE, arcanist: WEAPONS.MAGIC, warden: WEAPONS.MAGIC, monk: WEAPONS.MELEE };
+const GOOD_AT: Record<string, string[]> = { vanguard: ["STRENGTH", "SWORD", "AXE", "CLUB", "SHIELDING"], ranger: WEAPONS.DISTANCE, arcanist: WEAPONS.MAGIC, warden: WEAPONS.MAGIC, monk: WEAPONS.MELEE, necromancer: WEAPONS.MAGIC };
 const SPECIAL = new Set(Object.values(GOOD_AT).flat());
 
 /** Whether a gem or an enchantment is of any use to somebody who can use an item. The server has the last word. */
@@ -147,6 +147,8 @@ const POWERS: Record<string, (percent: number) => string> = {
   RAGE: (percent) => `Up to ${percent}% more damage, the more health you have lost`,
   EXECUTE: (percent) => `${percent}% more damage to monsters below 30% health`,
   OPENING: (percent) => `${percent}% more damage to unhurt monsters`,
+  LEGION: (percent) => `${percent}% stronger servants, for necromancers`,
+  SERVANTS: (more) => `${more} more ${more === 1 ? "servant" : "servants"}, for necromancers`,
   SHIELD: (percent) => `${percent}% of the damage you take costs mana instead of health`,
   BLOOD: (percent) => (percent >= 100 ? "Spells cost health instead of mana" : `${percent}% of the mana for spells is paid with health`),
 };
@@ -155,11 +157,12 @@ const DRAWBACKS: Record<string, string> = {
   POWER: "less damage", HEALTH: "less health", MANA: "less mana", ARMOR: "less armor", HEALING: "less healing from your spells", SWIFT: "less attack speed",
   REGEN: "slower recovery of health and mana", COOLDOWN: "longer waits after spells", SPEED: "slower walking", GUARD: "more damage taken", DODGE: "less chance to dodge",
   CRIT: "fewer critical hits", EXECUTE: "less damage to monsters below 30% health", OPENING: "less damage to unhurt monsters", LIFE_LEECH: "less life leech",
-  MANA_LEECH: "less mana leech",
+  MANA_LEECH: "less mana leech", LEGION: "weaker servants",
 }; // prettier-ignore
 
 /** What tiers, enchantments and the wheel of destiny add up to. */
 export function powerText(effect: string, percent: number): string {
+  if (percent < 0 && effect === "SERVANTS") return `${-percent} fewer servants, for necromancers`;
   if (percent < 0 && DRAWBACKS[effect]) return `${-percent}% ${DRAWBACKS[effect]}`;
   return POWERS[effect]?.(percent) ?? enchantEffect({ effect: effect as Bonus["effect"] }, percent);
 }

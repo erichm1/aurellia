@@ -26,7 +26,7 @@ def test_coins(gold, words):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("key", ["vanguard", "ranger", "arcanist", "warden", "monk"])
+@pytest.mark.parametrize("key", ["vanguard", "ranger", "arcanist", "warden", "monk", "necromancer"])
 def test_every_class_learns_to_run_heal_and_an_ultimate(content, key):
     known = Spell.objects.filter(vocations__key=key, mastery="")
     assert known.filter(effect="HASTE").count() == 2 and known.filter(effect="HEAL").count() >= 2
@@ -93,7 +93,7 @@ def test_words_belong_to_who_knows_them():
 @pytest.mark.django_db
 def test_every_spell_has_words_of_its_own(content):
     words = list(Spell.objects.values_list("words", flat=True))
-    assert len(words) == 67 and all(words) and len(set(words)) == len(words)
+    assert len(words) == 83 and all(words) and len(set(words)) == len(words)
     entry = {
         "name": "New", "key": "new", "description": "New.", "vocations": [], "mana_cost": 1, "cooldown_ms": 1000, "group": "ATTACK",
         "effect": "DAMAGE", "target": "SELF", "power": 1.0, "element": "FIRE",

@@ -99,7 +99,7 @@ def load(character: Character, spells: dict[str, Spell]) -> list[dict]:
 
 
 def save(character: Character, data, spells: dict[str, Spell]) -> None:
-    items = dict(ItemDef.objects.exclude(kind="GOODS").values_list("key", "id"))
+    items = dict(ItemDef.objects.exclude(kind="GOODS", exercise="").values_list("key", "id"))
     serializer = HotkeySerializer(data=data, many=True, max_length=200, context={"spells": spells, "items": items})
     serializer.is_valid(raise_exception=True)
     rows, used, places = [], set(), [hotkey["place"] for hotkey in serializer.validated_data if hotkey.get("place") is not None]

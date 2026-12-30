@@ -246,7 +246,7 @@ def test_the_wheel():
 def test_the_wheel_in_the_studio(studio, own_content):  # noqa: F811
     found = studio.get("/api/studio").json()["wheel"]
     value, url = found["value"], "/api/studio/wheel"
-    assert set(value["classes"]) == {"vanguard", "ranger", "arcanist", "warden", "monk"} and all(len(c) == 4 for c in value["classes"].values())
+    assert set(value["classes"]) == {"vanguard", "ranger", "arcanist", "warden", "monk", "necromancer"} and all(len(c) == 4 for c in value["classes"].values())
     put = lambda value, version: studio.put(url, {"value": value, "version": version}, format="json")  # noqa: E731
     reply = put(value | {"full": 1500}, found["version"])
     assert reply.status_code == 200, reply.content

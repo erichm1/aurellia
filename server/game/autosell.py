@@ -76,7 +76,7 @@ def on_the_way(world, player: Player, item: Item, quantity: int, source: str, op
 
 def make_room(world, player: Player) -> bool:
     """If their backpacks are full, sells everything in them on the spot, whatever it is, except what is locked,
-    what is better than what they wear, and what their cavebot needs to go on. What nobody can sell stays too: test items, and what has no price. Returns whether anything went."""
+    what is better than what they wear, exercise weapons, and what their cavebot needs to go on. What nobody can sell stays too: test items, and what has no price. Returns whether anything went."""
     if not player.autosell.full or not world.auto_sell_percent or player.cpu or player.hauls or player.trade or items.free_slots(player):
         return False
     if player.autosell.wear:  # what they have just found may be better than what they wear
@@ -90,7 +90,7 @@ def make_room(world, player: Player) -> bool:
             keeps[item.kind.key] -= kept
             continue
         gold = max(1, item.kind.value * amount * world.auto_sell_percent // 100)
-        if not item.kind.value or item.test or item.id in finds or items.is_locked(player, item) or player.gold + gold > items.MAX_GOLD:
+        if not item.kind.value or item.kind.exercise or item.test or item.id in finds or items.is_locked(player, item) or player.gold + gold > items.MAX_GOLD:
             continue
         if kept:
             keeps[item.kind.key] -= kept
@@ -110,7 +110,7 @@ def batch(world, player: Player, npc_id: int, ids: tuple[int, ...], everything: 
         return npc
     if not npc.kind.buys:
         return f"{npc.name} does not buy anything."
-    before, sold, kept, locked, better, problem = player.gold, 0, 0, 0, 0, None
+    before, sold, kept, locked, better, charged, problem = player.gold, 0, 0, 0, 0, 0, None
     finds = {item.id for item in outfit.finds(player)}
     for item_id in dict.fromkeys(ids):
         item = items.find(player, item_id)
@@ -121,6 +121,8 @@ def batch(world, player: Player, npc_id: int, ids: tuple[int, ...], everything: 
             locked += 1
         elif item_id in finds:
             better += 1
+        elif item.kind.exercise:  # bought with crowns: they are only ever sold one by one
+            charged += 1
         elif not everything and quests.needs(world, player, item.kind.key):
             kept += 1
         elif trouble := items.sell(world, player, npc_id, item_id, 0):
@@ -133,6 +135,8 @@ def batch(world, player: Player, npc_id: int, ids: tuple[int, ...], everything: 
         player.events.append((p.E_NOTE, "You kept what a quest still asks for."))
     if locked:
         player.events.append((p.E_NOTE, "You kept what you have locked."))
+    if charged:
+        player.events.append((p.E_NOTE, "You kept your exercise weapons."))
     if better:
         player.events.append((p.E_NOTE, "You kept what is better than what you wear."))
     return problem

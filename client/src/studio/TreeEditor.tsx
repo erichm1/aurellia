@@ -12,14 +12,14 @@ const KINDS: Record<NodeKind, string> = { START: "Start of a class", ATTRIBUTE: 
 /** What a node can do, and the most of it, as in server/game/tree.py. */
 const NAMES: Record<string, string> = {
   POWER: "More damage", ...EFFECTS, ARMOR: "More armor", REGEN: "Faster recovery", HEALING: "More healing from spells", DODGE: "Dodge attacks", DEADLY: "Hits for 60% more",
-  SWIFT: "Faster attacks", CLARITY: "Chance of shorter waits after spells", COOLDOWN: "Shorter waits after spells",
+  SWIFT: "Faster attacks", CLARITY: "Chance of shorter waits after spells", COOLDOWN: "Shorter waits after spells", LEGION: "Stronger servants",
 }; // prettier-ignore
 const SPECIAL: Record<string, string> = {
-  RAGE: "More damage when hurt", EXECUTE: "More damage to the almost dead", OPENING: "More damage to the unhurt", SHIELD: "Damage costs mana instead", BLOOD: "Spells cost health instead",
+  RAGE: "More damage when hurt", EXECUTE: "More damage to the almost dead", OPENING: "More damage to the unhurt", SHIELD: "Damage costs mana instead", BLOOD: "Spells cost health instead", SERVANTS: "More servants",
 }; // prettier-ignore
 const MOST: Record<string, number> = {
   POWER: 200, HEALTH: 150, MANA: 200, ARMOR: 150, GUARD: 35, HEALING: 150, REGEN: 300, CRIT: 40, DODGE: 25, DEADLY: 30, SWIFT: 60, SPEED: 30, CLARITY: 40, COOLDOWN: 30,
-  LIFE_LEECH: 15, MANA_LEECH: 15, DAMAGE: 100, RESIST: 60, SKILL: 60, ATTRIBUTE: 1000, RAGE: 100, EXECUTE: 100, OPENING: 100, SHIELD: 60, BLOOD: 100,
+  LIFE_LEECH: 15, MANA_LEECH: 15, DAMAGE: 100, RESIST: 60, SKILL: 60, ATTRIBUTE: 1000, RAGE: 100, EXECUTE: 100, OPENING: 100, SHIELD: 60, BLOOD: 100, LEGION: 200, SERVANTS: 5,
 }; // prettier-ignore
 const target = (effect: string) => (effect in TARGETS ? firstTarget(effect as "DAMAGE") : "");
 const plain = (kind: NodeKind) => kind === "ATTRIBUTE" || kind === "SOCKET" || kind === "START";

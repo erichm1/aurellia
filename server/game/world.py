@@ -4,14 +4,15 @@ import random
 import time
 from collections import Counter, defaultdict, deque
 
-from . import achievements, ai, bestiary, bosses, combat, cpu, endurance, forge, packs, party, passives, pets, quests, rules, tree, wheel
+from . import achievements, ai, bestiary, bosses, combat, cpu, endurance, exercise, forge, packs, party, passives, pets, quests, rules, tree, wheel
 from . import protocol as p
 from .content import Content, MonsterDef, NpcDef, Rates, SpawnDef, StrainDef, fingerprint
-from .creatures import VIEW_X, VIEW_Y, Creature, Echo, Monster, Npc, Player
+from .creatures import VIEW_X, VIEW_Y, Creature, Echo, Monster, Npc, Player, Servant
 from .echoes import Echoes
 from .ground import Ground
 from .guild import Guilds
 from .journal import Journal
+from .legion import Legion, limit
 from .market import Market
 from .movement import DIRECTIONS, distance, step_duration_ms, try_step
 from .raids import Raids
@@ -80,6 +81,7 @@ class World:
         ]
         self._place_npcs(self.content.npcs)
         self.echoes = Echoes(self)
+        self.legion = Legion(self)
         self.raids = Raids(self)
 
     def resume(self, timers: dict[str, list], kills: list[dict], now: float) -> None:
@@ -122,6 +124,7 @@ class World:
         self._fill_spawns()
         self.raids.plan()
         self.echoes.reload()
+        self.legion.reload()
 
         self._place_npcs(content.npcs)
         self.ground.update_kinds(content.items)
@@ -235,6 +238,8 @@ class World:
             self.npc_at[creature.x, creature.y] = creature
         elif isinstance(creature, Echo):
             self.echoes.at[creature.x, creature.y] = creature
+        elif isinstance(creature, Servant):
+            self.legion.servants[creature.id] = creature
         else:
             self.monsters[creature.id] = creature
             self.monster_at[creature.x, creature.y] = creature
@@ -255,12 +260,16 @@ class World:
                 bestiary.remember(self, creature)
             party.leave(creature)
             self.guilds.left(creature)
+            self.legion.dismiss(creature)
             if creature.trade:
                 creature.trade.end("The trade with {} ended.")
         elif isinstance(creature, Npc):
             del self.npc_at[creature.x, creature.y]
         elif isinstance(creature, Echo):
             if self.echoes.at.pop((creature.x, creature.y), None) is None:
+                return
+        elif isinstance(creature, Servant):
+            if self.legion.servants.pop(creature.id, None) is None:
                 return
         else:
             if self.monsters.pop(creature.id, None) is None:
@@ -307,7 +316,10 @@ class World:
     def set_target(self, player: Player, target_id: int) -> None:
         """Target something in view. Anything else clears the target."""
         found = next((c for c in player.known if c.id == target_id), None)
-        player.target = None if found is None or found.invisible or isinstance(found, Npc | Echo) else found
+        player.target = None if found is None or found.invisible or isinstance(found, Npc | Echo | Servant) else found
+        if isinstance(player.target, Monster) and player.target.kind.exercise:
+            exercise.choose(self, player, player.target)
+            player.target = None
         player.sent_target = target_id
 
     def cast(self, player: Player, spell_id: int, spot: tuple[int, int] | None) -> str | None:
@@ -378,6 +390,7 @@ class World:
         for monster in list(self.monsters.values()):
             if now >= monster.next_think_at and monster.id in self.monsters:
                 ai.think(self, monster)
+        self.legion.tick()
         self._respawn_due()
         self.travel.tick()
         self.tides.tick()
@@ -814,5 +827,7 @@ class World:
             "added": player.added_damage,
             "rates": [self.rate_for(player, kind) for kind in ("XP", "SKILL", "MAGIC", "LOOT")],
             "boosts": player.boosts,
+            "servants": limit(player),
+            "exercise": player.exercise.kind.key if player.exercise else "",
             "vip": [player.vip, achievements.perks(self, player).xp],
         }

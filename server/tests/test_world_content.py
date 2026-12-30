@@ -36,7 +36,7 @@ def test_everything_is_published(content):
     assert list(GameMap.objects.order_by("slot").values_list("key", "slot"))[:4] == [
         ("starter", 0), ("mine_upper", 1), ("mine_lower", 2), ("crypt", 3)
     ]  # fmt: skip
-    assert Vocation.objects.filter(tier=1).count() == Vocation.objects.filter(tier=2).count() == Vocation.objects.filter(tier=3).count() == 5
+    assert Vocation.objects.filter(tier=1).count() == Vocation.objects.filter(tier=2).count() == Vocation.objects.filter(tier=3).count() == 6
     assert Quest.objects.filter(retired=False).count() >= 14 and MapLink.objects.count() >= 8 and Chest.objects.count() >= 7
 
 
@@ -286,13 +286,13 @@ async def test_promotion_is_stored_at_once(make_account, make_character, enter, 
 def test_every_class_has_weapons_of_its_own(content):
     from apps.world.models import ItemDef
 
-    kinds = {"vanguard": {"SWORD", "AXE", "CLUB"}, "ranger": {"DISTANCE"}, "arcanist": {"MAGIC"}, "warden": {"MAGIC"}, "monk": {"MELEE"}}
+    kinds = {"vanguard": {"SWORD", "AXE", "CLUB"}, "ranger": {"DISTANCE"}, "arcanist": {"MAGIC"}, "warden": {"MAGIC"}, "monk": {"MELEE"}, "necromancer": {"MAGIC"}}
     weapons = list(ItemDef.objects.filter(retired=False, slot="MAIN_HAND"))
     assert all(len(row.vocations) == 1 and row.weapon_skill in kinds[row.vocations[0]] for row in weapons)
     for vocation, skills in kinds.items():
         own = [row for row in weapons if row.vocations == [vocation]]
         assert {row.weapon_skill for row in own} == skills and min(row.level_required for row in own) == 1 and max(row.level_required for row in own) == 1000
-    assert all(("Wand" if row.vocations == ["arcanist"] else "Rod") in row.name for row in weapons if row.weapon_skill == "MAGIC")
+    assert all({"arcanist": "Wand", "warden": "Rod", "necromancer": "Scythe"}[row.vocations[0]] in row.name for row in weapons if row.weapon_skill == "MAGIC")
     shots = list(ItemDef.objects.filter(retired=False, slot="AMMO"))
     for ammo in ("ARROW", "BOLT"):
         assert sum(row.ammo == ammo for row in weapons) >= 5 and sum(row.ammo == ammo for row in shots) == 3
@@ -320,6 +320,6 @@ def test_every_class_finds_both_kinds_of_leech(content):
     gems = [row.gem for row in ItemDef.objects.filter(retired=False) if row.gem]
     for leech in ("LIFE_LEECH", "MANA_LEECH"):
         assert {gem["grade"] for gem in gems if gem["armor"]["effect"] == gem["weapon"]["effect"] == leech} == {1, 2, 3, 4}
-        for vocation in ("vanguard", "ranger", "arcanist", "warden", "monk"):
+        for vocation in ("vanguard", "ranger", "arcanist", "warden", "monk", "necromancer"):
             weapons = [row for row in ItemDef.objects.filter(retired=False, slot="MAIN_HAND") if leech in row.bonuses]
             assert any(not row.vocations or vocation in row.vocations for row in weapons), (leech, vocation)

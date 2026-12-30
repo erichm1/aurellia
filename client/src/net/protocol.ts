@@ -99,6 +99,8 @@ export const E_FIGHT = 17;
 export const E_FIELD = 18;
 export const E_RESULT = 19;
 export const E_LEECH = 20;
+export const E_CORPSE = 21;
+export const E_SPARK = 22;
 
 export const CHAT_LOCAL = 0;
 export const CHAT_WORLD = 1;
@@ -121,12 +123,16 @@ export interface EntityInfo {
   strain?: [name: string, times: number];
   /** Something to train on: it cannot be destroyed. */
   dummy?: boolean;
+  /** Such a dummy, but only for exercise weapons. */
+  exercise?: boolean;
   /** For bosses: percent of health at which each phase begins. */
   phases?: number[];
   /** Somebody in town to talk to. */
   npc?: boolean;
   /** What a monster left behind. Whoever steps on it wakes it. */
   echo?: boolean;
+  /** What a necromancer has woken, and whose it is. It fights for that player and is in nobody's way. */
+  servant?: number;
   /** Their staff role, such as "GM". */
   title?: string;
   /** The tag of their guild. */
@@ -183,7 +189,9 @@ export type GameEvent =
   | [typeof E_FIGHT, id: number, phase: number, guarded: boolean, enraged: number | null]
   | [typeof E_FIELD, element: string, tiles: Tile[], ms: number]
   | [typeof E_RESULT, result: FightResult]
-  | [typeof E_LEECH, health: number, mana: number];
+  | [typeof E_LEECH, health: number, mana: number]
+  | [typeof E_CORPSE, x: number, y: number, ms: number]
+  | [typeof E_SPARK, x: number, y: number];
 
 /** What everybody did against a boss, the best first. If you are not among them, your own row comes last. */
 export interface FightResult {
@@ -336,6 +344,10 @@ export interface Sheet {
   ascension: number;
   /** The VIP level of your account, and percent more experience for it. */
   vip: [level: number, xp: number];
+  /** How many servants a necromancer can have. 0 for everybody else. */
+  servants?: number;
+  /** The exercise weapon you train with, or nothing. */
+  exercise?: string;
 }
 
 export const ATTRIBUTES = ["Strength", "Dexterity", "Intelligence", "Vitality", "Defense", "Luck"];

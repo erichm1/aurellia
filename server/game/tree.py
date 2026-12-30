@@ -23,12 +23,14 @@ EFFECTS = {
     "POWER": 200, "HEALTH": 150, "MANA": 200, "ARMOR": 150, "GUARD": 35, "HEALING": 150, "REGEN": 300, "CRIT": 40, "DODGE": 25, "DEADLY": 30,
     "SWIFT": 60, "SPEED": 30, "CLARITY": 40, "COOLDOWN": 30, "LIFE_LEECH": 15, "MANA_LEECH": 15, "DAMAGE": 100, "RESIST": 60, "SKILL": 60,
     "ATTRIBUTE": 1000,
+    "LEGION": 200,  # stronger servants, for necromancers
     # Only on notables and keystones:
     "RAGE": 100,  # more damage, the more health you have lost
     "EXECUTE": 100,  # more damage to what is almost dead
     "OPENING": 100,  # more damage to what is unhurt
     "SHIELD": 60,  # this much of the damage takes mana instead of health
     "BLOOD": 100,  # spells take this much of their cost from health
+    "SERVANTS": 5,  # so many more servants
 }  # fmt: skip
 
 

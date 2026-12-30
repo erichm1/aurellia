@@ -12,7 +12,7 @@ def create(client, name="Aldric", vocation="ranger"):
 
 def test_create_and_list(make_account, api_for):
     client = api_for(make_account())
-    assert [v["key"] for v in client.get("/api/vocations").json()] == ["vanguard", "ranger", "arcanist", "warden", "monk"]
+    assert [v["key"] for v in client.get("/api/vocations").json()] == ["vanguard", "ranger", "arcanist", "warden", "monk", "necromancer"]
     assert create(client, "aldric the bold").status_code == 201
     [character] = client.get("/api/characters").json()
     assert character["name"] == "Aldric The Bold"

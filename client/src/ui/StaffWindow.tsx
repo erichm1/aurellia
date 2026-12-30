@@ -40,7 +40,7 @@ export function StaffWindow({ client, onClose }: { client: GameClient; onClose: 
   const may = (permission: string) => client.may.includes(permission);
   const run = (text: string) => client.chat(CHAT_LOCAL, text);
   const target = client.target?.info;
-  const player = target && !target.monster && !target.npc ? target : null;
+  const player = target && !target.monster && !target.npc && !target.servant ? target : null;
 
   return (
     <Window title="Staff" onClose={onClose} className="small staff">

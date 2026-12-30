@@ -4,11 +4,14 @@
 
 Careful: this replaces whatever was changed in the studio. Numbers of nodes
 follow from their place, so characters lose what they learned where the shape
-changes; they get those points back.
+changes; they get those points back. What the studio changed about the rules, such
+as the most points, stays.
 
 Seven rings around the middle, where the five classes start, all equally far
 apart. Between the rings lie the clusters: a wheel of small nodes around a
 notable. Keystones sit on the outside, augment sockets on the rings.
+Necromancers came later: they begin between two others, so that nothing had to
+move, and have a field of graves of their own beyond the last ring.
 """
 
 import json
@@ -188,9 +191,26 @@ KEYSTONES: dict[str, list[tuple[str, list[E]]]] = {
         ("Symbiosis", [("LIFE_LEECH", "", 8), ("HEALING", "", 30), ("POWER", "", -15)]),
     ],
 }  # fmt: skip
-STARTS = {"vanguard": "The Vanguard", "ranger": "The Ranger", "monk": "The Monk", "arcanist": "The Arcanist", "warden": "The Warden"}
-NUMBERS = {"vanguard": 1, "ranger": 2, "arcanist": 3, "warden": 4, "monk": 5}
-WHOLE = {"SKILL", "ATTRIBUTE"}
+STARTS = {"vanguard": "The Vanguard", "ranger": "The Ranger", "monk": "The Monk", "arcanist": "The Arcanist", "warden": "The Warden", "necromancer": "The Necromancer"}
+NUMBERS = {"vanguard": 1, "ranger": 2, "arcanist": 3, "warden": 4, "monk": 5, "necromancer": 6}
+GRAVES = 0.7  # where the necromancers are, on the way around
+# Their own clusters, in two rows: how far to the side of that, the small nodes, the notable, and what it does.
+GRAVE_ROWS: list[tuple[int, list[tuple[float, str, list[E], str, list[E]]]]] = [
+    (3530, [
+        (-1, "Arcane damage", [("DAMAGE", "ARCANE", 4)], "Corpse Wind", [("DAMAGE", "ARCANE", 18), ("POWER", "", 6)]),
+        (0, "Stronger servants", [("LEGION", "", 4)], "Gravecaller", [("LEGION", "", 20), ("SKILL", "MAGIC", 4)]),
+        (1, "Stronger servants", [("LEGION", "", 4)], "Commander of Bones", [("SERVANTS", "", 1), ("LEGION", "", 10)]),
+    ]),
+    (3790, [
+        (-0.5, "Life leech", [("LIFE_LEECH", "", 1)], "Marrow Drinker", [("LIFE_LEECH", "", 4), ("MANA_LEECH", "", 2)]),
+        (0.5, "Stronger servants", [("LEGION", "", 5)], "Endless Ranks", [("SERVANTS", "", 1), ("HEALTH", "", 10)]),
+    ]),
+]  # fmt: skip
+GRAVE_KEYSTONES: list[tuple[float, str, list[E]]] = [
+    (-0.9, "The Lonely Grave", [("POWER", "", 45), ("SERVANTS", "", -3)]),
+    (0, "Lord of the Legion", [("SERVANTS", "", 3), ("POWER", "", -25)]),
+    (0.9, "Grave Pact", [("LEGION", "", 80), ("HEALTH", "", -20)]),
+]
 
 
 class Drawing:
@@ -224,6 +244,46 @@ def sector(turn: float) -> str:
 def stronger(effects: list[E], factor: float) -> list[E]:
     """All values are whole numbers of percent."""
     return [(e, t, (max(1, round(v * factor)) if v > 0 else round(v * factor))) for e, t, v in effects]
+
+
+def graves(drawing: Drawing, closest) -> None:
+    """Where the necromancers begin, and what is made for them."""
+    start = drawing.node(NUMBERS["necromancer"], "START", STARTS["necromancer"], *polar(240, GRAVES), **{"class": "necromancer"})
+    call = drawing.node(95_000, "NOTABLE", "Call of the Grave", *polar(384, GRAVES), [("LEGION", "", 10), ("SKILL", "MAGIC", 3)])
+    drawing.link(start, call)
+    drawing.link(call, closest(0, GRAVES))
+    for side in (-1, 1):
+        id = drawing.node(95_001 + (side > 0), "SMALL", "Stronger servants", *polar(370, GRAVES + side * 0.0305), [("LEGION", "", 5)])
+        drawing.link(start, id)
+        drawing.link(id, closest(0, GRAVES + side * 0.05))
+    before = closest(len(RINGS) - 1, GRAVES)
+    for i, radius in enumerate((3030, 3180, 3330)):  # between two keystones and out into the field
+        step = drawing.node(95_010 + i, "SOCKET" if i == 2 else "ATTRIBUTE", "Augment Socket" if i == 2 else "Attribute", *polar(radius, GRAVES))
+        drawing.link(before, step)
+        before = step
+    aside = lambda radius, steps: GRAVES + steps * 240 / (2 * math.pi * radius)  # noqa: E731
+    doors, wheels = [before], []
+    for row, (radius, clusters) in enumerate(GRAVE_ROWS):
+        wheels = []
+        for i, (side, title, small, name, big) in enumerate(clusters):
+            cx, cy = polar(radius, aside(radius, side))
+            base = 95_100 + 100 * row + 10 * i
+            door = min(doors, key=lambda id: math.dist(drawing.place(id), (cx, cy)))
+            first = math.atan2(drawing.place(door)[1] - cy, drawing.place(door)[0] - cx)
+            wheel = [
+                drawing.node(base + 1 + k, "SMALL", title, cx + WHEEL * math.cos(first + k * math.pi / 3), cy + WHEEL * math.sin(first + k * math.pi / 3), small)
+                for k in range(6)
+            ]  # fmt: skip
+            drawing.link(door, wheel[0])
+            for a, b in zip(wheel, wheel[1:] + wheel[:1], strict=True):
+                drawing.link(a, b)
+            drawing.link(drawing.node(base, "NOTABLE", name, cx, cy, big), wheel[3])
+            wheels.append(wheel)
+        doors = [wheel[3] for wheel in wheels]
+    for i, (side, name, effects) in enumerate(GRAVE_KEYSTONES):
+        x, y = polar(3990, aside(3990, side))
+        stone = drawing.node(95_900 + i, "KEYSTONE", name, x, y, effects)
+        drawing.link(min(doors, key=lambda id: math.dist(drawing.place(id), (x, y))), stone)
 
 
 def main() -> None:
@@ -319,19 +379,17 @@ def main() -> None:
             drawing.link(closest(len(RINGS) - 1, turn), step)
             drawing.link(step, stone)
 
+    graves(drawing, closest)
+
     data = {
         "per_level": 1, "most": 0, "per_ascension": 12, "attribute": 8, "socket": 300, "refund": 5, "free_until": 20,
     }  # fmt: skip
-    rows = ",\n".join("  " + json.dumps(node) for node in drawing.nodes)
-    links = ",\n".join("  " + ", ".join(json.dumps(list(link)) for link in part) for part in batches(sorted(drawing.links), 12))
-    head = "".join(f' "{key}": {value},\n' for key, value in data.items())
-    FILE.write_text(f'{{\n{head} "nodes": [\n{rows}\n ],\n "links": [\n{links}\n ]\n}}\n', "utf-8", newline="\n")
+    if FILE.exists():
+        data = {key: value for key, value in json.loads(FILE.read_text("utf-8")).items() if key not in ("nodes", "links")}
+    data |= {"nodes": drawing.nodes, "links": [list(link) for link in sorted(drawing.links)]}
+    FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", "utf-8", newline="\n")
     kinds = {kind: sum(n["kind"] == kind for n in drawing.nodes) for kind in ("ATTRIBUTE", "SMALL", "NOTABLE", "KEYSTONE", "SOCKET")}
     print(len(drawing.nodes), "nodes", kinds, len(drawing.links), "lines")
-
-
-def batches(entries, size):
-    return [entries[i : i + size] for i in range(0, len(entries), size)]
 
 
 if __name__ == "__main__":

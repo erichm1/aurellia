@@ -43,7 +43,7 @@ class SpellDef:
     cooldown: float
     group: str  # ATTACK, HEALING, SUPPORT or POTION
     range: int
-    effect: str  # DAMAGE, HEAL, MANA or HASTE
+    effect: str  # DAMAGE, HEAL, MANA, HASTE, RAISE (wakes corpses) or BURST (blows one up)
     target: str  # SELF, SINGLE, FRIEND, AROUND, SPOT or CONE
     size: int  # radius, or length of a cone
     scaling: str  # MAGIC, WEAPON or FLAT
@@ -52,6 +52,7 @@ class SpellDef:
     duration: float
     mastery: str = ""  # the attribute that has to be mastered, for ultimate spells
     words: str = ""  # saying them casts it
+    raises: str = ""  # what corpses become: BONES, MAGE or REVIVED, see legion.py. CORPSE: the spell leaves one
 
 
 SLOTS = ("HEAD", "NECK", "BACKPACK", "MAIN_HAND", "CHEST", "OFF_HAND", "RING", "LEGS", "AMMO", "FEET")
@@ -153,6 +154,7 @@ class ItemDef:
     most_stage: int = 0  # how often it can evolve
     gem: GemDef | None = None
     use: SpellDef | None = None
+    exercise: str = ""  # the skill it teaches on an exercise dummy, see exercise.py
     sprite: str = ""  # its picture, which also dresses whoever wears it
     made_for: tuple[frozenset[str], ...] = ()  # what each class that can use it is good at, see gear.serves; empty: not known
 
@@ -572,6 +574,7 @@ class MonsterDef:
     phases: tuple[PhaseDef, ...] = ()
     enrage: float = 0.0  # bosses only: seconds until it becomes far too strong; 0 is never
     dummy: bool = False  # to train on; see training.py
+    exercise: bool = False  # such a dummy, but only for exercise weapons; see exercise.py
     gold: tuple[int, int] = (0, 0)
     loot: tuple[LootDef, ...] = ()
 

@@ -20,7 +20,7 @@ interface Props {
 
 export function Steps({ client, spells, row: { steps, first }, onChange, mayBeEmpty }: Props) {
   // Whatever you own that can be used or worn, and what is already here.
-  const items = [...client.kinds.values()].filter((kind) => kind.kind !== "GOODS" && (client.count(kind.key) > 0 || steps.some(({ item }) => item === kind.key)));
+  const items = [...client.kinds.values()].filter((kind) => (kind.kind !== "GOODS" || kind.exercise) && (client.count(kind.key) > 0 || steps.some(({ item }) => item === kind.key)));
   return (
     <>
       {steps.map((step, i) => {

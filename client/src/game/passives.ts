@@ -90,7 +90,7 @@ export class Web {
 
 export type Family = "attack" | "defence" | "life" | "mind" | "body";
 const FAMILIES: Record<Family, string[]> = {
-  attack: ["POWER", "DAMAGE", "CRIT", "DEADLY", "SWIFT", "RAGE", "EXECUTE", "OPENING"],
+  attack: ["POWER", "DAMAGE", "CRIT", "DEADLY", "SWIFT", "RAGE", "EXECUTE", "OPENING", "LEGION", "SERVANTS"],
   defence: ["ARMOR", "GUARD", "DODGE", "RESIST"],
   life: ["HEALTH", "REGEN", "HEALING", "LIFE_LEECH"],
   mind: ["MANA", "MANA_LEECH", "CLARITY", "COOLDOWN", "SHIELD", "BLOOD"],

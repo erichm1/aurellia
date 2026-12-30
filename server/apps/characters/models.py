@@ -192,6 +192,8 @@ class Spell(models.Model):
         DAMAGE = "DAMAGE"
         HEAL = "HEAL"
         HASTE = "HASTE"
+        RAISE = "RAISE"
+        BURST = "BURST"
 
     class Target(models.TextChoices):
         SELF = "SELF"
@@ -200,6 +202,12 @@ class Spell(models.Model):
         AROUND = "AROUND"
         SPOT = "SPOT"
         CONE = "CONE"
+
+    class Raises(models.TextChoices):
+        BONES = "BONES"
+        MAGE = "MAGE"
+        REVIVED = "REVIVED"
+        CORPSE = "CORPSE"
 
     class Scaling(models.TextChoices):
         MAGIC = "MAGIC"
@@ -225,6 +233,7 @@ class Spell(models.Model):
     power = models.FloatField()
     element = models.CharField(max_length=10)
     duration_ms = models.PositiveIntegerField(default=0)
+    raises = models.CharField(max_length=10, choices=Raises, blank=True)  # what corpses become, see game/legion.py
 
     class Meta:
         db_table = "spells"

@@ -732,7 +732,7 @@ def _load_item(row: ItemKind, classes: dict[str, VocationDef]) -> ItemDef:
         vocations=frozenset(row.vocations), stack=row.max_stack, value=row.value, armor=row.armor, attack=row.attack,
         attack_range=row.attack_range, weapon_skill=row.weapon_skill, element=row.element, ammo=row.ammo, bonuses=row.bonuses,
         resist=row.resist, room=row.room, use=use, tier_class=row.tier_class, enchant_slots=row.enchant_slots,
-        most_plus=row.most_plus, sockets=row.sockets, most_stage=row.most_stage, made_for=made_for, sprite=row.sprite,
+        most_plus=row.most_plus, sockets=row.sockets, most_stage=row.most_stage, made_for=made_for, sprite=row.sprite, exercise=row.exercise,
         gem=GemDef(row.gem["family"], row.gem["grade"], *(_effect(row.gem[where]) for where in ("weapon", "armor"))) if row.gem else None,
     )  # fmt: skip
 
@@ -1011,7 +1011,7 @@ def _load_content(maps: list[GameMap]) -> Content:
             preferred_range=m.preferred_range, flee_below=m.flee_hp_bp / 10_000, retarget=m.retarget_ms / 1000,
             retarget_rule=m.retarget_rule, boss=m.is_boss, gold=(m.gold_min, m.gold_max),
             loot=tuple(LootDef(items[i.item_def_id], i.chance_ppm / 1e6, (i.quantity_min, i.quantity_max), i.rank) for i in m.loot.all()),
-            enrage=float(m.enrage_seconds), dummy=m.is_dummy,
+            enrage=float(m.enrage_seconds), dummy=m.is_dummy, exercise=m.is_exercise,
             phases=tuple(
                 PhaseDef(
                     below=f["below"] / 100, power=f["power"] / 100, speed=f["speed"] / 100, say=f["say"],
@@ -1043,7 +1043,7 @@ def _load_content(maps: list[GameMap]) -> Content:
                 level=s.level_required, magic=s.magic_required, mana=s.mana_cost, cooldown=s.cooldown_ms / 1000,
                 group=s.group, range=s.range_tiles, effect=s.effect, target=s.target, size=s.size, scaling=s.scaling,
                 power=s.power, element=s.element, duration=s.duration_ms / 1000, mastery=s.mastery,
-                words=s.words,
+                words=s.words, raises=s.raises,
             )
             for s in Spell.objects.prefetch_related("vocations")
         },

@@ -110,6 +110,8 @@ E_FIGHT = 17  # creature_id, phase, protected by helpers, seconds until it is en
 E_FIELD = 18  # element, [[x, y]...], ms: ground that hurts
 E_RESULT = 19  # what everybody did against a boss, and what you got
 E_LEECH = 20  # health, mana: what your attacks have given back to you since the last time
+E_CORPSE = 21  # x, y, ms: something dead lies there for this much longer; 0 is no longer
+E_SPARK = 22  # x, y: something strikes there without hurting
 
 CHAT_LOCAL = 0
 CHAT_WORLD = 1

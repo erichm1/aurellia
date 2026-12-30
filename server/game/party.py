@@ -11,7 +11,7 @@ from . import protocol as p
 from .creatures import VIEW_X, VIEW_Y, Monster, Player, no_answer
 from .tilemap import SPAN
 
-MOST_MEMBERS = 5
+MOST_MEMBERS = 6  # one of every class
 INVITE_SECONDS = 30
 SHARE_RANGE = 30  # tiles from the leader, also on the floor above or below
 ACTIVE_SECONDS = 120  # for so long somebody counts as taking part after a blow or after healing another member

@@ -22,7 +22,7 @@ describe("the market window", () => {
 });
 
 it("sells at once what somebody ticked, but never what took work or is a treasure", () => {
-  const kinds = { blade: { slot: "MAIN_HAND" }, pack: { slot: "BACKPACK" }, arrow: { slot: "AMMO" }, ruby: { gem: {} }, potion: { kind: "POTION" }, hide: {}, heart: { value: 1500 } };
+  const kinds = { blade: { slot: "MAIN_HAND" }, pack: { slot: "BACKPACK" }, arrow: { slot: "AMMO" }, ruby: { gem: {} }, potion: { kind: "POTION" }, hide: {}, heart: { value: 1500 }, exercise_sword: { exercise: "SWORD" } };
   const client = { kinds: new Map(Object.entries(kinds).map(([key, kind]) => [key, { key, kind: "GOODS", value: 5, ...kind }])), isLocked: ({ id }: { id: number }) => id === 99 } as unknown as GameClient;
   const goes = (key: string, more: Partial<Owned> = {}, choice = readChoice(null)) => chosenToSell(client, { key, tier: 0, enchants: [], craft: null, ...more } as Owned, choice);
   expect(Object.keys(kinds).filter((key) => goes(key))).toEqual(["blade", "hide"]);

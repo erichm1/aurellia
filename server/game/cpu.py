@@ -174,6 +174,7 @@ class Mind:
             self._drink("HEAL", me.max_hp - me.hp)
         elif hurt := [mind.me for mind in self._band() if mind is not self and mind.me.hp < mind.me.max_hp * HEAL_AT]:
             self._help(min(hurt, key=lambda friend: friend.hp / friend.max_hp))
+        self._wake_the_dead()
         if me.mp < me.max_mp * MANA_AT:
             self._drink("MANA", me.max_mp - me.mp)
         if world.now >= self.braver_at:
@@ -182,6 +183,12 @@ class Mind:
             self.gear_at = world.now + 5
             self._grow()
             self._dress()
+
+    def _wake_the_dead(self) -> None:
+        """A necromancer never lets a corpse lie as long as there is room for another servant."""
+        world, me = self.world, self.me
+        if world.legion.corpses and world.legion.wants(me) and not world.is_safe(me.x, me.y):
+            self._cast("RAISE")
 
     def _help(self, friend: Player) -> None:
         me = self.me
@@ -521,6 +528,8 @@ class Mind:
             near = spell.target not in ("AROUND", "CONE") or gap <= max(1, spell.size) and (crowd > 1 or spell.target == "CONE")
             if near and me.mp - spell.mana >= reserve and combat.cast(world, me, spell, None) is None:
                 break
+        if world.legion.corpses and not world.legion.wants(me):  # what nobody needs any more
+            self._cast("BURST")
         reach = max(1, me.weapon.attack_range - 1) if me.weapon.attack_range > 1 else 1
         if gap > reach or not clear:
             if not me.moves and world.now >= me.next_step_at - 0.05:

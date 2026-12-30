@@ -131,5 +131,397 @@
         "quantity": 100
       }
     ]
+  },
+  {
+    "key": "exercise_sword",
+    "name": "Exercise Sword",
+    "sprite": "exercise_sword",
+    "category": "Exercise",
+    "price": 100,
+    "description": "5,000 charges, one every two seconds: about 2.8 hours of sword skill.",
+    "items": [
+      {
+        "item": "exercise_sword",
+        "quantity": 5000
+      }
+    ]
+  },
+  {
+    "key": "durable_exercise_sword",
+    "name": "Durable Exercise Sword",
+    "sprite": "durable_exercise_sword",
+    "category": "Exercise",
+    "price": 145,
+    "description": "7,500 charges, one every two seconds: about 4.2 hours of sword skill.",
+    "items": [
+      {
+        "item": "durable_exercise_sword",
+        "quantity": 7500
+      }
+    ]
+  },
+  {
+    "key": "lasting_exercise_sword",
+    "name": "Lasting Exercise Sword",
+    "sprite": "lasting_exercise_sword",
+    "category": "Exercise",
+    "price": 260,
+    "description": "14,000 charges, one every two seconds: about 7.8 hours of sword skill.",
+    "items": [
+      {
+        "item": "lasting_exercise_sword",
+        "quantity": 14000
+      }
+    ]
+  },
+  {
+    "key": "grand_exercise_sword",
+    "name": "Grand Exercise Sword",
+    "sprite": "grand_exercise_sword",
+    "category": "Exercise",
+    "price": 440,
+    "description": "25,000 charges, one every two seconds: about 13.9 hours of sword skill.",
+    "items": [
+      {
+        "item": "grand_exercise_sword",
+        "quantity": 25000
+      }
+    ]
+  },
+  {
+    "key": "exercise_axe",
+    "name": "Exercise Axe",
+    "sprite": "exercise_axe",
+    "category": "Exercise",
+    "price": 100,
+    "description": "5,000 charges, one every two seconds: about 2.8 hours of axe skill.",
+    "items": [
+      {
+        "item": "exercise_axe",
+        "quantity": 5000
+      }
+    ]
+  },
+  {
+    "key": "durable_exercise_axe",
+    "name": "Durable Exercise Axe",
+    "sprite": "durable_exercise_axe",
+    "category": "Exercise",
+    "price": 145,
+    "description": "7,500 charges, one every two seconds: about 4.2 hours of axe skill.",
+    "items": [
+      {
+        "item": "durable_exercise_axe",
+        "quantity": 7500
+      }
+    ]
+  },
+  {
+    "key": "lasting_exercise_axe",
+    "name": "Lasting Exercise Axe",
+    "sprite": "lasting_exercise_axe",
+    "category": "Exercise",
+    "price": 260,
+    "description": "14,000 charges, one every two seconds: about 7.8 hours of axe skill.",
+    "items": [
+      {
+        "item": "lasting_exercise_axe",
+        "quantity": 14000
+      }
+    ]
+  },
+  {
+    "key": "grand_exercise_axe",
+    "name": "Grand Exercise Axe",
+    "sprite": "grand_exercise_axe",
+    "category": "Exercise",
+    "price": 440,
+    "description": "25,000 charges, one every two seconds: about 13.9 hours of axe skill.",
+    "items": [
+      {
+        "item": "grand_exercise_axe",
+        "quantity": 25000
+      }
+    ]
+  },
+  {
+    "key": "exercise_club",
+    "name": "Exercise Club",
+    "sprite": "exercise_club",
+    "category": "Exercise",
+    "price": 100,
+    "description": "5,000 charges, one every two seconds: about 2.8 hours of club skill.",
+    "items": [
+      {
+        "item": "exercise_club",
+        "quantity": 5000
+      }
+    ]
+  },
+  {
+    "key": "durable_exercise_club",
+    "name": "Durable Exercise Club",
+    "sprite": "durable_exercise_club",
+    "category": "Exercise",
+    "price": 145,
+    "description": "7,500 charges, one every two seconds: about 4.2 hours of club skill.",
+    "items": [
+      {
+        "item": "durable_exercise_club",
+        "quantity": 7500
+      }
+    ]
+  },
+  {
+    "key": "lasting_exercise_club",
+    "name": "Lasting Exercise Club",
+    "sprite": "lasting_exercise_club",
+    "category": "Exercise",
+    "price": 260,
+    "description": "14,000 charges, one every two seconds: about 7.8 hours of club skill.",
+    "items": [
+      {
+        "item": "lasting_exercise_club",
+        "quantity": 14000
+      }
+    ]
+  },
+  {
+    "key": "grand_exercise_club",
+    "name": "Grand Exercise Club",
+    "sprite": "grand_exercise_club",
+    "category": "Exercise",
+    "price": 440,
+    "description": "25,000 charges, one every two seconds: about 13.9 hours of club skill.",
+    "items": [
+      {
+        "item": "grand_exercise_club",
+        "quantity": 25000
+      }
+    ]
+  },
+  {
+    "key": "exercise_wraps",
+    "name": "Exercise Wraps",
+    "sprite": "exercise_wraps",
+    "category": "Exercise",
+    "price": 100,
+    "description": "5,000 charges, one every two seconds: about 2.8 hours of fist skill.",
+    "items": [
+      {
+        "item": "exercise_wraps",
+        "quantity": 5000
+      }
+    ]
+  },
+  {
+    "key": "durable_exercise_wraps",
+    "name": "Durable Exercise Wraps",
+    "sprite": "durable_exercise_wraps",
+    "category": "Exercise",
+    "price": 145,
+    "description": "7,500 charges, one every two seconds: about 4.2 hours of fist skill.",
+    "items": [
+      {
+        "item": "durable_exercise_wraps",
+        "quantity": 7500
+      }
+    ]
+  },
+  {
+    "key": "lasting_exercise_wraps",
+    "name": "Lasting Exercise Wraps",
+    "sprite": "lasting_exercise_wraps",
+    "category": "Exercise",
+    "price": 260,
+    "description": "14,000 charges, one every two seconds: about 7.8 hours of fist skill.",
+    "items": [
+      {
+        "item": "lasting_exercise_wraps",
+        "quantity": 14000
+      }
+    ]
+  },
+  {
+    "key": "grand_exercise_wraps",
+    "name": "Grand Exercise Wraps",
+    "sprite": "grand_exercise_wraps",
+    "category": "Exercise",
+    "price": 440,
+    "description": "25,000 charges, one every two seconds: about 13.9 hours of fist skill.",
+    "items": [
+      {
+        "item": "grand_exercise_wraps",
+        "quantity": 25000
+      }
+    ]
+  },
+  {
+    "key": "exercise_shield",
+    "name": "Exercise Shield",
+    "sprite": "exercise_shield",
+    "category": "Exercise",
+    "price": 100,
+    "description": "5,000 charges, one every two seconds: about 2.8 hours of shielding.",
+    "items": [
+      {
+        "item": "exercise_shield",
+        "quantity": 5000
+      }
+    ]
+  },
+  {
+    "key": "durable_exercise_shield",
+    "name": "Durable Exercise Shield",
+    "sprite": "durable_exercise_shield",
+    "category": "Exercise",
+    "price": 145,
+    "description": "7,500 charges, one every two seconds: about 4.2 hours of shielding.",
+    "items": [
+      {
+        "item": "durable_exercise_shield",
+        "quantity": 7500
+      }
+    ]
+  },
+  {
+    "key": "lasting_exercise_shield",
+    "name": "Lasting Exercise Shield",
+    "sprite": "lasting_exercise_shield",
+    "category": "Exercise",
+    "price": 260,
+    "description": "14,000 charges, one every two seconds: about 7.8 hours of shielding.",
+    "items": [
+      {
+        "item": "lasting_exercise_shield",
+        "quantity": 14000
+      }
+    ]
+  },
+  {
+    "key": "grand_exercise_shield",
+    "name": "Grand Exercise Shield",
+    "sprite": "grand_exercise_shield",
+    "category": "Exercise",
+    "price": 440,
+    "description": "25,000 charges, one every two seconds: about 13.9 hours of shielding.",
+    "items": [
+      {
+        "item": "grand_exercise_shield",
+        "quantity": 25000
+      }
+    ]
+  },
+  {
+    "key": "exercise_bow",
+    "name": "Exercise Bow",
+    "sprite": "exercise_bow",
+    "category": "Exercise",
+    "price": 100,
+    "description": "5,000 charges, one every two seconds: about 2.8 hours of distance skill.",
+    "items": [
+      {
+        "item": "exercise_bow",
+        "quantity": 5000
+      }
+    ]
+  },
+  {
+    "key": "durable_exercise_bow",
+    "name": "Durable Exercise Bow",
+    "sprite": "durable_exercise_bow",
+    "category": "Exercise",
+    "price": 145,
+    "description": "7,500 charges, one every two seconds: about 4.2 hours of distance skill.",
+    "items": [
+      {
+        "item": "durable_exercise_bow",
+        "quantity": 7500
+      }
+    ]
+  },
+  {
+    "key": "lasting_exercise_bow",
+    "name": "Lasting Exercise Bow",
+    "sprite": "lasting_exercise_bow",
+    "category": "Exercise",
+    "price": 260,
+    "description": "14,000 charges, one every two seconds: about 7.8 hours of distance skill.",
+    "items": [
+      {
+        "item": "lasting_exercise_bow",
+        "quantity": 14000
+      }
+    ]
+  },
+  {
+    "key": "grand_exercise_bow",
+    "name": "Grand Exercise Bow",
+    "sprite": "grand_exercise_bow",
+    "category": "Exercise",
+    "price": 440,
+    "description": "25,000 charges, one every two seconds: about 13.9 hours of distance skill.",
+    "items": [
+      {
+        "item": "grand_exercise_bow",
+        "quantity": 25000
+      }
+    ]
+  },
+  {
+    "key": "exercise_wand",
+    "name": "Exercise Wand",
+    "sprite": "exercise_wand",
+    "category": "Exercise",
+    "price": 100,
+    "description": "5,000 charges, one every two seconds: about 2.8 hours of magic level.",
+    "items": [
+      {
+        "item": "exercise_wand",
+        "quantity": 5000
+      }
+    ]
+  },
+  {
+    "key": "durable_exercise_wand",
+    "name": "Durable Exercise Wand",
+    "sprite": "durable_exercise_wand",
+    "category": "Exercise",
+    "price": 145,
+    "description": "7,500 charges, one every two seconds: about 4.2 hours of magic level.",
+    "items": [
+      {
+        "item": "durable_exercise_wand",
+        "quantity": 7500
+      }
+    ]
+  },
+  {
+    "key": "lasting_exercise_wand",
+    "name": "Lasting Exercise Wand",
+    "sprite": "lasting_exercise_wand",
+    "category": "Exercise",
+    "price": 260,
+    "description": "14,000 charges, one every two seconds: about 7.8 hours of magic level.",
+    "items": [
+      {
+        "item": "lasting_exercise_wand",
+        "quantity": 14000
+      }
+    ]
+  },
+  {
+    "key": "grand_exercise_wand",
+    "name": "Grand Exercise Wand",
+    "sprite": "grand_exercise_wand",
+    "category": "Exercise",
+    "price": 440,
+    "description": "25,000 charges, one every two seconds: about 13.9 hours of magic level.",
+    "items": [
+      {
+        "item": "grand_exercise_wand",
+        "quantity": 25000
+      }
+    ]
   }
 ]

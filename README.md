@@ -153,7 +153,7 @@ way for one of the same kind. **Wear the best now** looks through everything you
 Arrows, bolts and the like stack up to 1000. When the last one of those you wear is shot, you put on the next ones from your backpack by yourself.
 
 Every class has weapons of its own: swords, axes and clubs for vanguards, bows with arrows and crossbows with bolts for
-rangers, wands for arcanists, rods for wardens and fist weapons for monks.
+rangers, wands for arcanists, rods for wardens, fist weapons for monks and scythes for necromancers.
 
 Rare equipment has an **item level**, which depends on the monster that left it and on its rarity.
 A higher one makes it stronger, and sets the level you need to wear it. Its bonuses, enchantments and gems are always of use to
@@ -175,6 +175,11 @@ In the south-east corner a small gate leads to the **training yard**, with nine 
 with: sword, axe, club, fist or distance, and with a wand or rod magic. It strikes back at everybody who trains on it, near or far, so shielding grows as well, with or
 without a shield. Its blows never take you below 90% of your health. A dummy heals itself every second, so nobody can destroy it, and it pays neither experience nor
 loot. Training costs no arrows or bolts for ordinary attacks and does not count as a fight. In the studio any monster can be made a **training dummy**.
+
+Behind it is the court for **exercise weapons**, with four blue dummies that work with nothing else and never hit back. The store sells a sword, axe, club, wraps,
+bow, wand and shield for exercise, each with 5,000, 7,500, 14,000 or 25,000 charges; the more at once, the less a charge costs. Use one next to an exercise dummy, or
+within seven tiles with a bow or wand, and it goes on by itself: a charge every two seconds, each worth seven hits on a training dummy. In high skills, where a level takes millions of hits, it is worth more: 5,000 charges are always a whole level at skill 50, and half of one at 100. Walking away, attacking
+something or using it again stops it, and what is left stays for the next time. Only wand and shield are for every class. No bulk sale and no cavebot ever sells one.
 
 Stairs, holes, ladders, ropes and portals lead to other maps. The Sunken Crypt is a
 dungeon: it takes a Bone Key, every group gets its own copy, and after beating the
@@ -286,6 +291,17 @@ and later let you have a second one.
 
 Press **Follow** on up to 10 creatures and bosses, and the **Tracker** (O) at the side counts
 along. It also shows how an echo raid around you goes.
+
+### Necromancers
+
+Whatever dies in sight of a **necromancer** leaves a corpse for a while, bones with a green shimmer. **Raise Skeleton** and **Raise Skeletal Mage**
+wake the closest one as a servant that fights for 90 seconds, **Corpse Explosion** blows up the one with the most enemies around it, and **Flay** tears one
+out of an enemy that still lives, for fights with a single boss. A Gravelord **revives** the strongest corpse as what it was, and with
+the ultimate, **Legion**, all of them rise at once.
+
+There can be two servants at first and seven at level 80, and up to five more with the tree. They attack what their master attacks, or else what
+attacks their master, take 30% of the blows meant for their master, follow through every portal and stand in nobody's way. What they do counts as done by
+their master. The cavebot wakes and blows up corpses by itself.
 
 ### Computer players
 
@@ -402,7 +418,7 @@ free, but not in a fight. The numbers can be changed in the studio.
 ### Passive tree
 
 Every level gives a point, until the whole tree is learned, and each ascension 12 more. They are spent in a web
-of two thousand nodes (T). Each of the five classes begins in another place, with clusters
+of two thousand nodes (T). Each of the six classes begins in another place, with clusters
 and keystones made for it. A click on any node
 plans the shortest way to it. **Notables** in the middle of a cluster are strong,
 **keystones** on the rim change how you fight and take something away in return, and
@@ -642,6 +658,8 @@ The load test uses its own temporary database.
 | `.github/workflows` | Tests and releases on GitHub |
 | `server/game/wheel.py`, `guild.py`, `party.py` | The wheel of destiny, guilds, groups |
 | `server/game/hunt.py`, `client/src/game/analysis.ts` | What the hunt analyser counts, and what it makes of it |
+| `server/game/training.py`, `exercise.py` | Training dummies, and exercise weapons |
+| `server/game/legion.py` | Corpses, and the servants of the necromancers |
 | `server/game/generator.py` | Families and fighting styles for generated monsters |
 | `content` | Maps, classes, monsters, items, quests, spells, the wheel, the store and sprites |
 | `tools/make_keyart.py` | Paints the picture of the login page from the creatures in `keyart_models.py`. It needs numpy, scipy and pillow, which the game does not |
@@ -656,7 +674,7 @@ loses every change made to it. `tools/make_town.py --overwrite` then puts the to
 `tools/make_ordeals.py`, `make_wilds.py` and `make_endurance.py` have made the great quests, the wild regions
 with the floors below World's End, and the rooms of the Endless Stair. With `--overwrite` they make them again and lose
 the changes made to those, but leave everything else alone. `make_catacombs.py`, which has made
-the Catacombs of Rathmoor, `make_tidewrack.py`, and `make_nhalgrim.py`, which has made the island, its prison and its boss, come after `make_wilds.py`. Run `tools/make_weapons.py` afterwards: it gives every weapon to its class.
+the Catacombs of Rathmoor, `make_tidewrack.py`, and `make_nhalgrim.py`, which has made the island, its prison and its boss, come after `make_wilds.py`. Run `tools/make_weapons.py` afterwards: it gives every weapon to its class. `tools/make_exercise.py` makes the exercise weapons with their prices, and `tools/make_necromancer.py` has made the necromancers, their spells and their side of the wheel.
 
 The art is the Open Tibia Sprite Pack, CC BY 4.0. Its licence requires the credit
 on the login screen; see `content/CREDITS.md`.

@@ -625,6 +625,10 @@ label.check input { width: auto; accent-color: var(--accent); }
 .products li > div { flex: 1; min-width: 0; }
 .products small { display: block; }
 .products li > button { min-width: 7rem; }
+.products li.sizes { flex-wrap: wrap; gap: 0.35rem; }
+.products li.sizes > div { flex: 1 0 100%; display: flex; align-items: baseline; gap: 0.6rem; }
+.products li.sizes > button { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 0.1rem; padding: 0.35rem 0.1rem; font-size: 0.72rem; white-space: nowrap; }
+.products li.sizes > button:disabled .item-icon { opacity: 0.45; }
 .contents { display: flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; font-size: 0.875rem; margin-top: 0.25rem; }
 .contents .item-icon { zoom: 0.75; }
 .window .spend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0.3rem 0 0.6rem; }

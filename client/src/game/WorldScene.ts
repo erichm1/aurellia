@@ -26,6 +26,56 @@ const ELEMENTS: Record<string, number> = {
   HASTE: 0xffe28a,
 };
 const CRITICAL = 0xffa132;
+
+/** What is left of somebody: a skull on crossed bones, twice as large as it is shown. */
+function bones(): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const c = canvas.getContext("2d")!;
+  const glow = c.createRadialGradient(32, 36, 4, 32, 36, 30);
+  glow.addColorStop(0, "rgba(110, 230, 150, 0.55)");
+  glow.addColorStop(1, "rgba(110, 230, 150, 0)");
+  c.fillStyle = glow;
+  c.fillRect(0, 0, 64, 64);
+  c.lineCap = "round";
+  for (const [color, width] of [["#241d16", 9], ["#cfc5a8", 5]] as const) {
+    c.strokeStyle = c.fillStyle = color;
+    c.lineWidth = width;
+    for (const [x1, y1, x2, y2] of [[12, 30, 52, 50], [52, 30, 12, 50], [20, 54, 44, 55]]) {
+      c.beginPath();
+      c.moveTo(x1, y1);
+      c.lineTo(x2, y2);
+      c.stroke();
+      for (const [x, y] of [[x1, y1 - 2], [x1, y1 + 3], [x2, y2 - 2], [x2, y2 + 3]]) {
+        c.beginPath();
+        c.arc(x, y, width / 2, 0, 7);
+        c.fill();
+      }
+    }
+  }
+  const skull = (color: string, more: number) => {
+    c.fillStyle = color;
+    c.beginPath();
+    c.arc(32, 28, 13 + more, 0, 7);
+    c.rect(25 - more, 34, 14 + 2 * more, 11 + more);
+    c.fill();
+  };
+  skull("#241d16", 2);
+  skull("#e8dfc4", 0);
+  c.fillStyle = "#fffbe8";
+  c.beginPath();
+  c.ellipse(27, 21, 5, 3, -0.6, 0, 7);
+  c.fill();
+  c.fillStyle = "#241d16";
+  for (const x of [26.5, 37.5]) {
+    c.beginPath();
+    c.ellipse(x, 30, 3.6, 4.2, 0, 0, 7);
+    c.fill();
+  }
+  c.fillRect(31, 35, 2, 3);
+  for (const x of [28, 31.5, 35]) c.fillRect(x, 40, 1.4, 5);
+  return canvas;
+}
 const LIFE = 0xff5a64;
 const MANA = 0x6aa8ff;
 /** How many critical hits flash at the same time, and how many drops fly for each kind of leech. */
@@ -297,7 +347,30 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.centerOn(this.snap(this.left(x + 1)) - TILE / 2, this.snap(this.top(y + 1)) - TILE / 2);
     this.drawThings();
     this.drawPiles();
+    this.drawCorpses(now);
     this.drawMarks();
+  }
+
+  private corpses = new Map<string, Phaser.GameObjects.Image>();
+
+  /** Bones with a green shimmer, for as long as somebody can wake them. */
+  private drawCorpses(now: number): void {
+    const { corpses } = this.client;
+    for (const [tile, picture] of this.corpses) {
+      if ((corpses.get(tile)?.until ?? 0) > now) continue;
+      picture.destroy();
+      this.corpses.delete(tile);
+    }
+    for (const [tile, { x, y, until }] of corpses) {
+      if (until <= now) continue;
+      let picture = this.corpses.get(tile);
+      if (!picture) {
+        if (!this.textures.exists("corpse")) this.textures.addCanvas("corpse", bones());
+        picture = this.add.image(this.left(x + 0.5), this.top(y + 0.6), "corpse").setDepth(DEPTH.floor + 0.5).setScale(0.5).setAngle(((x * 7 + y * 13) % 5) * 8 - 16);
+        this.corpses.set(tile, picture);
+      }
+      picture.setAlpha(0.86 + 0.14 * Math.sin(now / 400 + x));
+    }
   }
 
   private drawPiles(): void {
@@ -338,7 +411,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.led.to === `${x},${y}` || !this.client.ground.inside(x, y)) return;
     this.led = { to: `${x},${y}`, at: now };
     // Whoever clicks on a wall, a tree or somebody means the ground next to it.
-    const taken = [...this.client.others.values()].some(({ info }) => info.x === x && info.y === y && !info.echo);
+    const taken = [...this.client.others.values()].some(({ info }) => info.x === x && info.y === y && !info.echo && !info.servant);
     this.walk(x, y, taken || !this.client.ground.walkable(x, y) ? 1 : 0);
   }
 
@@ -358,7 +431,7 @@ export class WorldScene extends Phaser.Scene {
     const { x, y } = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
     let best: Entity | null = null;
     for (const [entity, { sprite, headroom, middle }] of this.avatars) {
-      if (entity === this.client.me || Math.abs(x - sprite.x + middle) > Math.max(15, headroom / 2)) continue;
+      if (entity === this.client.me || entity.info.servant || Math.abs(x - sprite.x + middle) > Math.max(15, headroom / 2)) continue;
       if (y > sprite.y || y < sprite.y - headroom) continue;
       if (!best || sprite.y > this.avatars.get(best)!.sprite.y) best = entity; // the one drawn in front
     }
@@ -417,6 +490,7 @@ export class WorldScene extends Phaser.Scene {
     const pose = this.client.art.tileset.looks[info.look.sprite]?.flies ? wingbeat(now + info.id * 97) : glide.stride;
     const larger = (info.look.scale ?? 100) / 100 - 1;
     const depth = depthAt(glide.x - this.client.origin[0], glide.y - this.client.origin[1]) + 0.02;
+    if (info.servant && !avatar.ring) avatar.ring = this.add.ellipse(0, 0, 26, 16, 0x6fe09a, 0.22).setStrokeStyle(1, 0x9ff0bd, info.servant === this.client.me.info.id ? 0.8 : 0.3);
     const alpha = entity === this.client.me && this.client.modes.includes("ghost") ? 0.45 : info.echo ? 0.4 + 0.15 * Math.sin(now / 350) : 1;
     avatar.mount = this.beast(avatar.mount, info.mount);
     if (avatar.mount) this.place(avatar.mount, glide.x, glide.y, glide.direction, glide.stride).setDepth(depth - 0.005).setAlpha(alpha);
@@ -518,8 +592,8 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private introduce(entity: Entity): Avatar {
-    const { monster, boss, npc, echo, title } = entity.info;
-    const color = title === "CPU" ? "#bcb3d6" : title ? "#8fe3ff" : entity === this.client.me ? "#ffe9a8" : boss ? "#ff7a5c" : entity.info.strain ? strainColor(entity.info)! : monster ? "#ffb59c" : echo ? "#c3adff" : npc ? "#9fe0b0" : "#ffffff";
+    const { monster, boss, npc, echo, servant, title } = entity.info;
+    const color = title === "CPU" ? "#bcb3d6" : title ? "#8fe3ff" : entity === this.client.me ? "#ffe9a8" : boss ? "#ff7a5c" : entity.info.strain ? strainColor(entity.info)! : monster ? "#ffb59c" : echo ? "#c3adff" : servant ? "#9fe8b4" : npc ? "#9fe0b0" : "#ffffff";
     const avatar: Avatar = {
       sprite: this.add.sprite(0, 0, "objects").setOrigin(1, 1),
       label: this.text(nameOf(entity.info), color, boss || entity.info.strain ? 11 : 9).setDepth(DEPTH.names),
@@ -614,6 +688,9 @@ export class WorldScene extends Phaser.Scene {
       }
       case p.E_HEAL:
         if (event[3] > 0) this.float(event[1], event[2], `+${event[3]}`, 0x8ff08a, 10);
+        break;
+      case p.E_SPARK:
+        this.burst(this.left(event[1] + 0.5), this.top(event[2] + 0.4));
         break;
       case p.E_TEXT:
         this.float(event[1], event[2], event[3], 0xffe28a, 11);

@@ -16,6 +16,7 @@ import { BestiaryWindow } from "./BestiaryWindow";
 import { BossWindow, ResultWindow } from "./BossWindow";
 import type { FightResult } from "../net/protocol";
 import { BotBar, BotWindow } from "./BotWindow";
+import { ExerciseBar } from "./ExerciseBar";
 import { CamLight, CamWindow } from "./CamWindow";
 import { CharacterWindow } from "./CharacterWindow";
 import { Chat } from "./Chat";
@@ -319,6 +320,7 @@ export function GameScreen({ character, onLeave }: Props) {
             <div className="center">
               <CamLight onStopped={() => setOpen("cam")} />
               <BotBar bot={bot} />
+              <ExerciseBar client={client} />
               <Requests client={client} />
               <Hint client={client} />
               <ActionBar client={client} character={character} setup={setup} onSaved={setSetup} onEdit={setButton} />

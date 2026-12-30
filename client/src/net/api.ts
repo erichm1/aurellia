@@ -151,6 +151,8 @@ export interface Spell {
   range_tiles: number;
   effect: string;
   target: string;
+  /** The radius, or how far it reaches. */
+  size: number;
   /** The attribute that has to be mastered, for ultimate spells. */
   mastery: string;
   /** Saying this to those nearby casts it. */
@@ -188,6 +190,8 @@ export interface ItemKind {
   most_stage: number;
   gem: Gem | null;
   use: ItemUse | null;
+  /** The skill it teaches on an exercise dummy. Its charges are how many you have. */
+  exercise: string;
 }
 
 /** Something an item or pet does. */
@@ -661,6 +665,8 @@ export interface MonsterEntry {
   is_boss?: boolean;
   /** To train on: it cannot be destroyed and pays nothing. */
   is_dummy?: boolean;
+  /** Such a dummy, but only for exercise weapons. */
+  is_exercise?: boolean;
   /** Hits far harder after fighting this long. 0 for never. */
   enrage_seconds?: number;
   phases?: Phase[];

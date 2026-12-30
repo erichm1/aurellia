@@ -14,7 +14,7 @@ from game.persistence import Persistence, mend
 from tests.helpers import item_kind
 
 OWN = {"SWORD": {"SWORD", "STRENGTH"}, "AXE": {"AXE", "STRENGTH"}, "CLUB": {"CLUB", "STRENGTH"}, "MELEE": {"MELEE", "STRENGTH", "DEXTERITY"}, "DISTANCE": {"DISTANCE", "DEXTERITY"}, "MAGIC": {"MAGIC", "INTELLIGENCE"}}
-CLASSES = {"vanguard": {"SWORD", "AXE", "CLUB", "SHIELDING", "STRENGTH"}, "ranger": OWN["DISTANCE"], "arcanist": OWN["MAGIC"], "warden": OWN["MAGIC"], "monk": OWN["MELEE"]}
+CLASSES = {"vanguard": {"SWORD", "AXE", "CLUB", "SHIELDING", "STRENGTH"}, "ranger": OWN["DISTANCE"], "arcanist": OWN["MAGIC"], "warden": OWN["MAGIC"], "monk": OWN["MELEE"], "necromancer": OWN["MAGIC"]}
 FIGHTER, MAGE = frozenset(CLASSES["vanguard"]), frozenset(CLASSES["arcanist"])
 
 

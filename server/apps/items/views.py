@@ -9,7 +9,7 @@ from game.tree import EFFECTS
 FIELDS = (
     "key", "name", "description", "sprite", "kind", "slot", "two_handed", "level_required", "vocations", "max_stack", "value",
     "armor", "attack", "attack_range", "weapon_skill", "element", "ammo", "bonuses", "resist", "room", "use",
-    "tier_class", "enchant_slots", "most_plus", "sockets", "most_stage", "gem",
+    "tier_class", "enchant_slots", "most_plus", "sockets", "most_stage", "gem", "exercise",
 )  # fmt: skip
 
 

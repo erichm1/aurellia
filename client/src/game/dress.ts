@@ -272,6 +272,7 @@ const HELD: Record<string, { scale: number; grip: number }> = {
   Clubs: { scale: 0.56, grip: 0.18 },
   Bows: { scale: 0.58, grip: 0.5 },
   "Wands and staves": { scale: 0.6, grip: 0.42 },
+  Scythes: { scale: 0.72, grip: 0.4 },
 };
 const FIST = 0.36;
 const SHIELD = 0.5;
@@ -395,7 +396,7 @@ export function dress(figure: Figure, worn: Outfit, names: Partial<Record<Visibl
     }
   };
   const { MAIN_HAND: main, OFF_HAND: off } = worn;
-  const upright = main && (main.group === "Wands and staves" || (main.group === "Bows" && !/crossbow/.test(names.MAIN_HAND ?? "")));
+  const upright = main && (main.group === "Wands and staves" || main.group === "Scythes" || (main.group === "Bows" && !/crossbow/.test(names.MAIN_HAND ?? "")));
   const lean = Math.SQRT1_2;
   for (let frame = 0; frame < 4 * STEPS; frame++) {
     const [facing, step] = [Math.floor(frame / STEPS), frame % STEPS];

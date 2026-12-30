@@ -435,7 +435,7 @@ class GenerateView(StudioView):
         if theme is not None and theme not in generator.THEMES or role is not None and role not in generator.ROLES:
             raise sync.ContentError("Unknown theme or role.")
         monsters = sync.read("monsters.json")
-        goods = [(i["key"], i.get("value", 0), i["kind"], i.get("level_required", 1)) for i in sync.read("items.json")]
+        goods = [(i["key"], i.get("value", 0), i["kind"], i.get("level_required", 1)) for i in sync.read("items.json") if not i.get("exercise")]
         helpers = [(m["key"], m["level"]) for m in monsters if not m.get("is_boss") and not m.get("is_dummy")]
         taken = {monster["key"] for monster in monsters}
         drafts = []

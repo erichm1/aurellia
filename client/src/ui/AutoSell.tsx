@@ -33,7 +33,7 @@ export function readChoice(text: string | null): Choice {
 /** Whether somebody who chose that wants to sell it. What it took work to make is left out, and so are treasures. */
 export function chosenToSell(client: GameClient, item: Owned, { sorts, rarity }: Choice): boolean {
   const kind = client.kinds.get(item.key);
-  if (!kind || client.isLocked(item) || kind.slot === "BACKPACK" || item.tier || item.enchants.length || item.craft?.[0] || item.craft?.[2] || item.craft?.[4].length) return false;
+  if (!kind || kind.exercise || client.isLocked(item) || kind.slot === "BACKPACK" || item.tier || item.enchants.length || item.craft?.[0] || item.craft?.[2] || item.craft?.[4].length) return false;
   if (kind.gem) return sorts.includes("gems");
   if (kind.slot === "AMMO" || kind.kind === "POTION" || kind.kind === "RUNE") return sorts.includes("supplies");
   if (kind.slot) return sorts.includes("gear") && (item.craft?.[1] ?? 0) <= rarity;
@@ -54,7 +54,7 @@ export function AutoSellPart({ client }: { client: GameClient }) {
       </label>
       <p>
         <small>
-          At once, wherever you are, for {percent}% of what a merchant gives. Gems, treasures, potions, rare and improved things go too. Only what you have <b>locked</b> stays. A cavebot can also
+          At once, wherever you are, for {percent}% of what a merchant gives. Gems, treasures, potions, rare and improved things go too. Only what you have <b>locked</b> and exercise weapons stay. A cavebot can also
           walk to town with it, see its rules.
         </small>
       </p>
