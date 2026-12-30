@@ -15,7 +15,6 @@ import { Bar } from "./Hud";
 import { BackpacksPanel, InventoryPanel } from "./InventoryWindow";
 import { type DockName, type LayoutControl, onSide, type PanelName } from "./layout";
 import { MiniMap } from "./MapWindow";
-import menuSheet from "./menu.png";
 import { packLabel, PackPanel, panelOf } from "./PackPanels";
 import { isStaff } from "./StaffWindow";
 import { TrackerPanel } from "./TrackerPanel";
@@ -110,11 +109,11 @@ export interface MenuEntry {
 /** The pictures in menu.png, see tools/make_menu.py. */
 const MENU_ICONS = [
   "Inventory", "Backpacks", "Battle", "Skills", "Character", "Spells", "Tree", "Wheel", "Quests", "Bosses", "Bestiary", "Tracker", "Analyser",
-  "Guild", "Pets", "Achievements", "Store", "Bots", "Cam", "Hotkeys", "Options", "Staff", "Map", "Tour", "Leave",
+  "Guild", "Pets", "Achievements", "Calendar", "Store", "Bots", "Cam", "Hotkeys", "Options", "Staff", "Map", "Tour", "Leave",
 ];
 
 /** One button for each window. It stays pressed in while the window is open. What it is for shows as soon as you point at it. */
-function Menu({ entries, online, ping }: { entries: MenuEntry[]; online: number; ping: number | null }) {
+function Menu({ entries }: { entries: MenuEntry[] }) {
   const [tip, setTip] = useState<{ label: string; box: DOMRect } | null>(null);
   const about = tip && entries.find(({ label }) => label === tip.label);
   const hide = () => setTip(null);
@@ -125,7 +124,7 @@ function Menu({ entries, online, ping }: { entries: MenuEntry[]; online: number;
           const show = (event: { currentTarget: Element }) => setTip({ label, box: event.currentTarget.getBoundingClientRect() });
           return (
             <button key={label} data-tour={label} onClick={act} aria-pressed={open} aria-label={label} onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide}>
-              <span className="menu-icon" style={{ backgroundImage: `url("${menuSheet}")`, backgroundPosition: `${-32 * MENU_ICONS.indexOf(label)}px 0` }} />
+              <span className="menu-icon" style={{ backgroundPosition: `${-32 * MENU_ICONS.indexOf(label)}px 0` }} />
               {news && <span className="unread" aria-label={news} />}
             </button>
           );
@@ -143,9 +142,6 @@ function Menu({ entries, online, ping }: { entries: MenuEntry[]; online: number;
           </div>,
           document.querySelector(".game") ?? document.body,
         )}
-      <small className="muted online">
-        {online} online{ping !== null && `, ${ping} ms`}
-      </small>
     </>
   );
 }
@@ -156,15 +152,13 @@ interface Props {
   character: Character;
   layout: LayoutControl;
   entries: MenuEntry[];
-  online: number;
-  ping: number | null;
   mapOpen: boolean;
   onMap: () => void;
   onAttributes: () => void;
   onBestiary: () => void;
 }
 
-export function Sidebars({ client, bot, character, layout, entries, online, ping, mapOpen, onMap, onAttributes, onBestiary }: Props) {
+export function Sidebars({ client, bot, character, layout, entries, mapOpen, onMap, onAttributes, onBestiary }: Props) {
   useClientEvents(client, "guild", "tree", "sheet", "staff", "place", "items", "depot", "trade", "autosell");
   const [selected, setSelected] = useState<number | null>(null);
   const selection = { id: selected, select: (id: number | null) => setSelected((old) => (old === id ? null : id)) };
@@ -229,7 +223,7 @@ export function Sidebars({ client, bot, character, layout, entries, online, ping
           </Block>
         )}
         <Block layout={layout} name="menu" title="Menu">
-          <Menu entries={menu} online={online} ping={ping} />
+          <Menu entries={menu} />
         </Block>
         {side(false)}
       </aside>

@@ -302,6 +302,17 @@ def test_old_rows_go(make_account):
     assert cleanup.tidy() == 0
 
 
+def test_the_login_page_knows_how_many_people_play(api_for, db):
+    api = api_for()
+    assert api.get("/api/online").json() == {"players": None}
+    players = [{"name": "Aldric", "cpu": False}, {"name": "Bram", "cpu": True}, {"name": "Rowena", "cpu": False}]
+    ServerStatus.objects.create(updated_at=timezone.now(), data={"running": True, "players": players})
+    reply = api.get("/api/online")
+    assert reply.status_code == 200 and reply.json() == {"players": 2}  # a number, and nothing about who it is
+    ServerStatus.objects.update(updated_at=timezone.now() - timedelta(seconds=30))
+    assert api.get("/api/online").json() == {"players": None}
+
+
 def test_health(api_for, db):
     api = api_for()
     assert api.get("/api/health").status_code == 503

@@ -26,6 +26,7 @@ client.
 
 **[Download the newest version](https://github.com/erichm1/aurellia/releases/latest)** for Windows, Mac or Linux: see [The desktop program](#the-desktop-program).
 
+<p align="center"><img src="docs/images/login.webp" alt="The login page: Vhorazul, an Abyssal Maw and an Infernal Maw before the walls of Rivermeet" width="90%"></p>
 <p align="center"><img src="docs/images/fight.webp" alt="A fight in the Catacombs of Rathmoor" width="90%"></p>
 <p align="center">
   <img src="docs/images/town.webp" alt="The square of Rivermeet, with the skills on the left" width="44%">
@@ -50,7 +51,9 @@ Open http://localhost:5173, or the desktop program. Emails are printed in that s
 there for the link that confirms a new account. Ctrl+C saves everyone and stops.
 
 To play as two people, use a second browser or a private window: one account
-can only have one character online.
+can only have one character online. The login page shows how many people play;
+in the game a small light shows how fast the connection is: green up to 40 ms,
+yellow up to 200 ms, red above. Point at it to read the number.
 
 | Key | What it does |
 |---|---|
@@ -74,6 +77,7 @@ can only have one character online.
 | Enter | Chat, in the channel whose tab is open |
 
 The **action bar** has twelve buttons in a row, and up to three rows (**+** and **−** next to it).
+A button counts down the seconds until its spell or potion can be used again, and shows its key in the lower right corner.
 Click an empty button, or right-click any, to choose its key and up to three spells and items.
 They are numbered 0, 1 and 2: one press uses the first that is ready, or all that are if you
 prefer. You can also drag items from the inventory onto a button, and buttons onto each other
@@ -164,6 +168,9 @@ the cavebot. You can go on playing meanwhile, and end it with Skip or Escape. **
 
 ### The world
 
+Rivermeet is a walled town with a gate on each side, four of them, and towers on its corners. Its houses have floors, furniture and roofs. The roof of
+a house lifts when you go in and closes behind you, and nobody sees from outside who is under it. Some houses have a second storey, up the stairs.
+
 Stairs, holes, ladders, ropes and portals lead to other maps. The Sunken Crypt is a
 dungeon: it takes a Bone Key, every group gets its own copy, and after beating the
 boss you have to wait before you can go in again. People with a **!** have a quest, and with a **?**
@@ -215,6 +222,18 @@ small map says when the water turns. The old well in the south-east leads down t
 A place with a tide is two maps of the same size that take turns. `content/tides.json` says which ones, how many seconds each lasts, and what players
 are told. All ways lead to the map for low water; the water decides the rest. Computer players stay out of such places.
 
+### The island of Nhalgrim
+
+The door in the middle of the Wayfarers' Crossing leads, from level 390, to **Nhalgrim**: an island with two valleys, a ruined city, mines, a flooded
+cistern and a volcano. Twelve kinds of monsters of level 400 to 530 live there, among them the Abyssal Maw, the Infernal Maw and Robotron. There is a
+camp where the ship lands, and Haven, a walled town in the north-west.
+
+Below the city lies a **prison of eight floors**. The first is for level 440, the last for level 2,400, and each floor is far harder than the
+one before. Wardens hold the second, fourth, sixth and eighth floor.
+
+In the green hollow in the south, from level 2,800, a hole leads down to **Vhorazul, the Waking Nightmare**, with 400 million health the hardest boss of the
+game. He changes five times, loses his patience after half an hour, and leaves the **Dreamshard** equipment, the best there is. Bring everybody you know.
+
 ### Endurance
 
 Another portal in Rivermeet, from level 8, leads to the **Endless Stair**: room after room, only for you.
@@ -225,7 +244,7 @@ room has a champion. A room pays when it is clear, and only then the way on open
 - gold, supplies and equipment, never above your level and always made for your class.
 
 If you die you lose nothing, but the room you die in pays nothing, and you begin again at the first. The
-stairs lead out at any time. The numbers are in `content/endurance.json`.
+stairs lead out at any time. The bot can climb it for you, see **Bots**. The numbers are in `content/endurance.json`.
 
 ### The three great quests
 
@@ -279,8 +298,8 @@ outgrown it. It walks all floors of that cave and fights everything there that y
 take on. You can also choose a cave yourself, or a **whole place**: every floor, every monster
 and every boss, however strong, dungeons and lairs too if you have what it takes to get in. In
 a dungeon it stays until nobody is left. Or record your own waypoints, or set them on the map. **Automatic** finds a hunting ground for your level by itself,
-and **Quests** accepts and finishes quests; if a quest, a boss or a dungeon is not available yet, it does another one first, or hunts until then. Bosses that keep the way to another one closed come first. All of them fight, heal, pick up loot, and walk
-to town to sell and buy, following what you set under **Rules**, where you also choose the haste spell that it keeps going. With full backpacks the cavebot
+and **Quests** accepts and finishes quests: every one it is ready for, or only those you tick in its list, with their bosses and dungeons, until they are done. If a quest, a boss or a dungeon is not available yet, it does another one first, or hunts until then. Bosses that keep the way to another one closed come first. **Stair** climbs the Endless Stair: it walks there, clears room after room, and after a fall it recovers, buys what it needs and begins again. It can also leave after a room that you set. All of them fight, heal, pick up loot, and walk
+to town to sell and buy, following what you set under **Rules**, where you also choose the haste spell that it keeps going. They walk straight on through the marked ground of a monster's spell and keep fighting; tick **Step out of marked attacks** to have them avoid it, which is slower. With full backpacks the cavebot
 sells everything that is not locked: at once, on the spot, for 80%, or, if you choose that, it walks to town, sells it for the full price, buys more
 backpacks, up to the limit of 20, and goes back to its cave. It only leaves itself what is better than what you wear,
 the potions and ammunition you set, keys, and while it does quests what they ask for. Untick **Sell everything that is not locked or better than what you wear** and it keeps gems, treasures, improved things, what
@@ -440,7 +459,7 @@ new characters start with on each class, and shopkeepers with the **People** too
 the map. Deleting an item only stops it from being found or bought: players who
 own one keep it.
 
-Maps have layers of their own for ways to other maps, chests and dungeon rules.
+Maps have layers of their own for roofs, which open for whoever is below, for ways to other maps, chests and dungeon rules.
 **Quests** has the goals, texts and rewards. **Tiers** sets what each step costs and adds, and
 **Enchantments** what an enchanter offers; how high an item can go is part of the
 item. **Wheel** has the bonuses and ultimate spells, and **Store** what crowns buy.
@@ -461,7 +480,9 @@ The studio writes the files in `content`, which are what the game is built from.
 The last 40 versions of each file are kept in `server/data/content-backups`; to go
 back, copy one over the file in `content` and run `manage.py sync_content`.
 
-Rates and events are in the staff panel. `manage.py rates` also shows and changes the experience, skill, magic and loot rates,
+Rates and events are in the staff panel. An event multiplies experience, skills, magic or loot for a while, or is a **rapid respawn**:
+monsters come back that many times as fast, but bosses do not. Players see all of them in the **Calendar** (in the menu): a month at a glance,
+what is going on now, and what comes next. `manage.py rates` also shows and changes the experience, skill, magic and loot rates,
 for example `rates event loot 2 --hours 48`. The loot rate changes how often items
 drop.
 
@@ -484,7 +505,7 @@ the confirmation emails.
 a service that watches it. Logs are in `server/data/logs`.
 
 **Ranking** in the staff panel lists the best players with the experience and the level-ups of each day (by the
-server's clock), week by week, with a green ▲ for whoever went up and a red ▼ for whoever lost more than they gained by dying; the page of a character shows its last two weeks,
+server's clock), week by week, with a small green ▲ for whoever went up and a red ▼ for whoever lost more than they gained by dying; the page of a character shows its last two weeks,
 and its deaths: when, by whom, where and what each cost. Players see their own in the **Character** window.
 
 **Economy** in the staff panel compares what players own with the item and gold logs, all at one moment, so
@@ -609,6 +630,7 @@ The load test uses its own temporary database.
 | `server/game/tree.py`, `passives.py` | The passive tree: its rules, and learning in it |
 | `client/src/game/bot.ts`, `plans.ts`, `caves.ts`, `atlas.ts` | The bots: what they do, what they decide, caves and their waypoints, and finding the way |
 | `client/src/game/chase.ts`, `cam.ts` | Walking after what you attack, and recording videos |
+| `client/src/game/fine.ts`, `finer.ts` | The fine pictures of figures for Full HD: enlarged without steps, and with pictures in between for the walk |
 | `client/src/game/view.ts`, `options.ts` | How sharp the world is drawn and what of it is in view, and the player's options |
 | `client/src/ui/ActionBar.tsx`, `server/apps/characters/hotkeys.py` | The action bar and hotkeys |
 | `desktop` | The desktop program |
@@ -617,18 +639,19 @@ The load test uses its own temporary database.
 | `server/game/hunt.py`, `client/src/game/analysis.ts` | What the hunt analyser counts, and what it makes of it |
 | `server/game/generator.py` | Families and fighting styles for generated monsters |
 | `content` | Maps, classes, monsters, items, quests, spells, the wheel, the store and sprites |
+| `tools/make_keyart.py` | Paints the picture of the login page from the creatures in `keyart_models.py`. It needs numpy, scipy and pillow, which the game does not |
 | `tools/make_menu.py`, `make_icons.py`, `spell_pictures.py` | Draw the icons of the menu and of the spells, a different one for each spell |
 | `tools/make_sprites.py`, `headgear.py` | Cuts the sprites out of `tools/art`; add new ones here. Builds the helmets, hats, wings and horns that characters wear |
 | `tools/creatures.py` | Models the monsters the art shows from one side only, so that they turn and walk; used by the one above |
 | `docs/schema.sql` | Approved database design for all phases |
 
 `tools/make_map.py --overwrite` builds the starter map again from scratch, and
-loses every change made to it.
+loses every change made to it. `tools/make_town.py --overwrite` then puts the town of Rivermeet there, with its walls, houses and roofs, and makes the floors upstairs.
 
 `tools/make_ordeals.py`, `make_wilds.py` and `make_endurance.py` have made the great quests, the wild regions
 with the floors below World's End, and the rooms of the Endless Stair. With `--overwrite` they make them again and lose
 the changes made to those, but leave everything else alone. `make_catacombs.py`, which has made
-the Catacombs of Rathmoor, and `make_tidewrack.py` come after `make_wilds.py`. Run `tools/make_weapons.py` afterwards: it gives every weapon to its class.
+the Catacombs of Rathmoor, `make_tidewrack.py`, and `make_nhalgrim.py`, which has made the island, its prison and its boss, come after `make_wilds.py`. Run `tools/make_weapons.py` afterwards: it gives every weapon to its class.
 
 The art is the Open Tibia Sprite Pack, CC BY 4.0. Its licence requires the credit
 on the login screen; see `content/CREDITS.md`.

@@ -3,7 +3,8 @@
     server\\.venv\\Scripts\\python tools\\make_map.py --overwrite
 
 The map belongs to the map editor after this, so running it again throws away
-every change made there. That is why it asks for --overwrite.
+every change made there. That is why it asks for --overwrite. Run tools/make_town.py
+after it, which builds the town.
 """
 
 import json

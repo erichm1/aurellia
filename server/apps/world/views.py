@@ -31,6 +31,13 @@ def _turning(slots: dict[int, int]) -> list[dict]:
     return found
 
 
+def _stair(slots: dict[int, int]) -> dict | None:
+    """The rooms of the endurance mode."""
+    row = GameRules.objects.filter(pk="endurance").first()
+    where = row and dict(GameMap.objects.values_list("key", "id")).get(row.data["map"])
+    return {"slot": slots[where], "rooms": row.data["rooms"]} if where else None
+
+
 def guide(density: int) -> dict:
     slots = dict(GameMap.objects.values_list("id", "slot"))
     crowd = lambda row: rules.crowd(row.amount, density, row.monster.level, row.monster.is_boss, row.map.kind)  # noqa: E731
@@ -47,6 +54,7 @@ def guide(density: int) -> dict:
             }
             for link in MapLink.objects.select_related("item_def")
         ] + _turning(slots),
+        "stair": _stair(slots),
         "people": [
             at(npc) | {
                 "key": npc.key, "name": npc.name, "buys": npc.buys, "bank": npc.bank,

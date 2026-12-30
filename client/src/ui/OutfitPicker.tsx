@@ -55,7 +55,7 @@ export function OutfitPicker({ value, classLook, onChange }: { value: Look | nul
   return (
     <div className="outfit">
       <button type="button" className="stage-view" title="Turn around" aria-label="Turn around" onClick={() => setFacing((facing + 1) % 4)}>
-        <LookView look={shown} zoom={3} facing={facing} walking />
+        <LookView look={shown} zoom={3} facing={facing} walking fine />
       </button>
       <div className="choices" role="group" aria-label="Outfit">
         {outfits.map(([sprite, info]) => (

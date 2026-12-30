@@ -13,7 +13,7 @@ import { chestKey, type Ground, grounds, nextTask, patrol, TALK, type Task } fro
 import { plainName, risk, threat } from "./strains";
 import { itemLevel } from "../ui/tiers";
 
-export type Mode = "off" | "walk" | "route" | "hunt" | "quests";
+export type Mode = "off" | "walk" | "route" | "hunt" | "quests" | "stair";
 
 export interface Waypoint extends Spot {
   /** Seconds to stand there and fight before going on. */
@@ -31,6 +31,8 @@ export interface Settings {
   haste: string;
   /** Spells that hit an area are for this many monsters or more. */
   crowd: number;
+  /** Whether it steps out of what is about to be hit and waits in front of it. Otherwise it goes on as if nothing was there. */
+  dodge: boolean;
   /** Names of monsters it does not attack. */
   avoid: string[];
   loot: boolean;
@@ -52,6 +54,10 @@ export interface Settings {
   goOn: boolean;
   /** Whether to try bosses and dungeons for quests. */
   bosses: boolean;
+  /** Keys of the quests it does. None: every quest it is ready for. */
+  quests: string[];
+  /** The room of the Endless Stair after which it leaves and begins again. 0: it goes on until it falls. */
+  lastRoom: number;
   /** Where the cavebot goes: AUTO for one that suits the level, OWN for the waypoints below, or the key of a cave. */
   cave: string;
   /** Whether it walks the other floors of its cave as well, and fights everything there that it can take on. */
@@ -63,7 +69,7 @@ export const AUTO = "auto";
 export const OWN = "own";
 
 export const DEFAULTS: Settings = {
-  heal: 65, mana: 30, retreat: 25, skip: [], haste: "", crowd: 2, avoid: [], loot: true, trips: true, everything: true, town: false, materials: false, rarity: 2, packs: true, stock: 20, goOn: false, bosses: false, cave: AUTO, floors: true, waypoints: [],
+  heal: 65, mana: 30, retreat: 25, skip: [], haste: "", crowd: 2, dodge: false, avoid: [], loot: true, trips: true, everything: true, town: false, materials: false, rarity: 2, packs: true, stock: 20, goOn: false, bosses: false, quests: [], lastRoom: 0, cave: AUTO, floors: true, waypoints: [],
 }; // prettier-ignore
 
 const SIGHT = 8;
@@ -106,6 +112,10 @@ const LOOK_AGAIN_SECONDS = 600;
 /** With less than this part of its room to sell it does not go to town: it would have to go again at once. */
 const WORTH_A_TRIP = 0.1;
 const MOST_DEATHS = 3;
+/** Whoever kills nothing for this long in a room of the Endless Stair will not clear it. */
+const HOPELESS_MS = 5 * 60_000;
+/** Where to look for whoever is left in a room, from its middle. */
+const CORNERS = [[0, 0], [7, 7], [7, -7], [-7, -7], [-7, 7]]; // prettier-ignore
 /** How often to look for a better place to hunt. */
 const CHOOSE_MS = 5 * 60_000;
 
@@ -286,6 +296,7 @@ export class Bot {
 
   change(changes: Partial<Settings>): void {
     this.settings = { ...this.settings, ...changes };
+    if (changes.quests) this.task = null;
     try {
       if (this.place) localStorage.setItem(this.place, JSON.stringify(this.settings));
     } catch {
@@ -323,6 +334,11 @@ export class Bot {
     this.had = new Set(this.client.owned.keys());
     this.skip.clear();
     this.offered.clear();
+    this.taken.clear();
+    this.finished.clear();
+    this.falls = this.topRoom = this.fruitlessRuns = 0;
+    this.newRun();
+    if (mode === "stair") this.client.askBosses(); // it knows the best room so far
     for (const { key } of this.client.owned.values()) this.owned.set(key, this.plain(key));
     await this.prepare();
   }
@@ -452,8 +468,9 @@ export class Bot {
     this.heal();
     if (this.led || now < this.handsOff || !this.armed()) return;
     this.hasten(now);
+    if (this.mode === "stair") this.lookUp(now);
     if (this.mode === "route") this.chooseCave(now); // first of all, because it decides what is worth a fight on the way
-    const away = this.goHome();
+    const away = this.goHome() ?? this.walkOut();
     this.errand = away ?? this.fight(now) ?? this.collect(now) ?? this.shop() ?? this.next(now);
     if (away || this.trip) this.strayed = true;
     if (this.errand) {
@@ -489,8 +506,10 @@ export class Bot {
     if (link.quest && client.quests.get(link.quest)?.state !== "DONE") return false;
     if (link.item && !client.spare(link.item)) return false;
     const into = client.atlas!.guide.maps.find(({ slot }) => slot === link.to.slot);
+    if (this.inStair && link.to.slot === client.here().slot) return !this.trip && !this.leaving; // the way out is not through the next room
+    if (this.mode === "stair" && into?.slot === client.atlas!.guide.stair?.slot) return true;
     if (into?.kind !== "DUNGEON" || client.here().slot === into.slot || this.mode === "walk") return true;
-    if (this.mode === "quests") return this.settings.bosses;
+    if (this.mode === "quests") return this.brave;
     return this.visiting.includes(into.slot) && !this.barred.has(into.slot);
   };
 
@@ -500,6 +519,7 @@ export class Bot {
   /** A dungeon that does not open is left out of the round. */
   private heard(text: string): void {
     this.lastHint = text;
+    if (this.mode === "stair") this.heardInStair(text);
     const door = this.entering;
     if (!door || (this.mode !== "route" && this.mode !== "quests") || !CLOSED.test(text)) return;
     const here = this.client.here();
@@ -672,6 +692,7 @@ export class Bot {
   }
 
   private goHome(): Errand | null {
+    if (this.inStair) return null; // to die there costs nothing, and to leave ends the run just the same
     const [hp, maxHp, mp, maxMp, , safe] = this.client.vitals;
     const health = this.percent(hp, maxHp);
     if (!this.home && health < this.settings.retreat && !safe) {
@@ -706,7 +727,7 @@ export class Bot {
   private danger(): { spot: Spot; name: string } | null {
     const { client } = this;
     const { x, y } = client.position();
-    const asked = this.settings.bosses ? this.wanted() : null;
+    const asked = this.brave ? this.wanted() : null;
     const near = [...client.others.values()].find((entity) => {
       const { info } = entity;
       if (entity === this.chosen || apart(info.x, info.y, x, y) > 6) return false;
@@ -758,6 +779,7 @@ export class Bot {
 
   /** Whether it is in its cave for this one, however strong it is. */
   private hunts(info: p.EntityInfo): boolean {
+    if (this.inStair) return true; // the way on is closed until all of them are dead
     return this.mode === "route" && !!this.cave?.floors.includes(this.client.here().slot) && (this.cave.whole || this.prey.has(plainName(info)));
   }
 
@@ -769,7 +791,7 @@ export class Bot {
     const wanted = this.wanted();
     const strongest = this.strongest() + 6;
     const passing = this.passing();
-    const all = this.mode === "route" && !!this.cave?.whole && this.cave.floors.includes(client.here().slot);
+    const all = this.inStair || (this.mode === "route" && !!this.cave?.whole && this.cave.floors.includes(client.here().slot));
     const safe = all ? () => true : safeFrom(client.atlas!, client.here().slot, this.strongest(), this.preyAt);
     const lured = (x: number, y: number) => {
       const spot = client.spotOf(x, y);
@@ -778,11 +800,11 @@ export class Bot {
     const others = [...client.others.values()];
     const monsters = others.filter((entity) => {
       const { info } = entity;
-      if (!info.monster || this.ignored.has(info.id) || this.settings.avoid.includes(plainName(info))) return false;
+      if (!info.monster || this.ignored.has(info.id) || (this.settings.avoid.includes(plainName(info)) && !this.inStair)) return false;
       const far = apart(info.x, info.y, x, y);
       const asked = wanted?.has(plainName(info));
       const hunted = this.hunts(info);
-      if (info.boss && !(asked && this.settings.bosses) && !hunted) return false;
+      if (info.boss && !(asked && this.brave) && !hunted) return false;
       if (info.strain ? risk(info) > strongest + (all ? 6 : 0) && far > 1 : !hunted && threat(info) > strongest && far > 1) return false;
       if (far > 1 && !asked && lured(info.x, info.y)) return false; // it does not follow anything into the reach of a boss
       if (far > ((passing && entity !== this.foe) || (wanted && !asked) ? 2 : all ? FAR_SIGHT : SIGHT)) return false; // a fight it has begun it finishes
@@ -1053,7 +1075,8 @@ export class Bot {
     if (!settings.trips || this.ignored.has("trips")) return null;
     const free = this.room;
     const goods = this.goods().filter(([item]) => (this.offered.get(item.id) ?? 0) < 3);
-    const empty = !this.ignored.has("supplies") && this.supplies().some((supply) => client.count(supply.key) < supply.to / 10 && this.short(supply) >= supply.to / 2);
+    if (this.inStair && !this.trip && !this.clear) return null;
+    const empty = !this.inStair && !this.ignored.has("supplies") && this.supplies().some((supply) => client.count(supply.key) < supply.to / 10 && this.short(supply) >= supply.to / 2);
     if (!this.trip) {
       this.cramped = free <= 0 && !this.sellsHere && (goods.length >= client.slots().length * WORTH_A_TRIP || !!this.storage());
       this.trip = this.cramped || empty;
@@ -1123,6 +1146,7 @@ export class Bot {
   private next(now: number): Errand | null {
     if (this.mode === "route") return this.patrolCave(now);
     if (this.mode === "hunt") return this.hunt(now);
+    if (this.mode === "stair") return this.climb();
     return this.quest(now);
   }
 
@@ -1351,15 +1375,42 @@ export class Bot {
     return this.client.atlas!.guide.maps.find((map) => map.slot === slot)?.kind === "DUNGEON" || spawns.every(({ seconds }) => seconds >= RARE_SECONDS);
   }
 
+  /** Whether it goes for bosses and into dungeons. A quest that was chosen is done with all it takes. */
+  private get brave(): boolean {
+    return this.settings.bosses || (this.mode === "quests" && this.settings.quests.length > 0);
+  }
+
+  /** The chosen quests that are still to do. */
+  private get chosenQuests(): Set<string> {
+    return new Set(this.settings.quests.filter((key) => !this.finished.has(key)));
+  }
+
+  /** Notes which of the chosen quests got done. Once all are, it stops: those that come back every day are not done twice. */
+  private finishChosen(): boolean {
+    const { client } = this;
+    for (const key of this.settings.quests) {
+      const mine = client.quests.get(key);
+      if (mine && mine.state !== "DONE") this.taken.add(key);
+      else if (mine && (this.taken.has(key) || mine.repeat === "NEVER")) this.finished.add(key);
+    }
+    if (this.chosenQuests.size) return false;
+    this.stop(this.settings.quests.length === 1 ? "The quest you chose is done." : "The quests you chose are done.");
+    return true;
+  }
+  /** Chosen quests that it has had since it started, and those that are done. */
+  private readonly taken = new Set<string>();
+  private readonly finished = new Set<string>();
+
   private quest(now: number): Errand | null {
     const { client } = this;
-    if (this.settings.bosses) this.seldom("bosses", ASK_MS, () => client.askBosses());
+    if (this.settings.quests.length && this.finishChosen()) return null;
+    if (this.brave) this.seldom("bosses", ASK_MS, () => client.askBosses());
     if (!this.task || now - this.plannedAt > 3000) {
       this.plannedAt = now;
       this.another();
       this.task = nextTask(client.atlas!, {
         spot: client.here(), level: client.sheet!.level, strongest: this.strongest() + 1, quests: client.quests, gold: client.gold, now: Date.now() / 1000,
-        bosses: this.settings.bosses, skip: this.skip, closed: this.closed, back: this.back, first: this.first, spare: (item) => client.spare(item), pass: this.pass, itemName: (key) => client.kinds.get(key)?.name ?? key,
+        bosses: this.brave, only: this.chosenQuests, skip: this.skip, closed: this.closed, back: this.back, first: this.first, spare: (item) => client.spare(item), pass: this.pass, itemName: (key) => client.kinds.get(key)?.name ?? key,
       }); // prettier-ignore
     }
     const { task } = this;
@@ -1455,10 +1506,127 @@ export class Bot {
     this.path = [];
     this.home = false;
     this.loot.clear();
+    if (this.mode === "stair" && this.inside) return this.fell();
     if (this.mode === "walk" || !this.settings.goOn) return this.stop("Stopped, because you died.");
     if (this.deaths >= MOST_DEATHS) return this.stop(`Stopped after dying ${this.deaths} times.`);
     this.courage -= 2;
     this.home = this.strayed = true; // recover first
+  }
+
+  // -------------------------------------------------- the Endless Stair
+
+  /** The room it is in, counted from 1. 0 is none, or not known yet. */
+  roomNumber = 0;
+  /** The furthest room it has cleared since it started, and how often it fell. */
+  topRoom = 0;
+  falls = 0;
+  /** Falls one after the other without a single room. */
+  private fruitlessRuns = 0;
+  private inside = false;
+  /** Whether the way on is open, as far as it knows. */
+  private clear = true;
+  private leaving = false;
+  /** Where it looks for whoever is left. */
+  private corner = 0;
+  /** When it last got further, by killing something or by going on. */
+  private furtherAt = 0;
+  private killsThen = 0;
+
+  private newRun(): void {
+    this.inside = this.leaving = false;
+    this.clear = true;
+    this.roomNumber = this.corner = 0;
+    this.furtherAt = performance.now();
+  }
+
+  /** Whether it is on the Endless Stair to climb it. */
+  private get inStair(): boolean {
+    return this.mode === "stair" && this.client.here().slot === this.client.atlas?.guide.stair?.slot;
+  }
+
+  private heardInStair(text: string): void {
+    const here = this.client.here();
+    const door = this.entering;
+    if (door && door.slot !== door.to.slot && door.to.slot === this.client.atlas?.guide.stair?.slot && here.slot === door.slot && CLOSED.test(text) && apart(here.x, here.y, door.x, door.y) <= 1) return this.stop(text);
+    const [, room, what] = /^Room (\d+)(:| is clear)/.exec(text) ?? [];
+    if (what) {
+      this.roomNumber = Number(room);
+      this.clear = what !== ":";
+      this.corner = 0;
+      this.furtherAt = performance.now();
+      if (this.clear) {
+        this.topRoom = Math.max(this.topRoom, this.roomNumber);
+        this.fruitlessRuns = 0;
+      }
+      this.changed();
+    } else if (text.startsWith("The way opens when")) this.clear = false;
+  }
+
+  /** Notes where it is, and leaves a room that it cannot clear. */
+  private lookUp(now: number): void {
+    if (!this.inStair) {
+      if (this.inside) this.newRun();
+      return;
+    }
+    if (!this.inside || this.kills !== this.killsThen) this.furtherAt = now;
+    this.inside = true;
+    this.missed = 0;
+    this.killsThen = this.kills;
+    const { lastRoom } = this.settings;
+    if (now - this.furtherAt > HOPELESS_MS || (lastRoom && this.clear && this.roomNumber >= lastRoom)) this.leaving = true;
+  }
+
+  private walkOut(): Errand | null {
+    const { stair, links } = this.client.atlas!.guide;
+    if (!this.inStair || !this.leaving) return null;
+    const out = links.find((link) => link.slot === stair!.slot && link.to.slot !== stair!.slot);
+    this.foe = null;
+    return out ? { spot: out.to, reach: 1, why: "Leaving the Endless Stair, to begin again" } : null;
+  }
+
+  private fell(): void {
+    this.falls++;
+    this.deaths--; // these cost nothing
+    this.fruitlessRuns++;
+    this.newRun();
+    if (this.fruitlessRuns >= MOST_DEATHS) return this.stop(`Stopped: you fell ${MOST_DEATHS} times without clearing a room of the Endless Stair.`);
+    this.home = true; // recover first, and go shopping
+    this.changed();
+  }
+
+  /** Room after room, and from the first one again after it fell. It is called when there is nobody to fight in sight. */
+  private climb(): Errand | null {
+    const { client } = this;
+    const { stair, links } = client.atlas!.guide;
+    if (!stair) {
+      this.stop("There is no Endless Stair in this world.");
+      return null;
+    }
+    const spot = (x: number, y: number): Spot => ({ slot: stair.slot, x, y });
+    if (!this.inStair) {
+      const level = Math.min(...links.filter((link) => link.to.slot === stair.slot && link.slot !== stair.slot).map((link) => link.level));
+      if (level > client.sheet!.level) {
+        this.stop(`You need level ${level} for the Endless Stair.`);
+        return null;
+      }
+      const failed = () => {
+        if (++this.missed > MOST_DEATHS) this.stop("There is no way to the Endless Stair from here.");
+      };
+      return { spot: spot(stair.rooms[0][0], stair.rooms[0][1]), reach: 1, why: "Walking to the Endless Stair", failed };
+    }
+    const here = client.here();
+    const far = ([x, y]: number[]) => apart(here.x, here.y, x, y);
+    const [x, y] = stair.rooms.toSorted((a, b) => far(a) - far(b))[0];
+    const gate = links.filter((link) => link.slot === stair.slot && link.to.slot === stair.slot).sort((a, b) => far([a.x, a.y]) - far([b.x, b.y]))[0];
+    const room = this.roomNumber ? `Room ${this.roomNumber}` : "The Endless Stair";
+    const elsewhere = () => void (this.corner = (this.corner + 1) % CORNERS.length);
+    if (this.clear && gate) {
+      // It stands in the gate already, and that takes nobody along who does not step onto it.
+      if (far([gate.x, gate.y]) === 0) return { spot: spot(x, y), reach: 1, why: room };
+      return { spot: gate, reach: 0, why: `${room} is clear, going on` };
+    }
+    const [dx, dy] = CORNERS[this.corner];
+    return { spot: spot(x + dx, y + dy), reach: 2, why: `${room}: looking for the rest`, arrived: elsewhere, failed: elsewhere };
   }
 
   // ------------------------------------------------------------- walking
@@ -1490,7 +1658,8 @@ export class Bot {
     const { client, errand } = this;
     if (!client.atlas || client.travelling) return null;
     const now = performance.now();
-    const out = this.mode === "walk" ? null : this.dodge();
+    const careful = this.settings.dodge && this.mode !== "walk";
+    const out = careful ? this.dodge() : null;
     if (out !== null) {
       this.path = [];
       return out;
@@ -1518,7 +1687,7 @@ export class Bot {
       this.path = this.leg(errand) ?? [];
     }
     const ahead = this.path.length ? client.ground.step(here.x, here.y, this.path[0]) : null;
-    if (ahead && this.mode !== "walk" && client.isMarked(...ahead)) {
+    if (ahead && careful && client.isMarked(...ahead)) {
       this.moved.at = now; // waiting is not being stuck
       return null;
     }

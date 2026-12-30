@@ -2,7 +2,7 @@ import { type FormEvent, useState } from "react";
 import type { ApiError } from "../net/api";
 import { addEvent, type Bracket, endEvent, getRates, type RateKind, type Rates, setStages } from "./api";
 import { Card, Page, Problem, useLoad, useStaff, Waiting } from "./parts";
-import { RATE_NAMES, when } from "./words";
+import { EVENT_NAMES, RATE_NAMES, when } from "./words";
 
 const KINDS = Object.keys(RATE_NAMES) as RateKind[];
 
@@ -63,7 +63,7 @@ function Events({ rates, editable, onDone }: { rates: Rates; editable: boolean; 
                     {Date.parse(event.starts_at) <= now ? <span className="badge text-bg-success">running</span> : <span className="badge text-bg-secondary">planned</span>}
                   </td>
                   <td>
-                    {RATE_NAMES[event.kind]} ×{event.multiplier}
+                    {EVENT_NAMES[event.kind]} ×{event.multiplier}
                   </td>
                   <td>
                     {when(event.starts_at)} to {when(event.ends_at)}
@@ -73,7 +73,7 @@ function Events({ rates, editable, onDone }: { rates: Rates; editable: boolean; 
                       <button
                         className="btn btn-sm btn-outline-danger"
                         onClick={() =>
-                          confirm(`End “${event.name}” for ${RATE_NAMES[event.kind].toLowerCase()} now?`) &&
+                          confirm(`End “${event.name}” (${EVENT_NAMES[event.kind].toLowerCase()}) now?`) &&
                           endEvent(event.id).then(onDone, (problem: Error) => setError(problem.message))
                         }
                       >
@@ -106,10 +106,10 @@ function Events({ rates, editable, onDone }: { rates: Rates; editable: boolean; 
             <input className="form-control form-control-sm" name="hours" type="number" required min={0.01} max={8760} step="any" defaultValue={48} />
           </label>
           <fieldset>
-            {KINDS.map((kind) => (
-              <label key={kind} className="check">
+            {Object.entries(EVENT_NAMES).map(([kind, name]) => (
+              <label key={kind} className="check" title={kind === "RESPAWN" ? "Monsters come back this many times as fast. Bosses do not." : undefined}>
                 <input className="form-check-input" type="checkbox" name="kind" value={kind} defaultChecked={kind === "XP"} />
-                {RATE_NAMES[kind]}
+                {name}
               </label>
             ))}
           </fieldset>
@@ -117,7 +117,7 @@ function Events({ rates, editable, onDone }: { rates: Rates; editable: boolean; 
         </form>
       )}
       <Problem text={error} />
-      <p className="text-body-secondary">Events multiply the normal rates. Players see a message when one begins and ends.</p>
+      <p className="text-body-secondary">Events multiply the normal rates. With <b>Rapid respawn</b>, monsters come back that many times as fast; bosses do not. Players see every event you add in their <b>Calendar</b> at once, also those that begin later, and a message when one begins and ends.</p>
     </Card>
   );
 }

@@ -60,16 +60,16 @@ describe("Glide", () => {
   it("puts one leg forward, then the other, whichever way it goes", () => {
     for (const [direction, dx, dy] of [[2, 1, 0], [3, 1, 1]]) {
       const glide = new Glide(0, 0, 4);
-      const legs: number[] = [glide.leg];
+      const feet: number[] = [glide.stride];
       for (let i = 1; i <= 4; i++) {
         glide.push({ x: dx * i, y: dy * i, direction, ms: 200 });
-        glide.advance(50);
-        legs.push(glide.leg);
         glide.advance(100);
-        legs.push(glide.leg);
-        glide.advance(50);
+        feet.push(glide.stride);
+        glide.advance(99.999);
+        feet.push(Math.round(glide.stride * 100) / 100 + 0);
+        glide.advance(0.001);
       }
-      expect(legs).toEqual([0, 1, 0, 2, 0, 1, 0, 2, 0]);
+      expect(feet).toEqual([0, 1, 0, -1, 0, 1, 0, -1, 0]);
     }
   });
   it("does not stop between steps that come a little late, and does not fall further behind", () => {

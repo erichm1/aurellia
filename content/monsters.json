@@ -44352,5 +44352,7145 @@
       }
     ],
     "enrage_seconds": 1200
+  },
+  {
+    "key": "nhal_shore_husher",
+    "name": "Shore Husher",
+    "look": {
+      "sprite": "husher"
+    },
+    "level": 400,
+    "hp_max": 32000,
+    "xp_reward": 32000,
+    "step_ms": 230,
+    "armor": 344,
+    "resist": {
+      "ARCANE": 20,
+      "HOLY": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "shriek",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 1350,
+        "power_max": 2100,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1300
+      },
+      {
+        "key": "claws",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 750,
+        "power_max": 1500,
+        "cooldown_ms": 1500
+      }
+    ],
+    "gold_min": 3500,
+    "gold_max": 10000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_fists",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_drifter",
+    "name": "Driftbone Raider",
+    "look": {
+      "sprite": "skeleton",
+      "tint": "#8fb0a8",
+      "strength": 50,
+      "scale": 115
+    },
+    "level": 410,
+    "hp_max": 38000,
+    "xp_reward": 35000,
+    "step_ms": 300,
+    "armor": 352,
+    "resist": {
+      "PHYSICAL": 15,
+      "HOLY": -35
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "sweep",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 1440,
+        "power_max": 2240,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 2,
+        "radius": 2,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "hook",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 800,
+        "power_max": 1600,
+        "cooldown_ms": 2000
+      }
+    ],
+    "gold_min": 3600,
+    "gold_max": 11000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_abyssal_maw",
+    "name": "Abyssal Maw",
+    "look": {
+      "sprite": "abyssal_maw",
+      "scale": 110
+    },
+    "level": 430,
+    "hp_max": 48000,
+    "xp_reward": 45000,
+    "step_ms": 300,
+    "armor": 405,
+    "resist": {
+      "ARCANE": 35,
+      "ICE": 25,
+      "FIRE": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "swallow",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 1900,
+        "power_max": 3040,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "bite",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1045,
+        "power_max": 2090,
+        "cooldown_ms": 1900
+      }
+    ],
+    "gold_min": 4000,
+    "gold_max": 12000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_amber",
+        "chance_ppm": 662333,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_rod",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_valley_eye",
+    "name": "Eye over the Valley",
+    "look": {
+      "sprite": "watcher",
+      "tint": "#7fd0ff",
+      "strength": 60,
+      "scale": 120
+    },
+    "level": 440,
+    "hp_max": 42000,
+    "xp_reward": 46000,
+    "step_ms": 300,
+    "armor": 226,
+    "resist": {
+      "ICE": 40,
+      "FIRE": -20
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "gaze",
+        "kind": "AOE",
+        "element": "ICE",
+        "power_min": 1800,
+        "power_max": 2700,
+        "cooldown_ms": 8000,
+        "shape": "LINE",
+        "range_tiles": 7,
+        "radius": 7,
+        "telegraph_ms": 1300
+      },
+      {
+        "key": "glare",
+        "kind": "RANGED",
+        "element": "ARCANE",
+        "power_min": 810,
+        "power_max": 1620,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 4200,
+    "gold_max": 12000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_bone_colossus",
+    "name": "Bonefield Colossus",
+    "look": {
+      "sprite": "bone_dragon",
+      "tint": "#d8c890",
+      "strength": 45,
+      "scale": 115
+    },
+    "level": 460,
+    "hp_max": 75000,
+    "xp_reward": 62000,
+    "step_ms": 380,
+    "armor": 510,
+    "resist": {
+      "PHYSICAL": 20,
+      "HOLY": -30
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "tail",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 2310,
+        "power_max": 3570,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "jaws",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1260,
+        "power_max": 2310,
+        "cooldown_ms": 2200
+      }
+    ],
+    "gold_min": 4500,
+    "gold_max": 14000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_amber",
+        "chance_ppm": 754533,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_blade",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_infernal_maw",
+    "name": "Infernal Maw",
+    "look": {
+      "sprite": "infernal_maw",
+      "scale": 120
+    },
+    "level": 480,
+    "hp_max": 70000,
+    "xp_reward": 66000,
+    "step_ms": 300,
+    "armor": 449,
+    "resist": {
+      "FIRE": 60,
+      "ICE": -30
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "belch",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 2300,
+        "power_max": 3910,
+        "cooldown_ms": 7500,
+        "shape": "CONE",
+        "range_tiles": 4,
+        "radius": 4,
+        "telegraph_ms": 1400,
+        "linger_ms": 2500
+      },
+      {
+        "key": "bite",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1380,
+        "power_max": 2645,
+        "cooldown_ms": 1900
+      }
+    ],
+    "gold_min": 4900,
+    "gold_max": 15000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_bow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_crossbow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_bow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_crossbow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_robotron",
+    "name": "Robotron",
+    "look": {
+      "sprite": "robotron",
+      "scale": 115
+    },
+    "level": 500,
+    "hp_max": 85000,
+    "xp_reward": 74000,
+    "step_ms": 360,
+    "armor": 594,
+    "resist": {
+      "PHYSICAL": 25,
+      "NATURE": 45,
+      "ICE": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "piston",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 2640,
+        "power_max": 4080,
+        "cooldown_ms": 8500,
+        "shape": "LINE",
+        "range_tiles": 5,
+        "radius": 5,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "sparks",
+        "kind": "RANGED",
+        "element": "FIRE",
+        "power_min": 960,
+        "power_max": 1920,
+        "cooldown_ms": 3200,
+        "range_tiles": 6
+      },
+      {
+        "key": "hammer",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1440,
+        "power_max": 2880,
+        "cooldown_ms": 2200
+      }
+    ],
+    "gold_min": 5300,
+    "gold_max": 16000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_bow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_crossbow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_citizen",
+    "name": "Hollow Citizen",
+    "look": {
+      "sprite": "ghost",
+      "tint": "#c8b0ff",
+      "strength": 45,
+      "scale": 110
+    },
+    "level": 490,
+    "hp_max": 60000,
+    "xp_reward": 66000,
+    "step_ms": 300,
+    "armor": 208,
+    "resist": {
+      "PHYSICAL": 25,
+      "ARCANE": 30,
+      "HOLY": -35
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "lament",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 2200,
+        "power_max": 3520,
+        "cooldown_ms": 8500,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "whisper",
+        "kind": "RANGED",
+        "element": "ARCANE",
+        "power_min": 990,
+        "power_max": 1980,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 5100,
+    "gold_max": 15000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_fists",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_sleepwalker",
+    "name": "Sleepwalker",
+    "look": {
+      "sprite": "cultist",
+      "tint": "#6fd0a0",
+      "strength": 50,
+      "scale": 115
+    },
+    "level": 510,
+    "hp_max": 78000,
+    "xp_reward": 78000,
+    "step_ms": 300,
+    "armor": 432,
+    "resist": {
+      "ARCANE": 35,
+      "FIRE": -20
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "dream",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 2400,
+        "power_max": 3840,
+        "cooldown_ms": 9000,
+        "shape": "CROSS",
+        "range_tiles": 4,
+        "radius": 4,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "touch",
+        "kind": "MELEE",
+        "element": "ARCANE",
+        "power_min": 1320,
+        "power_max": 2640,
+        "cooldown_ms": 2000
+      }
+    ],
+    "gold_min": 5500,
+    "gold_max": 17000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_amber",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_rod",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_cistern_lurker",
+    "name": "Cistern Lurker",
+    "look": {
+      "sprite": "serpent",
+      "tint": "#3fb8c8",
+      "strength": 55,
+      "scale": 125
+    },
+    "level": 515,
+    "hp_max": 82000,
+    "xp_reward": 80000,
+    "step_ms": 300,
+    "armor": 436,
+    "resist": {
+      "NATURE": 45,
+      "FIRE": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "spit",
+        "kind": "AOE",
+        "element": "NATURE",
+        "power_min": 2400,
+        "power_max": 3840,
+        "cooldown_ms": 8000,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400,
+        "linger_ms": 3000
+      },
+      {
+        "key": "coil",
+        "kind": "MELEE",
+        "element": "NATURE",
+        "power_min": 1320,
+        "power_max": 2640,
+        "cooldown_ms": 2000
+      }
+    ],
+    "gold_min": 5600,
+    "gold_max": 17000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_amber",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_magma_hulk",
+    "name": "Magma Hulk",
+    "look": {
+      "sprite": "troll",
+      "tint": "#ff6a2c",
+      "strength": 65,
+      "scale": 130
+    },
+    "level": 530,
+    "hp_max": 95000,
+    "xp_reward": 88000,
+    "step_ms": 370,
+    "armor": 538,
+    "resist": {
+      "FIRE": 65,
+      "ICE": -35
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "eruption",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 2860,
+        "power_max": 4680,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600,
+        "linger_ms": 2500
+      },
+      {
+        "key": "fists",
+        "kind": "MELEE",
+        "element": "FIRE",
+        "power_min": 1560,
+        "power_max": 3120,
+        "cooldown_ms": 2200
+      }
+    ],
+    "gold_min": 6000,
+    "gold_max": 18000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_deep_digger",
+    "name": "Deep Digger",
+    "look": {
+      "sprite": "dread_beast",
+      "tint": "#b08850",
+      "strength": 45
+    },
+    "level": 520,
+    "hp_max": 88000,
+    "xp_reward": 82000,
+    "step_ms": 300,
+    "armor": 440,
+    "resist": {
+      "PHYSICAL": 20,
+      "ARCANE": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "cave_in",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 2500,
+        "power_max": 4250,
+        "cooldown_ms": 8500,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "pick",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1500,
+        "power_max": 2875,
+        "cooldown_ms": 2000
+      }
+    ],
+    "gold_min": 5700,
+    "gold_max": 17000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_bow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_crossbow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_rod",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_thrall",
+    "name": "Shackled Thrall",
+    "look": {
+      "sprite": "skeleton",
+      "tint": "#a8906a",
+      "strength": 45,
+      "scale": 112
+    },
+    "level": 450,
+    "hp_max": 60000,
+    "xp_reward": 60000,
+    "step_ms": 270,
+    "armor": 384,
+    "resist": {
+      "PHYSICAL": 35,
+      "HOLY": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "rend",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 2500,
+        "power_max": 4000,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "strike",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1250,
+        "power_max": 2500,
+        "cooldown_ms": 1800
+      }
+    ],
+    "gold_min": 4300,
+    "gold_max": 13000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_rod",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_intake_husher",
+    "name": "Intake Husher",
+    "look": {
+      "sprite": "husher",
+      "tint": "#c0a890",
+      "strength": 40,
+      "scale": 105
+    },
+    "level": 459,
+    "hp_max": 48000,
+    "xp_reward": 60000,
+    "step_ms": 300,
+    "armor": 235,
+    "resist": {
+      "ARCANE": 40,
+      "FIRE": -25
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "curse",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 2250,
+        "power_max": 3750,
+        "cooldown_ms": 8000,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400,
+        "linger_ms": 2000
+      },
+      {
+        "key": "bolt",
+        "kind": "RANGED",
+        "element": "ARCANE",
+        "power_min": 1000,
+        "power_max": 2125,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 4500,
+    "gold_max": 14000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_amber",
+        "chance_ppm": 751363,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_bow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_crossbow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_turnkey",
+    "name": "Rusted Turnkey",
+    "look": {
+      "sprite": "robotron",
+      "tint": "#b0683c",
+      "strength": 55,
+      "scale": 110
+    },
+    "level": 472,
+    "hp_max": 90000,
+    "xp_reward": 84000,
+    "step_ms": 340,
+    "armor": 482,
+    "resist": {
+      "PHYSICAL": 40,
+      "NATURE": -20
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "crush",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 3480,
+        "power_max": 5510,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "lance",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 2900,
+        "power_max": 4640,
+        "cooldown_ms": 11000,
+        "shape": "LINE",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "maul",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1740,
+        "power_max": 3190,
+        "cooldown_ms": 2100
+      }
+    ],
+    "gold_min": 4800,
+    "gold_max": 14000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_whelp",
+    "name": "Abyssal Whelp",
+    "look": {
+      "sprite": "abyssal_maw",
+      "tint": "#58b8a0",
+      "strength": 45
+    },
+    "level": 600,
+    "hp_max": 200000,
+    "xp_reward": 130000,
+    "step_ms": 270,
+    "armor": 504,
+    "resist": {
+      "ARCANE": 35,
+      "FIRE": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "rend",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 5500,
+        "power_max": 8800,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "strike",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 2750,
+        "power_max": 5500,
+        "cooldown_ms": 1800
+      }
+    ],
+    "gold_min": 7600,
+    "gold_max": 23000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_fists",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_cell_haunt",
+    "name": "Cell Haunt",
+    "look": {
+      "sprite": "ghost",
+      "tint": "#8fd0ff",
+      "strength": 55,
+      "scale": 112
+    },
+    "level": 612,
+    "hp_max": 160000,
+    "xp_reward": 130000,
+    "step_ms": 300,
+    "armor": 308,
+    "resist": {
+      "ICE": 40,
+      "FIRE": -25
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "curse",
+        "kind": "AOE",
+        "element": "ICE",
+        "power_min": 4950,
+        "power_max": 8250,
+        "cooldown_ms": 8000,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400,
+        "linger_ms": 2000
+      },
+      {
+        "key": "bolt",
+        "kind": "RANGED",
+        "element": "ICE",
+        "power_min": 2200,
+        "power_max": 4675,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 7900,
+    "gold_max": 24000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_rod",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_block_warden",
+    "name": "Block Warden",
+    "look": {
+      "sprite": "chain_warden",
+      "scale": 115
+    },
+    "level": 630,
+    "hp_max": 300000,
+    "xp_reward": 180000,
+    "step_ms": 340,
+    "armor": 634,
+    "resist": {
+      "PHYSICAL": 40,
+      "HOLY": -20
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "crush",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 7560,
+        "power_max": 11970,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "lance",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 6300,
+        "power_max": 10080,
+        "cooldown_ms": 11000,
+        "shape": "LINE",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "maul",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 3780,
+        "power_max": 6930,
+        "cooldown_ms": 2100
+      }
+    ],
+    "gold_min": 8300,
+    "gold_max": 25000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_fists",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_drudge",
+    "name": "Furnace Drudge",
+    "look": {
+      "sprite": "troll",
+      "tint": "#c06a40",
+      "strength": 55,
+      "scale": 125
+    },
+    "level": 800,
+    "hp_max": 600000,
+    "xp_reward": 280000,
+    "step_ms": 270,
+    "armor": 664,
+    "resist": {
+      "FIRE": 35,
+      "ICE": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "rend",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 14000,
+        "power_max": 22400,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "strike",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 7000,
+        "power_max": 14000,
+        "cooldown_ms": 1800
+      }
+    ],
+    "gold_min": 13000,
+    "gold_max": 40000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_welder",
+    "name": "Arc Welder",
+    "look": {
+      "sprite": "robotron",
+      "tint": "#58a8ff",
+      "strength": 50,
+      "scale": 112
+    },
+    "level": 816,
+    "hp_max": 480000,
+    "xp_reward": 280000,
+    "step_ms": 300,
+    "armor": 406,
+    "resist": {
+      "ARCANE": 40,
+      "ICE": -25
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "curse",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 12600,
+        "power_max": 21000,
+        "cooldown_ms": 8000,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400,
+        "linger_ms": 2000
+      },
+      {
+        "key": "bolt",
+        "kind": "RANGED",
+        "element": "ARCANE",
+        "power_min": 5600,
+        "power_max": 11900,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 14000,
+    "gold_max": 42000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_overseer",
+    "name": "Robotron Overseer",
+    "look": {
+      "sprite": "robotron",
+      "tint": "#ffd060",
+      "strength": 45,
+      "scale": 130
+    },
+    "level": 840,
+    "hp_max": 900000,
+    "xp_reward": 390000,
+    "step_ms": 340,
+    "armor": 835,
+    "resist": {
+      "PHYSICAL": 40,
+      "NATURE": -20
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "crush",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 19200,
+        "power_max": 30400,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "lance",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 16000,
+        "power_max": 25600,
+        "cooldown_ms": 11000,
+        "shape": "LINE",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "maul",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 9600,
+        "power_max": 17600,
+        "cooldown_ms": 2100
+      }
+    ],
+    "gold_min": 15000,
+    "gold_max": 44000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_staff",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_rod",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_stitched",
+    "name": "Stitched Maw",
+    "look": {
+      "sprite": "abyssal_maw",
+      "tint": "#90c060",
+      "strength": 60,
+      "scale": 118
+    },
+    "level": 1050,
+    "hp_max": 1600000,
+    "xp_reward": 550000,
+    "step_ms": 270,
+    "armor": 700,
+    "resist": {
+      "NATURE": 35,
+      "FIRE": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "rend",
+        "kind": "AOE",
+        "element": "NATURE",
+        "power_min": 38000,
+        "power_max": 60800,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "strike",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 19000,
+        "power_max": 38000,
+        "cooldown_ms": 1800
+      }
+    ],
+    "gold_min": 23000,
+    "gold_max": 68000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_fever_eye",
+    "name": "Fever Eye",
+    "look": {
+      "sprite": "watcher",
+      "tint": "#c0e050",
+      "strength": 60,
+      "scale": 130
+    },
+    "level": 1071,
+    "hp_max": 1300000,
+    "xp_reward": 550000,
+    "step_ms": 300,
+    "armor": 420,
+    "resist": {
+      "NATURE": 40,
+      "ICE": -25
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "curse",
+        "kind": "AOE",
+        "element": "NATURE",
+        "power_min": 34200,
+        "power_max": 57000,
+        "cooldown_ms": 8000,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400,
+        "linger_ms": 2000
+      },
+      {
+        "key": "bolt",
+        "kind": "RANGED",
+        "element": "NATURE",
+        "power_min": 15200,
+        "power_max": 32300,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 24000,
+    "gold_max": 71000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_fists",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_fleshwright",
+    "name": "Fleshwright",
+    "look": {
+      "sprite": "chain_warden",
+      "tint": "#d0607a",
+      "strength": 50,
+      "scale": 122
+    },
+    "level": 1102,
+    "hp_max": 2400000,
+    "xp_reward": 770000,
+    "step_ms": 340,
+    "armor": 840,
+    "resist": {
+      "PHYSICAL": 40,
+      "HOLY": -20
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "crush",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 52800,
+        "power_max": 83600,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "lance",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 44000,
+        "power_max": 70400,
+        "cooldown_ms": 11000,
+        "shape": "LINE",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "maul",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 26400,
+        "power_max": 48400,
+        "cooldown_ms": 2100
+      }
+    ],
+    "gold_min": 25000,
+    "gold_max": 75000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_drowned",
+    "name": "Drowned Convict",
+    "look": {
+      "sprite": "skeleton",
+      "tint": "#4aa0c0",
+      "strength": 60,
+      "scale": 130
+    },
+    "level": 1350,
+    "hp_max": 4000000,
+    "xp_reward": 1000000,
+    "step_ms": 270,
+    "armor": 700,
+    "resist": {
+      "ICE": 35,
+      "FIRE": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "rend",
+        "kind": "AOE",
+        "element": "ICE",
+        "power_min": 95000,
+        "power_max": 152000,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "strike",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 47500,
+        "power_max": 95000,
+        "cooldown_ms": 1800
+      }
+    ],
+    "gold_min": 37000,
+    "gold_max": 110000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_bow",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_choir",
+    "name": "Voice of the Choir",
+    "look": {
+      "sprite": "seraph",
+      "tint": "#6a8ad8",
+      "strength": 60,
+      "scale": 115
+    },
+    "level": 1377,
+    "hp_max": 3200000,
+    "xp_reward": 1000000,
+    "step_ms": 300,
+    "armor": 420,
+    "resist": {
+      "HOLY": 40,
+      "ARCANE": -25
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "curse",
+        "kind": "AOE",
+        "element": "HOLY",
+        "power_min": 85500,
+        "power_max": 142500,
+        "cooldown_ms": 8000,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400,
+        "linger_ms": 2000
+      },
+      {
+        "key": "bolt",
+        "kind": "RANGED",
+        "element": "HOLY",
+        "power_min": 38000,
+        "power_max": 80750,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 39000,
+    "gold_max": 120000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_amber",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_fists",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_rod",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_axe",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_tide_maw",
+    "name": "Maw of the Cistern",
+    "look": {
+      "sprite": "abyssal_maw",
+      "scale": 138
+    },
+    "level": 1417,
+    "hp_max": 6000000,
+    "xp_reward": 1400000,
+    "step_ms": 340,
+    "armor": 840,
+    "resist": {
+      "PHYSICAL": 15,
+      "ICE": 40,
+      "FIRE": -20
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "crush",
+        "kind": "AOE",
+        "element": "ICE",
+        "power_min": 132000,
+        "power_max": 209000,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "lance",
+        "kind": "AOE",
+        "element": "ICE",
+        "power_min": 110000,
+        "power_max": 176000,
+        "cooldown_ms": 11000,
+        "shape": "LINE",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "maul",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 66000,
+        "power_max": 121000,
+        "cooldown_ms": 2100
+      }
+    ],
+    "gold_min": 41000,
+    "gold_max": 120000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_amber",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_bow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_crossbow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 40,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_devourer",
+    "name": "Infernal Devourer",
+    "look": {
+      "sprite": "infernal_maw",
+      "scale": 130
+    },
+    "level": 1700,
+    "hp_max": 9000000,
+    "xp_reward": 1800000,
+    "step_ms": 270,
+    "armor": 700,
+    "resist": {
+      "FIRE": 35,
+      "ICE": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "rend",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 230000,
+        "power_max": 368000,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "strike",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 115000,
+        "power_max": 230000,
+        "cooldown_ms": 1800
+      }
+    ],
+    "gold_min": 59000,
+    "gold_max": 180000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_plate",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_blade",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_cinder_warden",
+    "name": "Cinder Warden",
+    "look": {
+      "sprite": "chain_warden",
+      "tint": "#ff7a30",
+      "strength": 60,
+      "scale": 125
+    },
+    "level": 1734,
+    "hp_max": 7200000,
+    "xp_reward": 1800000,
+    "step_ms": 300,
+    "armor": 420,
+    "resist": {
+      "FIRE": 40,
+      "ICE": -25
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "curse",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 207000,
+        "power_max": 345000,
+        "cooldown_ms": 8000,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400,
+        "linger_ms": 2000
+      },
+      {
+        "key": "bolt",
+        "kind": "RANGED",
+        "element": "FIRE",
+        "power_min": 92000,
+        "power_max": 195500,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 61000,
+    "gold_max": 180000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_bow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_crossbow",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_ashen_wyrm",
+    "name": "Ashen Wyrm",
+    "look": {
+      "sprite": "dragon",
+      "tint": "#58504c",
+      "strength": 60,
+      "scale": 125
+    },
+    "level": 1785,
+    "hp_max": 14000000,
+    "xp_reward": 2500000,
+    "step_ms": 340,
+    "armor": 840,
+    "resist": {
+      "PHYSICAL": 15,
+      "FIRE": 40,
+      "ICE": -20
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "crush",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 312000,
+        "power_max": 494000,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "lance",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 260000,
+        "power_max": 416000,
+        "cooldown_ms": 11000,
+        "shape": "LINE",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "maul",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 156000,
+        "power_max": 286000,
+        "cooldown_ms": 2100
+      }
+    ],
+    "gold_min": 65000,
+    "gold_max": 190000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 80,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_silence",
+    "name": "The Silence",
+    "look": {
+      "sprite": "husher",
+      "tint": "#40384c",
+      "strength": 70,
+      "scale": 130
+    },
+    "level": 2100,
+    "hp_max": 18000000,
+    "xp_reward": 3000000,
+    "step_ms": 270,
+    "armor": 700,
+    "resist": {
+      "ARCANE": 35,
+      "HOLY": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "rend",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 560000,
+        "power_max": 896000,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "strike",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 280000,
+        "power_max": 560000,
+        "cooldown_ms": 1800
+      }
+    ],
+    "gold_min": 90000,
+    "gold_max": 270000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_amber",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_blade",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_dread_keeper",
+    "name": "Dread Keeper",
+    "look": {
+      "sprite": "chain_warden",
+      "tint": "#5a48a0",
+      "strength": 60,
+      "scale": 135
+    },
+    "level": 2142,
+    "hp_max": 14000000,
+    "xp_reward": 3000000,
+    "step_ms": 300,
+    "armor": 420,
+    "resist": {
+      "ARCANE": 40,
+      "HOLY": -25
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "curse",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 504000,
+        "power_max": 840000,
+        "cooldown_ms": 8000,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400,
+        "linger_ms": 2000
+      },
+      {
+        "key": "bolt",
+        "kind": "RANGED",
+        "element": "ARCANE",
+        "power_min": 224000,
+        "power_max": 476000,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 93000,
+    "gold_max": 280000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_fists",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_void_maw",
+    "name": "Void Maw",
+    "look": {
+      "sprite": "abyssal_maw",
+      "tint": "#6a3aa8",
+      "strength": 65,
+      "scale": 142
+    },
+    "level": 2205,
+    "hp_max": 27000000,
+    "xp_reward": 4200000,
+    "step_ms": 340,
+    "armor": 840,
+    "resist": {
+      "PHYSICAL": 15,
+      "ARCANE": 40,
+      "HOLY": -20
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "crush",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 768000,
+        "power_max": 1216000,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "lance",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 640000,
+        "power_max": 1024000,
+        "cooldown_ms": 11000,
+        "shape": "LINE",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "maul",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 384000,
+        "power_max": 704000,
+        "cooldown_ms": 2100
+      }
+    ],
+    "gold_min": 99000,
+    "gold_max": 300000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 150,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_scion",
+    "name": "Nightmare Scion",
+    "look": {
+      "sprite": "nightmare_lord",
+      "scale": 105
+    },
+    "level": 2500,
+    "hp_max": 35000000,
+    "xp_reward": 5000000,
+    "step_ms": 270,
+    "armor": 700,
+    "resist": {
+      "ARCANE": 35,
+      "HOLY": -25
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "rend",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 1300000,
+        "power_max": 2080000,
+        "cooldown_ms": 8000,
+        "shape": "CONE",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "strike",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 650000,
+        "power_max": 1300000,
+        "cooldown_ms": 1800
+      }
+    ],
+    "gold_min": 130000,
+    "gold_max": 380000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_amber",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_rod",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_annihilator",
+    "name": "Robotron Annihilator",
+    "look": {
+      "sprite": "robotron",
+      "tint": "#ff4a3a",
+      "strength": 50,
+      "scale": 145
+    },
+    "level": 2550,
+    "hp_max": 28000000,
+    "xp_reward": 5000000,
+    "step_ms": 300,
+    "armor": 420,
+    "resist": {
+      "FIRE": 40,
+      "NATURE": -25
+    },
+    "aggro_range": 8,
+    "leash_range": 20,
+    "preferred_range": 5,
+    "retarget_rule": "NEAREST",
+    "abilities": [
+      {
+        "key": "curse",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 1170000,
+        "power_max": 1950000,
+        "cooldown_ms": 8000,
+        "shape": "CIRCLE",
+        "range_tiles": 6,
+        "radius": 2,
+        "telegraph_ms": 1400,
+        "linger_ms": 2000
+      },
+      {
+        "key": "bolt",
+        "kind": "RANGED",
+        "element": "FIRE",
+        "power_min": 520000,
+        "power_max": 1105000,
+        "cooldown_ms": 2400,
+        "range_tiles": 6
+      }
+    ],
+    "gold_min": 130000,
+    "gold_max": 400000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_plate",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_axe",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_rod",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_maw_tyrant",
+    "name": "Infernal Maw Tyrant",
+    "look": {
+      "sprite": "infernal_maw",
+      "tint": "#c83a20",
+      "strength": 35,
+      "scale": 155
+    },
+    "level": 2625,
+    "hp_max": 52000000,
+    "xp_reward": 7000000,
+    "step_ms": 340,
+    "armor": 840,
+    "resist": {
+      "PHYSICAL": 15,
+      "FIRE": 40,
+      "ICE": -20
+    },
+    "aggro_range": 7,
+    "leash_range": 20,
+    "preferred_range": 1,
+    "retarget_rule": "HIGHEST_THREAT",
+    "abilities": [
+      {
+        "key": "crush",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 1800000,
+        "power_max": 2850000,
+        "cooldown_ms": 9000,
+        "shape": "NOVA",
+        "range_tiles": 3,
+        "radius": 3,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "lance",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 1500000,
+        "power_max": 2400000,
+        "cooldown_ms": 11000,
+        "shape": "LINE",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "maul",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 900000,
+        "power_max": 1650000,
+        "cooldown_ms": 2100
+      }
+    ],
+    "gold_min": 140000,
+    "gold_max": 420000,
+    "loot": [
+      {
+        "item": "star_shard",
+        "chance_ppm": 80000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 30000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1500,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "riven_helm",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 4000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_axe",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_plate",
+        "chance_ppm": 300,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  {
+    "key": "nhal_hesk",
+    "name": "Hesk, the Head Gaoler",
+    "look": {
+      "sprite": "chain_warden",
+      "tint": "#ffd86a",
+      "strength": 45,
+      "scale": 170,
+      "aura": "#ffd86a"
+    },
+    "level": 660,
+    "hp_max": 4000000,
+    "xp_reward": 2500000,
+    "step_ms": 320,
+    "armor": 580,
+    "resist": {
+      "PHYSICAL": 20,
+      "HOLY": -20
+    },
+    "aggro_range": 10,
+    "leash_range": 26,
+    "is_boss": true,
+    "phases": [
+      {
+        "below": 70,
+        "power": 110,
+        "speed": 105,
+        "say": "Count them again. One is missing.",
+        "summon": "nhal_block_warden",
+        "amount": 3,
+        "guard": true
+      },
+      {
+        "below": 30,
+        "power": 135,
+        "speed": 120,
+        "say": "Nobody leaves. NOBODY.",
+        "summon": "",
+        "amount": 0,
+        "guard": false
+      }
+    ],
+    "abilities": [
+      {
+        "key": "lockdown",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 14300,
+        "power_max": 22000,
+        "cooldown_ms": 11000,
+        "shape": "RING",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1800
+      },
+      {
+        "key": "chains",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 14300,
+        "power_max": 22000,
+        "cooldown_ms": 8500,
+        "shape": "CROSS",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "lantern",
+        "kind": "AOE",
+        "element": "HOLY",
+        "power_min": 16500,
+        "power_max": 25300,
+        "cooldown_ms": 13000,
+        "shape": "NOVA",
+        "range_tiles": 5,
+        "radius": 5,
+        "telegraph_ms": 2000,
+        "from_phase": 1
+      },
+      {
+        "key": "flail",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 6600,
+        "power_max": 13200,
+        "cooldown_ms": 2000
+      }
+    ],
+    "gold_min": 270000,
+    "gold_max": 570000,
+    "loot": [
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "star_shard",
+        "chance_ppm": 1000000,
+        "quantity_min": 60,
+        "quantity_max": 150
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 1000000,
+        "quantity_min": 10,
+        "quantity_max": 25
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 1000000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "awakening_relic",
+        "chance_ppm": 150000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_axe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_bow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_crossbow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_staff",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_rod",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_fists",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_blade",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_axe",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_bow",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_rod",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_plate",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_ring",
+        "chance_ppm": 5000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      }
+    ],
+    "enrage_seconds": 1200
+  },
+  {
+    "key": "nhal_number_nine",
+    "name": "Number Nine",
+    "look": {
+      "sprite": "robotron",
+      "tint": "#9ad8ff",
+      "strength": 40,
+      "scale": 190,
+      "aura": "#9ad8ff"
+    },
+    "level": 1160,
+    "hp_max": 30000000,
+    "xp_reward": 12000000,
+    "step_ms": 320,
+    "armor": 735,
+    "resist": {
+      "PHYSICAL": 25,
+      "NATURE": 40,
+      "ICE": -20
+    },
+    "aggro_range": 10,
+    "leash_range": 26,
+    "is_boss": true,
+    "phases": [
+      {
+        "below": 75,
+        "power": 110,
+        "speed": 105,
+        "say": "PATIENT RESISTS. ASSISTANCE.",
+        "summon": "nhal_fleshwright",
+        "amount": 3,
+        "guard": true
+      },
+      {
+        "below": 35,
+        "power": 140,
+        "speed": 125,
+        "say": "SAFETY LIMITS: REMOVED.",
+        "summon": "",
+        "amount": 0,
+        "guard": false
+      }
+    ],
+    "abilities": [
+      {
+        "key": "overload",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 112500,
+        "power_max": 172500,
+        "cooldown_ms": 12000,
+        "shape": "NOVA",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 2000
+      },
+      {
+        "key": "saw",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 105000,
+        "power_max": 157500,
+        "cooldown_ms": 7500,
+        "shape": "LINE",
+        "range_tiles": 8,
+        "radius": 8,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "grid",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 90000,
+        "power_max": 135000,
+        "cooldown_ms": 9500,
+        "shape": "EACH",
+        "range_tiles": 8,
+        "radius": 2,
+        "telegraph_ms": 1500,
+        "from_phase": 1,
+        "linger_ms": 3000
+      },
+      {
+        "key": "press",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 48750,
+        "power_max": 93750,
+        "cooldown_ms": 2100
+      }
+    ],
+    "gold_min": 830000,
+    "gold_max": 1700000,
+    "loot": [
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "star_shard",
+        "chance_ppm": 1000000,
+        "quantity_min": 60,
+        "quantity_max": 150
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 1000000,
+        "quantity_min": 10,
+        "quantity_max": 25
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 1000000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "awakening_relic",
+        "chance_ppm": 150000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_axe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_bow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_crossbow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_staff",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_rod",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_fists",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_blade",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_axe",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_bow",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_rod",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_plate",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_ring",
+        "chance_ppm": 20000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      }
+    ],
+    "enrage_seconds": 1200
+  },
+  {
+    "key": "nhal_unchained",
+    "name": "The Unchained",
+    "look": {
+      "sprite": "infernal_maw",
+      "tint": "#ffb040",
+      "strength": 35,
+      "scale": 195,
+      "aura": "#ff7a2c"
+    },
+    "level": 1870,
+    "hp_max": 110000000,
+    "xp_reward": 35000000,
+    "step_ms": 320,
+    "armor": 735,
+    "resist": {
+      "FIRE": 60,
+      "ICE": -20
+    },
+    "aggro_range": 10,
+    "leash_range": 26,
+    "is_boss": true,
+    "phases": [
+      {
+        "below": 80,
+        "power": 110,
+        "speed": 105,
+        "say": "*A chain snaps*",
+        "summon": "nhal_devourer",
+        "amount": 4,
+        "guard": true
+      },
+      {
+        "below": 50,
+        "power": 125,
+        "speed": 115,
+        "say": "*Another chain snaps*",
+        "summon": "nhal_cinder_warden",
+        "amount": 3,
+        "guard": false
+      },
+      {
+        "below": 20,
+        "power": 150,
+        "speed": 130,
+        "say": "*There are no more chains*",
+        "summon": "",
+        "amount": 0,
+        "guard": false
+      }
+    ],
+    "abilities": [
+      {
+        "key": "devour",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 720000,
+        "power_max": 1080000,
+        "cooldown_ms": 7500,
+        "shape": "CONE",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 1500
+      },
+      {
+        "key": "cinders",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 585000,
+        "power_max": 855000,
+        "cooldown_ms": 9000,
+        "shape": "EACH",
+        "range_tiles": 8,
+        "radius": 2,
+        "telegraph_ms": 1500,
+        "linger_ms": 4000
+      },
+      {
+        "key": "shockwave",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 720000,
+        "power_max": 1080000,
+        "cooldown_ms": 11000,
+        "shape": "RING",
+        "range_tiles": 7,
+        "radius": 7,
+        "telegraph_ms": 1800,
+        "from_phase": 1
+      },
+      {
+        "key": "furnace",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 855000,
+        "power_max": 1215000,
+        "cooldown_ms": 15000,
+        "shape": "NOVA",
+        "range_tiles": 6,
+        "radius": 6,
+        "telegraph_ms": 2300,
+        "from_phase": 2
+      },
+      {
+        "key": "jaws",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 360000,
+        "power_max": 630000,
+        "cooldown_ms": 2000
+      }
+    ],
+    "gold_min": 2100000,
+    "gold_max": 4400000,
+    "loot": [
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "star_shard",
+        "chance_ppm": 1000000,
+        "quantity_min": 60,
+        "quantity_max": 150
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 1000000,
+        "quantity_min": 10,
+        "quantity_max": 25
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 1000000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "awakening_relic",
+        "chance_ppm": 150000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_axe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_bow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_crossbow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_staff",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_rod",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_fists",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_blade",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_axe",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_bow",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_rod",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_plate",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_ring",
+        "chance_ppm": 50000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      }
+    ],
+    "enrage_seconds": 1200
+  },
+  {
+    "key": "nhal_ysmere",
+    "name": "Ysmere, Warden of the Last Door",
+    "look": {
+      "sprite": "chain_warden",
+      "tint": "#d070ff",
+      "strength": 55,
+      "scale": 200,
+      "aura": "#c050f0"
+    },
+    "level": 2750,
+    "hp_max": 240000000,
+    "xp_reward": 60000000,
+    "step_ms": 320,
+    "armor": 735,
+    "resist": {
+      "ARCANE": 45,
+      "HOLY": -15
+    },
+    "aggro_range": 10,
+    "leash_range": 26,
+    "is_boss": true,
+    "phases": [
+      {
+        "below": 80,
+        "power": 110,
+        "speed": 105,
+        "say": "You should not have come down here.",
+        "summon": "nhal_scion",
+        "amount": 3,
+        "guard": true
+      },
+      {
+        "below": 50,
+        "power": 130,
+        "speed": 115,
+        "say": "Do you hear it breathe? It is almost awake.",
+        "summon": "nhal_annihilator",
+        "amount": 3,
+        "guard": true
+      },
+      {
+        "below": 20,
+        "power": 160,
+        "speed": 130,
+        "say": "THE DOOR STAYS SHUT!",
+        "summon": "",
+        "amount": 0,
+        "guard": false
+      }
+    ],
+    "abilities": [
+      {
+        "key": "turn_the_key",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 3040000,
+        "power_max": 4560000,
+        "cooldown_ms": 9500,
+        "shape": "CROSS",
+        "range_tiles": 8,
+        "radius": 8,
+        "telegraph_ms": 1600
+      },
+      {
+        "key": "sentence",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 2660000,
+        "power_max": 3990000,
+        "cooldown_ms": 8500,
+        "shape": "EACH",
+        "range_tiles": 8,
+        "radius": 2,
+        "telegraph_ms": 1500,
+        "linger_ms": 3000
+      },
+      {
+        "key": "door",
+        "kind": "AOE",
+        "element": "HOLY",
+        "power_min": 3230000,
+        "power_max": 4750000,
+        "cooldown_ms": 12000,
+        "shape": "RING",
+        "range_tiles": 7,
+        "radius": 7,
+        "telegraph_ms": 1900,
+        "from_phase": 1
+      },
+      {
+        "key": "last_word",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 3990000,
+        "power_max": 5700000,
+        "cooldown_ms": 16000,
+        "shape": "NOVA",
+        "range_tiles": 7,
+        "radius": 7,
+        "telegraph_ms": 2500,
+        "from_phase": 2
+      },
+      {
+        "key": "chain",
+        "kind": "RANGED",
+        "element": "PHYSICAL",
+        "power_min": 950000,
+        "power_max": 1900000,
+        "cooldown_ms": 3000,
+        "range_tiles": 8
+      },
+      {
+        "key": "key",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1520000,
+        "power_max": 2755000,
+        "cooldown_ms": 2000
+      }
+    ],
+    "gold_min": 4600000,
+    "gold_max": 9600000,
+    "loot": [
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "star_shard",
+        "chance_ppm": 1000000,
+        "quantity_min": 60,
+        "quantity_max": 150
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 1000000,
+        "quantity_min": 10,
+        "quantity_max": 25
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 1000000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 800000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "awakening_relic",
+        "chance_ppm": 150000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 400000,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_axe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_bow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_crossbow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_staff",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_rod",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_fists",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_blade",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_axe",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_bow",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_rod",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_plate",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_ring",
+        "chance_ppm": 90000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      }
+    ],
+    "enrage_seconds": 1500
+  },
+  {
+    "key": "nhal_vhorazul",
+    "name": "Vhorazul, the Waking Nightmare",
+    "look": {
+      "sprite": "nightmare_lord",
+      "scale": 200,
+      "aura": "#c050f0"
+    },
+    "level": 3000,
+    "hp_max": 400000000,
+    "xp_reward": 120000000,
+    "step_ms": 300,
+    "armor": 735,
+    "resist": {
+      "PHYSICAL": 15,
+      "ARCANE": 50,
+      "FIRE": 25,
+      "HOLY": -20
+    },
+    "aggro_range": 10,
+    "leash_range": 26,
+    "is_boss": true,
+    "phases": [
+      {
+        "below": 90,
+        "power": 108,
+        "speed": 105,
+        "say": "WHO CALLS ME OUT OF THE DARK?",
+        "summon": "nhal_void_maw",
+        "amount": 4,
+        "guard": true
+      },
+      {
+        "below": 70,
+        "power": 118,
+        "speed": 110,
+        "say": "I dreamed this island. I can dream it empty.",
+        "summon": "nhal_silence",
+        "amount": 6,
+        "guard": true
+      },
+      {
+        "below": 45,
+        "power": 130,
+        "speed": 118,
+        "say": "You are already asleep.",
+        "summon": "nhal_scion",
+        "amount": 5,
+        "guard": true
+      },
+      {
+        "below": 25,
+        "power": 145,
+        "speed": 126,
+        "say": "MAWS! FEED!",
+        "summon": "nhal_maw_tyrant",
+        "amount": 4,
+        "guard": true
+      },
+      {
+        "below": 10,
+        "power": 165,
+        "speed": 140,
+        "say": "I. AM. AWAKE.",
+        "summon": "",
+        "amount": 0,
+        "guard": false
+      }
+    ],
+    "abilities": [
+      {
+        "key": "claw_the_dark",
+        "kind": "AOE",
+        "element": "PHYSICAL",
+        "power_min": 11900000,
+        "power_max": 16800000,
+        "cooldown_ms": 7000,
+        "shape": "CONE",
+        "range_tiles": 7,
+        "radius": 7,
+        "telegraph_ms": 1400
+      },
+      {
+        "key": "bad_dreams",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 10500000,
+        "power_max": 14700000,
+        "cooldown_ms": 8000,
+        "shape": "EACH",
+        "range_tiles": 8,
+        "radius": 2,
+        "telegraph_ms": 1500,
+        "linger_ms": 4000
+      },
+      {
+        "key": "eclipse",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 12600000,
+        "power_max": 17500000,
+        "cooldown_ms": 11000,
+        "shape": "RING",
+        "range_tiles": 8,
+        "radius": 8,
+        "telegraph_ms": 1800
+      },
+      {
+        "key": "rift",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 11900000,
+        "power_max": 16800000,
+        "cooldown_ms": 6500,
+        "shape": "LINE",
+        "range_tiles": 8,
+        "radius": 8,
+        "telegraph_ms": 1300,
+        "from_phase": 1
+      },
+      {
+        "key": "falling_sky",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 13300000,
+        "power_max": 18200000,
+        "cooldown_ms": 9000,
+        "shape": "CROSS",
+        "range_tiles": 8,
+        "radius": 8,
+        "telegraph_ms": 1500,
+        "from_phase": 2
+      },
+      {
+        "key": "oblivion",
+        "kind": "AOE",
+        "element": "ARCANE",
+        "power_min": 15750000,
+        "power_max": 20300000,
+        "cooldown_ms": 18000,
+        "shape": "NOVA",
+        "range_tiles": 8,
+        "radius": 8,
+        "telegraph_ms": 2800,
+        "from_phase": 3
+      },
+      {
+        "key": "everything_burns",
+        "kind": "AOE",
+        "element": "FIRE",
+        "power_min": 11900000,
+        "power_max": 16100000,
+        "cooldown_ms": 7000,
+        "shape": "EACH",
+        "range_tiles": 8,
+        "radius": 3,
+        "telegraph_ms": 1400,
+        "from_phase": 4,
+        "linger_ms": 5000
+      },
+      {
+        "key": "thought",
+        "kind": "RANGED",
+        "element": "ARCANE",
+        "power_min": 1225000,
+        "power_max": 2100000,
+        "cooldown_ms": 2600,
+        "range_tiles": 9
+      },
+      {
+        "key": "claws",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 2800000,
+        "power_max": 4550000,
+        "cooldown_ms": 1800
+      },
+      {
+        "key": "feed",
+        "kind": "HEAL",
+        "element": "ARCANE",
+        "power_min": 4200000,
+        "power_max": 6300000,
+        "cooldown_ms": 20000,
+        "from_phase": 2
+      }
+    ],
+    "gold_min": 5500000,
+    "gold_max": 11000000,
+    "loot": [
+      {
+        "item": "large_health_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mana_potion",
+        "chance_ppm": 60000,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "star_shard",
+        "chance_ppm": 1000000,
+        "quantity_min": 300,
+        "quantity_max": 600
+      },
+      {
+        "item": "vivid_essence",
+        "chance_ppm": 1000000,
+        "quantity_min": 40,
+        "quantity_max": 80
+      },
+      {
+        "item": "star_core",
+        "chance_ppm": 1000000,
+        "quantity_min": 8,
+        "quantity_max": 15
+      },
+      {
+        "item": "dragon_heart",
+        "chance_ppm": 1000000,
+        "quantity_min": 4,
+        "quantity_max": 8
+      },
+      {
+        "item": "kings_locket",
+        "chance_ppm": 1000000,
+        "quantity_min": 4,
+        "quantity_max": 8
+      },
+      {
+        "item": "awakening_relic",
+        "chance_ppm": 1000000,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "radiant_ruby",
+        "chance_ppm": 1000000,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "radiant_sapphire",
+        "chance_ppm": 1000000,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "radiant_emerald",
+        "chance_ppm": 1000000,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "radiant_diamond",
+        "chance_ppm": 1000000,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "radiant_bloodstone",
+        "chance_ppm": 1000000,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "radiant_moonstone",
+        "chance_ppm": 1000000,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "bloodroot_blade",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_axe",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_bow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_crossbow",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_staff",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_rod",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_fists",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_plate",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bloodroot_helm",
+        "chance_ppm": 120000,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dreamshard_blade",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_axe",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_bow",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_crossbow",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_staff",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_rod",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_fists",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_plate",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_helm",
+        "chance_ppm": 300000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      },
+      {
+        "item": "dreamshard_ring",
+        "chance_ppm": 500000,
+        "quantity_min": 1,
+        "quantity_max": 1,
+        "rank": 1
+      }
+    ],
+    "enrage_seconds": 1800
   }
 ]

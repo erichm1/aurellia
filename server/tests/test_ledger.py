@@ -177,7 +177,7 @@ async def test_the_starting_kit_comes_once(make_account, make_character, enter, 
 async def test_shopping_banking_and_trading_are_saved_at_once(make_account, make_character, enter, unused_tcp_port):  # noqa: F811
     world_file = await db(sync.read)("world.json")
     npcs = {n["key"]: n for n in world_file["maps"][0]["npcs"]}
-    a = await db(make_character)(await db(make_account)("one"), "Aldric", x=npcs["brann"]["x"], y=npcs["brann"]["y"] - 1, gold=0)
+    a = await db(make_character)(await db(make_account)("one"), "Aldric", x=npcs["brann"]["x"], y=npcs["brann"]["y"] + 1, gold=0)
     b = await db(make_character)(await db(make_account)("two"), "Brina", x=a.x + 1, y=a.y)
     async with running_server(unused_tcp_port) as server:
         one, two = await enter(a), await enter(b)

@@ -14,6 +14,18 @@ class Cave:
         self.width, self.height, self.rng = width, height, random.Random(seed)
         self.ground = [[""] * width for _ in range(height)]
         self.objects = [[""] * width for _ in range(height)]
+        self.roofs = [[""] * width for _ in range(height)]
+
+    @classmethod
+    def load(cls, name, seed):
+        """A map that is there already."""
+        data = json.loads((MAPS / f"{name}.json").read_text("utf-8"))
+        width, height, palette = data["width"], data["height"], data["palette"]
+        cave = cls(width, height, seed)
+        for grid in ("ground", "objects", "roofs"):
+            if grid in data:
+                setattr(cave, grid, [[palette[i] for i in data[grid][y * width : (y + 1) * width]] for y in range(height)])
+        return cave
 
     def dig(self, x, y, floor):
         if 2 <= x < self.width - 2 and 2 <= y < self.height - 2:
@@ -79,13 +91,15 @@ class Cave:
                     self.objects[y][x] = self.rng.choice(names)
 
     def save(self, name):
-        used = {tile for grid in (self.ground, self.objects) for row in grid for tile in row}
+        used = {tile for grid in (self.ground, self.objects, self.roofs) for row in grid for tile in row}
         palette = ["", *sorted(used - {""})]
         number = {tile: i for i, tile in enumerate(palette)}
         data = {
             "width": self.width, "height": self.height, "palette": palette,
             "ground": [number[t] for row in self.ground for t in row], "objects": [number[t] for row in self.objects for t in row],
         }  # fmt: skip
+        if any(any(row) for row in self.roofs):
+            data["roofs"] = [number[t] for row in self.roofs for t in row]
         (MAPS / f"{name}.json").write_text(json.dumps(data, separators=(",", ":")), "utf-8")
         print(f"{name}: {self.width} x {self.height}, {sum(1 for row in self.ground for t in row if t)} tiles")
 

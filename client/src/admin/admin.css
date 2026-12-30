@@ -62,10 +62,11 @@ table.ranking > :not(caption) > * > * { padding: 0.35rem 0.4rem; }
 .ranking th[aria-sort] button::after { content: " ▾"; }
 .ranking td small { display: block; color: var(--bs-secondary-color); }
 .ranking td.name small { display: inline; }
-.badge.change { font-weight: 600; font-variant-numeric: tabular-nums; }
-.badge.change.up { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
-.badge.change.down { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); }
-.ranking td .badge.change { display: block; width: max-content; margin: 0.15rem 0 0 auto; }
+.arrow { margin-left: 0.3rem; font-size: 0.6rem; font-style: normal; vertical-align: 0.1em; }
+.arrow.up { color: var(--bs-success-text-emphasis); }
+.arrow.down { color: var(--bs-danger-text-emphasis); }
+/* The levels end where the numbers above them do, not below the arrow. */
+.ranking td.number:has(.arrow) small { margin-right: 0.85rem; }
 .ranking .zero, .ranking tfoot td { color: var(--bs-secondary-color); }
 .ranking tfoot td { border-top: 2px solid var(--bs-border-color); border-bottom: 0; }
 

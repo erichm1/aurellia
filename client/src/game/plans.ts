@@ -88,6 +88,8 @@ export interface Hero {
   now: number;
   /** Whether to try bosses and dungeons as well. */
   bosses: boolean;
+  /** Only these quests, and what has to be done before them. All of them if there are none. */
+  only?: ReadonlySet<string>;
   /** Quests and chests ("x,y" with the map in front) that led nowhere. */
   skip: ReadonlySet<string>;
   /** Maps that do not let it in for now, and until when. `pass` leaves them out. */
@@ -104,6 +106,16 @@ export interface Hero {
 
 const MOST_ACTIVE = 20;
 export const chestKey = ({ slot, x, y }: Spot) => `chest ${slot},${x},${y}`;
+
+/** These quests, and all that have to be done before them. */
+export function withEarlier(quests: GuideQuest[], chosen: Iterable<string>): Set<string> {
+  const all = new Set(chosen);
+  for (const key of all) {
+    const before = quests.find((quest) => quest.key === key)?.requires;
+    if (before) all.add(before);
+  }
+  return all;
+}
 
 /** What can be done now, with how far it is; or the level it takes; or when it can be done again; or why it cannot be done. */
 type Option = { task: Task; steps: number } | { level: number } | { again: number; what: string } | { problem: string };
@@ -208,7 +220,10 @@ export function nextTask(atlas: Atlas, hero: Hero): Task {
   };
 
   const active = [...hero.quests.values()].filter((quest) => quest.state !== "DONE").length;
+  const only = hero.only?.size ? withEarlier(guide.quests, hero.only) : null;
   for (const quest of guide.quests) {
+    if (only && !only.has(quest.key)) continue;
+    if (only && !hero.only!.has(quest.key) && finished(quest.key)) continue; // once is enough for what comes before
     if (hero.skip.has(quest.key)) {
       problems.push(`${quest.name}: it did not work out`);
       continue;
@@ -222,7 +237,7 @@ export function nextTask(atlas: Atlas, hero: Hero): Task {
       });
     } else {
       if (mine && quest.repeat === "NEVER") continue;
-      if (quest.repeat === "ALWAYS" || (quest.requires && !finished(quest.requires))) continue;
+      if ((quest.repeat === "ALWAYS" && !only) || (quest.requires && !finished(quest.requires))) continue;
       const boss = quest.stages.flat().some((goal) => goal.kind === "KILL" && isBoss(goal.target));
       if (boss && !hero.bosses) problems.push(`${quest.name}: that takes a boss`);
       else if (mine && mine.again > hero.now) waiting.push({ again: mine.again, what: `${quest.name} can be done again` });
@@ -239,5 +254,5 @@ export function nextTask(atlas: Atlas, hero: Hero): Task {
     const { again, what } = waiting.sort((a, b) => a.again - b.again)[0];
     return { do: "wait", until: again, why: `Hunting until ${what}` };
   }
-  return { do: "stop", why: problems.length ? `Nothing left that I can do alone. ${problems.join(". ")}.` : "Every quest is done." };
+  return { do: "stop", why: problems.length ? `Nothing left that I can do alone. ${problems.join(". ")}.` : only ? "What you chose is done." : "Every quest is done." };
 }

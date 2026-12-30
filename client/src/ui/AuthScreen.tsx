@@ -1,5 +1,5 @@
-import { type FormEvent, useState } from "react";
-import { ApiError, forgotPassword, login, register, resendVerification, resetPassword, type Session } from "../net/api";
+import { type FormEvent, useEffect, useState } from "react";
+import { ApiError, forgotPassword, getOnline, login, register, resendVerification, resetPassword, type Session } from "../net/api";
 
 export interface Notice {
   kind: "good" | "bad";
@@ -8,6 +8,33 @@ export interface Notice {
 
 type Mode = "login" | "register" | "forgot" | "reset";
 const ACTIONS: Record<Mode, string> = { login: "Log in", register: "Create account", forgot: "Send me a link", reset: "Save new password" };
+
+const ASK_MS = 20_000;
+
+/** How many people are in the game now. */
+function Online() {
+  const [players, setPlayers] = useState<number | null | undefined>(undefined);
+  useEffect(() => {
+    let here = true;
+    const ask = () =>
+      getOnline().then(
+        (found) => here && setPlayers(found.players),
+        () => here && setPlayers(null),
+      );
+    void ask();
+    const timer = setInterval(ask, ASK_MS);
+    return () => {
+      here = false;
+      clearInterval(timer);
+    };
+  }, []);
+  if (players === undefined) return null;
+  return (
+    <p className={`online ${players === null ? "off" : ""}`} role="status">
+      {players === null ? "The world is asleep. Try again in a moment." : `${players.toLocaleString("en")} ${players === 1 ? "player" : "players"} online`}
+    </p>
+  );
+}
 
 interface Props {
   initialNotice: Notice | null;
@@ -72,8 +99,16 @@ export function AuthScreen({ initialNotice, resetToken, onLogin }: Props) {
     input("password", `${label} (10 characters or more)`, { type: "password", autoComplete: "new-password", minLength: 10, autoFocus });
 
   return (
-    <main className="screen">
-      <h1>Aurellia</h1>
+    <main className="screen gate">
+      <div className="embers" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, i) => (
+          <i key={i} />
+        ))}
+      </div>
+      <header>
+        <h1>Aurellia</h1>
+        <p>The nightmare is waking</p>
+      </header>
       <section className="card narrow">
         <div className="tabs">
           <button type="button" aria-pressed={mode === "login"} onClick={() => switchTo("login")}>
@@ -129,7 +164,8 @@ export function AuthScreen({ initialNotice, resetToken, onLogin }: Props) {
           </button>
         )}
       </section>
-      <small>
+      <Online />
+      <small className="credits">
         Art from the{" "}
         <a href="https://github.com/peonso/opentibia_sprite_pack" target="_blank" rel="noreferrer">
           Open Tibia Sprite Pack

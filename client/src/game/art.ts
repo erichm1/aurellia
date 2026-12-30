@@ -277,10 +277,13 @@ export function paint(art: Art, look: Look): HTMLCanvasElement {
   return canvas;
 }
 
-const WINGBEAT_MS = 130;
+const WINGBEAT_MS = 520;
 
-/** Which picture of a flying creature to show: its wings go up, level, down and level again, also when it stays in place. */
-export const wingbeat = (ms: number) => [1, 0, 2, 0][Math.floor(ms / WINGBEAT_MS) % 4];
+/** How far up (1) or down (-1) the wings of a flying creature are. They also move when it stays in place. */
+export const wingbeat = (ms: number) => Math.sin((ms / WINGBEAT_MS) * 2 * Math.PI);
+
+/** Which of the three drawn pictures is closest to this: 1 is the left foot in front, -1 the right one, and 0 is standing. */
+export const drawnFrame = (pose: number) => (pose >= 0.5 ? 1 : pose <= -0.5 ? 2 : 0);
 
 /** Eight directions onto the four that are drawn: north, east, south, west. */
 export const FACING = [0, 1, 1, 1, 2, 3, 3, 3];

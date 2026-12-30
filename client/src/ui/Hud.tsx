@@ -3,10 +3,7 @@ import { strainColor } from "../game/strains";
 import type { GameClient } from "../game/GameClient";
 import { MEMBER, OFFICER } from "../net/protocol";
 import { clock } from "./BossWindow";
-import { waiting } from "./QuestWindow";
 import { useClientEvents } from "./useClient";
-
-const MOST_TRACKED = 4;
 
 export function Bar({ kind, value, max, label }: { kind: string; value: number; max: number; label: string }) {
   return (
@@ -87,31 +84,14 @@ export function PartyFrame({ client }: { client: GameClient }) {
   );
 }
 
-/** The next steps of what you are working on. */
-export function QuestTracker({ client, onOpen }: { client: GameClient; onOpen: () => void }) {
-  useClientEvents(client, "quests");
-  const active = [...client.quests].filter(([, quest]) => quest.state !== "DONE").slice(-MOST_TRACKED);
-  if (!active.length) return null;
-  return (
-    <section className="panel tracker" aria-label="Quests">
-      {active.map(([key, quest]) => (
-        <div key={key}>
-          <button className="link" onClick={onOpen}>
-            {quest.name}
-          </button>
-          {quest.state === "READY" ? (
-            <small className="done">{quest.text}</small>
-          ) : (
-            waiting(quest).map(([text, done, needed]) => (
-              <small key={text}>
-                {text} {needed > 1 && `${done}/${needed}`}
-              </small>
-            ))
-          )}
-        </div>
-      ))}
-    </section>
-  );
+/** Up to how many milliseconds the way to the server and back is good, or still fair. */
+export const quality = (ping: number): "good" | "fair" | "bad" => (ping <= 40 ? "good" : ping <= 200 ? "fair" : "bad");
+
+/** A small light that shows how fast the connection is. The number shows when you point at it. */
+export function Connection({ ping }: { ping: number | null }) {
+  if (ping === null) return null;
+  const text = `Connection: ${ping} ms`;
+  return <span className={`connection ${quality(ping)}`} role="img" aria-label={text} title={text} />;
 }
 
 /** Shows the name of a place when you get there. */

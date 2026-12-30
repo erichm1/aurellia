@@ -86,3 +86,12 @@ export function listenForHotkeys(current: () => Hotkey[], use: (hotkey: Hotkey) 
   window.addEventListener("keydown", onKeyDown, { capture: true });
   return () => window.removeEventListener("keydown", onKeyDown, { capture: true });
 }
+
+/** How long a wait of `ms` still is, in words for a button, and in how many ms that text changes. */
+export function waitText(ms: number): { text: string; next: number } {
+  if (ms <= 0) return { text: "", next: 0 };
+  const step = ms > 60_000 ? 60_000 : ms > 3000 ? 1000 : 100;
+  const count = Math.ceil(ms / step);
+  const text = step === 60_000 ? `${count}m` : step === 1000 ? String(count) : (count / 10).toFixed(1);
+  return { text, next: Math.max(1, Math.ceil(ms - (count - 1) * step)) };
+}

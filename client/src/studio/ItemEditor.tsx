@@ -195,7 +195,7 @@ function ItemForm({ item, studio, fresh, onChange }: FormProps) {
             <Choice label="Worn on" value={slot!} options={SLOT_NAMES} onChange={(next) => onChange(reshape(item, kind, next))} />
           )}
           <NumberField label="Merchants pay" value={item.value ?? 0} max={1e9} hint="0 means they do not want it" onChange={(value) => set({ value })} />
-          <NumberField label="Level needed" value={item.level_required ?? 1} min={1} max={1000} onChange={(level_required) => set({ level_required })} />
+          <NumberField label="Level needed" value={item.level_required ?? 1} min={1} max={10000} onChange={(level_required) => set({ level_required })} />
           {(kind !== "EQUIPMENT" || slot === "AMMO") && (
             <NumberField label="Most in one stack" value={item.max_stack ?? 1} min={1} max={1000} onChange={(max_stack) => set({ max_stack })} />
           )}

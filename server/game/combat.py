@@ -268,10 +268,13 @@ def _leech(world, player: Player, damage: int) -> None:
     if (life := player.powers.get("LIFE_LEECH", 0)) > 0 and player.hp < player.max_hp:
         back = min(player.max_hp - player.hp, max(1, round(damage * life / 100)))
         player.hp += back
+        player.leeched[0] += back
         hunt.note(world, player, "healing", back)
         world.health_changed(player)
     if (mana := player.powers.get("MANA_LEECH", 0)) > 0:
-        player.mp = min(player.max_mp, player.mp + max(1, round(damage * mana / 100)))
+        back = min(player.max_mp - player.mp, max(1, round(damage * mana / 100)))
+        player.mp += back
+        player.leeched[1] += back
 
 
 def _monster_dies(world, monster: Monster) -> None:

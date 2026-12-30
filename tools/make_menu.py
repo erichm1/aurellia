@@ -168,6 +168,20 @@ def achievements(d, icon):
     d.polygon([(16, 6), (17, 9), (20, 9), (18, 11), (19, 14), (16, 12), (13, 14), (14, 11), (12, 9), (15, 9)], fill=(255, 246, 200))
 
 
+def calendar(d, icon):
+    d.rectangle((4, 6, 27, 28), fill=PAPER_LIGHT)
+    d.rectangle((4, 6, 27, 12), fill=RED)
+    d.line((4, 6, 27, 6), fill=RED_LIGHT)
+    d.line((4, 28, 27, 28), fill=PAPER_DARK)
+    for x in (9, 21):
+        d.rectangle((x, 3, x + 1, 9), fill=STEEL_LIGHT)
+        d.line((x + 1, 4, x + 1, 9), fill=STEEL_DARK)
+    for row, y in enumerate((15, 19, 23)):
+        for column, x in enumerate((7, 12, 17, 22)):
+            d.rectangle((x, y, x + 2, y + 2), fill=GOLD if (row, column) == (1, 2) else PAPER_DARK)
+    d.rectangle((16, 18, 20, 22), outline=RED_DARK)
+
+
 def bots(d, icon):
     d.line((15, 3, 15, 8), fill=STEEL, width=2)
     d.ellipse((13, 1, 18, 5), fill=RED_LIGHT)
@@ -255,7 +269,7 @@ def leave(d, icon):
 
 ICONS = [
     "plate_armor", "backpack", battle, skills, character, "star_wand", tree, wheel, quests, bosses, "open_book", tracker, analyser,
-    "lion_shield", pets, achievements, "coins", bots, cam, hotkeys, options, "crown", map_, tour, leave,
+    "lion_shield", pets, achievements, calendar, "coins", bots, cam, hotkeys, options, "crown", map_, tour, leave,
 ]  # fmt: skip
 
 

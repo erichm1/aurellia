@@ -287,6 +287,8 @@ class Player(Creature):
         self.quests_changed: set[str] = set(self.quests)
         self.marks: dict[int, str] = {}  # over the heads of townspeople, as the client knows them
         self.next_marks_at = 0.0
+        self.leeched = [0, 0]  # health and mana that nobody has been shown yet
+        self.next_leech_at = 0.0
         self.party_changed = False
         self.hunt = Tally()  # what the analyser shows, since they came in or cleared it
         self.hunt_changed = True

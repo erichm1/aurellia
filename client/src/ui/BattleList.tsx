@@ -75,7 +75,7 @@ export function BattleList({ client }: { client: GameClient }) {
                 onMouseEnter={() => (client.pointed = entity)}
                 onMouseLeave={() => client.pointed === entity && (client.pointed = null)}
               >
-                <LookView look={info.look} />
+                <LookView look={info.look} fine />
                 <span>
                   <span className="who" style={{ color: colorOf(client, entity) }}>
                     {info.name}

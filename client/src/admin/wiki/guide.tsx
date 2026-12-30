@@ -109,7 +109,8 @@ export const ARTICLES: Article[] = [
         <ul>
           <li><strong>Cavebot</strong> picks a cave for your level, or walks one that you choose, floor by floor. A <strong>whole place</strong> has every floor, monster and boss. You can also set waypoints of your own on the map.</li>
           <li><strong>Automatic</strong> finds a hunting ground by itself.</li>
-          <li><strong>Quests</strong> accepts and finishes quests.</li>
+          <li><strong>Quests</strong> accepts and finishes quests: every one it is ready for, or only those you tick in the list.</li>
+          <li><strong>Stair</strong> climbs the Endless Stair, room after room, and begins again after every fall.</li>
         </ul>
         <p>All of them fight, heal, pick up loot, sell and buy, following the <strong>Rules</strong>. A key you press or a click comes first; the bot goes on afterwards. In a place with a tide it hunts on whichever side is open.</p>
       </>

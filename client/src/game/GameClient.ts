@@ -113,7 +113,6 @@ export const itemAction = (kind: ItemKind | undefined): Action | null =>
 
 interface Events {
   chat: ChatLine;
-  online: number;
   ping: number;
   /** `again`: trying once more may help, because it was not the server's decision to keep you out. */
   closed: { reason: string; removed: boolean; again: boolean };
@@ -275,7 +274,6 @@ export class GameClient {
   private closed = false;
   private listeners: { [K in keyof Events]: Set<(value: Events[K]) => void> } = {
     chat: new Set(),
-    online: new Set(),
     ping: new Set(),
     closed: new Set(),
     announce: new Set(),
@@ -1104,9 +1102,6 @@ export class GameClient {
         break;
       case p.S_CLASS:
         this.emit("promoted", undefined);
-        break;
-      case p.S_ONLINE:
-        this.emit("online", message[1]);
         break;
       case p.S_PONG:
         this.emit("ping", Math.round(performance.now() - message[1]));

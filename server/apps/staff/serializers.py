@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from apps.liveops.models import RateKind
+from apps.liveops.models import EventKind, RateKind
 from game import rules
 from game.items import MAX_GOLD
 
@@ -150,10 +150,15 @@ class StagesSerializer(serializers.Serializer):
 
 class EventSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=100)
-    kinds = serializers.MultipleChoiceField(choices=RateKind.choices, allow_empty=False)
+    kinds = serializers.MultipleChoiceField(choices=EventKind.choices, allow_empty=False)
     multiplier = serializers.FloatField(min_value=0, max_value=1000)
     starts_at = serializers.DateTimeField(allow_null=True)  # null = now
     hours = serializers.FloatField(min_value=0.01, max_value=24 * 365)
+
+    def validate(self, data):
+        if EventKind.RESPAWN in data["kinds"] and data["multiplier"] < 1:
+            raise serializers.ValidationError("Monsters can only come back faster: the multiplier must be 1 or more.")
+        return data
 
 
 class HandleReportSerializer(serializers.Serializer):

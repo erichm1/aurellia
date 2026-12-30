@@ -4,7 +4,7 @@ from datetime import timedelta
 from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
-from apps.liveops.models import RateEvent, RateKind, RateStage
+from apps.liveops.models import EventKind, RateEvent, RateKind, RateStage
 
 
 def bracket(text: str) -> tuple[int, int | None, int]:
@@ -29,7 +29,7 @@ class Command(BaseCommand):
         change.add_argument("kind", type=str.upper, choices=RateKind.values)
         change.add_argument("brackets", nargs="+", type=bracket)
         event = actions.add_parser("event", help='rates event xp 2 --hours 48 --name "Double XP weekend"')
-        event.add_argument("kind", type=str.upper, choices=RateKind.values)
+        event.add_argument("kind", type=str.upper, choices=EventKind.values)
         event.add_argument("multiplier", type=float)
         event.add_argument("--hours", type=float, default=1)
         event.add_argument("--name", default="Event")
@@ -46,6 +46,8 @@ class Command(BaseCommand):
             case "event":
                 if options["hours"] <= 0 or options["multiplier"] < 0:
                     raise CommandError("Hours must be above 0 and the multiplier cannot be negative.")
+                if options["kind"] == EventKind.RESPAWN and options["multiplier"] < 1:
+                    raise CommandError("Monsters can only come back faster: the multiplier must be 1 or more.")
                 RateEvent.objects.create(
                     name=options["name"], kind=options["kind"], multiplier_bp=round(options["multiplier"] * 10_000),
                     starts_at=now, ends_at=now + timedelta(hours=options["hours"]),

@@ -1,7 +1,7 @@
 // The action bar: buttons in rows, each with up to three spells and items and a key.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { type GameClient, itemAction } from "../game/GameClient";
-import { BUTTON_ROWS, BUTTONS_IN_ROW, comboLabel, comboOf, comboProblem, filledBar, MOST_STEPS, swapped, withButton } from "../input/hotkeys";
+import { BUTTON_ROWS, BUTTONS_IN_ROW, comboLabel, comboOf, comboProblem, filledBar, MOST_STEPS, swapped, waitText, withButton } from "../input/hotkeys";
 import { type Hotkey, type HotkeySetup, saveHotkeys, type Spell, type Step } from "../net/api";
 import { draggedItem, isItemDrag, KeyIcon, unusable } from "./items";
 import { Steps } from "./Steps";
@@ -23,7 +23,7 @@ function look(client: GameClient, spells: Spell[], step: Step) {
       icon: <span className="icon" style={{ backgroundPositionX: -32 * spell.icon }} />,
       usable: !locked && client.vitals[2] >= spell.mana_cost,
       locked: locked && spell.level_required,
-      wait: client.cooldown(spell),
+      wait: locked ? null : client.cooldown(spell),
       count: null,
     };
   }
@@ -44,6 +44,18 @@ function look(client: GameClient, spells: Spell[], step: Step) {
     wait: action && client.cooldown(action),
     count: kind.slot ? null : count,
   };
+}
+
+/** Counts down to `until` and is gone after that. It only draws again when its text changes. */
+function Timer({ until }: { until: number }) {
+  const [, redraw] = useState(0);
+  const { text, next } = waitText(until - performance.now());
+  useEffect(() => {
+    if (!text) return;
+    const timer = setTimeout(() => redraw((n) => n + 1), next);
+    return () => clearTimeout(timer);
+  });
+  return text ? <span className="timer">{text}</span> : null;
 }
 
 interface ButtonProps {
@@ -114,6 +126,7 @@ function Button({ client, spells, place, hotkey, onEdit, onSwap, onItem }: Butto
           style={{ animationDuration: `${shown.wait.total}ms`, animationDelay: `${shown.wait.until - shown.wait.total - performance.now()}ms` }}
         />
       )}
+      {shown?.wait && <Timer until={shown.wait.until} />}
       {several && (
         <span className="order" aria-hidden>
           {hotkey!.steps.map((step, i) => (

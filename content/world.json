@@ -16,10 +16,10 @@
         {
           "key": "rivermeet_town",
           "kind": "SAFE",
-          "x1": 28,
-          "y1": 27,
-          "x2": 64,
-          "y2": 60
+          "x1": 26,
+          "y1": 20,
+          "x2": 61,
+          "y2": 67
         },
         {
           "key": "rivermeet_jail",
@@ -49,16 +49,16 @@
         },
         {
           "monster": "meadow_larva",
-          "x": 47,
-          "y": 20,
+          "x": 42,
+          "y": 12,
           "radius": 6,
           "amount": 5,
           "respawn_seconds": 20
         },
         {
           "monster": "meadow_larva",
-          "x": 48,
-          "y": 68,
+          "x": 40,
+          "y": 74,
           "radius": 6,
           "amount": 5,
           "respawn_seconds": 20
@@ -673,6 +673,38 @@
           "to_x": 17,
           "to_y": 25,
           "level": 8
+        },
+        {
+          "kind": "STAIRS",
+          "x": 36,
+          "y": 39,
+          "to_map": "rivermeet_upstairs",
+          "to_x": 36,
+          "to_y": 40
+        },
+        {
+          "kind": "STAIRS",
+          "x": 34,
+          "y": 32,
+          "to_map": "rivermeet_upstairs",
+          "to_x": 34,
+          "to_y": 33
+        },
+        {
+          "kind": "STAIRS",
+          "x": 58,
+          "y": 23,
+          "to_map": "rivermeet_upstairs",
+          "to_x": 58,
+          "to_y": 24
+        },
+        {
+          "kind": "STAIRS",
+          "x": 56,
+          "y": 57,
+          "to_map": "rivermeet_upstairs",
+          "to_x": 56,
+          "to_y": 58
         }
       ],
       "chests": [
@@ -2857,6 +2889,15 @@
           "to_x": 28,
           "to_y": 18,
           "level": 355
+        },
+        {
+          "kind": "PORTAL",
+          "x": 25,
+          "y": 25,
+          "to_map": "nhalgrim",
+          "to_x": 13,
+          "to_y": 187,
+          "level": 390
         }
       ],
       "chests": [],
@@ -2940,6 +2981,10 @@
             {
               "ask": "Why is the floor wet over there?",
               "say": "That door leads to the Tidewrack, from level 365. The sea goes in and out of that town every two minutes. Fight in the streets while you can, and on the roofs when you must."
+            },
+            {
+              "ask": "What is behind the door in the middle?",
+              "say": "Nhalgrim, from level 390. An island with a ruined city, a prison eight floors deep, and beneath it all somebody who is about to wake up. Start in the valley. Stay there for a while."
             }
           ]
         }
@@ -6183,6 +6228,3125 @@
           "respawn_seconds": 7200
         }
       ]
+    },
+    {
+      "key": "rivermeet_upstairs",
+      "name": "Rivermeet, upstairs",
+      "kind": "OVERWORLD",
+      "file": "maps/rivermeet_upstairs.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "rivermeet_upstairs",
+          "kind": "SAFE",
+          "x1": 26,
+          "y1": 20,
+          "x2": 61,
+          "y2": 67
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 36,
+          "y": 39,
+          "to_map": "starter",
+          "to_x": 36,
+          "to_y": 40
+        },
+        {
+          "kind": "STAIRS",
+          "x": 34,
+          "y": 32,
+          "to_map": "starter",
+          "to_x": 34,
+          "to_y": 33
+        },
+        {
+          "kind": "STAIRS",
+          "x": 58,
+          "y": 23,
+          "to_map": "starter",
+          "to_x": 58,
+          "to_y": 24
+        },
+        {
+          "kind": "STAIRS",
+          "x": 56,
+          "y": 57,
+          "to_map": "starter",
+          "to_x": 56,
+          "to_y": 58
+        }
+      ],
+      "chests": [],
+      "spawns": [],
+      "npcs": [],
+      "veins": []
+    },
+    {
+      "key": "nhalgrim",
+      "name": "Nhalgrim",
+      "kind": "OVERWORLD",
+      "file": "maps/nhalgrim.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_camp",
+          "kind": "SAFE",
+          "x1": 9,
+          "y1": 178,
+          "x2": 28,
+          "y2": 191
+        },
+        {
+          "key": "nhalgrim_haven",
+          "kind": "SAFE",
+          "x1": 28,
+          "y1": 73,
+          "x2": 54,
+          "y2": 88
+        }
+      ],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 11,
+          "y": 187,
+          "to_map": "crossing",
+          "to_x": 25,
+          "to_y": 26,
+          "level": 1
+        },
+        {
+          "kind": "PORTAL",
+          "x": 43,
+          "y": 82,
+          "to_map": "crossing",
+          "to_x": 25,
+          "to_y": 26,
+          "level": 1
+        },
+        {
+          "kind": "STAIRS",
+          "x": 63,
+          "y": 108,
+          "to_map": "nhalgrim_prison_1",
+          "to_x": 8,
+          "to_y": 87,
+          "level": 440
+        },
+        {
+          "kind": "PORTAL",
+          "x": 140,
+          "y": 131,
+          "to_map": "nhalgrim_throne",
+          "to_x": 30,
+          "to_y": 63,
+          "level": 2800
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_shore_husher",
+          "x": 30,
+          "y": 167,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_shore_husher",
+          "x": 43,
+          "y": 170,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drifter",
+          "x": 52,
+          "y": 178,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drifter",
+          "x": 40,
+          "y": 185,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_shore_husher",
+          "x": 57,
+          "y": 185,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drifter",
+          "x": 20,
+          "y": 168,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_abyssal_maw",
+          "x": 23,
+          "y": 137,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_abyssal_maw",
+          "x": 36,
+          "y": 127,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_valley_eye",
+          "x": 32,
+          "y": 147,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_abyssal_maw",
+          "x": 47,
+          "y": 131,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_valley_eye",
+          "x": 52,
+          "y": 145,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_abyssal_maw",
+          "x": 63,
+          "y": 143,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_shore_husher",
+          "x": 43,
+          "y": 147,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_abyssal_maw",
+          "x": 74,
+          "y": 144,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_valley_eye",
+          "x": 83,
+          "y": 137,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_abyssal_maw",
+          "x": 76,
+          "y": 167,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_valley_eye",
+          "x": 67,
+          "y": 161,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_infernal_maw",
+          "x": 89,
+          "y": 155,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_infernal_maw",
+          "x": 102,
+          "y": 144,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_infernal_maw",
+          "x": 97,
+          "y": 178,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_bone_colossus",
+          "x": 114,
+          "y": 148,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_bone_colossus",
+          "x": 124,
+          "y": 155,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_infernal_maw",
+          "x": 112,
+          "y": 165,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_bone_colossus",
+          "x": 133,
+          "y": 148,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_infernal_maw",
+          "x": 122,
+          "y": 170,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_bone_colossus",
+          "x": 134,
+          "y": 158,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_infernal_maw",
+          "x": 109,
+          "y": 134,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_bone_colossus",
+          "x": 89,
+          "y": 168,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_infernal_maw",
+          "x": 129,
+          "y": 130,
+          "radius": 4,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_bone_colossus",
+          "x": 136,
+          "y": 128,
+          "radius": 3,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_robotron",
+          "x": 74,
+          "y": 63,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_citizen",
+          "x": 86,
+          "y": 65,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_sleepwalker",
+          "x": 97,
+          "y": 68,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_robotron",
+          "x": 106,
+          "y": 63,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_citizen",
+          "x": 72,
+          "y": 83,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_robotron",
+          "x": 86,
+          "y": 85,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_sleepwalker",
+          "x": 97,
+          "y": 94,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_citizen",
+          "x": 107,
+          "y": 100,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_robotron",
+          "x": 92,
+          "y": 108,
+          "radius": 6,
+          "amount": 5,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_sleepwalker",
+          "x": 86,
+          "y": 100,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_citizen",
+          "x": 103,
+          "y": 113,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_robotron",
+          "x": 112,
+          "y": 85,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_sleepwalker",
+          "x": 122,
+          "y": 85,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_citizen",
+          "x": 74,
+          "y": 41,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_sleepwalker",
+          "x": 83,
+          "y": 20,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_robotron",
+          "x": 72,
+          "y": 23,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_sleepwalker",
+          "x": 97,
+          "y": 30,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_robotron",
+          "x": 106,
+          "y": 44,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_citizen",
+          "x": 63,
+          "y": 57,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_deep_digger",
+          "x": 119,
+          "y": 60,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_deep_digger",
+          "x": 130,
+          "y": 57,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_deep_digger",
+          "x": 137,
+          "y": 65,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_deep_digger",
+          "x": 124,
+          "y": 67,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_deep_digger",
+          "x": 143,
+          "y": 74,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cistern_lurker",
+          "x": 133,
+          "y": 25,
+          "radius": 8,
+          "amount": 6,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cistern_lurker",
+          "x": 123,
+          "y": 30,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cistern_lurker",
+          "x": 146,
+          "y": 27,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cistern_lurker",
+          "x": 126,
+          "y": 15,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cistern_lurker",
+          "x": 153,
+          "y": 37,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cistern_lurker",
+          "x": 137,
+          "y": 41,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_magma_hulk",
+          "x": 123,
+          "y": 107,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_magma_hulk",
+          "x": 140,
+          "y": 108,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_magma_hulk",
+          "x": 143,
+          "y": 93,
+          "radius": 6,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_magma_hulk",
+          "x": 127,
+          "y": 90,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_magma_hulk",
+          "x": 130,
+          "y": 113,
+          "radius": 5,
+          "amount": 4,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_magma_hulk",
+          "x": 119,
+          "y": 97,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        }
+      ],
+      "npcs": [
+        {
+          "key": "ilva",
+          "name": "Quartermaster Ilva",
+          "look": {
+            "sprite": "hunter"
+          },
+          "x": 18,
+          "y": 181,
+          "direction": 4,
+          "greeting": "Welcome to Nhalgrim. The ship goes back when I say so, and I never say so.",
+          "bank": true,
+          "buys": true,
+          "sells": [
+            {
+              "item": "health_potion",
+              "price": 54
+            },
+            {
+              "item": "large_health_potion",
+              "price": 135
+            },
+            {
+              "item": "small_mana_potion",
+              "price": 15
+            },
+            {
+              "item": "mana_potion",
+              "price": 54
+            },
+            {
+              "item": "arrow",
+              "price": 3
+            },
+            {
+              "item": "fire_arrow",
+              "price": 9
+            },
+            {
+              "item": "steel_arrow",
+              "price": 15
+            },
+            {
+              "item": "bolt",
+              "price": 9
+            },
+            {
+              "item": "fire_bolt",
+              "price": 12
+            },
+            {
+              "item": "steel_bolt",
+              "price": 21
+            },
+            {
+              "item": "arcane_rune",
+              "price": 105
+            }
+          ],
+          "topics": [
+            {
+              "ask": "What is this place?",
+              "say": "An island that somebody dreamed. There was a city here, and a prison under it, and something under the prison. The city is empty now. The prison is not."
+            },
+            {
+              "ask": "Where should I go first?",
+              "say": "Over the bridge in the north. West of the ridges you meet the Abyssal Maws, east of them the Infernal ones, and those are worse. A gate in the great wall leads up to the city."
+            },
+            {
+              "ask": "Is there a safe place further on?",
+              "say": "Haven, a walled town in the north-west of the city, with a depot and a smith. The portal there leads back to the Crossing as well."
+            },
+            {
+              "ask": "What is in the green hollow?",
+              "say": "A hole in the world. Vhorazul lies beneath it. Whoever is not level 2,800 is turned away, and most of those who are not turned away should have been. Bring everybody you know."
+            }
+          ]
+        },
+        {
+          "key": "dorrick",
+          "name": "Dorrick",
+          "look": {
+            "sprite": "farmer",
+            "colors": [
+              "#4a3424",
+              "#6a2a20",
+              "#3a3634",
+              "#2a2420"
+            ]
+          },
+          "x": 41,
+          "y": 78,
+          "direction": 4,
+          "greeting": "Four walls and a gate. On this island that makes us a capital.",
+          "bank": true,
+          "buys": true,
+          "sells": [
+            {
+              "item": "health_potion",
+              "price": 54
+            },
+            {
+              "item": "large_health_potion",
+              "price": 135
+            },
+            {
+              "item": "small_mana_potion",
+              "price": 15
+            },
+            {
+              "item": "mana_potion",
+              "price": 54
+            },
+            {
+              "item": "arrow",
+              "price": 3
+            },
+            {
+              "item": "fire_arrow",
+              "price": 9
+            },
+            {
+              "item": "steel_arrow",
+              "price": 15
+            },
+            {
+              "item": "bolt",
+              "price": 9
+            },
+            {
+              "item": "fire_bolt",
+              "price": 12
+            },
+            {
+              "item": "steel_bolt",
+              "price": 21
+            },
+            {
+              "item": "arcane_rune",
+              "price": 105
+            }
+          ],
+          "topics": [
+            {
+              "ask": "Tell me about the prison.",
+              "say": "South of here, the long black roof. Eight floors: The Intake, from level 440; The Cell Block, from level 580; The Workshops, from level 780; The Infirmary, from level 1000; The Drowned Cells, from level 1300; The Ember Cells, from level 1650; The Quiet, from level 2050; The Waking Cells, from level 2400. The first is bad. The last is not for people."
+            },
+            {
+              "ask": "Who runs it?",
+              "say": "Hesk holds the second floor, a machine called Number Nine the fourth, something without chains the sixth, and Ysmere the eighth. They come back. They always come back."
+            },
+            {
+              "ask": "What is Dreamshard?",
+              "say": "Splinters of Vhorazul's crown, beaten into blades and plate. Nothing better has ever been carried. Ysmere has a few, the lower floors a crumb here and there, and he has the rest."
+            }
+          ],
+          "smith": true
+        }
+      ]
+    },
+    {
+      "key": "nhalgrim_prison_1",
+      "name": "Nhalgrim Prison: The Intake",
+      "kind": "CAVE",
+      "file": "maps/nhalgrim_prison_1.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_prison_1_up",
+          "kind": "SAFE",
+          "x1": 4,
+          "y1": 85,
+          "x2": 11,
+          "y2": 89
+        },
+        {
+          "key": "nhalgrim_prison_1_down",
+          "kind": "SAFE",
+          "x1": 99,
+          "y1": 40,
+          "x2": 106,
+          "y2": 48
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 6,
+          "y": 87,
+          "to_map": "nhalgrim",
+          "to_x": 63,
+          "to_y": 109,
+          "level": 1
+        },
+        {
+          "kind": "STAIRS",
+          "x": 103,
+          "y": 44,
+          "to_map": "nhalgrim_prison_2",
+          "to_x": 87,
+          "to_y": 101,
+          "level": 580
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_thrall",
+          "x": 22,
+          "y": 14,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 22,
+          "y": 26,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_turnkey",
+          "x": 22,
+          "y": 42,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 22,
+          "y": 57,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 22,
+          "y": 73,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 48,
+          "y": 13,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 48,
+          "y": 35,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_turnkey",
+          "x": 74,
+          "y": 24,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 88,
+          "y": 24,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 81,
+          "y": 24,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 42,
+          "y": 57,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 42,
+          "y": 73,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_turnkey",
+          "x": 66,
+          "y": 57,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 66,
+          "y": 73,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 84,
+          "y": 57,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 84,
+          "y": 73,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 45,
+          "y": 5,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_turnkey",
+          "x": 80,
+          "y": 5,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 96,
+          "y": 20,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 96,
+          "y": 65,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 32,
+          "y": 30,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 32,
+          "y": 65,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_turnkey",
+          "x": 54,
+          "y": 66,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 70,
+          "y": 87,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 45,
+          "y": 45,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 80,
+          "y": 45,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_intake_husher",
+          "x": 12,
+          "y": 50,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_turnkey",
+          "x": 12,
+          "y": 20,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_thrall",
+          "x": 78,
+          "y": 92,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "nhalgrim_prison_2",
+      "name": "Nhalgrim Prison: The Cell Block",
+      "kind": "CAVE",
+      "file": "maps/nhalgrim_prison_2.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_prison_2_up",
+          "kind": "SAFE",
+          "x1": 85,
+          "y1": 98,
+          "x2": 89,
+          "y2": 105
+        },
+        {
+          "key": "nhalgrim_prison_2_down",
+          "kind": "SAFE",
+          "x1": 40,
+          "y1": 3,
+          "x2": 48,
+          "y2": 10
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 87,
+          "y": 103,
+          "to_map": "nhalgrim_prison_1",
+          "to_x": 101,
+          "to_y": 44,
+          "level": 1
+        },
+        {
+          "kind": "STAIRS",
+          "x": 44,
+          "y": 6,
+          "to_map": "nhalgrim_prison_3",
+          "to_x": 8,
+          "to_y": 13,
+          "level": 780
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_whelp",
+          "x": 14,
+          "y": 87,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 26,
+          "y": 87,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_block_warden",
+          "x": 42,
+          "y": 87,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 57,
+          "y": 87,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 73,
+          "y": 87,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 13,
+          "y": 61,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 35,
+          "y": 61,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_block_warden",
+          "x": 24,
+          "y": 35,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 24,
+          "y": 21,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 24,
+          "y": 28,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 57,
+          "y": 67,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 73,
+          "y": 67,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_block_warden",
+          "x": 57,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 73,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 57,
+          "y": 25,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 73,
+          "y": 25,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 5,
+          "y": 64,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_block_warden",
+          "x": 5,
+          "y": 29,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 20,
+          "y": 13,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 65,
+          "y": 13,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 30,
+          "y": 77,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 65,
+          "y": 77,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_block_warden",
+          "x": 66,
+          "y": 55,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 87,
+          "y": 39,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 45,
+          "y": 64,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 45,
+          "y": 29,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cell_haunt",
+          "x": 50,
+          "y": 97,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_block_warden",
+          "x": 20,
+          "y": 97,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_whelp",
+          "x": 92,
+          "y": 31,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_hesk",
+          "x": 24,
+          "y": 61,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "nhalgrim_prison_3",
+      "name": "Nhalgrim Prison: The Workshops",
+      "kind": "CAVE",
+      "file": "maps/nhalgrim_prison_3.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_prison_3_up",
+          "kind": "SAFE",
+          "x1": 4,
+          "y1": 11,
+          "x2": 11,
+          "y2": 15
+        },
+        {
+          "key": "nhalgrim_prison_3_down",
+          "kind": "SAFE",
+          "x1": 99,
+          "y1": 52,
+          "x2": 106,
+          "y2": 60
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 6,
+          "y": 13,
+          "to_map": "nhalgrim_prison_2",
+          "to_x": 44,
+          "to_y": 8,
+          "level": 1
+        },
+        {
+          "kind": "STAIRS",
+          "x": 103,
+          "y": 56,
+          "to_map": "nhalgrim_prison_4",
+          "to_x": 13,
+          "to_y": 101,
+          "level": 1000
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_drudge",
+          "x": 22,
+          "y": 86,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 22,
+          "y": 74,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_overseer",
+          "x": 22,
+          "y": 58,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 22,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 22,
+          "y": 27,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 48,
+          "y": 87,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 48,
+          "y": 65,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_overseer",
+          "x": 74,
+          "y": 76,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 88,
+          "y": 76,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 81,
+          "y": 76,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 42,
+          "y": 43,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 42,
+          "y": 27,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_overseer",
+          "x": 66,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 66,
+          "y": 27,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 84,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 84,
+          "y": 27,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 45,
+          "y": 95,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_overseer",
+          "x": 80,
+          "y": 95,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 96,
+          "y": 80,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 96,
+          "y": 35,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 32,
+          "y": 70,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 32,
+          "y": 35,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_overseer",
+          "x": 54,
+          "y": 34,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 70,
+          "y": 13,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 45,
+          "y": 55,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 80,
+          "y": 55,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_welder",
+          "x": 12,
+          "y": 50,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_overseer",
+          "x": 12,
+          "y": 80,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drudge",
+          "x": 78,
+          "y": 8,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "nhalgrim_prison_4",
+      "name": "Nhalgrim Prison: The Infirmary",
+      "kind": "CAVE",
+      "file": "maps/nhalgrim_prison_4.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_prison_4_up",
+          "kind": "SAFE",
+          "x1": 11,
+          "y1": 98,
+          "x2": 15,
+          "y2": 105
+        },
+        {
+          "key": "nhalgrim_prison_4_down",
+          "kind": "SAFE",
+          "x1": 52,
+          "y1": 3,
+          "x2": 60,
+          "y2": 10
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 13,
+          "y": 103,
+          "to_map": "nhalgrim_prison_3",
+          "to_x": 101,
+          "to_y": 56,
+          "level": 1
+        },
+        {
+          "kind": "STAIRS",
+          "x": 56,
+          "y": 6,
+          "to_map": "nhalgrim_prison_5",
+          "to_x": 101,
+          "to_y": 87,
+          "level": 1300
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_stitched",
+          "x": 86,
+          "y": 87,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 74,
+          "y": 87,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fleshwright",
+          "x": 58,
+          "y": 87,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 43,
+          "y": 87,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 27,
+          "y": 87,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 87,
+          "y": 61,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 65,
+          "y": 61,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fleshwright",
+          "x": 76,
+          "y": 35,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 76,
+          "y": 21,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 76,
+          "y": 28,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 43,
+          "y": 67,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 27,
+          "y": 67,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fleshwright",
+          "x": 43,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 27,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 43,
+          "y": 25,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 27,
+          "y": 25,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 95,
+          "y": 64,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fleshwright",
+          "x": 95,
+          "y": 29,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 80,
+          "y": 13,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 35,
+          "y": 13,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 70,
+          "y": 77,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 35,
+          "y": 77,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fleshwright",
+          "x": 34,
+          "y": 55,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 13,
+          "y": 39,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 55,
+          "y": 64,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 55,
+          "y": 29,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fever_eye",
+          "x": 50,
+          "y": 97,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_fleshwright",
+          "x": 80,
+          "y": 97,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_stitched",
+          "x": 8,
+          "y": 31,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_number_nine",
+          "x": 76,
+          "y": 61,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "nhalgrim_prison_5",
+      "name": "Nhalgrim Prison: The Drowned Cells",
+      "kind": "CAVE",
+      "file": "maps/nhalgrim_prison_5.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_prison_5_up",
+          "kind": "SAFE",
+          "x1": 98,
+          "y1": 85,
+          "x2": 105,
+          "y2": 89
+        },
+        {
+          "key": "nhalgrim_prison_5_down",
+          "kind": "SAFE",
+          "x1": 3,
+          "y1": 40,
+          "x2": 10,
+          "y2": 48
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 103,
+          "y": 87,
+          "to_map": "nhalgrim_prison_4",
+          "to_x": 56,
+          "to_y": 8,
+          "level": 1
+        },
+        {
+          "kind": "STAIRS",
+          "x": 6,
+          "y": 44,
+          "to_map": "nhalgrim_prison_6",
+          "to_x": 87,
+          "to_y": 8,
+          "level": 1650
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_drowned",
+          "x": 87,
+          "y": 14,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 87,
+          "y": 26,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_tide_maw",
+          "x": 87,
+          "y": 42,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 87,
+          "y": 57,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 87,
+          "y": 73,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 61,
+          "y": 13,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 61,
+          "y": 35,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_tide_maw",
+          "x": 35,
+          "y": 24,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 21,
+          "y": 24,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 28,
+          "y": 24,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 67,
+          "y": 57,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 67,
+          "y": 73,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_tide_maw",
+          "x": 43,
+          "y": 57,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 43,
+          "y": 73,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 25,
+          "y": 57,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 25,
+          "y": 73,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 64,
+          "y": 5,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_tide_maw",
+          "x": 29,
+          "y": 5,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 13,
+          "y": 20,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 13,
+          "y": 65,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 77,
+          "y": 30,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 77,
+          "y": 65,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_tide_maw",
+          "x": 55,
+          "y": 66,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 39,
+          "y": 87,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 64,
+          "y": 45,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 29,
+          "y": 45,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_choir",
+          "x": 97,
+          "y": 50,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_tide_maw",
+          "x": 97,
+          "y": 20,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_drowned",
+          "x": 31,
+          "y": 92,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "nhalgrim_prison_6",
+      "name": "Nhalgrim Prison: The Ember Cells",
+      "kind": "CAVE",
+      "file": "maps/nhalgrim_prison_6.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_prison_6_up",
+          "kind": "SAFE",
+          "x1": 85,
+          "y1": 4,
+          "x2": 89,
+          "y2": 11
+        },
+        {
+          "key": "nhalgrim_prison_6_down",
+          "kind": "SAFE",
+          "x1": 40,
+          "y1": 99,
+          "x2": 48,
+          "y2": 106
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 87,
+          "y": 6,
+          "to_map": "nhalgrim_prison_5",
+          "to_x": 8,
+          "to_y": 44,
+          "level": 1
+        },
+        {
+          "kind": "STAIRS",
+          "x": 44,
+          "y": 103,
+          "to_map": "nhalgrim_prison_7",
+          "to_x": 101,
+          "to_y": 13,
+          "level": 2050
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_devourer",
+          "x": 14,
+          "y": 22,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 26,
+          "y": 22,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_ashen_wyrm",
+          "x": 42,
+          "y": 22,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 57,
+          "y": 22,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 73,
+          "y": 22,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 13,
+          "y": 48,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 35,
+          "y": 48,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_ashen_wyrm",
+          "x": 24,
+          "y": 74,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 24,
+          "y": 88,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 24,
+          "y": 81,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 57,
+          "y": 42,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 73,
+          "y": 42,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_ashen_wyrm",
+          "x": 57,
+          "y": 66,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 73,
+          "y": 66,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 57,
+          "y": 84,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 73,
+          "y": 84,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 5,
+          "y": 45,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_ashen_wyrm",
+          "x": 5,
+          "y": 80,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 20,
+          "y": 96,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 65,
+          "y": 96,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 30,
+          "y": 32,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 65,
+          "y": 32,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_ashen_wyrm",
+          "x": 66,
+          "y": 54,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 87,
+          "y": 70,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 45,
+          "y": 45,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 45,
+          "y": 80,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_cinder_warden",
+          "x": 50,
+          "y": 12,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_ashen_wyrm",
+          "x": 20,
+          "y": 12,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_devourer",
+          "x": 92,
+          "y": 78,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_unchained",
+          "x": 24,
+          "y": 48,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "nhalgrim_prison_7",
+      "name": "Nhalgrim Prison: The Quiet",
+      "kind": "CAVE",
+      "file": "maps/nhalgrim_prison_7.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_prison_7_up",
+          "kind": "SAFE",
+          "x1": 98,
+          "y1": 11,
+          "x2": 105,
+          "y2": 15
+        },
+        {
+          "key": "nhalgrim_prison_7_down",
+          "kind": "SAFE",
+          "x1": 3,
+          "y1": 52,
+          "x2": 10,
+          "y2": 60
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 103,
+          "y": 13,
+          "to_map": "nhalgrim_prison_6",
+          "to_x": 44,
+          "to_y": 101,
+          "level": 1
+        },
+        {
+          "kind": "STAIRS",
+          "x": 6,
+          "y": 56,
+          "to_map": "nhalgrim_prison_8",
+          "to_x": 13,
+          "to_y": 8,
+          "level": 2400
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_silence",
+          "x": 87,
+          "y": 86,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 87,
+          "y": 74,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_void_maw",
+          "x": 87,
+          "y": 58,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 87,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 87,
+          "y": 27,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 61,
+          "y": 87,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 61,
+          "y": 65,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_void_maw",
+          "x": 35,
+          "y": 76,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 21,
+          "y": 76,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 28,
+          "y": 76,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 67,
+          "y": 43,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 67,
+          "y": 27,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_void_maw",
+          "x": 43,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 43,
+          "y": 27,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 25,
+          "y": 43,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 25,
+          "y": 27,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 64,
+          "y": 95,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_void_maw",
+          "x": 29,
+          "y": 95,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 13,
+          "y": 80,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 13,
+          "y": 35,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 77,
+          "y": 70,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 77,
+          "y": 35,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_void_maw",
+          "x": 55,
+          "y": 34,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 39,
+          "y": 13,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 64,
+          "y": 55,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 29,
+          "y": 55,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_dread_keeper",
+          "x": 97,
+          "y": 50,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_void_maw",
+          "x": 97,
+          "y": 80,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_silence",
+          "x": 31,
+          "y": 8,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "nhalgrim_prison_8",
+      "name": "Nhalgrim Prison: The Waking Cells",
+      "kind": "CAVE",
+      "file": "maps/nhalgrim_prison_8.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_prison_8_up",
+          "kind": "SAFE",
+          "x1": 11,
+          "y1": 4,
+          "x2": 15,
+          "y2": 11
+        },
+        {
+          "key": "nhalgrim_prison_8_down",
+          "kind": "SAFE",
+          "x1": 52,
+          "y1": 99,
+          "x2": 60,
+          "y2": 106
+        }
+      ],
+      "links": [
+        {
+          "kind": "STAIRS",
+          "x": 13,
+          "y": 6,
+          "to_map": "nhalgrim_prison_7",
+          "to_x": 8,
+          "to_y": 56,
+          "level": 1
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_scion",
+          "x": 86,
+          "y": 22,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 74,
+          "y": 22,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_maw_tyrant",
+          "x": 58,
+          "y": 22,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 43,
+          "y": 22,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 27,
+          "y": 22,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 87,
+          "y": 48,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 65,
+          "y": 48,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_maw_tyrant",
+          "x": 76,
+          "y": 74,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 76,
+          "y": 88,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 76,
+          "y": 81,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 43,
+          "y": 42,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 27,
+          "y": 42,
+          "radius": 3,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_maw_tyrant",
+          "x": 43,
+          "y": 66,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 27,
+          "y": 66,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 43,
+          "y": 84,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 27,
+          "y": 84,
+          "radius": 4,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 95,
+          "y": 45,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_maw_tyrant",
+          "x": 95,
+          "y": 80,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 80,
+          "y": 96,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 35,
+          "y": 96,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 70,
+          "y": 32,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 35,
+          "y": 32,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_maw_tyrant",
+          "x": 34,
+          "y": 54,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 13,
+          "y": 70,
+          "radius": 6,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 55,
+          "y": 45,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 55,
+          "y": 80,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_annihilator",
+          "x": 50,
+          "y": 12,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_maw_tyrant",
+          "x": 80,
+          "y": 12,
+          "radius": 5,
+          "amount": 3,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_scion",
+          "x": 8,
+          "y": 78,
+          "radius": 2,
+          "amount": 2,
+          "respawn_seconds": 60
+        },
+        {
+          "monster": "nhal_ysmere",
+          "x": 76,
+          "y": 48,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 7200
+        }
+      ],
+      "npcs": []
+    },
+    {
+      "key": "nhalgrim_throne",
+      "name": "The Waking Dark",
+      "kind": "CAVE",
+      "file": "maps/nhalgrim_throne.json",
+      "towns": [],
+      "zones": [
+        {
+          "key": "nhalgrim_threshold",
+          "kind": "SAFE",
+          "x1": 22,
+          "y1": 58,
+          "x2": 38,
+          "y2": 67
+        }
+      ],
+      "links": [
+        {
+          "kind": "PORTAL",
+          "x": 30,
+          "y": 66,
+          "to_map": "nhalgrim",
+          "to_x": 138,
+          "to_y": 131,
+          "level": 1
+        }
+      ],
+      "chests": [],
+      "spawns": [
+        {
+          "monster": "nhal_vhorazul",
+          "x": 30,
+          "y": 22,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 14400
+        }
+      ],
+      "npcs": []
     }
   ],
   "vocations": [

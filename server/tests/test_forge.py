@@ -6,7 +6,7 @@ import random
 import pytest
 
 from apps.world.models import GameRules
-from game import forge, items
+from game import combat, forge, items
 from game import protocol as p
 from game.content import EnchantDef, EnchantLevel, ForgeDef, TierDef, Workshop
 from game.gear import BAG, WORN
@@ -224,6 +224,23 @@ def test_leeching():
     world.set_target(me, add_monster(world, 5, 4, abilities=(), aggro_range=0, leash_range=99, hp=10**6).id)
     run(world, 0.2)
     assert me.hp > 1 and me.mp > 1
+
+
+def test_the_client_is_told_what_was_leeched():
+    world, me, *_ = start(wearing=(BLADE,))
+    at(me, 3, WORN).enchants = [["leech", 3, 999], ["sip", 2, 999]]
+    me.recompute()
+    me.hp = me.mp = 1
+    combat._leech(world, me, 100)
+    combat._leech(world, me, 100)  # another one hit by the same spell
+    given = me.leeched[:]
+    assert all(value > 0 for value in given)
+    [told] = [event for event in world.take_update(me)["e"] if event[0] == p.E_LEECH]
+    assert list(told[1:]) == given and me.leeched == [0, 0]
+    combat._leech(world, me, 100)
+    assert p.E_LEECH not in [event[0] for event in world.take_update(me).get("e", ())]  # not again at once
+    world.now += 1
+    assert p.E_LEECH in [event[0] for event in world.take_update(me)["e"]]
 
 
 def test_they_wear_off_only_in_a_fight():

@@ -49,7 +49,7 @@ export function WayForm({ way, studio, art, here, onChange, onRemove }: WayProps
       </div>
       <p className="muted">Ways lead in one direction. For the way back, add another one over there.</p>
       <h3>Who may pass</h3>
-      <NumberField label="From level" value={way.level ?? 1} min={1} max={1000} onChange={(level) => onChange({ level })} />
+      <NumberField label="From level" value={way.level ?? 1} min={1} max={10000} onChange={(level) => onChange({ level })} />
       <Choice label="After the quest" value={way.quest ?? ""} options={questChoices(studio)} onChange={(quest) => onChange({ quest })} />
       <Choice label="With the item" value={way.item ?? ""} options={{ "": "None", ...items }} onChange={(item) => onChange({ item, consumes: item ? (way.consumes ?? false) : false })} />
       {way.item && (
@@ -109,6 +109,7 @@ function SpotPicker({ map, x, y, art, studio, here, onPick }: PickerProps) {
       blocked: null,
       grid: false,
       marks: true,
+      roofs: false,
       monsters: new Map(studio.monsters.map(({ value }) => [value.key, value])),
       names: new Map(studio.maps.map(({ key, name }) => [key, name])),
       spawn: null,
@@ -156,7 +157,7 @@ export function ChestForm({ chest, studio, onChange, onRemove }: ChestProps) {
         {(row, _, change) => <NumberField label="How many" value={row.quantity} min={1} max={1000} onChange={(quantity) => change({ quantity })} />}
       </ItemList>
       <h3>Who may open it</h3>
-      <NumberField label="From level" value={chest.level ?? 1} min={1} max={1000} onChange={(level) => onChange({ level })} />
+      <NumberField label="From level" value={chest.level ?? 1} min={1} max={10000} onChange={(level) => onChange({ level })} />
       <Choice label="After the quest" value={chest.quest ?? ""} options={questChoices(studio)} onChange={(quest) => onChange({ quest })} />
       <NumberField label="Again after (hours)" value={chest.hours ?? 0} max={8760} onChange={(hours) => onChange({ hours })} />
       <p className="muted">Everybody finds their own treasure in it. With 0 hours they find it only once.</p>
@@ -180,7 +181,7 @@ export function VeinForm({ vein, studio, onChange, onRemove }: VeinProps) {
         <NumberField label="At least" value={least} min={1} max={vein.most ?? least} onChange={(value) => onChange({ least: value })} />
         <NumberField label="At most" value={vein.most ?? least} min={least} max={100} onChange={(most) => onChange({ most })} />
         <NumberField label="Again after (min)" value={vein.minutes ?? 5} min={1} max={10_080} onChange={(minutes) => onChange({ minutes })} />
-        <NumberField label="From level" value={vein.level ?? 1} min={1} max={1000} onChange={(level) => onChange({ level })} />
+        <NumberField label="From level" value={vein.level ?? 1} min={1} max={10000} onChange={(level) => onChange({ level })} />
       </div>
       <p className="muted">Whoever digs empties it for everybody, until it has ore again.</p>
     </Section>

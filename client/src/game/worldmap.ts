@@ -1,7 +1,7 @@
 // The map format and everything worked out from it. Mirrors server/game/tilemap.py.
 //
-// A map stores names, not sprite numbers: `palette` lists them, and `ground`
-// and `objects` point into it. Borders between terrains and the shape of walls
+// A map stores names, not sprite numbers: `palette` lists them, and `ground`,
+// `objects` and `roofs` point into it. Borders between terrains and the shape of walls
 // are not stored; they follow from what is next to what.
 
 export interface WorldMap {
@@ -10,7 +10,11 @@ export interface WorldMap {
   palette: string[];
   ground: number[];
   objects: number[];
+  /** What covers houses, one tile for each tile of the house, its walls included. Many maps have none. */
+  roofs?: number[];
 }
+
+export type Layer = "ground" | "objects" | "roofs";
 
 export interface Terrain {
   label: string;
@@ -39,6 +43,18 @@ export interface ObjectKind {
   depot?: boolean;
   /** Something to use when you stand next to it: a ladder, a rope spot or a treasure chest. */
   touch?: boolean;
+}
+
+export interface RoofKind {
+  label: string;
+  /** Roofs with the same set join up. */
+  set: string;
+  /** North slope, south slope, ridge, and the slopes beside a ridge that lies between two tiles. */
+  frames: number[];
+  /** What closes it in the west, north, east and south, and in the corner between west and north. */
+  eaves: number[];
+  /** A chimney. */
+  on_top?: number;
 }
 
 export interface Look {
@@ -74,6 +90,7 @@ export interface Tileset {
   ground_tiles: number;
   terrains: Record<string, Terrain>;
   objects: Record<string, ObjectKind>;
+  roofs: Record<string, RoofKind>;
   looks: Record<string, SpriteInfo>;
   items: Record<string, { label: string; group: string; frame: number }>;
 }
@@ -96,11 +113,12 @@ const BESIDE = [
   [2, 1],
 ];
 
-const nameAt = (map: WorldMap, layer: "ground" | "objects", x: number, y: number): string =>
-  x < 0 || y < 0 || x >= map.width || y >= map.height ? "" : map.palette[map[layer][y * map.width + x]];
+const nameAt = (map: WorldMap, layer: Layer, x: number, y: number): string =>
+  x < 0 || y < 0 || x >= map.width || y >= map.height ? "" : (map.palette[map[layer]?.[y * map.width + x] ?? 0] ?? "");
 
 export const groundAt = (map: WorldMap, x: number, y: number) => nameAt(map, "ground", x, y);
 export const objectAt = (map: WorldMap, x: number, y: number) => nameAt(map, "objects", x, y);
+export const roofAt = (map: WorldMap, x: number, y: number) => nameAt(map, "roofs", x, y);
 
 /** A number that looks random but is always the same for the same tile. */
 function scatter(x: number, y: number): number {
@@ -145,6 +163,65 @@ export function objectFrame(map: WorldMap, tileset: Tileset, x: number, y: numbe
   return kind.frames[north && west ? 3 : north ? 0 : west ? 1 : 2];
 }
 
+/**
+ * The frames of the roof over a tile, bottom first. A roof lies one storey up, so they are drawn one
+ * tile further to the upper left, and the tiles of the western and northern walls have none.
+ */
+export function roofFrames(map: WorldMap, tileset: Tileset, x: number, y: number): number[] {
+  const kind = tileset.roofs[roofAt(map, x, y)];
+  if (!kind) return [];
+  const joins = (x: number, y: number) => tileset.roofs[roofAt(map, x, y)]?.set === kind.set;
+  const covers = (x: number, y: number) => joins(x, y) && joins(x - 1, y) && joins(x, y - 1) && joins(x - 1, y - 1);
+  if (!covers(x, y)) return [];
+  let [above, below] = [0, 0];
+  while (covers(x, y - above - 1)) above++;
+  while (covers(x, y + below + 1)) below++;
+  const [north, south, ridge, northBeside, southBeside] = kind.frames;
+  const [west, top, east, bottom, corner] = kind.eaves;
+  const drawn = [above === below ? ridge : above + 1 === below ? northBeside : above === below + 1 ? southBeside : above < below ? north : south];
+  if (!covers(x, y - 1)) drawn.push(top);
+  if (!covers(x - 1, y)) drawn.push(west);
+  if (!covers(x + 1, y)) drawn.push(east);
+  if (!covers(x, y + 1)) drawn.push(bottom);
+  if (!covers(x - 1, y) && !covers(x, y - 1)) drawn.push(corner);
+  if (kind.on_top !== undefined) drawn.push(kind.on_top);
+  return drawn;
+}
+
+export interface Roof {
+  /** The tiles it belongs to, walls and doorways included. */
+  tiles: [x: number, y: number][];
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+/** The roofs of a map, one for each house. */
+export function findRoofs(map: WorldMap, tileset: Tileset): Roof[] {
+  if (!map.roofs) return [];
+  const seen = new Set<number>();
+  const set = (x: number, y: number) => tileset.roofs[roofAt(map, x, y)]?.set;
+  const found: Roof[] = [];
+  map.roofs.forEach((value, i) => {
+    if (!value || seen.has(i)) return;
+    const [startX, startY] = [i % map.width, Math.floor(i / map.width)];
+    const roof: Roof = { tiles: [[startX, startY]], x1: startX, y1: startY, x2: startX, y2: startY };
+    seen.add(i);
+    for (const [x, y] of roof.tiles) {
+      [roof.x1, roof.y1, roof.x2, roof.y2] = [Math.min(roof.x1, x), Math.min(roof.y1, y), Math.max(roof.x2, x), Math.max(roof.y2, y)];
+      for (const [dx, dy] of SIDES.slice(0, 4)) {
+        const next = (y + dy) * map.width + x + dx;
+        if (seen.has(next) || set(x + dx, y + dy) !== set(startX, startY)) continue;
+        seen.add(next);
+        roof.tiles.push([x + dx, y + dy]);
+      }
+    }
+    found.push(roof);
+  });
+  return found;
+}
+
 /** For each tile, whether it stops walking. */
 export function blockedTiles(map: WorldMap, tileset: Tileset): boolean[] {
   return map.ground.map((ground, i) => {
@@ -184,25 +261,29 @@ export function paletteIndex(map: WorldMap, name: string): number {
 
 /** Drops palette entries nothing uses any more, for saving. */
 export function compact(map: WorldMap): WorldMap {
-  const used = [...new Set([...map.ground, ...map.objects])].filter((i) => map.palette[i]).sort((a, b) => a - b);
+  const roofed = map.roofs?.some(Boolean);
+  const used = [...new Set([...map.ground, ...map.objects, ...(map.roofs ?? [])])].filter((i) => map.palette[i]).sort((a, b) => a - b);
   const renumber = new Map<number, number>(used.map((old, i) => [old, i + 1]));
   const move = (i: number) => renumber.get(i) ?? 0;
+  const { roofs, ...rest } = map;
   return {
-    ...map,
+    ...rest,
     palette: ["", ...used.map((i) => map.palette[i])],
     ground: map.ground.map(move),
     objects: map.objects.map(move),
+    ...(roofed && { roofs: roofs!.map(move) }),
   };
 }
 
 export function resize(map: WorldMap, width: number, height: number, fill: string): WorldMap {
-  const next: WorldMap = { ...map, width, height, palette: [...map.palette], ground: [], objects: [] };
+  const next: WorldMap = { ...map, width, height, palette: [...map.palette], ground: [], objects: [], ...(map.roofs && { roofs: [] }) };
   const filler = paletteIndex(next, fill);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const inside = x < map.width && y < map.height;
       next.ground.push(inside ? map.ground[y * map.width + x] : filler);
       next.objects.push(inside ? map.objects[y * map.width + x] : 0);
+      next.roofs?.push(inside ? map.roofs![y * map.width + x] : 0);
     }
   }
   return next;

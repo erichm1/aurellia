@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import starter from "../../content/maps/starter.json";
 import tilesetFile from "../../content/tileset.json";
-import { blockedTiles, compact, groundTiles, objectFrame, sameGround, type Tileset, type WorldMap } from "../src/game/worldmap";
+import { blockedTiles, compact, findRoofs, groundTiles, objectFrame, resize, roofFrames, sameGround, type Tileset, type WorldMap } from "../src/game/worldmap";
 import type { MapDocument } from "../src/net/api";
 import { MapSession, between, rectangle, square } from "../src/studio/session";
 
@@ -21,6 +21,30 @@ function build(rows: string[]): WorldMap {
     objects: cells.map((c) => (c === "#" ? 3 : c === "D" ? 4 : 0)),
   };
 }
+
+describe("roofs", () => {
+  const [name, kind] = Object.entries(tileset.roofs)[0];
+  /** Two houses of 5 by 5 tiles, side by side with a street between them. */
+  const map: WorldMap = {
+    width: 12, height: 6, palette: ["", "grass", name], ground: Array(72).fill(1), objects: Array(72).fill(0),
+    roofs: Array.from({ length: 72 }, (_, i) => (Math.floor(i / 12) < 5 && i % 12 !== 5 && i % 12 < 11 ? 2 : 0)),
+  }; // prettier-ignore
+  it("are found one by one, so that only yours is lifted", () => {
+    const found = findRoofs(map, tileset);
+    expect(found.map(({ x1, y1, x2, y2, tiles }) => [x1, y1, x2, y2, tiles.length])).toEqual([[0, 0, 4, 4, 25], [6, 0, 10, 4, 25]]);
+    expect(findRoofs({ ...map, roofs: undefined }, tileset)).toEqual([]);
+  });
+  it("lie one tile further up, with a slope on both sides of the ridge", () => {
+    expect([roofFrames(map, tileset, 0, 2), roofFrames(map, tileset, 2, 0), roofFrames(map, tileset, 5, 2)]).toEqual([[], [], []]);
+    const [north, south, ridge, northBeside, southBeside] = kind.frames;
+    expect([1, 2, 3, 4].map((y) => roofFrames(map, tileset, 2, y)[0])).toEqual([north, northBeside, southBeside, south]);
+    expect([north, ridge]).toContain(roofFrames(map, tileset, 2, 1)[0]);
+  });
+  it("stay when the map is saved or made larger", () => {
+    expect(compact(map).roofs).toEqual(map.roofs);
+    expect(findRoofs(resize(map, 20, 20, "grass"), tileset)).toHaveLength(2);
+  });
+});
 
 const document = (map: WorldMap): MapDocument => ({ name: "Test", kind: "CAVE", dungeon: null, map, towns: [], zones: [], spawns: [], npcs: [], links: [], chests: [], veins: [] });
 
@@ -54,7 +78,7 @@ describe("drawing a map", () => {
 
   it("knows every name used in the starter map, and blocks water and walls", () => {
     const map: WorldMap = starter;
-    for (const name of map.palette.slice(1)) expect(tileset.terrains[name] ?? tileset.objects[name], name).toBeDefined();
+    for (const name of map.palette.slice(1)) expect(tileset.terrains[name] ?? tileset.objects[name] ?? tileset.roofs[name], name).toBeDefined();
     expect(blockedTiles(build(["w#."]), tileset)).toEqual([true, true, false]);
   });
 });

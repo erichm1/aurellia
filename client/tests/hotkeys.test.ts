@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { GameClient } from "../src/game/GameClient";
-import { comboLabel, comboOf, comboProblem, filledBar, freeButton, listenForHotkeys, newSpells, swapped, withButton } from "../src/input/hotkeys";
+import { comboLabel, comboOf, comboProblem, filledBar, freeButton, listenForHotkeys, newSpells, swapped, waitText, withButton } from "../src/input/hotkeys";
 import { MovementKeys } from "../src/input/keyboard";
 import type { Hotkey, Spell } from "../src/net/api";
 
@@ -137,4 +137,13 @@ it("fills a fresh bar with every spell once, then the items that were on it", ()
   expect(keys.length).toBe(30);
   expect(new Set(keys).size).toBe(30);
   expect(full.every((hotkey) => !hotkey.key || !comboProblem(hotkey))).toBe(true);
+});
+
+it("counts a wait down to nothing, and says when the text changes", () => {
+  expect([300_000, 60_000, 5200, 3000, 2950, 100, 1, 0, -5].map((ms) => waitText(ms).text)).toEqual(["5m", "60", "6", "3.0", "3.0", "0.1", "0.1", "", ""]);
+  const seen = [];
+  for (let ms = 4500; ms > 0; ms -= waitText(ms).next) seen.push(waitText(ms).text);
+  expect(seen.slice(0, 4)).toEqual(["5", "4", "3.0", "2.9"]);
+  expect(seen.length).toBe(32);
+  expect(new Set(seen).size).toBe(32);
 });

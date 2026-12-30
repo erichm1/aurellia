@@ -199,7 +199,7 @@ def _items(entries, classes: set[str]) -> dict[str, ItemDef]:
             raise ContentError(f"{name} names an unknown class.")
         if row.element not in ELEMENTS:
             raise ContentError(f"{name}: unknown element.")
-        _whole(row.level_required, 1, 1000, f"{name}: level")
+        _whole(row.level_required, 1, 10_000, f"{name}: level")
         _whole(row.max_stack, 1, 1000, f"{name}: stack size")
         _whole(row.value, 0, 10**9, f"{name}: value")
         _whole(row.armor, 0, 10_000, f"{name}: armor")
@@ -439,8 +439,8 @@ def _abilities(monster: MonsterDef, entries) -> list[MonsterAbility]:
             raise ContentError(f"{name}: the least power cannot be above the most, and the chance is at most 10000.")
         if row.element not in ELEMENTS:
             raise ContentError(f"{name}: unknown element.")
-        if row.power_max > 10**6 or not 200 <= row.cooldown_ms <= 600_000 or row.telegraph_ms > 10_000:
-            raise ContentError(f"{name}: power up to a million, cooldown 200 ms to 10 minutes, warning up to 10 s.")
+        if row.power_max > 10**8 or not 200 <= row.cooldown_ms <= 600_000 or row.telegraph_ms > 10_000:
+            raise ContentError(f"{name}: power up to 100 million, cooldown 200 ms to 10 minutes, warning up to 10 s.")
         if not row.range_tiles <= 9 or row.radius > 8:
             raise ContentError(f"{name}: range is at most 9 and size at most 8.")
         if row.kind == "AOE" and row.shape not in ("CIRCLE", "EACH") and row.radius < 1:
@@ -583,7 +583,7 @@ def _free_slot() -> int:
 
 def _requirements(entry, quests: set[str], where: str) -> dict:
     return {
-        "level_required": _whole(entry.pop("level", 1), 1, 1000, f"{where}: level"),
+        "level_required": _whole(entry.pop("level", 1), 1, 10_000, f"{where}: level"),
         "quest": _known_quest(entry.pop("quest", ""), quests, where),
     }
 

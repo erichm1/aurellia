@@ -113,6 +113,22 @@ describe("a cavebot in a whole place", () => {
     expect(live.steer(6)).toBe(6);
     expect(live.steer(null)).toBe(null);
   });
+  it("goes straight on through marked ground, unless it is told to step out of it", async () => {
+    const { bot, client, at, walk } = player(5);
+    bot.settings.cave = "all m1";
+    await bot.start("route");
+    walk(4);
+    client.isMarked = () => true;
+    bot.lead({ slot: at.slot, x: at.x + 3, y: at.y });
+    vi.advanceTimersByTime(500);
+    expect(bot.steer(null)).toBe(2);
+    bot.settings.dodge = true;
+    vi.advanceTimersByTime(500);
+    expect(bot.steer(null)).toBe(null); // it waits at the edge
+    (client as { isMarked: (x: number, y: number) => boolean }).isMarked = (x, y) => x === at.x && y === at.y;
+    vi.advanceTimersByTime(500);
+    expect(bot.steer(null)).not.toBe(null);
+  });
   it("walks to where you click when it is off, and does not come back through a portal", async () => {
     const { bot, at } = player(5);
     Object.assign(at, { slot: 0, x: 18, y: 0 });
@@ -496,6 +512,20 @@ describe("quests with bosses that are away", () => {
     expect(bot.doing).toBe("Hunting chief: 3 to go");
     expect([bot.running, at.slot]).toEqual([true, 0]);
   });
+  it("does what was chosen, bosses too, and stops when it is done", async () => {
+    const { bot, client, walk, tell } = await start("chief", "rats");
+    client.quests = new Map([["chief", active], ["rats", active]]);
+    bot.change({ bosses: false, quests: ["chief"] });
+    walk(2);
+    expect(bot.doing).toBe("Hunting chief: 3 to go");
+    bot.change({ quests: ["rats"] });
+    walk(5);
+    expect(bot.doing).toBe("Hunting rat: 3 to go");
+    client.quests = new Map([["chief", active], ["rats", { ...active, state: "DONE", repeat: "DAILY", again: Date.now() / 1000 + 9999 }]]);
+    tell("quests");
+    walk(5);
+    expect(bot.running).toBe(false);
+  });
   it("leaves out a dungeon that it has cleared", async () => {
     const { bot, client, at, walk, tell } = await start("king", "rats");
     client.quests = new Map([["king", active]]);
@@ -631,5 +661,96 @@ describe("quests with bosses that are away", () => {
     expect(bot.running).toBe(true);
     expect(slots.at(-1)).toBe(1);
     expect(bot.doing).toBe("Hunting rat: 3 to go");
+  });
+});
+
+describe("the Endless Stair", () => {
+  /** A town (0) and a stair (1) with two rooms that take turns. */
+  const world: Guide = {
+    ...guide, maps: [guide.maps[0], { ...guide.maps[1], kind: "DUNGEON" }], spawns: [], stair: { slot: 1, rooms: [[8, 10, 3], [28, 10, 3]] },
+    links: [
+      link(0, 20, { slot: 1, x: 8, y: 14 }, { level: 8 }),
+      link(1, 8, { slot: 1, x: 28, y: 14 }), link(1, 28, { slot: 1, x: 8, y: 14 }),
+      { ...link(1, 5, { slot: 0, x: 20, y: 2 }), y: 15 }, { ...link(1, 25, { slot: 0, x: 20, y: 2 }), y: 15 },
+    ],
+  }; // prettier-ignore
+  beforeEach(() => void vi.useFakeTimers({ toFake: ["performance", "setTimeout", "Date"] }));
+  afterEach(() => void vi.useRealTimers());
+
+  /** Plays the server: rooms with one monster each, which dies after a few looks at it, up to a room in which nothing does. */
+  function climb(level: number, hardest: number, settings = {}) {
+    const game = player(level, [], world);
+    const { bot, client, at, say, tell } = game;
+    Object.assign(bot.settings, settings);
+    let [room, seen] = [0, 0];
+    const rooms: number[] = [];
+    const enter = () => {
+      room++;
+      seen = 0;
+      rooms.push(room);
+      const middle = room % 2 ? 8 : 28;
+      Object.assign(at, { slot: 1, x: middle, y: 14 });
+      client.others.set(1, monster("Rat", middle, { id: 1 }));
+      say(`Room ${room}: 1 monsters of level ${6 + 2 * room}.`);
+    };
+    const leave = () => {
+      room = 0;
+      client.others.clear();
+      Object.assign(at, { slot: 0, x: 20, y: 2 });
+    };
+    const play = (steps: number) => {
+      for (let i = 0; i < steps && bot.running; i++) {
+        vi.advanceTimersByTime(200);
+        bot.tick();
+        const { errand } = bot as unknown as { errand: { spot: Spot; why: string } | null };
+        if (!bot.running || !errand) continue;
+        if (client.others.size) {
+          if (/^Leaving/.test(errand.why)) leave();
+          else if (++seen > 3 && room < hardest) (client.others.clear(), say(`Room ${room} is clear! The way on is open.`));
+          else if (seen > 9) (leave(), tell("died"));
+        } else if (at.slot === 0 && errand.spot.slot === 1) enter();
+        else if (at.slot === 1 && errand.spot.slot === 0) leave();
+        else if (at.slot === 1 && errand.spot.y === 0) enter();
+      }
+    };
+    return { ...game, rooms, play };
+  }
+
+  it("walks there, clears room after room, and begins again after a fall", async () => {
+    const { bot, rooms, play } = climb(8, 4);
+    await bot.start("stair");
+    play(200);
+    expect(rooms.slice(0, 9)).toEqual([1, 2, 3, 4, 1, 2, 3, 4, 1]);
+    expect(bot.running).toBe(true); // although it does not go on after dying elsewhere
+    expect([bot.topRoom, bot.deaths]).toEqual([3, 0]);
+    expect(bot.falls).toBeGreaterThan(2);
+  });
+  it("leaves after the room you chose", async () => {
+    const { bot, rooms, play } = climb(8, 99, { lastRoom: 2 });
+    await bot.start("stair");
+    play(80);
+    expect(rooms.slice(0, 5)).toEqual([1, 2, 1, 2, 1]);
+    expect(bot.falls).toBe(0);
+  });
+  it("stops when even the first room is too hard, and says what level it takes", async () => {
+    const hard = climb(8, 1);
+    await hard.bot.start("stair");
+    hard.play(300);
+    expect(hard.bot.doing).toBe("Stopped: you fell 3 times without clearing a room of the Endless Stair.");
+    const low = climb(5, 9);
+    await low.bot.start("stair");
+    low.play(5);
+    expect(low.bot.doing).toBe("You need level 8 for the Endless Stair.");
+  });
+  it("leaves a room in which nothing dies", async () => {
+    const { bot, client, at, say, play } = climb(8, 0);
+    await bot.start("stair");
+    play(1);
+    client.others.set(1, { ...monster("Rock", 8, { id: 1 }) });
+    say("Room 7: 1 monsters of level 20.");
+    for (let i = 0; i < 33; i++) (vi.advanceTimersByTime(10_000), bot.tick());
+    expect(at.slot).toBe(1);
+    expect(bot.doing).toBe("Leaving the Endless Stair, to begin again");
+    expect(bot.goal).toEqual({ slot: 0, x: 20, y: 2 });
   });
 });

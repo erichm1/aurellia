@@ -5,6 +5,7 @@ import time
 from collections import Counter, defaultdict, deque
 
 from . import achievements, ai, bestiary, bosses, combat, cpu, endurance, forge, packs, party, passives, pets, quests, rules, tree, wheel
+from . import protocol as p
 from .content import Content, MonsterDef, NpcDef, Rates, SpawnDef, StrainDef, fingerprint
 from .creatures import VIEW_X, VIEW_Y, Creature, Echo, Monster, Npc, Player
 from .echoes import Echoes
@@ -22,6 +23,7 @@ TICK_SECONDS = 0.05
 CHUNK = 16
 MAX_QUEUED_MOVES = 3  # absorbs network jitter; anything beyond it is refused
 TELEPORT_SEQ = 2**32 - 1  # newer than any move, so the client drops its predictions
+LEECH_SECONDS = 0.6  # how often to show what leech gives back
 RESPAWN_CLEARANCE = 5  # monsters never appear closer than this to a player
 MAX_MINIONS = 12  # per boss
 RECENT_KILLS = 20
@@ -160,10 +162,11 @@ class World:
 
     def _fill_spawns(self) -> None:
         """Lets as many monsters come as there should be, and sends away those that are too many or that nobody asks for any more."""
-        wanted: dict[str, SpawnDef] = {}  # by fingerprint
-        missing: Counter[str] = Counter()
+        wanted: dict[tuple, SpawnDef] = {}  # by fingerprint
+        missing: Counter[tuple] = Counter()
+        known: dict[MonsterDef, str] = {}
         for spawn in self._open_spawns():
-            key = fingerprint(spawn)
+            key = fingerprint(spawn, known)
             wanted[key] = spawn
             missing[key] += self.crowded(spawn)
 
@@ -174,7 +177,7 @@ class World:
                 if not self.tiles.walkable(monster.x, monster.y) or self.is_safe(monster.x, monster.y):
                     self.remove(monster)
                 continue
-            key = fingerprint(monster.spawn)
+            key = fingerprint(monster.spawn, known)
             if missing[key] > 0 and self.tiles.walkable(monster.x, monster.y) and not self.is_safe(monster.x, monster.y):
                 missing[key] -= 1
                 monster.spawn, monster.path = wanted[key], deque()
@@ -183,7 +186,7 @@ class World:
                 self.remove(monster)
         respawns = []
         for due, spawn in self._respawns:  # those already waiting keep their place in the queue
-            key = fingerprint(spawn)
+            key = fingerprint(spawn, known)
             if missing[key] > 0:
                 missing[key] -= 1
                 respawns.append((due, wanted[key]))
@@ -457,9 +460,19 @@ class World:
 
     def schedule_respawn(self, monster: Monster) -> None:
         if monster.summoner is None and not monster.once:
-            self._respawns.append((self.now + monster.spawn.respawn, monster.spawn))
+            self._respawns.append((self.now + self._respawn_time(monster.spawn), monster.spawn))
             if monster.boss:
                 self._store_timer(monster.spawn)
+
+    def _respawn_time(self, spawn: SpawnDef) -> float:
+        """Events can make it shorter, but not for bosses."""
+        return spawn.respawn if spawn.monster.boss else spawn.respawn / max(1.0, self.rate("RESPAWN", 1))
+
+    def hurry_respawns(self) -> None:
+        """When an event begins, those who are away already come back sooner, too."""
+        self._respawns = [
+            (due if spawn.monster.boss else min(due, self.now + self._respawn_time(spawn)), spawn) for due, spawn in self._respawns
+        ]
 
     def _store_timer(self, spawn: SpawnDef) -> None:
         """So that a restart does not bring a boss back early."""
@@ -708,6 +721,10 @@ class World:
         update = {}
         if player.ack:
             update["a"], player.ack = player.ack, None
+        if any(player.leeched) and self.now >= player.next_leech_at:  # one spell can hit many at once, so they are added up
+            player.next_leech_at = self.now + LEECH_SECONDS
+            player.events.append((p.E_LEECH, *player.leeched))
+            player.leeched = [0, 0]
         if player.events:
             update["e"], player.events = player.events, []
         if player.gone:

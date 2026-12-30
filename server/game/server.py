@@ -216,16 +216,11 @@ class GameServer:
         clock = asyncio.get_running_loop().time
         due = clock()
         stats_at = due + STATS_SECONDS
-        online_at = due
-        announced = None
         while not self.restarting:
             started = clock()
             try:
                 self.world.tick(started)
                 self._flush()
-                if started >= online_at and announced != (online := set(self.people())):
-                    self._broadcast(p.S_ONLINE, len(online))
-                    announced, online_at = online, started + 1
             except Exception:
                 log.exception("tick failed")
             finished = clock()
@@ -368,12 +363,16 @@ class GameServer:
                 continue
             before, running = running, rates.running(time.time())
             for name in running.keys() - before.keys():
-                effects = ", ".join(f"{RATE_NAMES[kind]} ×{multiplier:g}" for kind, multiplier in running[name].items())
+                effects = ", ".join(
+                    f"monsters come back {times:g}× as fast" if kind == "RESPAWN" else f"{RATE_NAMES[kind]} ×{times:g}"
+                    for kind, times in running[name].items()
+                )
                 self.announce(f"{name} has begun: {effects}.")
             for name in before.keys() - running.keys():
                 self.announce(f"{name} is over.")
             if (rates.stages, rates.events) != (self.world.rates.stages, self.world.rates.events) or running != before:
                 self.world.rates = rates
+                self.world.hurry_respawns()
                 for player in self.world.players.values():
                     player.sheet_changed = True
                 log.info("rates changed")

@@ -1,11 +1,11 @@
 // One map being edited: the document, undo and redo, and the painting tools.
-import { groundTiles, paletteIndex, resize, sameGround, type Tileset, type WorldMap } from "../game/worldmap";
+import { groundTiles, type Layer, paletteIndex, resize, sameGround, type Tileset, type WorldMap } from "../game/worldmap";
 import type { MapDocument } from "../net/api";
 
 export const MOST_UNDO = 60;
 /** The group of objects that show ways and chests. */
 export const WAYS = "Ways";
-export type Layer = "ground" | "objects";
+export type { Layer };
 export type Tile = [x: number, y: number];
 
 export class MapSession {
@@ -53,18 +53,23 @@ export class MapSession {
     if (this.stroke) return;
     this.stroke = this.doc;
     const { map } = this.doc;
-    this.doc = { ...this.doc, map: { ...map, palette: [...map.palette], ground: [...map.ground], objects: [...map.objects] } };
+    this.doc = { ...this.doc, map: { ...map, palette: [...map.palette], ground: [...map.ground], objects: [...map.objects], ...(map.roofs && { roofs: [...map.roofs] }) } };
   }
 
-  /** `name` is "" to erase, which only objects can be. */
+  /** `name` is "" to erase, which the ground cannot be. */
   paint(layer: Layer, name: string, tiles: Tile[]): void {
     const { map } = this;
     if (!this.stroke || (layer === "ground" && !name)) return;
+    if (layer === "roofs" && !map.roofs) {
+      if (!name) return;
+      map.roofs = new Array<number>(map.width * map.height).fill(0);
+    }
     const value = name ? paletteIndex(map, name) : 0;
+    const grid = map[layer]!;
     for (const [x, y] of tiles) {
       if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
-      map[layer][y * map.width + x] = value;
-      if (layer === "objects") continue;
+      grid[y * map.width + x] = value;
+      if (layer !== "ground") continue;
       for (let ny = Math.max(0, y - 1); ny <= Math.min(map.height - 1, y + 1); ny++) {
         for (let nx = Math.max(0, x - 1); nx <= Math.min(map.width - 1, x + 1); nx++) {
           this.tiles[ny * map.width + nx] = undefined;
@@ -79,8 +84,8 @@ export class MapSession {
     if (!before) return;
     this.stroke = null;
     const { map } = this.doc;
-    const changed = (["ground", "objects"] as const).some((layer) =>
-      map[layer].some((value, i) => map.palette[value] !== before.map.palette[before.map[layer][i]]),
+    const changed = (["ground", "objects", "roofs"] as const).some((layer) =>
+      map[layer]?.some((value, i) => map.palette[value] !== before.map.palette[before.map[layer]?.[i] ?? 0]),
     );
     if (changed) this.remember(before);
     else this.doc = before;

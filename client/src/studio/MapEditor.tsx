@@ -1,6 +1,6 @@
 import { type PointerEvent as ReactPointer, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { Art } from "../game/art";
-import { blockedTiles, compact, groundAt, objectAt } from "../game/worldmap";
+import { blockedTiles, compact, groundAt, objectAt, roofAt } from "../game/worldmap";
 import {
   type ApiError,
   type Chest,
@@ -34,7 +34,7 @@ const TOOLS = {
   brush: ["Brush", "b", "Paint with the chosen ground or object."],
   area: ["Rectangle", "r", "Drag to paint a whole area."],
   fill: ["Fill", "f", "Replace all connected ground of the same kind."],
-  erase: ["Erase", "e", "Remove objects. Ground is replaced, never removed."],
+  erase: ["Erase", "e", "Remove objects, or roofs while you paint with them. Ground is replaced, never removed."],
   pick: ["Pick", "i", "Take over what is on a tile."],
   monsters: ["Monsters", "m", "Click free ground to add monsters, or drag a group to move it."],
   people: ["People", "p", "Click free ground to add a merchant or banker, or drag one to move them."],
@@ -159,7 +159,7 @@ function Editor({ studio, onStudio, onDirty, art, mapKey, loaded, onSaved }: Edi
   const [link, setLink] = useState<number | null>(null);
   const [chest, setChest] = useState<number | null>(null);
   const [vein, setVein] = useState<number | null>(null);
-  const [show, setShow] = useState({ blocked: false, grid: false, marks: true });
+  const [show, setShow] = useState({ blocked: false, grid: false, marks: true, roofs: false });
   const [message, setMessage] = useState<{ good: boolean; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const [hover, setHover] = useState<Tile | null>(null);
@@ -232,7 +232,7 @@ function Editor({ studio, onStudio, onDirty, art, mapKey, loaded, onSaved }: Edi
     if (next !== "ways") setLink(null);
     if (next !== "chests") setChest(null);
     if (next !== "veins") setVein(null);
-    if (next === "fill" && layer === "objects") {
+    if (next === "fill" && layer !== "ground") {
       setLayer("ground");
       setName(filler(doc.kind));
     }
@@ -291,11 +291,11 @@ function Editor({ studio, onStudio, onDirty, art, mapKey, loaded, onSaved }: Edi
     return [Math.floor(view.x + (event.clientX - left) / scale), Math.floor(view.y + (event.clientY - top) / scale)];
   };
   const inside = ([x, y]: Tile) => x >= 0 && y >= 0 && x < map.width && y < map.height;
-  const thin = (tiles: Tile[]) => (density === 100 || layer === "ground" ? tiles : tiles.filter(() => Math.random() * 100 < density));
+  const thin = (tiles: Tile[]) => (density === 100 || layer !== "objects" ? tiles : tiles.filter(() => Math.random() * 100 < density));
 
   function brush(tiles: Tile[]) {
     const area = tiles.flatMap(([x, y]) => square(x, y, size));
-    if (tool === "erase") session.paint("objects", "", area);
+    if (tool === "erase") session.paint(layer === "roofs" ? "roofs" : "objects", "", area);
     else session.paint(layer, name, thin(area));
   }
 
@@ -319,9 +319,10 @@ function Editor({ studio, onStudio, onDirty, art, mapKey, loaded, onSaved }: Edi
     } else if (tool === "fill") {
       session.fill(name, x, y);
     } else if (tool === "pick") {
+      const roof = show.roofs ? roofAt(map, x, y) : "";
       const object = objectAt(map, x, y);
-      setLayer(object ? "objects" : "ground");
-      setName(object || groundAt(map, x, y));
+      setLayer(roof ? "roofs" : object ? "objects" : "ground");
+      setName(roof || object || groundAt(map, x, y));
       setTool("brush");
     } else if (tool === "monsters") {
       const found = doc.spawns.findIndex((s) => s.x === x && s.y === y);
@@ -571,6 +572,7 @@ function Editor({ studio, onStudio, onDirty, art, mapKey, loaded, onSaved }: Edi
             onChoose={(nextLayer, next) => {
               setLayer(nextLayer);
               setName(next);
+              if (nextLayer === "roofs") setShow({ ...show, roofs: true });
             }}
           />
         )}
@@ -699,6 +701,7 @@ function Editor({ studio, onStudio, onDirty, art, mapKey, loaded, onSaved }: Edi
       <footer className="row">
         <Check label="Blocked tiles" checked={show.blocked} onChange={(value) => setShow({ ...show, blocked: value })} />
         <Check label="Grid" checked={show.grid} onChange={(value) => setShow({ ...show, grid: value })} />
+        <Check label="Roofs" checked={show.roofs} onChange={(value) => setShow({ ...show, roofs: value })} />
         <Check label="Monsters, people, ways and zones" checked={show.marks} onChange={(value) => setShow({ ...show, marks: value })} />
         <button aria-label="Zoom out" onClick={() => zoomTo(-1, box.width / 2, box.height / 2)}>
           −
@@ -708,16 +711,16 @@ function Editor({ studio, onStudio, onDirty, art, mapKey, loaded, onSaved }: Edi
           +
         </button>
         <small className="number">
-          {hover && inside(hover) ? `${hover[0]}, ${hover[1]}: ${describe(art, groundAt(map, ...hover), objectAt(map, ...hover))}` : "Drag with the right mouse button or use the arrow keys to look around."}
+          {hover && inside(hover) ? `${hover[0]}, ${hover[1]}: ${describe(art, groundAt(map, ...hover), objectAt(map, ...hover), roofAt(map, ...hover))}` : "Drag with the right mouse button or use the arrow keys to look around."}
         </small>
       </footer>
     </div>
   );
 }
 
-function describe(art: Art, ground: string, object: string): string {
-  const { terrains, objects } = art.tileset;
-  return [terrains[ground]?.label ?? ground, object && (objects[object]?.label ?? object)].filter(Boolean).join(", ");
+function describe(art: Art, ground: string, object: string, roof: string): string {
+  const { terrains, objects, roofs } = art.tileset;
+  return [terrains[ground]?.label ?? ground, object && (objects[object]?.label ?? object), roof && (roofs[roof]?.label ?? roof)].filter(Boolean).join(", ");
 }
 
 const Check = ({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }): ReactNode => (
@@ -783,7 +786,7 @@ function MapSettings({ name, kind, dungeon, width, height, onName, onRules, onRe
 }
 
 function Palette({ art, groundOnly, chosen, onChoose }: { art: Art; groundOnly: boolean; chosen: string; onChoose: (layer: Layer, name: string) => void }) {
-  const { terrains, objects } = art.tileset;
+  const { terrains, objects, roofs } = art.tileset;
   const groups = [...new Set(Object.values(objects).map(({ group }) => group))];
   const [group, setGroup] = useState("Ground");
   const shown = groundOnly ? "Ground" : group;
@@ -792,13 +795,24 @@ function Palette({ art, groundOnly, chosen, onChoose }: { art: Art; groundOnly: 
       <Choice
         label="Paint with"
         value={shown}
-        options={Object.fromEntries(["Ground", ...(groundOnly ? [] : groups)].map((g) => [g, g]))}
+        options={Object.fromEntries(["Ground", ...(groundOnly ? [] : [...groups, "Roofs"])].map((g) => [g, g]))}
         onChange={setGroup}
       />
       <div className="choices tall tiles" role="group" aria-label={shown}>
         {shown === "Ground"
           ? Object.entries(terrains).map(([key, { label, tiles }]) => (
               <Sample key={key} label={label} pressed={chosen === key} size={32} draw={(context) => drawGround(context, art, tiles[0], 0, 0)} onClick={() => onChoose("ground", key)} />
+            ))
+          : shown === "Roofs"
+          ? Object.entries(roofs).map(([key, { label, frames, on_top }]) => (
+              <Sample
+                key={key}
+                label={label}
+                pressed={chosen === key}
+                size={64}
+                draw={(context) => [frames[2], ...(on_top === undefined ? [] : [on_top])].forEach((frame) => drawObject(context, art, frame, 64, 64))}
+                onClick={() => onChoose("roofs", key)}
+              />
             ))
           : Object.entries(objects)
               .filter(([, kind]) => kind.group === shown)

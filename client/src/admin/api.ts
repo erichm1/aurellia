@@ -173,7 +173,7 @@ export interface Bracket {
 export interface RateEvent {
   id: number;
   name: string;
-  kind: RateKind;
+  kind: RateKind | "RESPAWN";
   multiplier: number;
   starts_at: string;
   ends_at: string;

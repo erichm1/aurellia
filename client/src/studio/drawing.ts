@@ -1,6 +1,6 @@
 // Draws a map being edited onto a canvas.
 import { type Art, FACING, FRAME, paint } from "../game/art";
-import { objectFrame } from "../game/worldmap";
+import { objectFrame, roofFrames } from "../game/worldmap";
 import type { MonsterEntry } from "../net/api";
 import type { MapSession, Tile } from "./session";
 
@@ -21,6 +21,7 @@ export interface View {
 export interface Overlay {
   blocked: boolean[] | null;
   grid: boolean;
+  roofs: boolean;
   marks: boolean;
   monsters: Map<string, MonsterEntry>;
   spawn: number | null;
@@ -74,6 +75,15 @@ export function drawMap(context: CanvasRenderingContext2D, art: Art, session: Ma
         if (!index || !!art.tileset.objects[map.palette[index]]?.flat !== flat) continue;
         const frame = objectFrame(map, art.tileset, x, y);
         if (frame !== null) drawObject(context, art, frame, (x + 1) * TILE, (y + 1) * TILE);
+      }
+    }
+  }
+
+  if (overlay.roofs && map.roofs) {
+    // They lie one tile further to the upper left than the houses they belong to.
+    for (let y = top; y <= Math.min(map.height - 1, bottom + 1); y++) {
+      for (let x = left; x <= Math.min(map.width - 1, right + 1); x++) {
+        for (const frame of roofFrames(map, art.tileset, x, y)) drawObject(context, art, frame, x * TILE, y * TILE);
       }
     }
   }

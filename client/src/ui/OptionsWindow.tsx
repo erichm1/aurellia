@@ -71,7 +71,7 @@ export function OptionsWindow({ client, full, onFull, onClose }: Props) {
       <div className="appearance">
         {client.autosell.show && (
           <div className="stage-view">
-            <LookView look={client.me.info.look} zoom={2} walking />
+            <LookView look={client.me.info.look} zoom={2} walking fine />
           </div>
         )}
         <div>
@@ -85,7 +85,7 @@ export function OptionsWindow({ client, full, onFull, onClose }: Props) {
         <dt>Full HD</dt>
         <dd>
           <Choice label="Full HD" value={fullHd} options={["On", "Off"]} onChange={(on) => setOptions({ fullHd: on })} />
-          <small>On uses every pixel of your screen. Off is softer, but easier for a slow computer.</small>
+          <small>On uses every pixel of your screen, with finer figures that move more smoothly. Off is easier for a slow computer.</small>
         </dd>
         <dt>Full screen</dt>
         <dd>

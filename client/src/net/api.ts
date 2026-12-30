@@ -480,6 +480,14 @@ export interface VipLevel {
   death: number;
 }
 export const getAchievements = () => request<{ achievements: Achievement[]; vip: VipLevel[] }>("GET", "achievements");
+/** Something the staff have planned, for example a double experience weekend. */
+export interface CalendarEvent {
+  name: string;
+  starts_at: string;
+  ends_at: string;
+  effects: { kind: string; multiplier: number }[];
+}
+export const getCalendar = () => request<CalendarEvent[]>("GET", "calendar");
 export const getWheel = () => request<Wheel>("GET", "wheel");
 export const getWorkshop = () => request<Workshop>("GET", "workshop");
 
@@ -555,10 +563,15 @@ export interface Guide {
   towns: (Spot & { name: string })[];
   chests: (Spot & { items: string[]; level: number; quest: string })[];
   spawns: GuideSpawn[];
+  /** The Endless Stair: its map, and the middle of each of its rooms with how far they reach. */
+  stair?: { slot: number; rooms: [x: number, y: number, radius: number][] } | null;
   places: { slot: number; key: string; x1: number; y1: number; x2: number; y2: number }[];
   monsters: Record<string, GuideMonster>;
   quests: GuideQuest[];
 }
+
+/** How many people play right now, or null while the game does not run. */
+export const getOnline = () => request<{ players: number | null }>("GET", "online");
 
 export const getGuide = () => request<Guide>("GET", "guide");
 

@@ -342,8 +342,23 @@ def test_events(staff):
     assert {e["kind"] for e in events} == {"XP", "LOOT"} and all(e["multiplier"] == 2 for e in events)
     assert send(cm, "delete", f"events/{events[0]['id']}").status_code == 204
     assert RateEvent.objects.count() == 1 and AuditLog.objects.filter(action="rates.edit").count() == 2
-    for wrong in ({"kinds": []}, {"hours": 0}, {"multiplier": -2}):
+    for wrong in ({"kinds": []}, {"hours": 0}, {"multiplier": -2}, {"kinds": ["RESPAWN"], "multiplier": 0.5}):
         assert send(cm, "post", "events", data | wrong).status_code == 400
+
+
+def test_players_see_events_in_their_calendar(staff, client):
+    cm, player = staff("CM"), staff()
+    later = (timezone.now() + timedelta(days=3)).isoformat()
+    rush = {"name": "Rush", "kinds": ["XP", "RESPAWN"], "multiplier": 2, "starts_at": later, "hours": 48}
+    assert send(cm, "post", "events", rush).status_code == 201
+    now = timezone.now()
+    for name, days in (("Last week", 7), ("Long ago", 90)):
+        RateEvent.objects.create(name=name, kind="LOOT", multiplier_bp=20_000, starts_at=now - timedelta(days=days + 1), ends_at=now - timedelta(days=days))
+    shown = player.get("/api/calendar").json()
+    assert [event["name"] for event in shown] == ["Last week", "Rush"]
+    assert shown[1]["effects"] == [{"kind": "RESPAWN", "multiplier": 2}, {"kind": "XP", "multiplier": 2}]
+    assert set(shown[1]) == {"name", "starts_at", "ends_at", "effects"}
+    assert client.get("/api/calendar").status_code == 401
 
 
 # ------------------------------------------------------------ reports, logs

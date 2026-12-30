@@ -1,3 +1,4 @@
+import { quality } from "../src/ui/Hud";
 import { describe, expect, it } from "vitest";
 import { Analysis, DAMAGE, duration, MINUTES, perHour, splitLoot, splitText, XP } from "../src/game/analysis";
 import type { GroupHunt, Hunt, HuntSums } from "../src/net/protocol";
@@ -51,4 +52,8 @@ it("names leech wherever it turns up, and refining does not make it grow", () =>
   const shop = { refining: { levels: [{ power: 100 }] } } as unknown as Parameters<typeof improved>[1];
   expect(improved(fang, shop, 0, [1, 0, 0, [], [], 0]).bonuses).toEqual({ STRENGTH: 8, LIFE_LEECH: 3 });
   expect([powerText("MANA_LEECH", 5), powerText("LIFE_LEECH", -10)]).toEqual(["5% mana leech: part of your damage comes back as mana", "10% less life leech"]);
+});
+
+it("shows a good, a fair and a bad connection", () => {
+  expect([0, 40, 41, 200, 201, 900].map(quality)).toEqual(["good", "good", "fair", "fair", "bad", "bad"]);
 });

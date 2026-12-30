@@ -11,10 +11,13 @@ rename one that is in use.
 import json
 from pathlib import Path
 
+import buildings
 import creatures
 import headgear
+import nightmares
 from PIL import Image, ImageDraw
 
+creatures.CREATURES |= nightmares.NIGHTMARES
 ROOT = Path(__file__).resolve().parents[1]
 ART, OUT = ROOT / "tools" / "art" / "opentibia", ROOT / "content"
 T, BIG = 32, 64
@@ -78,7 +81,19 @@ TERRAINS = {
     "planks": ("Light planks", 10, [(17, 9)], None, {}),
     "stone_brick": ("Stone bricks", 10, [(17, 8)], None, {}),
     "red_carpet": ("Red carpet", 10, [(18, 4)], None, {}),
+    "gold_carpet": ("Golden carpet", 10, [(17, 11)], None, {}),
+    "brick_floor": ("Brick floor", 10, [(17, 7)], None, {}),
+    "brown_tiles": ("Brown tiles", 10, [(19, 4)], None, {}),
+    "grey_tiles": ("Grey tiles", 10, [(19, 5)], None, {}),
+    "dark_tiles": ("Dark tiles", 10, [(18, 5)], None, {}),
+    "blue_tiles": ("Old blue tiles", 10, run(16, 3, 4), None, {}),
+    "herringbone": ("White herringbone", 10, [(14, 5)], None, {}),
+    "river_stones": ("River stones", 10, run(13, 13, 4), None, {}),
+    "old_boards": ("Old boards", 10, [(18, 10)], None, {}),
+    "scorched": ("Scorched ground", 10, run(15, 2, 9), None, {}),
+    "red_clay": ("Red clay", 10, [(13, 0), (13, 1)], None, {}),
     "water": ("Water", 0, [(r, c) for r in range(54, 62) for c in range(8)], None, {"blocked": True, "pattern": [8, 8]}),
+    "magma": ("Magma", 0, [(18, 6), (18, 7)], None, {"blocked": True}),
     "shallows": ("Shallow water", 5, [(15, 11)], None, {}),
 }
 
@@ -109,6 +124,14 @@ WALL_SETS = {  # vertical, horizontal, pole, corner; then windows, doors
     "sandstone": ("Sandstone", [(8, 4), (8, 6), (8, 8), (8, 10)], [(8, 12), (8, 14)], None),
     "castle": ("Castle", [(6, 0), (6, 2), (6, 4), (6, 6)], [(8, 0), (8, 2)], None),
     "slate": ("Slate", [(12, 0), (12, 2), (12, 4), (12, 6)], None, None),
+    "plaster": ("Plaster", [(24, 0), (24, 2), (24, 4), (24, 6)], [(24, 8), (24, 10)], None),
+    "oak": ("Oak and plaster", [(32, 4), (32, 6), (32, 8), (34, 0)], [(34, 12), (34, 14)], None),
+    "manor": ("Manor", [(46, 12), (46, 14), (48, 0), (48, 2)], [(48, 4), (48, 6)], None),
+    "ashlar": ("White stone", [(48, 8), (48, 12), (50, 0), (50, 2)], None, None),
+    "marble": ("Marble", [(52, 8), (52, 10), (52, 12), (54, 2)], [(54, 10), (54, 12)], None),
+    "palace": ("Palace", [(56, 6), (56, 8), (56, 10), (56, 12)], [(56, 14), (58, 0)], None),
+    "panel": ("Wood panel", [(38, 14), (40, 0), (40, 2), (40, 4)], None, None),
+    "prison": ("Prison", [(50, 4), (50, 6), (50, 8), (50, 10)], None, None),
 }
 OBJECTS = {
     "Trees": ("nature", BIG, BLOCKS, {
@@ -142,6 +165,8 @@ OBJECTS = {
         "big_crate": ("Big crate", 3, 12), "crate_stack": ("Crate stack", 12, 6), "log_pile": ("Log pile", 12, 8), "log_stack": ("Log stack", 14, 2),
         "hay": ("Hay bale", 3, 14), "chest": ("Chest", 3, 4), "gold_chest": ("Golden chest", 3, 0), "depot": ("Depot chest", 3, 0), "keg": ("Keg", 24, 2), "table": ("Table", 24, 10),
         "woven_table": ("Woven table", 24, 12), "desk": ("Desk", 3, 10), "bed": ("Bed", 26, 2), "straw_bed": ("Straw bed", 26, 6), "stove": ("Stove", 26, 10),
+        "wide_bed": ("Bed, sideways", 26, 4), "cabinet": ("Glass cabinet", 28, 2), "tall_cabinet": ("Glass cabinet, sideways", 28, 4),
+        "knight_statue": ("Statue of a knight", 49, 1), "guard_statue": ("Statue of a guard", 49, 5), "wide_shelf": ("Bookshelf, sideways", 28, 0),
         "lectern": ("Lectern", 22, 2), "banner": ("Green banner", 20, 14), "bookshelf": ("Bookshelf", 26, 14),
     }),
     "Ruins": ("town", BIG, BLOCKS, {
@@ -166,6 +191,14 @@ def add_object(sheet, row, column, size=BIG):
     return len(objects) - 1
 
 
+def add_picture(image):
+    """A drawn 32 x 32 or 64 x 64 image, or one put together from several cells."""
+    full = Image.new("RGBA", (BIG, BIG))
+    full.paste(image, (BIG - image.width, BIG - image.height))
+    objects.append(full)
+    return len(objects) - 1
+
+
 for name, (label, wall, window, door) in WALL_SETS.items():
     frames = [add_object("walls", *at) for at in wall]
     kinds[f"{name}_wall"] = {"label": f"{label} wall", "group": "Walls", "set": name, "frames": frames, **WALL}
@@ -175,6 +208,9 @@ for name, (label, wall, window, door) in WALL_SETS.items():
     if door:
         frames = [add_object("walls", *at) for at in door]
         kinds[f"{name}_door"] = {"label": f"{label} doorway", "group": "Walls", "set": name, "frames": frames}
+    else:
+        frames = [add_picture(buildings.doorway(cell("walls", *at, BIG), upright=i == 0)) for i, at in enumerate(wall[:2])]
+        kinds[f"{name}_door"] = {"label": f"{label} doorway", "group": "Walls", "set": name, "frames": frames}
 fence = [add_object("walls", *at) for at in ((6, 8), (6, 10), (6, 12), (6, 14))]
 kinds["low_wall"] = {"label": "Low wall", "group": "Walls", "set": "low", "frames": fence, **BLOCKS}
 for group, (sheet, size, flags, entries) in OBJECTS.items():
@@ -183,14 +219,6 @@ for group, (sheet, size, flags, entries) in OBJECTS.items():
 
 
 kinds["depot"]["depot"] = True  # players standing next to one reach their depot
-
-
-def add_picture(image):
-    """A drawn 32 x 32 or 64 x 64 image, or one put together from several cells."""
-    full = Image.new("RGBA", (BIG, BIG))
-    full.paste(image, (BIG - image.width, BIG - image.height))
-    objects.append(full)
-    return len(objects) - 1
 
 
 def rock_corner(vertical, horizontal):
@@ -281,6 +309,43 @@ kinds |= {
 for name in ("ore_rock", "crystal_rock"):  # to dig for ore
     kinds[name]["touch"] = True
 
+# What stands in streets and dungeons, and the roofs. See tools/buildings.py.
+kinds |= {
+    "bars_wall": {"label": "Iron bars", "group": "Walls", "set": "bars", "frames": [add_picture(image) for image in buildings.bars()], **BLOCKS},
+    "stall_red": {"label": "Market stall, red", "group": "Village", "frames": [add_picture(buildings.stall((186, 48, 44)))], **BLOCKS},
+    "stall_blue": {"label": "Market stall, blue", "group": "Village", "frames": [add_picture(buildings.stall((52, 86, 160)))], **BLOCKS},
+    "stall_green": {"label": "Market stall, green", "group": "Village", "frames": [add_picture(buildings.stall((58, 126, 66)))], **BLOCKS},
+    "flower_box": {"label": "Flower box", "group": "Village", "frames": [add_picture(buildings.flower_box())], **BLOCKS},
+    "cart": {"label": "Hay cart", "group": "Village", "frames": [add_picture(buildings.cart())], **BLOCKS},
+    "bone_heap": {"label": "Heap of bones", "group": "Ruins", "frames": [add_picture(buildings.bone_heap(2, 1))], **BLOCKS},
+    "skull_heap": {"label": "Heap of skulls", "group": "Ruins", "frames": [add_picture(buildings.bone_heap(4, 5))], **BLOCKS},
+    "great_ribs": {"label": "Ribs of a giant", "group": "Ruins", "frames": [add_picture(buildings.ribs())], **BLOCKS},
+}  # fmt: skip
+
+shingles = lambda row, column: cell("tiles", row, column)  # noqa: E731
+slate = buildings.recolored(shingles(19, 2), (96, 108, 126))
+ROOFS = {  # label, the five pieces of the slopes, the eaves
+    "red": ("Red roof", buildings.slope_pieces(shingles(18, 12)), buildings.eaves((118, 58, 34))),
+    "crimson": ("Crimson roof", buildings.slope_pieces(shingles(18, 14)), buildings.eaves((112, 30, 26))),
+    "blue": ("Blue roof", buildings.slope_pieces(buildings.recolored(shingles(19, 0), (62, 92, 164))), buildings.eaves((66, 72, 104))),
+    "brown": ("Brown roof", buildings.slope_pieces(shingles(19, 2)), buildings.eaves((92, 58, 44))),
+    "slate": ("Slate roof", buildings.slope_pieces(slate), buildings.eaves((74, 78, 90))),
+    "green": ("Green roof", buildings.slope_pieces(buildings.recolored(shingles(18, 12), (74, 124, 88))), buildings.eaves((74, 66, 44))),
+    "thatch": ("Thatched roof", buildings.slope_pieces(buildings.thatch()), buildings.eaves((120, 88, 44))),
+    "board": ("Boarded roof", buildings.slope_pieces(shingles(18, 10)), buildings.eaves((82, 54, 32))),
+    "tower": ("Tower roof", buildings.flat_pieces(shingles(19, 5)), buildings.battlements((128, 130, 136))),
+    "black": ("Black tower roof", buildings.flat_pieces(shingles(18, 5)), buildings.battlements((66, 62, 70))),
+}
+roofs = {}
+stack_of_bricks = add_picture(buildings.chimney((150, 92, 70)))
+for name, (label, pieces, border) in ROOFS.items():
+    # Pieces: north slope, south slope, ridge, north and south slope beside a ridge. Eaves: W, N, E, S and the corner.
+    frames = {id(piece): add_picture(buildings.placed(piece)) for piece in pieces}
+    roof = {"set": name, "frames": [frames[id(piece)] for piece in pieces], "eaves": [add_picture(image) for image in border]}
+    roofs[f"{name}_roof"] = {"label": label, **roof}
+    if name not in ("tower", "black"):
+        roofs[f"{name}_chimney"] = {"label": f"{label} with a chimney", **roof, "on_top": stack_of_bricks}
+
 # ------------------------------------------------------------------ creatures
 # In creatures.png every look is one row of 12 frames: north, east, south, west,
 # each standing, left step, right step. The pack lists them south, east, north, west.
@@ -358,6 +423,12 @@ CREATURES = {
     "dragon": ("Dragon", None),
     "bone_dragon": ("Bone dragon", None),
     "dread_beast": ("Dread beast", None),
+    "abyssal_maw": ("Abyssal maw", None),
+    "infernal_maw": ("Infernal maw", None),
+    "robotron": ("Robotron", None),
+    "husher": ("Husher", None),
+    "chain_warden": ("Chain warden", None),
+    "nightmare_lord": ("Lord of nightmares", None),
 }
 FLIES = {"bird", "wasp", "watcher"}  # their wings never rest
 
@@ -630,7 +701,7 @@ for name, label, *colors in (
 
 # What the bosses of the ordeals leave: the same eight things in three colors.
 for prefix, title, tint in (
-    ("ascendant", "Ascendant", (255, 176, 60)), ("riven", "Riven", (132, 120, 255)), ("bloodroot", "Bloodroot", (232, 40, 56)),
+    ("ascendant", "Ascendant", (255, 176, 60)), ("riven", "Riven", (132, 120, 255)), ("bloodroot", "Bloodroot", (232, 40, 56)), ("dreamshard", "Dreamshard", (206, 96, 255)),
 ):  # fmt: skip
     for part, label, group, source in (
         ("blade", "blade", "Swords", "royal_sword"), ("axe", "axe", "Axes", "dark_axe"), ("bow", "bow", "Bows", "silver_bow"),
@@ -647,7 +718,7 @@ add_tinted("moon_pendant", "Moon pendant", "Jewellery", "moon_necklace", (150, 1
 
 # Rods for the wardens and crossbows for the rangers, next to the wands and bows. The first three are the ordeals.
 for prefix, title, tint in (
-    ("ascendant", "Ascendant", (255, 176, 60)), ("riven", "Riven", (132, 120, 255)), ("bloodroot", "Bloodroot", (232, 40, 56)),
+    ("ascendant", "Ascendant", (255, 176, 60)), ("riven", "Riven", (132, 120, 255)), ("bloodroot", "Bloodroot", (232, 40, 56)), ("dreamshard", "Dreamshard", (206, 96, 255)),
     ("mourning", "Mourning", (150, 214, 150)), ("hollow", "Hollow", (196, 206, 224)),
 ):  # fmt: skip
     if prefix != "hollow":
@@ -657,6 +728,13 @@ for prefix, title, tint in (
 add_tinted("heavy_crossbow", "Heavy crossbow", "Bows", "crossbow", (150, 158, 170), 0.8)
 add_tinted("fire_bolt", "Burning bolt", "Ammunition", "bolt", (255, 120, 40), 0.8)
 add_tinted("steel_bolt", "Steel bolt", "Ammunition", "bolt", (190, 202, 220), 0.8)
+
+for name, label, item in (
+    ("sign_weapons", "Sign of a smith", "sword"), ("sign_magic", "Sign of a potion shop", "red_potion"), ("sign_bank", "Sign of a bank", "coins"),
+    ("sign_inn", "Sign of an inn", "drumstick"), ("sign_armor", "Sign of an armourer", "chain_armor"), ("sign_books", "Sign of a library", "spellbook"),
+):  # fmt: skip
+    picture = item_images[item_sprites[item]["frame"]]
+    kinds[name] = {"label": label, "group": "Village", "frames": [add_picture(buildings.shop_sign(picture))], **BLOCKS}
 
 # ----------------------------------------------------------------------- save
 
@@ -684,7 +762,7 @@ sprites = OUT / "sprites"
 sheets = {"ground": grid(ground, T, 1), "objects": grid(objects, BIG), "creatures": stack(rows), "masks": stack(masks), "gear": stack(armor()), "items": grid(item_images, T)}
 for name, image in sheets.items():
     image.save(sprites / f"{name}.png", optimize=True)
-tileset = {"columns": COLUMNS, "ground_tiles": len(ground), "terrains": terrains, "objects": kinds, "looks": looks, "items": item_sprites}
+tileset = {"columns": COLUMNS, "ground_tiles": len(ground), "terrains": terrains, "objects": kinds, "roofs": roofs, "looks": looks, "items": item_sprites}
 lines = [f' "{key}": {json.dumps(value)}' if not isinstance(value, dict) else
          f' "{key}": {{\n' + ",\n".join(f'  "{k}": {json.dumps(v)}' for k, v in value.items()) + "\n }"
          for key, value in tileset.items()]  # fmt: skip

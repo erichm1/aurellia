@@ -167,4 +167,15 @@ describe("planning quests", () => {
     expect(plan(quests, { a: state({}) })).toMatchObject({ do: "hunt" });
     expect(plan(quests, { a: state({ state: "DONE" }) })).toMatchObject({ do: "talk", quest: { key: "b" } });
   });
+  it("does only the quests that were chosen, and what comes before them", () => {
+    const quests = [quest("a", [goal("KILL", "rat")]), quest("b", [goal("KILL", "rat")], { requires: "a" }), quest("c", [goal("TALK", "", 1, "bob")]), quest("d", [goal("KILL", "rat")], { repeat: "ALWAYS" })];
+    const only = (...keys: string[]) => ({ only: new Set(keys) });
+    const done = state({ state: "DONE" });
+    expect(plan(quests, { a: done, b: state({}), c: state({}) }, only("c"))).toMatchObject({ do: "talk", npc: { key: "bob" } });
+    expect(plan(quests, {}, only("b"))).toMatchObject({ do: "talk", quest: { key: "a" } });
+    expect(plan(quests, { a: done }, only("b"))).toMatchObject({ do: "talk", quest: { key: "b" } });
+    expect(plan(quests, { a: done, b: done }, only("b"))).toEqual({ do: "stop", why: "What you chose is done." });
+    expect(plan(quests, { a: done, b: done, c: done })).toMatchObject({ do: "stop" }); // what can be done any time only if it is asked for
+    expect(plan(quests, {}, only("d"))).toMatchObject({ do: "talk", quest: { key: "d" } });
+  });
 });

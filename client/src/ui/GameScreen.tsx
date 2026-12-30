@@ -21,6 +21,7 @@ import { CharacterWindow } from "./CharacterWindow";
 import { Chat } from "./Chat";
 import { GuildWindow } from "./GuildWindow";
 import { AchievementsWindow } from "./AchievementsWindow";
+import { CalendarWindow } from "./CalendarWindow";
 import { OptionsWindow } from "./OptionsWindow";
 import { ActionBar, ButtonWindow } from "./ActionBar";
 import { HotkeyWindow } from "./HotkeyWindow";
@@ -41,9 +42,9 @@ import { TourCard } from "./TourCard";
 import { TreeWindow } from "./TreeWindow";
 import { useClientEvents } from "./useClient";
 import { WheelWindow } from "./WheelWindow";
-import { Announcement, BossFrame, Darkness, Hint, PartyFrame, PlaceName, QuestTracker, TargetFrame } from "./Hud";
+import { Announcement, BossFrame, Connection, Darkness, Hint, PartyFrame, PlaceName, TargetFrame } from "./Hud";
 
-type WindowName = DockName | "character" | "spells" | "bosses" | "bestiary" | "wheel" | "tree" | "quests" | "guild" | "pets" | "store" | "hotkeys" | "bots" | "cam" | "achievements" | "options" | "staff";
+type WindowName = DockName | "character" | "spells" | "bosses" | "bestiary" | "wheel" | "tree" | "quests" | "guild" | "pets" | "store" | "hotkeys" | "bots" | "cam" | "achievements" | "calendar" | "options" | "staff";
 const WINDOW_KEYS: Record<string, WindowName> = {
   KeyI: "inventory", KeyL: "battle", KeyV: "skills", KeyR: "bosses", KeyY: "bestiary", KeyO: "tracker", KeyC: "character", KeyX: "spells", KeyK: "wheel", KeyZ: "analyser", KeyT: "tree", KeyJ: "quests", KeyU: "guild", KeyP: "pets", KeyB: "store", KeyH: "hotkeys", KeyN: "bots", KeyG: "staff",
 };
@@ -52,7 +53,7 @@ const isDock = (name: WindowName): name is DockName => (DOCKS as WindowName[]).i
 /** What the menu offers, in this order. */
 const MENU: [name: WindowName, label: string][] = [
   ["inventory", "Inventory"], ["backpacks", "Backpacks"], ["battle", "Battle"], ["skills", "Skills"], ["character", "Character"], ["spells", "Spells"], ["tree", "Tree"], ["wheel", "Wheel"], ["quests", "Quests"], ["bosses", "Bosses"], ["bestiary", "Bestiary"], ["tracker", "Tracker"], ["analyser", "Analyser"],
-  ["guild", "Guild"], ["pets", "Pets"], ["achievements", "Achievements"], ["store", "Store"], ["bots", "Bots"], ["cam", "Cam"], ["hotkeys", "Hotkeys"], ["options", "Options"], ["staff", "Staff"],
+  ["guild", "Guild"], ["pets", "Pets"], ["achievements", "Achievements"], ["calendar", "Calendar"], ["store", "Store"], ["bots", "Bots"], ["cam", "Cam"], ["hotkeys", "Hotkeys"], ["options", "Options"], ["staff", "Staff"],
 ];
 const keyOf = (name: WindowName) => Object.keys(WINDOW_KEYS).find((code) => WINDOW_KEYS[code] === name)?.slice(3);
 
@@ -81,7 +82,6 @@ export function GameScreen({ character, onLeave }: Props) {
   const [client, setClient] = useState<GameClient | null>(null);
   const [bot, setBot] = useState<Bot | null>(null);
   const [mapOpen, setMapOpen] = useState(false);
-  const [online, setOnline] = useState(0);
   const [ping, setPing] = useState<number | null>(null);
   const [problem, setProblem] = useState<Ending | null>(null);
   const tries = useRef(0); // in a row, without getting in
@@ -138,7 +138,6 @@ export function GameScreen({ character, onLeave }: Props) {
     const release = () => cleanup.splice(0).forEach((stop) => stop());
     let phaser: Phaser.Game | undefined;
     let gone = false;
-    game.on("online", setOnline);
     game.on("ping", setPing);
     game.on("died", (news) => helper.running || setDeath(news)); // the bot has heard of it already, and may go on
     game.line = character.vocation.line;
@@ -288,9 +287,9 @@ export function GameScreen({ character, onLeave }: Props) {
             <div className="frames">
               <TargetFrame client={client} onReport={setReporting} />
               <PartyFrame client={client} />
-              <QuestTracker client={client} onOpen={() => toggle("quests")} />
             </div>
             <BossFrame client={client} />
+            <Connection ping={ping} />
             <Announcement client={client} />
             <PlaceName client={client} />
             <div className="windows">
@@ -301,6 +300,7 @@ export function GameScreen({ character, onLeave }: Props) {
               {open === "guild" && <GuildWindow client={client} onClose={close} />}
               {open === "pets" && <PetWindow client={client} onClose={close} />}
               {open === "achievements" && <AchievementsWindow client={client} onClose={close} />}
+              {open === "calendar" && <CalendarWindow onClose={close} />}
               {open === "store" && <StoreWindow client={client} onClose={close} />}
               {open === "quests" && <QuestWindow client={client} onClose={close} />}
               {open === "bosses" && <BossWindow client={client} bot={bot} characterId={character.id} onClose={close} />}
@@ -331,8 +331,6 @@ export function GameScreen({ character, onLeave }: Props) {
             character={character}
             layout={layout}
             entries={entries}
-            online={online}
-            ping={ping}
             mapOpen={mapOpen}
             onMap={() => setMapOpen(!mapOpen)}
             onAttributes={() => toggle("character")}

@@ -24,6 +24,16 @@ class RateKind(models.TextChoices):
     LOOT = "LOOT"
 
 
+class EventKind(models.TextChoices):
+    """What an event can multiply: every rate, and how fast monsters come back."""
+
+    XP = "XP"
+    SKILL = "SKILL"
+    MAGIC = "MAGIC"
+    LOOT = "LOOT"
+    RESPAWN = "RESPAWN"
+
+
 class RateStage(models.Model):
     """The normal multiplier for a level bracket. The game picks up changes within seconds."""
 
@@ -58,10 +68,10 @@ class RateStage(models.Model):
 
 
 class RateEvent(models.Model):
-    """A temporary extra multiplier, such as a double XP weekend."""
+    """A temporary extra multiplier, such as a double XP weekend or a rapid respawn. Players see it in their calendar."""
 
     name = models.CharField(max_length=100)
-    kind = models.CharField(max_length=5, choices=RateKind)
+    kind = models.CharField(max_length=10, choices=EventKind)
     multiplier_bp = models.PositiveIntegerField()
     starts_at = models.DateTimeField()
     ends_at = models.DateTimeField(db_index=True)

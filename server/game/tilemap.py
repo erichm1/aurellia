@@ -1,7 +1,7 @@
 """Collision and sight data for a map. The client reads the same files.
 
 A map stores names, not sprite numbers: `palette` lists them and the `ground`
-and `objects` grids point into it. What a name means is in content/tileset.json.
+and `objects` grids, and `roofs` if there are any, point into it. What a name means is in content/tileset.json.
 """
 
 import json
@@ -41,7 +41,10 @@ class TileMap:
             raise MapError(f"A map must be between 16 and {MAX_SIDE} tiles on each side.")
         if not isinstance(palette, list) or not palette or palette[0] != "":
             raise MapError("The map's palette is damaged.")
-        for grid, known in ((ground, tileset["terrains"]), (objects, tileset["objects"])):
+        grids = [(ground, tileset["terrains"]), (objects, tileset["objects"])]
+        if "roofs" in data:  # only for the eye: what lies over houses until somebody goes in
+            grids.append((data["roofs"], tileset.get("roofs", {})))
+        for grid, known in grids:
             if not isinstance(grid, list) or len(grid) != width * height:
                 raise MapError("The map's size does not match its tiles.")
             if not all(type(i) is int and 0 <= i < len(palette) for i in grid):

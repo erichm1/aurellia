@@ -444,7 +444,7 @@ function AbilityCard({ ability, phaseNames, onChange, onUp, onRemove }: AbilityP
       <Choice label="Kind" value={kind} options={KINDS} onChange={changeKind} />
       <Choice label="Element" value={ability.element} options={ELEMENTS} onChange={(element) => set({ element })} />
       <NumberField label={kind === "HEAL" ? "Least healing" : "Least damage"} value={ability.power_min} max={ability.power_max} onChange={(power_min) => set({ power_min })} />
-      <NumberField label={kind === "HEAL" ? "Most healing" : "Most damage"} value={ability.power_max} min={ability.power_min} max={1000000} onChange={(power_max) => set({ power_max })} />
+      <NumberField label={kind === "HEAL" ? "Most healing" : "Most damage"} value={ability.power_max} min={ability.power_min} max={100_000_000} onChange={(power_max) => set({ power_max })} />
       <NumberField label="Every (s)" value={ability.cooldown_ms} min={200} max={600000} per={1000} onChange={(cooldown_ms) => set({ cooldown_ms })} />
       <NumberField label="Chance %" value={ability.chance_bp ?? 10000} max={10000} per={100} onChange={(chance_bp) => set({ chance_bp })} />
       {kind !== "HEAL" && (

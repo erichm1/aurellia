@@ -62,7 +62,6 @@ export const S_WELCOME = 101;
 export const S_STATE = 102;
 export const S_CHAT = 103;
 export const S_PONG = 104;
-export const S_ONLINE = 105;
 export const S_NOTICE = 106;
 export const S_HINT = 107;
 export const S_MAP = 108;
@@ -99,6 +98,7 @@ export const E_CAST = 16;
 export const E_FIGHT = 17;
 export const E_FIELD = 18;
 export const E_RESULT = 19;
+export const E_LEECH = 20;
 
 export const CHAT_LOCAL = 0;
 export const CHAT_WORLD = 1;
@@ -180,7 +180,8 @@ export type GameEvent =
   | [typeof E_CAST, id: number, name: string, ms: number]
   | [typeof E_FIGHT, id: number, phase: number, guarded: boolean, enraged: number | null]
   | [typeof E_FIELD, element: string, tiles: Tile[], ms: number]
-  | [typeof E_RESULT, result: FightResult];
+  | [typeof E_RESULT, result: FightResult]
+  | [typeof E_LEECH, health: number, mana: number];
 
 /** What everybody did against a boss, the best first. If you are not among them, your own row comes last. */
 export interface FightResult {
@@ -517,7 +518,6 @@ export type ServerMessage =
   | [typeof S_STATE, StateUpdate]
   | [typeof S_CHAT, channel: number, id: number, name: string, text: string, title: string, to: string]
   | [typeof S_PONG, number]
-  | [typeof S_ONLINE, number]
   | [typeof S_NOTICE, string]
   | [typeof S_HINT, string]
   | [typeof S_MAP, MapInfo[]]

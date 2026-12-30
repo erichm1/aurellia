@@ -291,7 +291,7 @@ def test_every_class_has_weapons_of_its_own(content):
     assert all(len(row.vocations) == 1 and row.weapon_skill in kinds[row.vocations[0]] for row in weapons)
     for vocation, skills in kinds.items():
         own = [row for row in weapons if row.vocations == [vocation]]
-        assert {row.weapon_skill for row in own} == skills and min(row.level_required for row in own) == 1 and max(row.level_required for row in own) == 70
+        assert {row.weapon_skill for row in own} == skills and min(row.level_required for row in own) == 1 and max(row.level_required for row in own) == 1000
     assert all(("Wand" if row.vocations == ["arcanist"] else "Rod") in row.name for row in weapons if row.weapon_skill == "MAGIC")
     shots = list(ItemDef.objects.filter(retired=False, slot="AMMO"))
     for ammo in ("ARROW", "BOLT"):

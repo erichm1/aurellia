@@ -70,6 +70,7 @@ def test_rate_brackets_and_events():
     assert [rates.get("XP", level, 0) for level in (1, 50, 51, 900)] == [10, 10, 5, 5]
     assert [rates.get("XP", 1, t) for t in (99, 100, 199, 200)] == [10, 20, 20, 10]
     assert rates.get("LOOT", 1, 150) == 1
+    assert Rates(events=(("RESPAWN", 100.0, 200.0, 3, "Rush"),)).get("RESPAWN", 1, 150) == 3
 
 
 @pytest.mark.parametrize("direction", range(8))

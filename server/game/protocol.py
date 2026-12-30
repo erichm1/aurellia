@@ -72,7 +72,6 @@ S_WELCOME = 101  # [op, info]
 S_STATE = 102  # [op, changes]; the keys are listed in client/src/net/protocol.ts
 S_CHAT = 103  # [op, channel, sender_id, sender_name, text, staff title or "", for whom if private or ""]
 S_PONG = 104  # [op, client_time]
-S_ONLINE = 105  # [op, count]
 S_NOTICE = 106  # [op, text], a system line in the chat
 S_HINT = 107  # [op, text], a brief message about something you just tried
 S_MAP = 108  # [op, maps], a map was edited: load it again
@@ -110,6 +109,7 @@ E_CAST = 16  # creature_id, name, ms: a boss is about to do something
 E_FIGHT = 17  # creature_id, phase, protected by helpers, seconds until it is enraged (0 is now, null is never)
 E_FIELD = 18  # element, [[x, y]...], ms: ground that hurts
 E_RESULT = 19  # what everybody did against a boss, and what you got
+E_LEECH = 20  # health, mana: what your attacks have given back to you since the last time
 
 CHAT_LOCAL = 0
 CHAT_WORLD = 1

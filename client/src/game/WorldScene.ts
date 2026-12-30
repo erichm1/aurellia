@@ -1,17 +1,20 @@
 import Phaser from "phaser";
 import type { MovementKeys } from "../input/keyboard";
 import * as p from "../net/protocol";
-import { FACING, FRAME, ITEM_SIZE, itemFrame, lookKey, paint, shape, wingbeat } from "./art";
+import { drawnFrame, FACING, FRAME, FRAMES, ITEM_SIZE, itemFrame, lookKey, paint, shape, wingbeat } from "./art";
+import { FINE, FINE_FRAMES, poseFrame } from "./fine";
+import { finer, type Sheet } from "./finer";
 import type { Entity, GameClient } from "./GameClient";
 import { follow, type Follower } from "./movement";
+import { getOptions } from "./options";
 import { strainColor } from "./strains";
 import { enlargement, PATCH, patchesIn } from "./view";
-import { groundTiles, type Look, objectAt, objectFrame } from "./worldmap";
+import { findRoofs, groundTiles, type Look, objectAt, objectFrame, roofFrames } from "./worldmap";
 
 const TILE = 32;
 // Things on the same row overlap from left to right, and rows from top to
 // bottom, because everything leans up and to the left.
-const DEPTH = { ground: -300, flat: -200, floor: -100, effects: 1.5e6, names: 2e6, bubbles: 3e6 };
+const DEPTH = { ground: -300, flat: -200, floor: -100, roofs: 1.2e6, effects: 1.5e6, names: 2e6, bubbles: 3e6 };
 const depthAt = (x: number, y: number) => (y + 1) * TILE + x * 0.05;
 const ELEMENTS: Record<string, number> = {
   PHYSICAL: 0xe8e4da,
@@ -22,12 +25,35 @@ const ELEMENTS: Record<string, number> = {
   HOLY: 0xffe28a,
   HASTE: 0xffe28a,
 };
+const CRITICAL = 0xffa132;
+const LIFE = 0xff5a64;
+const MANA = 0x6aa8ff;
+/** How many critical hits flash at the same time, and how many drops fly for each kind of leech. */
+const MOST_BURSTS = 8;
+const DROPS = 4;
+/** How long a roof takes to come and go. */
+const ROOF_MS = 180;
 const BAR = 26;
 /** Riders sit this far up the animal, and this many pixels of their legs are behind it. */
 const SADDLE = 0.6;
 const LEGS = 9;
 
+/** Fine pictures only show when they are drawn at least this large. Below that there are more pixels in them than on the screen. */
+const FINE_FROM = 1.5;
+/** How many looks keep their fine pictures, apart from those in view. */
+const MOST_FINE = 60;
+
+/** The pictures of a look: as they were drawn, and finer once those are made. */
+interface Skin {
+  look: Look;
+  texture: string;
+  fine?: string;
+  /** Set once the fine ones were asked for. */
+  stop?: () => void;
+}
+
 interface Avatar {
+  skin?: Skin;
   sprite: Phaser.GameObjects.Sprite;
   label: Phaser.GameObjects.Text;
   barBack: Phaser.GameObjects.Rectangle;
@@ -49,6 +75,7 @@ interface Avatar {
 /** An animal that belongs to somebody. */
 interface Beast {
   look: Look;
+  skin: Skin;
   sprite: Phaser.GameObjects.Sprite;
   height: number;
 }
@@ -62,9 +89,17 @@ const NEXT_TO = 2;
 
 export class WorldScene extends Phaser.Scene {
   private avatars = new Map<Entity, Avatar>();
+  private skins = new Map<string, Skin>();
+  /** Whether to show the fine pictures. */
+  private fine = false;
   private stopListening: (() => void)[] = [];
   private grounds: Phaser.GameObjects.GameObject[] = [];
   /** Trees, walls and the like. Only those in view have a picture, because each one costs time in every frame. */
+  private roofs: { picture: Phaser.GameObjects.Image }[] = [];
+  /** Which roof lies over a tile, by its place on the map. */
+  private roofOf = new Map<number, number>();
+  /** The roof you are under. */
+  private inside?: number;
   private things = new Map<string, { x: number; y: number; frame: number; flat: boolean }[]>();
   private pictures = new Map<string, Phaser.GameObjects.Image[]>();
   private spare: Phaser.GameObjects.Image[] = [];
@@ -112,7 +147,9 @@ export class WorldScene extends Phaser.Scene {
     this.events.once("destroy", () => {
       for (const stop of this.stopListening) stop();
       this.scale.off("resize", this.fitCamera, this);
+      for (const { stop } of this.skins.values()) stop?.();
     });
+    this.time.addEvent({ delay: 5000, loop: true, callback: () => this.tidy() });
   }
 
   // Everything is drawn as if the map you are on began at 0, 0.
@@ -164,7 +201,47 @@ export class WorldScene extends Phaser.Scene {
         this.things.get(key)!.push({ x, y, frame, flat: Boolean(flat) });
       }
     }
+    this.drawRoofs();
     this.putSigns();
+  }
+
+  /** One picture for each house, so that all of its roof can go at once. */
+  private drawRoofs(): void {
+    for (const { picture } of this.roofs) picture.destroy();
+    this.roofs.forEach((_, i) => this.textures.remove(`roof:${i}`));
+    this.roofOf.clear();
+    const { map, art } = this.client;
+    this.roofs = findRoofs(map, art.tileset).map((roof, i) => {
+      const texture = this.textures.createCanvas(`roof:${i}`, (roof.x2 - roof.x1 + 1) * TILE, (roof.y2 - roof.y1 + 1) * TILE)!;
+      // Pieces reach over their neighbours, so those further down and right come later.
+      for (const [x, y] of roof.tiles) this.roofOf.set(y * map.width + x, i);
+      for (let y = roof.y1; y <= roof.y2; y++) {
+        for (let x = roof.x1; x <= roof.x2; x++) {
+          if (this.roofOf.get(y * map.width + x) !== i) continue;
+          for (const frame of roofFrames(map, art.tileset, x, y)) texture.drawFrame("objects", frame, (x - roof.x1 - 1) * TILE, (y - roof.y1 - 1) * TILE);
+        }
+      }
+      texture.refresh();
+      const picture = this.add.image((roof.x1 - 1) * TILE, (roof.y1 - 1) * TILE, `roof:${i}`).setOrigin(0, 0).setDepth(DEPTH.roofs);
+      return { picture };
+    });
+  }
+
+  private houseAt(x: number, y: number): number | undefined {
+    const [left, top] = this.client.origin;
+    return this.roofOf.get((Math.round(y) - top) * this.client.map.width + Math.round(x) - left);
+  }
+
+  /** The roof over you goes away, and comes back once you have left. */
+  private liftRoofs(ms: number): void {
+    const { x, y } = this.client.me.glide;
+    this.inside = this.houseAt(x, y);
+    this.roofs.forEach(({ picture }, i) => {
+      const wanted = i === this.inside ? 0 : 1;
+      if (picture.alpha === wanted) return;
+      const step = ms / ROOF_MS;
+      picture.setAlpha(wanted ? Math.min(1, picture.alpha + step) : Math.max(0, picture.alpha - step)).setVisible(picture.alpha > 0);
+    });
   }
 
   private clearPatch(key: string): void {
@@ -205,11 +282,13 @@ export class WorldScene extends Phaser.Scene {
       );
   }
 
-  update(time: number): void {
+  update(time: number, ms: number): void {
     const now = performance.now();
     this.follow(now);
+    this.fine = getOptions().fullHd && this.cameras.main.zoom >= FINE_FROM;
     this.client.frame(this.steer, time);
 
+    this.liftRoofs(ms);
     const visible = new Set<Entity>([this.client.me, ...this.client.others.values()]);
     for (const [entity, avatar] of this.avatars) if (!visible.has(entity)) this.dismiss(entity, avatar);
     for (const entity of visible) this.draw(entity, now);
@@ -335,16 +414,17 @@ export class WorldScene extends Phaser.Scene {
     const py = this.snap(this.top(glide.y + 1));
     const px = right - avatar.middle;
 
-    const frame = this.client.art.tileset.looks[info.look.sprite]?.flies ? wingbeat(now + info.id * 97) : glide.leg;
+    const pose = this.client.art.tileset.looks[info.look.sprite]?.flies ? wingbeat(now + info.id * 97) : glide.stride;
+    const larger = (info.look.scale ?? 100) / 100 - 1;
     const depth = depthAt(glide.x - this.client.origin[0], glide.y - this.client.origin[1]) + 0.02;
     const alpha = entity === this.client.me && this.client.modes.includes("ghost") ? 0.45 : info.echo ? 0.4 + 0.15 * Math.sin(now / 350) : 1;
     avatar.mount = this.beast(avatar.mount, info.mount);
-    if (avatar.mount) this.place(avatar.mount.sprite, glide.x, glide.y, glide.direction, glide.leg).setDepth(depth - 0.005).setAlpha(alpha);
+    if (avatar.mount) this.place(avatar.mount, glide.x, glide.y, glide.direction, glide.stride).setDepth(depth - 0.005).setAlpha(alpha);
     const raised = avatar.mount ? Math.round(avatar.mount.height * SADDLE) : 0;
+    const pixels = this.show(avatar.sprite, avatar.skin!, info.look, glide.direction, raised ? 0 : pose); // whoever rides keeps their legs still
     avatar.sprite
-      .setFrame(FACING[glide.direction] * 3 + (raised ? 0 : frame)) // whoever rides keeps their legs still
-      .setCrop(0, 0, FRAME, raised ? FRAME - LEGS : FRAME)
-      .setPosition(right + (avatar.sprite.scale - 1) * 10, py - raised + (raised && LEGS))
+      .setCrop(0, 0, FRAME * pixels, (raised ? FRAME - LEGS : FRAME) * pixels)
+      .setPosition(right + larger * 10, py - raised + (raised && LEGS))
       .setDepth(depth)
       .setAlpha(alpha);
     const top = py - avatar.headroom - (raised && raised - LEGS);
@@ -355,9 +435,12 @@ export class WorldScene extends Phaser.Scene {
     avatar.bar.width = ((BAR - 2) * info.hp) / 1000;
     avatar.label.setPosition(px, top - 4);
     avatar.label.setText(nameOf(info)); // somebody may have joined a guild
+    const house = this.houseAt(glide.x, glide.y);
+    const seen = house === undefined || house === this.inside; // under a roof nobody sees them
+    for (const part of [avatar.barBack, avatar.bar, avatar.label]) part.setVisible(seen);
     const sign = this.client.marks.get(info.id) ?? "";
     if (sign && !avatar.mark) avatar.mark = this.text(sign, "#ffd84a", 18).setDepth(DEPTH.names);
-    avatar.mark?.setText(sign).setPosition(px, top - 15);
+    avatar.mark?.setText(sign).setPosition(px, top - 15).setVisible(seen);
     if (avatar.bubble) {
       avatar.bubble.text.setPosition(px, top - 17);
       if (now > avatar.bubble.until) {
@@ -367,10 +450,46 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
-  /** Puts a sprite on a tile, like everything that stands on the ground. */
-  private place(sprite: Phaser.GameObjects.Sprite, x: number, y: number, direction: number, frame: number): Phaser.GameObjects.Sprite {
+  /** Puts an animal on a tile, like everything that stands on the ground. */
+  private place({ sprite, skin, look }: Beast, x: number, y: number, direction: number, pose: number): Phaser.GameObjects.Sprite {
     const [right, bottom] = [this.snap(this.left(x + 1)), this.snap(this.top(y + 1))];
-    return sprite.setFrame(FACING[direction] * 3 + frame).setPosition(right + (sprite.scale - 1) * 10, bottom);
+    this.show(sprite, skin, look, direction, pose);
+    return sprite.setPosition(right + ((look.scale ?? 100) / 100 - 1) * 10, bottom);
+  }
+
+  /** Shows somebody facing this way, in the middle of a step. Returns how many pixels the picture has for each one that was drawn. */
+  private show(sprite: Phaser.GameObjects.Sprite, skin: Skin, look: Look, direction: number, pose: number): number {
+    if (this.fine && !skin.stop) skin.stop = finer(this.client.art, skin.look, (sheet) => this.addFine(skin, sheet));
+    const fine = this.fine && skin.fine;
+    const [texture, frame, pixels] = fine ? [fine, FACING[direction] * FINE_FRAMES + poseFrame(pose), FINE] : [skin.texture, FACING[direction] * 3 + drawnFrame(pose), 1];
+    if (sprite.texture.key !== texture) sprite.setTexture(texture, frame);
+    else sprite.setFrame(frame);
+    sprite.setScale((look.scale ?? 100) / 100 / pixels);
+    return pixels;
+  }
+
+  private addFine(skin: Skin, { picture, width, height, left, top }: Sheet): void {
+    const key = `${skin.texture}:fine`;
+    const texture = this.textures.addCanvas(key, picture)!;
+    for (let i = 0; i < FINE_FRAMES * 4; i++) {
+      // Only what is drawn is in the sheet, but it behaves like the whole frame.
+      texture.add(i, 0, (i % FINE_FRAMES) * width, Math.floor(i / FINE_FRAMES) * height, width, height)!.setTrim(FRAME * FINE, FRAME * FINE, left, top, width, height);
+    }
+    skin.fine = key;
+  }
+
+  /** Lets go of the fine pictures of those who are gone, once there are many. */
+  private tidy(): void {
+    if (this.skins.size <= MOST_FINE) return;
+    const used = new Set<Skin | undefined>();
+    for (const { skin, pet, mount } of this.avatars.values()) used.add(skin).add(pet?.beast.skin).add(mount?.skin);
+    for (const [key, skin] of this.skins) {
+      if (this.skins.size <= MOST_FINE) break;
+      if (used.has(skin)) continue;
+      skin.stop?.();
+      if (skin.fine) this.textures.remove(skin.fine);
+      this.skins.delete(key);
+    }
   }
 
   /** The animal for a look: the one there is, another one, or none. */
@@ -378,8 +497,9 @@ export class WorldScene extends Phaser.Scene {
     if (old?.look === look) return old;
     old?.sprite.destroy();
     if (!look) return undefined;
-    const sprite = this.add.sprite(0, 0, this.painted(look), 0).setOrigin(1, 1).setScale((look.scale ?? 100) / 100);
-    return { look, sprite, height: (this.client.art.tileset.looks[look.sprite]?.height ?? 40) * sprite.scale };
+    const skin = this.skinOf(look);
+    const sprite = this.add.sprite(0, 0, skin.texture, 0).setOrigin(1, 1);
+    return { look, skin, sprite, height: ((this.client.art.tileset.looks[look.sprite]?.height ?? 40) * (look.scale ?? 100)) / 100 };
   }
 
   /** Lets a pet walk after its owner. */
@@ -392,8 +512,8 @@ export class WorldScene extends Phaser.Scene {
     const at = follow(avatar.pet?.at ?? null, glide);
     avatar.pet = { beast, at };
     const flies = this.client.art.tileset.looks[beast.look.sprite]?.flies;
-    const frame = flies ? wingbeat(this.time.now) : at.moving ? [1, 0, 2, 0][Math.floor(at.walked * 2) % 4] : 0;
-    this.place(beast.sprite, at.x, at.y, at.direction, frame).setAlpha(alpha);
+    const pose = flies ? wingbeat(this.time.now) : at.moving ? Math.sin(at.walked * Math.PI) : 0;
+    this.place(beast, at.x, at.y, at.direction, pose).setAlpha(alpha);
     beast.sprite.setDepth(depthAt(at.x - this.client.origin[0], at.y - this.client.origin[1]) + 0.01);
   }
 
@@ -424,7 +544,7 @@ export class WorldScene extends Phaser.Scene {
     avatar.look = look;
     const scale = (look.scale ?? 100) / 100;
     const info = shape(this.client.art, look);
-    avatar.sprite.setTexture(this.painted(look), 0).setScale(scale);
+    avatar.skin = this.skinOf(look);
     avatar.headroom = info.height * scale + 2;
     avatar.middle = (FRAME - info.center) * scale - (scale - 1) * 10;
   }
@@ -437,14 +557,20 @@ export class WorldScene extends Phaser.Scene {
     return key;
   }
 
-  /** The name of the texture that shows a look. */
-  private painted(look: Look): string {
+  /** The pictures of a look, without its size. */
+  private skinOf(look: Look): Skin {
     const key = `look:${this.client.art.version}:${lookKey(look)}`;
-    if (!this.textures.exists(key)) {
-      const texture = this.textures.addCanvas(key, paint(this.client.art, look))!;
-      for (let i = 0; i < 12; i++) texture.add(i, 0, i * FRAME, 0, FRAME, FRAME);
+    let skin = this.skins.get(key);
+    if (skin) this.skins.delete(key); // to the end, as the one used last
+    else {
+      if (!this.textures.exists(key)) {
+        const texture = this.textures.addCanvas(key, paint(this.client.art, look))!;
+        for (let i = 0; i < FRAMES; i++) texture.add(i, 0, i * FRAME, 0, FRAME, FRAME);
+      }
+      skin = { look, texture: key };
     }
-    return key;
+    this.skins.set(key, skin);
+    return skin;
   }
 
   private dismiss(entity: Entity, avatar: Avatar): void {
@@ -482,7 +608,8 @@ export class WorldScene extends Phaser.Scene {
     switch (event[0]) {
       case p.E_HIT: {
         const [, x, y, amount, element, critical] = event;
-        this.float(x, y, critical ? `${amount}!` : `${amount}`, ELEMENTS[element] ?? 0xffffff, critical ? 14 : 10);
+        this.float(x, y, critical ? `${amount}!` : `${amount}`, critical ? CRITICAL : (ELEMENTS[element] ?? 0xffffff), critical ? 14 : 10);
+        if (critical) this.burst(this.left(x + 0.5), this.top(y + 0.4));
         break;
       }
       case p.E_HEAL:
@@ -504,6 +631,10 @@ export class WorldScene extends Phaser.Scene {
         this.fade(shot, { x: this.left(x2 + 0.5), y: this.top(y2 + 0.3), duration: 40 + 25 * Math.hypot(x2 - x1, y2 - y1) });
         break;
       }
+      case p.E_LEECH:
+        this.leech(event[1], LIFE, -0.35);
+        this.leech(event[2], MANA, 0.35);
+        break;
       case p.E_AREA:
         for (const [x, y] of event[2]) {
           this.fade(this.tile(x, y, ELEMENTS[event[1]] ?? 0xffffff, 0.6), { alpha: 0, scale: 0.7, duration: 420 });
@@ -524,6 +655,35 @@ export class WorldScene extends Phaser.Scene {
         break;
       }
     }
+  }
+
+  private bursts = 0;
+
+  /** A critical hit: a flash, and rays that fly apart. */
+  private burst(x: number, y: number): void {
+    if (this.bursts >= MOST_BURSTS) return; // a spell can hit a whole room at once
+    this.bursts++;
+    const flash = this.add.star(x, y, 8, 4, 13, 0xfff3c4, 0.95).setDepth(DEPTH.effects).setScale(0.3);
+    flash.once("destroy", () => this.bursts--);
+    this.fade(flash, { scale: 1.3, angle: 40, alpha: { value: 0, ease: "Quad.easeIn" }, duration: 260 });
+    for (let i = 0; i < 6; i++) {
+      const angle = (i / 6) * 2 * Math.PI + 0.3;
+      const ray = this.add.rectangle(x, y, 9, 2, CRITICAL).setRotation(angle).setDepth(DEPTH.effects);
+      this.fade(ray, { x: x + Math.cos(angle) * 24, y: y + Math.sin(angle) * 24, scaleX: 0.2, alpha: { value: 0, ease: "Quad.easeIn" }, duration: 340 });
+    }
+  }
+
+  /** What leech gives back: drops fly from whoever you fight to you, and the number rises beside you. */
+  private leech(gained: number, color: number, aside: number): void {
+    if (!gained) return;
+    const { me, target } = this.client;
+    const [x, y] = [this.left(me.glide.x + 0.5), this.top(me.glide.y + 0.35)];
+    const from = target ? [this.left(target.glide.x + 0.5), this.top(target.glide.y + 0.4)] : [x, y - 30];
+    for (let i = 0; i < DROPS; i++) {
+      const drop = this.add.circle(from[0] + Phaser.Math.Between(-9, 9), from[1] + Phaser.Math.Between(-9, 9), 2.6, color, 0.95).setStrokeStyle(1, 0xffffff, 0.5).setDepth(DEPTH.effects);
+      this.fade(drop, { x: { value: x, ease: "Quad.easeIn" }, y: { value: y, ease: "Sine.easeInOut" }, scale: 0.5, delay: i * 45, duration: 330 });
+    }
+    this.float(me.glide.x + aside, me.glide.y + 0.25, `+${gained}`, color, 9);
   }
 
   private tile(x: number, y: number, color: number, alpha: number, lifetime?: number): Phaser.GameObjects.Rectangle {

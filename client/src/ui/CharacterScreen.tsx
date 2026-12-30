@@ -124,7 +124,7 @@ export function CharacterScreen({ username, onPlay, onLogout, staff }: Props) {
           <ul className="characters">
             {characters.map((character) => (
               <li key={character.id}>
-                <LookView look={dressed(character)} />
+                <LookView look={dressed(character)} fine />
                 <div>
                   <strong>{character.name}</strong>
                   <small>
@@ -165,7 +165,7 @@ export function CharacterScreen({ username, onPlay, onLogout, staff }: Props) {
             {vocations.map((vocation) => (
               <label key={vocation.id} className="vocation">
                 <input type="radio" name="vocation" value={vocation.id} checked={chosen === vocation.id} onChange={() => setChosen(vocation.id)} />
-                <LookView look={vocation.look} />
+                <LookView look={vocation.look} fine />
                 <span>
                   <strong>{vocation.name}</strong>
                   <small>{vocation.description}</small>

@@ -127,10 +127,9 @@ export class Glide {
     return this.moving ? Math.max(0, this.elapsed) / this.steps[0].ms : 0;
   }
 
-  /** Which picture of a walk to show: one leg, together, the other leg, together. */
-  get leg(): 0 | 1 | 2 {
-    if (!this.moving || this.elapsed < 0 || this.progress >= 0.5) return 0;
-    return this.walked % 2 ? 2 : 1;
+  /** Where the feet are: together at 0, the left one in front up to 1, and the right one down to -1. Each step moves one of them there and back. */
+  get stride(): number {
+    return this.moving ? Math.sin(this.progress * Math.PI) * (this.walked % 2 ? -1 : 1) : 0;
   }
 
   push(step: Step): void {

@@ -797,11 +797,15 @@ class Content:
     places: list[tuple[str, tuple[int, int, int, int]]] = field(default_factory=list)  # zones that quests lead to
 
 
-def fingerprint(spawn: SpawnDef) -> str:
-    """Equal for two spawns that behave the same. Database ids change on every publish, so they do not count."""
-    parts = asdict(spawn)
-    del parts["amount"]  # more or fewer of the same is no reason to replace those already there
-    for ability in parts["monster"]["abilities"]:
-        del ability["id"]
-    del parts["monster"]["loot"], parts["monster"]["gold"]  # looked up when it dies
-    return repr(parts)
+def fingerprint(spawn: SpawnDef, known: dict[MonsterDef, str]) -> tuple:
+    """Equal for two spawns that behave the same. How many monsters belong to it does not count: more or fewer
+    of the same is no reason to replace those already there. `known` remembers the kinds from one call to the
+    next, because many spawns share one and it takes long to describe."""
+    kind = spawn.monster
+    if kind not in known:
+        parts = asdict(kind)
+        for ability in parts["abilities"]:
+            del ability["id"]  # changes on every publish
+        del parts["loot"], parts["gold"]  # looked up when it dies
+        known[kind] = repr(parts)
+    return known[kind], spawn.x, spawn.y, spawn.radius, spawn.respawn

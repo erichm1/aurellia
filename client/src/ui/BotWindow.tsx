@@ -3,6 +3,7 @@ import { AUTO, type Bot, OWN, type Settings } from "../game/bot";
 import { type Cave, caves, places, suits } from "../game/caves";
 import type { GameClient } from "../game/GameClient";
 import { RARITIES } from "./tiers";
+import { QuestChoice } from "./QuestChoice";
 import { useClientEvents } from "./useClient";
 import { Window } from "./Window";
 
@@ -20,7 +21,7 @@ export function useBot(bot: Bot): void {
   }, [bot]);
 }
 
-const TITLES = { off: "", walk: "", route: "Cavebot", hunt: "Automatic cavebot", quests: "Automatic quests" };
+const TITLES = { off: "", walk: "", route: "Cavebot", hunt: "Automatic cavebot", quests: "Automatic quests", stair: "Endless Stair" };
 
 function Earned({ bot }: { bot: Bot }) {
   const { xp, gold, minutes } = bot.earned;
@@ -104,11 +105,11 @@ function Caves({ client, bot }: { client: GameClient; bot: Bot }) {
   );
 }
 
-type Tab = "route" | "hunt" | "quests" | "rules";
+type Tab = "route" | "hunt" | "quests" | "stair" | "rules";
 
 export function BotWindow({ client, bot, onClose }: { client: GameClient; bot: Bot; onClose: () => void }) {
   useBot(bot);
-  useClientEvents(client, "atlas", "sheet");
+  useClientEvents(client, "atlas", "sheet", "board");
   const [tab, setTab] = useState<Tab>(bot.running && bot.mode !== "walk" ? (bot.mode as Tab) : "route");
   const { settings } = bot;
   const set = (changes: Partial<Settings>) => bot.change(changes);
@@ -145,12 +146,13 @@ export function BotWindow({ client, bot, onClose }: { client: GameClient; bot: B
   const toggle = (list: string[], key: string, on: boolean) => (on ? list.filter((other) => other !== key) : [...list, key]);
   return (
     <Window title="Bots" className="bots" onClose={onClose}>
-      <div className="tabs four" role="tablist">
+      <div className="tabs five" role="tablist">
         {(
           [
             ["route", "Cavebot"],
             ["hunt", "Automatic"],
             ["quests", "Quests"],
+            ["stair", "Stair"],
             ["rules", "Rules"],
           ] as const
         ).map(([key, label]) => (
@@ -272,10 +274,36 @@ export function BotWindow({ client, bot, onClose }: { client: GameClient; bot: B
       )}
       {tab === "quests" && (
         <>
-          <p>Accepts every quest you are ready for, does it and gets the reward. If a quest is still too hard, it trains until you are strong enough. If a quest, a boss or a dungeon is not available yet, it does another quest first, or hunts until it can go on.</p>
+          <p>Accepts quests, does them and gets the rewards. If a quest is still too hard, it trains until you are strong enough. If a quest, a boss or a dungeon is not available yet, it does another quest first, or hunts until it can go on.</p>
           {button}
-          <Check label="Also try quests that need a boss or a dungeon" value={settings.bosses} onChange={(bosses) => set({ bosses })} />
+          <QuestChoice client={client} chosen={settings.quests} onChange={(quests) => set({ quests })} />
+          {!settings.quests.length && <Check label="Also try quests that need a boss or a dungeon" value={settings.bosses} onChange={(bosses) => set({ bosses })} />}
           <small className="muted">Bosses usually take a group. Alone you will often die.</small>
+        </>
+      )}
+      {tab === "stair" && (
+        <>
+          <p>
+            Climbs the Endless Stair by itself: it walks to the portal, clears room after room and goes on. After a fall it recovers, buys what it needs in town and begins again. Falling there costs
+            nothing, so it also goes on when "Go on after dying" is off.
+          </p>
+          <label className="amount">
+            Leave and begin again after room
+            <input type="number" min={0} max={9999} value={settings.lastRoom} onChange={(event) => set({ lastRoom: Math.min(9999, Math.max(0, Math.round(Number(event.target.value)) || 0)) })} />
+          </label>
+          <small className="muted">{settings.lastRoom ? `It clears ${settings.lastRoom === 1 ? "one room" : `${settings.lastRoom} rooms`}, walks out and starts from the first one.` : "0 means it goes on until it falls."}</small>
+          {button}
+          {bot.mode === "stair" && (
+            <dl className="pairs">
+              <dt>Room now</dt>
+              <dd>{bot.roomNumber || "–"}</dd>
+              <dt>Cleared since you started</dt>
+              <dd>{bot.topRoom ? `up to room ${bot.topRoom}` : "none yet"}</dd>
+              <dt>Falls</dt>
+              <dd>{bot.falls}</dd>
+            </dl>
+          )}
+          {!!client.board?.endurance && <p>{Math.max(client.board.endurance.best, bot.topRoom) ? `Your best: room ${Math.max(client.board.endurance.best, bot.topRoom)}.` : "You have not cleared a room yet."}</p>}
         </>
       )}
       {tab === "rules" && (
@@ -283,6 +311,8 @@ export function BotWindow({ client, bot, onClose }: { client: GameClient; bot: B
           <Percent label="Heal below" value={settings.heal} onChange={(heal) => set({ heal })} />
           <Percent label="Drink mana below" value={settings.mana} onChange={(mana) => set({ mana })} />
           <Percent label="Go home below" value={settings.retreat} onChange={(retreat) => set({ retreat })} />
+          <Check label="Step out of marked attacks" value={settings.dodge} onChange={(dodge) => set({ dodge })} />
+          <small className="muted">{settings.dodge ? "It leaves the marked ground and waits until it is safe. That is slower, but helps against bosses." : "It goes straight on and keeps fighting, even if it is hit."}</small>
           <Check label="Pick up loot" value={settings.loot} onChange={(loot) => set({ loot })} />
           <Check label="Walk to town to sell loot and buy supplies" value={settings.trips} onChange={(trips) => set({ trips })} />
           {settings.trips && (

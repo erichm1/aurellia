@@ -33,6 +33,8 @@ urlpatterns = [
     path("api/guide", world.GuideView.as_view()),
     path("api/tree", items.TreeView.as_view()),
     path("api/game/ticket", liveops.TicketView.as_view()),
+    path("api/calendar", liveops.CalendarView.as_view()),
+    path("api/online", liveops.OnlineView.as_view()),
     path("api/health", liveops.HealthView.as_view()),
     path("api/reports", staff.FileReportView.as_view()),
     path("api/staff/matrix", staff.MatrixView.as_view()),

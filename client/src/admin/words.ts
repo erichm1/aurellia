@@ -20,6 +20,8 @@ export function duration(seconds: number): string {
 
 export const PUNISHMENTS = { BAN: "Banned", MUTE: "Muted", JAIL: "In jail" };
 export const RATE_NAMES = { XP: "Experience", SKILL: "Skills", MAGIC: "Magic", LOOT: "Loot" };
+/** What an event can make more of. */
+export const EVENT_NAMES = { ...RATE_NAMES, RESPAWN: "Rapid respawn" };
 export const CHANNELS = ["Nearby", "World", "Help", "Trade", "Group", "Guild", "Private"];
 export const PLACES = ["Backpack", "Wearing", "Depot", "Carried"];
 export const QUEST_STATES: Record<string, string> = { ACTIVE: "Doing it", READY: "Reward waiting", DONE: "Done" };

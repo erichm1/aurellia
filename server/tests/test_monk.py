@@ -39,7 +39,7 @@ def test_the_monk_rises_twice_and_has_weapons(content):
     top = Vocation.objects.get(key="transcendent")
     assert (top.promotes_from.key, top.promotes_from.promotes_from.key) == ("zen_master", "monk")
     fists = ItemDef.objects.filter(weapon_skill="MELEE", retired=False)
-    assert fists.count() == 10 and Vocation.objects.get(key="monk").starting_items[0]["item"] == "hand_wraps"
+    assert fists.count() == 11 and Vocation.objects.get(key="monk").starting_items[0]["item"] == "hand_wraps"
 
 
 def test_fists_train_their_own_skill_and_work_with_spells():

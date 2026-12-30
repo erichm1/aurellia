@@ -36,6 +36,7 @@ LAG = 20  # when one of the others is further behind than this, the leader waits
 PATIENCE = 240  # seconds that it does
 FORGET = 60  # seconds until it tries again what did not work
 TRIP_PAUSE = 180  # seconds between two trips to town, unless the backpack is full
+COUNT_PAUSE = 2.0  # seconds from one look at what it lacks to the next
 
 HEAL_AT, MANA_AT, FLEE_AT = 0.6, 0.35, 0.3  # of health and mana
 RESTED = 0.85
@@ -117,6 +118,7 @@ class Mind:
         self.meeting: tuple[int, int] | None = None  # where it goes to be with the leader again
         self.errands: list[NpcDef] | None = None  # whom to see in town; None while not on a trip
         self.trip_after = 0.0
+        self.counts_at = 0.0  # when it looks again at whether it needs anything from town
         self.resting = False
         self.useless: dict = {}  # places and monsters that did not work out, and until when
         self.last_place, self.last_moved = None, self.world.now
@@ -605,10 +607,15 @@ class Mind:
                 add(*max(fitting, key=lambda offer: offer[0].use.power), stock - have, gold * 0.6)
         gold -= self._price_of_shots(100) or 20  # never the last of it for clothes
         best: dict[str, tuple] = {}
+        carried = {item.kind.key for item in packs.carried(me)}
+        wearing: dict[str, float] = {}
         for kind, price, npc in self._offers(lambda kind: kind.slot and kind.slot != "AMMO" and max(1, kind.level) <= max(1, me.level - 1)):
-            gain = self._worth(kind) - self._wearing(kind.slot)
-            carried = any(item.kind is kind for item in packs.carried(me))
-            if gain > 0 and price <= gold and not carried and gain > best.get(kind.slot, (0,))[0]:
+            if price > gold or kind.key in carried:
+                continue
+            if kind.slot not in wearing:
+                wearing[kind.slot] = self._wearing(kind.slot)
+            gain = self._worth(kind) - wearing[kind.slot]
+            if gain > 0 and gain > best.get(kind.slot, (0,))[0]:
                 best[kind.slot] = gain, price, kind, npc
         for gain, price, kind, npc in sorted(best.values(), key=lambda entry: entry[1] / entry[0]):
             if price <= gold:
@@ -650,8 +657,9 @@ class Mind:
         full = len(items.free_slots(me)) <= 1
         if full and any(self._sells(i) and not self._keeps(i) for i in me.places[BAG].values()) and world.now >= self.trip_after - TRIP_PAUSE + 20:
             return True
-        if world.now < self.trip_after:
+        if world.now < max(self.trip_after, self.counts_at):
             return False
+        self.counts_at = world.now + COUNT_PAUSE  # going through all shops takes long
         if self._promotion():
             return True
         cart = self._shopping()

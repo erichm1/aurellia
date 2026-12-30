@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { roundUp } from "../src/admin/LineChart";
-import { change, moveDay } from "../src/admin/RankingPage";
+import { change, moveDay, story } from "../src/admin/RankingPage";
 import { dayName, describe as say, duration, short } from "../src/admin/words";
 
 describe("the staff log in words", () => {
@@ -29,9 +29,11 @@ it("goes through the days of the ranking", () => {
 });
 
 it("points up or down in the ranking", () => {
-  expect(change(1_240_000, 0)).toEqual({ by: 1_240_000, text: "▲ 1.24M", tone: "up" });
-  expect(change(2, 5)).toEqual({ by: -3, text: "▼ 3", tone: "down" });
+  expect(change(1_240_000, 0)).toEqual({ by: 1_240_000, text: "1.24M", tone: "up" });
+  expect(change(2, 5)).toEqual({ by: -3, text: "3", tone: "down" });
   expect([change(0, 0), change(7, 7)]).toEqual([null, null]);
+  expect(story([1500, 1, 0, 0])).toBe("Up 1,500 experience\nUp 1 level");
+  expect(story([100, 0, 400, 2])).toBe("Down 300 experience (100 gained, 400 lost by dying)\nDown 2 levels (0 gained, 2 lost by dying)");
 });
 
 it("writes durations", () => {

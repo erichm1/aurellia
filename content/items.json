@@ -3377,5 +3377,270 @@
     "vocations": [
       "ranger"
     ]
+  },
+  {
+    "key": "dreamshard_blade",
+    "name": "Dreamshard Blade",
+    "description": "It cuts what it dreams of first, and the rest follows.",
+    "sprite": "dreamshard_blade",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "SWORD",
+    "attack": 144,
+    "element": "ARCANE",
+    "vocations": [
+      "vanguard"
+    ],
+    "bonuses": {
+      "STRENGTH": 42,
+      "VITALITY": 21,
+      "LIFE_LEECH": 6,
+      "MANA_LEECH": 2
+    }
+  },
+  {
+    "key": "dreamshard_axe",
+    "name": "Dreamshard Axe",
+    "description": "Heavy as the sleep before morning.",
+    "sprite": "dreamshard_axe",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "AXE",
+    "attack": 177,
+    "element": "ARCANE",
+    "two_handed": true,
+    "vocations": [
+      "vanguard"
+    ],
+    "bonuses": {
+      "STRENGTH": 63,
+      "LIFE_LEECH": 8,
+      "MANA_LEECH": 2
+    }
+  },
+  {
+    "key": "dreamshard_bow",
+    "name": "Dreamshard Bow",
+    "description": "It aims at where they will wish they were not.",
+    "sprite": "dreamshard_bow",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "DISTANCE",
+    "attack": 105,
+    "element": "ARCANE",
+    "two_handed": true,
+    "attack_range": 9,
+    "ammo": "ARROW",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 63,
+      "LIFE_LEECH": 4,
+      "MANA_LEECH": 2
+    }
+  },
+  {
+    "key": "dreamshard_crossbow",
+    "name": "Dreamshard Crossbow",
+    "description": "The bolt is there before you have thought of it.",
+    "sprite": "dreamshard_crossbow",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "DISTANCE",
+    "attack": 107,
+    "element": "ARCANE",
+    "two_handed": true,
+    "attack_range": 9,
+    "ammo": "BOLT",
+    "vocations": [
+      "ranger"
+    ],
+    "bonuses": {
+      "DEXTERITY": 63,
+      "LIFE_LEECH": 4,
+      "MANA_LEECH": 2
+    }
+  },
+  {
+    "key": "dreamshard_staff",
+    "name": "Dreamshard Wand",
+    "description": "A splinter of the crown. It still whispers.",
+    "sprite": "dreamshard_staff",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 103,
+    "element": "ARCANE",
+    "attack_range": 5,
+    "vocations": [
+      "arcanist"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 63,
+      "LIFE_LEECH": 2,
+      "MANA_LEECH": 6
+    }
+  },
+  {
+    "key": "dreamshard_rod",
+    "name": "Dreamshard Rod",
+    "description": "What it grows does not need the sun.",
+    "sprite": "dreamshard_rod",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MAGIC",
+    "attack": 103,
+    "element": "ARCANE",
+    "attack_range": 5,
+    "vocations": [
+      "warden"
+    ],
+    "bonuses": {
+      "INTELLIGENCE": 63,
+      "LIFE_LEECH": 2,
+      "MANA_LEECH": 6
+    }
+  },
+  {
+    "key": "dreamshard_fists",
+    "name": "Dreamshard Fists",
+    "description": "Six fingers each. Do not count them.",
+    "sprite": "dreamshard_fists",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "MAIN_HAND",
+    "weapon_skill": "MELEE",
+    "attack": 177,
+    "element": "ARCANE",
+    "two_handed": true,
+    "vocations": [
+      "monk"
+    ],
+    "bonuses": {
+      "STRENGTH": 42,
+      "DEXTERITY": 21,
+      "LIFE_LEECH": 6,
+      "MANA_LEECH": 2
+    }
+  },
+  {
+    "key": "dreamshard_plate",
+    "name": "Dreamshard Plate",
+    "description": "Nothing gets through that you do not believe in.",
+    "sprite": "dreamshard_plate",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 4,
+    "most_stage": 3,
+    "slot": "CHEST",
+    "armor": 79,
+    "resist": {
+      "ARCANE": 16,
+      "PHYSICAL": 6
+    },
+    "bonuses": {
+      "VITALITY": 42,
+      "DEFENSE": 21
+    }
+  },
+  {
+    "key": "dreamshard_helm",
+    "name": "Dreamshard Helm",
+    "description": "It keeps the others out of your head.",
+    "sprite": "dreamshard_helm",
+    "value": 90000,
+    "kind": "EQUIPMENT",
+    "level_required": 1000,
+    "tier_class": 4,
+    "enchant_slots": 3,
+    "most_plus": 15,
+    "sockets": 3,
+    "most_stage": 3,
+    "slot": "HEAD",
+    "armor": 37,
+    "resist": {
+      "ARCANE": 13
+    },
+    "bonuses": {
+      "VITALITY": 21,
+      "LUCK": 21
+    }
+  },
+  {
+    "key": "dreamshard_ring",
+    "name": "Dreamshard Ring",
+    "description": "It is warm, and it breathes when you do.",
+    "sprite": "dreamshard_ring",
+    "kind": "EQUIPMENT",
+    "value": 90000,
+    "slot": "RING",
+    "level_required": 1000,
+    "bonuses": {
+      "STRENGTH": 21,
+      "DEXTERITY": 21,
+      "INTELLIGENCE": 21,
+      "LUCK": 21,
+      "LIFE_LEECH": 4,
+      "MANA_LEECH": 4
+    },
+    "resist": {
+      "ARCANE": 19
+    },
+    "most_plus": 15,
+    "sockets": 2,
+    "most_stage": 1
   }
 ]
