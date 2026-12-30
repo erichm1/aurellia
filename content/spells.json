@@ -24,7 +24,7 @@
     "name": "Second Wind",
     "description": "Catch your breath and recover health.",
     "words": "sana vir",
-    "icon": 1,
+    "icon": 50,
     "vocations": [
       "vanguard"
     ],
@@ -101,7 +101,7 @@
     "name": "Field Dressing",
     "description": "Bind your wounds.",
     "words": "sana silva",
-    "icon": 1,
+    "icon": 51,
     "vocations": [
       "ranger"
     ],
@@ -119,7 +119,7 @@
     "name": "Swift Feet",
     "description": "Move 50% faster for 12 seconds.",
     "words": "veli silva",
-    "icon": 2,
+    "icon": 58,
     "vocations": [
       "ranger"
     ],
@@ -215,7 +215,7 @@
     "name": "Quicken",
     "description": "Move 30% faster for 20 seconds.",
     "words": "veli mens",
-    "icon": 2,
+    "icon": 60,
     "vocations": [
       "arcanist",
       "warden"
@@ -274,7 +274,7 @@
     "name": "Renew",
     "description": "Heal yourself, or the player you have targeted.",
     "words": "sana flor",
-    "icon": 1,
+    "icon": 49,
     "vocations": [
       "warden"
     ],
@@ -490,7 +490,7 @@
     "name": "Iron Resolve",
     "description": "Grit your teeth and recover a lot of health.",
     "words": "sana vir gran",
-    "icon": 1,
+    "icon": 53,
     "vocations": [
       "vanguard"
     ],
@@ -508,7 +508,7 @@
     "name": "Battle Rush",
     "description": "Move 60% faster for 12 seconds.",
     "words": "veli vir gran",
-    "icon": 2,
+    "icon": 61,
     "vocations": [
       "vanguard"
     ],
@@ -547,7 +547,7 @@
     "name": "Deep Mending",
     "description": "Close even deep wounds.",
     "words": "sana silva gran",
-    "icon": 1,
+    "icon": 54,
     "vocations": [
       "ranger"
     ],
@@ -565,7 +565,7 @@
     "name": "Gale Step",
     "description": "Move 70% faster for 16 seconds.",
     "words": "veli silva gran",
-    "icon": 2,
+    "icon": 62,
     "vocations": [
       "ranger"
     ],
@@ -605,7 +605,7 @@
     "name": "Greater Mend",
     "description": "Close deep wounds with magic.",
     "words": "sana mens gran",
-    "icon": 1,
+    "icon": 55,
     "vocations": [
       "arcanist"
     ],
@@ -623,7 +623,7 @@
     "name": "Time Warp",
     "description": "Move 60% faster for 22 seconds.",
     "words": "veli mens gran",
-    "icon": 2,
+    "icon": 63,
     "vocations": [
       "arcanist"
     ],
@@ -662,7 +662,7 @@
     "name": "Greater Renew",
     "description": "Heal yourself, or the player you have targeted, a great deal.",
     "words": "sana flor gran",
-    "icon": 1,
+    "icon": 56,
     "vocations": [
       "warden"
     ],
@@ -681,7 +681,7 @@
     "name": "Wild Stride",
     "description": "Move 60% faster for 20 seconds.",
     "words": "veli flor gran",
-    "icon": 2,
+    "icon": 64,
     "vocations": [
       "warden"
     ],
@@ -739,7 +739,7 @@
     "name": "Inner Peace",
     "description": "Breathe, and let your wounds close.",
     "words": "sana chi",
-    "icon": 1,
+    "icon": 52,
     "vocations": [
       "monk"
     ],
@@ -757,7 +757,7 @@
     "name": "Flowing Step",
     "description": "Move 50% faster for 12 seconds.",
     "words": "veli chi",
-    "icon": 2,
+    "icon": 59,
     "vocations": [
       "monk"
     ],
@@ -816,7 +816,7 @@
     "name": "Mantra of Healing",
     "description": "Heal everyone around you.",
     "words": "sana chi orbis",
-    "icon": 11,
+    "icon": 57,
     "vocations": [
       "monk"
     ],
@@ -835,7 +835,7 @@
     "name": "Wind Walk",
     "description": "Move 80% faster for 16 seconds.",
     "words": "veli chi gran",
-    "icon": 2,
+    "icon": 65,
     "vocations": [
       "monk"
     ],
@@ -894,7 +894,7 @@
     "name": "Spirit Burst",
     "description": "What you held in breaks out on every side.",
     "words": "chi maxima",
-    "icon": 38,
+    "icon": 66,
     "vocations": [
       "transcendent"
     ],

@@ -617,7 +617,7 @@ The load test uses its own temporary database.
 | `server/game/hunt.py`, `client/src/game/analysis.ts` | What the hunt analyser counts, and what it makes of it |
 | `server/game/generator.py` | Families and fighting styles for generated monsters |
 | `content` | Maps, classes, monsters, items, quests, spells, the wheel, the store and sprites |
-| `tools/make_menu.py` | Draws the icons of the menu |
+| `tools/make_menu.py`, `make_icons.py`, `spell_pictures.py` | Draw the icons of the menu and of the spells, a different one for each spell |
 | `tools/make_sprites.py`, `headgear.py` | Cuts the sprites out of `tools/art`; add new ones here. Builds the helmets, hats, wings and horns that characters wear |
 | `tools/creatures.py` | Models the monsters the art shows from one side only, so that they turn and walk; used by the one above |
 | `docs/schema.sql` | Approved database design for all phases |

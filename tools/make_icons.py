@@ -1,9 +1,10 @@
-"""Draws content/sprites/icons.png, the spell icons."""
+"""Draws content/sprites/icons.png, the spell icons: a different one for each spell. Most of the pictures are in spell_pictures.py."""
 
 import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+from spell_pictures import LATER, ULTIMATES, picture
 
 CONTENT = Path(__file__).resolve().parents[1] / "content"
 T = 32
@@ -99,30 +100,6 @@ def icon(index):
     return image
 
 
-def ultimate(base, tint):
-    """An icon for the wheel of destiny: like another one, in another color and with a golden ring."""
-    image = icon(base) if isinstance(base, int) else base.copy()
-    pixels = image.load()
-    for x in range(T):
-        for y in range(T):
-            r, g, b, a = pixels[x, y]
-            light = max(r, g, b)
-            pixels[x, y] = tuple((c * 2 + light * t // 255) // 3 for c, t in zip((r, g, b), tint, strict=True)) + (a,)
-    d = ImageDraw.Draw(image)
-    d.ellipse((1, 1, T - 2, T - 2), outline=(246, 214, 110), width=2)
-    for x, y in ((16, 1), (30, 16), (16, 30), (1, 16)):
-        d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(255, 236, 170))
-    return image
-
-
-RED, GREEN, BLUE, GOLD, VIOLET = (255, 90, 70), (110, 235, 120), (110, 180, 255), (255, 215, 110), (205, 130, 255)
-# One row for each class, in the order of wheel.json.
-ULTIMATES = [
-    (12, RED), (1, RED), (13, GOLD), (3, GREEN),
-    (15, GREEN), (14, GOLD), (5, RED), (1, GREEN),
-    (17, VIOLET), (8, RED), (16, BLUE), (7, VIOLET),
-    (18, GREEN), (19, GOLD), (10, GREEN), (11, VIOLET),
-]  # fmt: skip
 COUNT = 20
 
 
@@ -152,17 +129,15 @@ def fist(index):
     return image
 
 
-# Fist, kick, force, flurry; then ultimates for the wheel of the monk, and one for each class that comes with a level.
-LATER = [fist(i) for i in range(4)]
-sheet = Image.new("RGBA", (T * (COUNT + len(ULTIMATES) + len(LATER) + 9), T))
-for index in range(COUNT):
-    sheet.paste(icon(index), (index * T, 0))
-for index, (base, tint) in enumerate(ULTIMATES):
-    sheet.paste(ultimate(base, tint), ((COUNT + index) * T, 0))
-MORE = [
-    (LATER[0], RED), (LATER[3], GREEN), (LATER[2], BLUE), (LATER[1], GOLD),
-    (icon(13), VIOLET), (icon(15), VIOLET), (icon(8), VIOLET), (icon(18), VIOLET), (LATER[2], VIOLET),
-]  # fmt: skip
-for index, image in enumerate([*LATER, *(ultimate(*entry) for entry in MORE)]):
-    sheet.paste(image, ((COUNT + len(ULTIMATES) + index) * T, 0))
-sheet.save(CONTENT / "sprites" / "icons.png")
+def main() -> None:
+    # Fist, kick, force and flurry come after the ultimates of the first four classes.
+    drawn = {i: icon(i) for i in range(COUNT)} | {36 + i: fist(i) for i in range(4)}
+    drawn |= {i: picture(*what, ring=True) for i, what in ULTIMATES.items()} | {i: picture(*what) for i, what in LATER.items()}
+    sheet = Image.new("RGBA", (T * len(drawn), T))
+    for i, image in drawn.items():
+        sheet.paste(image, (i * T, 0))
+    sheet.save(CONTENT / "sprites" / "icons.png")
+
+
+if __name__ == "__main__":
+    main()
