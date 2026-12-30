@@ -139,8 +139,10 @@ summary { cursor: pointer; color: var(--accent); }
 .sidebar .block > .inside { padding: 5px; }
 .sidebar .vitals { display: grid; gap: 3px; }
 .sidebar .vitals small { font-size: 0.7rem; text-align: center; }
-.sidebar .menu { display: grid; grid-template-columns: repeat(3, auto); gap: 2px; }
-.sidebar .menu button { position: relative; padding: 0.2rem 0; font-size: 0.67rem; min-width: 0; }
+.sidebar .menu { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.sidebar .menu button { position: relative; display: grid; place-items: center; padding: 1px 0; min-width: 0; }
+.sidebar .menu button[aria-pressed="true"] { border-color: var(--accent); }
+.menu-icon { width: 32px; height: 32px; image-rendering: pixelated; }
 .sidebar .menu .unread { position: absolute; top: 2px; right: 2px; margin: 0; }
 .sidebar .online { display: block; margin-top: 3px; text-align: center; font-size: 0.7rem; font-variant-numeric: tabular-nums; }
 .sidebar .minimap > .inside { position: relative; display: flex; gap: 4px; justify-content: space-between; }
@@ -156,9 +158,9 @@ summary { cursor: pointer; color: var(--accent); }
 .sidebar .thin, .sidebar .life { display: block; height: 3px; background: #0b0a09; }
 .sidebar .thin { grid-column: 1 / -1; }
 .sidebar .thin > span, .sidebar .life > span { display: block; height: 100%; background: #b98a38; }
-.sidebar .skills .advance { display: grid; grid-template-columns: 1fr auto; gap: 2px; }
-.sidebar .skills .advance > .bar, .sidebar .skills .advance > small { grid-column: 1 / -1; }
-.sidebar .skills .advance > small { text-align: center; color: var(--muted); }
+.sidebar .skills .advance dd { font-weight: 600; }
+.sidebar .skills .advance .thin { height: 7px; margin-top: 2px; background: #0b0a09; border: 1px solid var(--dark); }
+.sidebar .skills .advance .thin span { background: linear-gradient(#ffe45c, #e8b800); }
 .sidebar .skills .xp-bonus { gap: 1px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
 .sidebar .skills .xp-bonus .good { color: var(--good); font-weight: 600; }
 .sidebar .skills .xp-bonus .bad { color: var(--bad); font-weight: 600; }
@@ -338,7 +340,7 @@ small.safe { color: var(--good); }
 .center { position: absolute; inset: auto 0.5rem 0.4rem; display: grid; justify-items: center; gap: 0.4rem; }
 
 .actionbar { display: flex; align-items: end; justify-content: center; gap: 4px; pointer-events: auto; }
-.actionbar .more { display: grid; gap: 2px; }
+.actionbar .more { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; gap: 2px; }
 .actionbar .more button { width: 20px; height: 21px; padding: 0; line-height: 1; }
 .hotbar { display: grid; gap: 3px; }
 .hotbar > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }

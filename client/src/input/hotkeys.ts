@@ -1,4 +1,4 @@
-import type { Hotkey, HotkeySetup, Spell } from "../net/api";
+import type { Hotkey, HotkeySetup, Spell, Step } from "../net/api";
 import { isTyping } from "./keyboard";
 
 export interface Combo {
@@ -51,6 +51,22 @@ export const freeButton = (hotkeys: Pick<Hotkey, "place">[]): number | null => {
 /** Spells that somebody of this level can cast and that have not been put on their action bar yet. `mastered` knows about the ultimates of the wheel. */
 export const newSpells = ({ spells, learned }: HotkeySetup, level: number, mastered: (spell: Spell) => boolean): string[] =>
   spells.filter((spell) => spell.level_required <= level && mastered(spell) && !learned.includes(spell.key)).map(({ key }) => key);
+
+/** For the buttons of the action bar, in order. F11 is full screen. */
+const KEYS: Combo[] = [
+  ...[..."1234567890"].map((key) => ({ ctrl: false, shift: false, key })),
+  ...[..."1234567890"].map((key) => ({ ctrl: false, shift: true, key })),
+  ...Array.from({ length: 10 }, (_, i) => ({ ctrl: false, shift: false, key: `F${i + 1}` })),
+];
+
+/** A fresh action bar with everything somebody can cast, and after it the potions and other things they had on it. Nothing is there twice. */
+export function filledBar({ spells, hotkeys }: HotkeySetup, level: number, mastered: (spell: Spell) => boolean): Hotkey[] {
+  const cast: Step[] = spells.filter((spell) => spell.level_required <= level && mastered(spell)).map(({ key }) => ({ spell: key, aim: "CURRENT_TARGET" }));
+  const items = new Map([...hotkeys].sort((a, b) => (a.place ?? Infinity) - (b.place ?? Infinity)).flatMap(({ steps }) => steps.filter(({ item }) => item).map((step) => [step.item, step] as const)));
+  return [...cast, ...items.values()]
+    .slice(0, BUTTONS_IN_ROW * BUTTON_ROWS)
+    .map((step, place) => ({ ...(KEYS[place] ?? { ctrl: false, shift: false, key: "" }), place, first: true, steps: [step] }));
+}
 
 /** Calls `use` when an assigned key is pressed outside text boxes. Returns a function that stops listening. */
 export function listenForHotkeys(current: () => Hotkey[], use: (hotkey: Hotkey) => void): () => void {

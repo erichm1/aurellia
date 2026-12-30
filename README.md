@@ -77,7 +77,8 @@ The **action bar** has twelve buttons in a row, and up to three rows (**+** and 
 Click an empty button, or right-click any, to choose its key and up to three spells and items.
 They are numbered 0, 1 and 2: one press uses the first that is ready, or all that are if you
 prefer. You can also drag items from the inventory onto a button, and buttons onto each other
-to swap them. Spells come by themselves, with your level, a promotion or a mastered attribute, and go onto
+to swap them. **↻** resets the bar: every spell you can cast goes onto it once, in order, and your potions and other items after
+them. Spells come by themselves, with your level, a promotion or a mastered attribute, and go onto
 a free button once. **Spells** (X) lists all of your class with what they need, and the words that cast them:
 say those in the chat, on the tab **All**, instead of pressing a button. **Hotkeys** (H) shows all of them in one list, for export and import too.
 
@@ -86,11 +87,13 @@ your screen, up to 2560 across; without it the picture is softer, and a slow com
 **Full screen** is there too, and on F11. The browser remembers Full HD for all your characters.
 
 The panels at the sides hold the map, your health, the **Menu** and whatever you dock there.
-What you wear is on the right, just below your health. Each button of the menu opens a window and closes it again.
+What you wear is on the right, just below your health. Each button of the menu opens a window and closes it again;
+point at one to see its name and key.
 Drag a panel by its title to put it anywhere over the game, or to a side to dock it there. They fold with **−**, unfold
 with **+** and close with **×**; a free one can be pulled to another size at its corner. The chat folds too. The browser remembers it all.
 
-The **Skills** panel (V) begins with your level, how far you are to the next one in percent, and the experience it still takes.
+The **Skills** panel (V) begins with your level and all the experience you have. The yellow bar fills up until the next level;
+point at it to see how much is missing.
 Then comes your **Bonus XP**, and what it is made of: the rate of the server for your level
 with the events that are on, a boost from the store, and sharing in a group.
 Below the skills it sums up what the passive tree and the wheel of destiny give you.
@@ -614,6 +617,7 @@ The load test uses its own temporary database.
 | `server/game/hunt.py`, `client/src/game/analysis.ts` | What the hunt analyser counts, and what it makes of it |
 | `server/game/generator.py` | Families and fighting styles for generated monsters |
 | `content` | Maps, classes, monsters, items, quests, spells, the wheel, the store and sprites |
+| `tools/make_menu.py` | Draws the icons of the menu |
 | `tools/make_sprites.py`, `headgear.py` | Cuts the sprites out of `tools/art`; add new ones here. Builds the helmets, hats, wings and horns that characters wear |
 | `tools/creatures.py` | Models the monsters the art shows from one side only, so that they turn and walk; used by the one above |
 | `docs/schema.sql` | Approved database design for all phases |

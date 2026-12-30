@@ -1,6 +1,7 @@
 // The sides of the game with the map, your health, what you wear and the menu, and the panels you opened there or over the game.
 
 import { type ReactNode, useState } from "react";
+import { createPortal } from "react-dom";
 import { percentText, xpBonus } from "../game/bonus";
 import type { Bot } from "../game/bot";
 import type { GameClient } from "../game/GameClient";
@@ -14,6 +15,7 @@ import { Bar } from "./Hud";
 import { BackpacksPanel, InventoryPanel } from "./InventoryWindow";
 import { type DockName, type LayoutControl, onSide, type PanelName } from "./layout";
 import { MiniMap } from "./MapWindow";
+import menuSheet from "./menu.png";
 import { packLabel, PackPanel, panelOf } from "./PackPanels";
 import { isStaff } from "./StaffWindow";
 import { TrackerPanel } from "./TrackerPanel";
@@ -37,7 +39,7 @@ function SkillsPanel({ client, onMore }: { client: GameClient; onMore: () => voi
   if (!sheet) return null;
   const bonus = xpBonus(sheet, client.party, Date.now() / 1000);
   const [earned, needed] = [sheet.xp - sheet.xp_from, Math.max(1, sheet.xp_to - sheet.xp_from)];
-  const advance = Math.floor((10000 * earned) / needed) / 100; // never 100 before the level is there
+  const missing = Math.ceil((10000 * (needed - earned)) / needed) / 100; // never 0 before the level is there
   const rows: [name: string, value: number, extra: number, percent: number | null][] = [
     ...SKILLS.map((name, i): [string, number, number, number] => [name, sheet.skills[i][0], sheet.skill_bonuses[i], sheet.skills[i][1]]),
     ["Armor", sheet.armor, 0, null],
@@ -46,12 +48,19 @@ function SkillsPanel({ client, onMore }: { client: GameClient; onMore: () => voi
   ];
   return (
     <div className="skills">
-      <div className="advance" title={`${earned.toLocaleString("en")} of ${needed.toLocaleString("en")} xp for level ${sheet.level + 1}`}>
-        <span>Level {sheet.level}</span>
-        <span>{sheet.level + 1}</span>
-        <Bar kind="xp" value={earned} max={needed} label={`${advance.toFixed(2)}%`} />
-        <small>{(sheet.xp_to - sheet.xp).toLocaleString("en")} xp to go</small>
-      </div>
+      <dl className="advance" title={`${missing.toFixed(2)}% to level ${(sheet.level + 1).toLocaleString("en")}: ${(sheet.xp_to - sheet.xp).toLocaleString("en")} xp to go`}>
+        <div>
+          <dt>Level</dt>
+          <dd>{sheet.level.toLocaleString("en")}</dd>
+        </div>
+        <div>
+          <dt>Experience</dt>
+          <dd>{sheet.xp.toLocaleString("en")}</dd>
+          <span className="thin">
+            <span style={{ width: `${100 - missing}%` }} />
+          </span>
+        </div>
+      </dl>
       <dl className="xp-bonus" title="How much more experience you earn than a monster is worth. Marks from the bestiary come on top, for their monster.">
         <div>
           <dt>Bonus XP</dt>
@@ -98,18 +107,42 @@ export interface MenuEntry {
   act: () => void;
 }
 
-/** One button for each window. It stays pressed in while the window is open. */
+/** The pictures in menu.png, see tools/make_menu.py. */
+const MENU_ICONS = [
+  "Inventory", "Backpacks", "Battle", "Skills", "Character", "Spells", "Tree", "Wheel", "Quests", "Bosses", "Bestiary", "Tracker", "Analyser",
+  "Guild", "Pets", "Achievements", "Store", "Bots", "Cam", "Hotkeys", "Options", "Staff", "Map", "Tour", "Leave",
+];
+
+/** One button for each window. It stays pressed in while the window is open. What it is for shows as soon as you point at it. */
 function Menu({ entries, online, ping }: { entries: MenuEntry[]; online: number; ping: number | null }) {
+  const [tip, setTip] = useState<{ label: string; box: DOMRect } | null>(null);
+  const about = tip && entries.find(({ label }) => label === tip.label);
+  const hide = () => setTip(null);
   return (
     <>
       <div className="menu">
-        {entries.map(({ label, shortcut, open, news, act }) => (
-          <button key={label} data-tour={label} onClick={act} aria-pressed={open} title={`${open === undefined ? label : open ? `Close ${label}` : `Open ${label}`}${shortcut ? ` (${shortcut})` : ""}`}>
-            {label}
-            {news && <span className="unread" aria-label={news} />}
-          </button>
-        ))}
+        {entries.map(({ label, open, news, act }) => {
+          const show = (event: { currentTarget: Element }) => setTip({ label, box: event.currentTarget.getBoundingClientRect() });
+          return (
+            <button key={label} data-tour={label} onClick={act} aria-pressed={open} aria-label={label} onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide}>
+              <span className="menu-icon" style={{ backgroundImage: `url("${menuSheet}")`, backgroundPosition: `${-32 * MENU_ICONS.indexOf(label)}px 0` }} />
+              {news && <span className="unread" aria-label={news} />}
+            </button>
+          );
+        })}
       </div>
+      {tip &&
+        about &&
+        createPortal(
+          <div className="tip" role="tooltip" style={{ top: tip.box.top, ...(tip.box.left > 260 ? { right: window.innerWidth - tip.box.left + 6 } : { left: tip.box.right + 6 }) }}>
+            <strong>
+              {about.label}
+              {about.shortcut && ` (${about.shortcut})`}
+            </strong>
+            {about.news && <span className="bonus">{about.news}</span>}
+          </div>,
+          document.querySelector(".game") ?? document.body,
+        )}
       <small className="muted online">
         {online} online{ping !== null && `, ${ping} ms`}
       </small>

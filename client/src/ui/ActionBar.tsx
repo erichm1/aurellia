@@ -1,7 +1,7 @@
 // The action bar: buttons in rows, each with up to three spells and items and a key.
 import { useState } from "react";
 import { type GameClient, itemAction } from "../game/GameClient";
-import { BUTTON_ROWS, BUTTONS_IN_ROW, comboLabel, comboOf, comboProblem, MOST_STEPS, swapped, withButton } from "../input/hotkeys";
+import { BUTTON_ROWS, BUTTONS_IN_ROW, comboLabel, comboOf, comboProblem, filledBar, MOST_STEPS, swapped, withButton } from "../input/hotkeys";
 import { type Hotkey, type HotkeySetup, saveHotkeys, type Spell, type Step } from "../net/api";
 import { draggedItem, isItemDrag, KeyIcon, unusable } from "./items";
 import { Steps } from "./Steps";
@@ -164,6 +164,12 @@ export function ActionBar({ client, character, setup, onSaved, onEdit }: BarProp
       client.explain(error.message);
     });
   };
+  const fill = () => {
+    const hotkeys = filledBar(setup, client.sheet?.level ?? 1, (spell) => client.mastered(spell));
+    if (!hotkeys.length || !window.confirm("Reset the action bar? Every spell you can cast goes onto it once, in order, with new keys. Your potions and other items come after them.")) return;
+    save(hotkeys);
+    show(Math.ceil(hotkeys.length / BUTTONS_IN_ROW));
+  };
   const addItem = (place: number, id: number) => {
     const item = client.owned.get(id);
     const kind = item && client.kinds.get(item.key);
@@ -201,6 +207,9 @@ export function ActionBar({ client, character, setup, onSaved, onEdit }: BarProp
         </button>
         <button disabled={count <= 1} onClick={() => show(count - 1)} aria-label="Hide a row" title="One row less. Its keys still work.">
           −
+        </button>
+        <button onClick={fill} aria-label="Reset the action bar" title="Reset the action bar and fill it with all your spells, each one once">
+          ↻
         </button>
       </div>
     </div>

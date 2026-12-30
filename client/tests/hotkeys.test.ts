@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { GameClient } from "../src/game/GameClient";
-import { comboLabel, comboOf, comboProblem, freeButton, listenForHotkeys, newSpells, swapped, withButton } from "../src/input/hotkeys";
+import { comboLabel, comboOf, comboProblem, filledBar, freeButton, listenForHotkeys, newSpells, swapped, withButton } from "../src/input/hotkeys";
 import { MovementKeys } from "../src/input/keyboard";
 import type { Hotkey, Spell } from "../src/net/api";
 
@@ -119,4 +119,22 @@ describe("new spells", () => {
   it("include the ultimates of the wheel once they are mastered", () => {
     expect(newSpells({ spells, hotkeys: [], learned: ["jab"] }, 1, () => true)).toEqual(["wheel"]);
   });
+});
+
+it("fills a fresh bar with every spell once, then the items that were on it", () => {
+  const spell = (key: string, level_required: number, mastery = "") => ({ key, level_required, mastery }) as Spell;
+  const potion = { item: "potion", aim: "SELF" } as const;
+  const on = (place: number | null, key: string, ...steps: Hotkey["steps"]) => bind(key, { place, steps });
+  const cut = { spell: "cut", aim: "CURRENT_TARGET" } as const;
+  const many = Array.from({ length: 40 }, (_, i) => spell(`s${i}`, 1));
+  const setup = { spells: [spell("cut", 1), spell("heal", 5), spell("storm", 90), spell("end", 1, "STRENGTH")], hotkeys: [on(3, "Q", cut, potion), on(0, "1", cut), on(null, "F2", potion)], learned: [] };
+  const bar = filledBar(setup, 10, ({ mastery }) => !mastery);
+  expect(bar.map(({ key, place, steps }) => [key, place, steps.map((step) => step.spell ?? step.item)])).toEqual([["1", 0, ["cut"]], ["2", 1, ["heal"]], ["3", 2, ["potion"]]]);
+  expect(bar[2].steps[0].aim).toBe("SELF");
+  const full = filledBar({ ...setup, spells: many }, 10, () => true);
+  expect(full.length).toBe(36);
+  const keys = full.filter(({ key }) => key).map(comboLabel);
+  expect(keys.length).toBe(30);
+  expect(new Set(keys).size).toBe(30);
+  expect(full.every((hotkey) => !hotkey.key || !comboProblem(hotkey))).toBe(true);
 });

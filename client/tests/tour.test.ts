@@ -38,6 +38,14 @@ describe("the quick tour", () => {
     }
   });
 
+  it("has a picture for every button of the menu", () => {
+    const [, icons] = /MENU_ICONS = \[([^\]]*)\]/.exec(sides)!;
+    const [, menu] = /const MENU:.*? = \[\n([\s\S]*?)\n\];/.exec(game)!;
+    const labels = [...menu.matchAll(/", "(\w+)"\]/g), ...game.matchAll(/\{ label: "(\w+)"/g)].map(([, label]) => label);
+    expect(labels.length).toBeGreaterThan(20);
+    expect([...icons.matchAll(/"(\w+)"/g)].map(([, label]) => label)).toEqual(labels);
+  });
+
   it("comes by itself once, and only for somebody new", () => {
     localStorage.clear();
     expect([isDue(1), isDue(7), isDue(8), isDue(3542)]).toEqual([true, true, false, false]);
