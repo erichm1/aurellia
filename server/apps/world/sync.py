@@ -20,7 +20,7 @@ from game import wheel as destiny
 from game.gear import ENCHANT_EFFECTS, LEECHES, MOST_PLUS, MOST_SOCKETS, PACK_ROOM, STAGES, TIER_SLOTS
 from game.tilemap import MAX_SLOTS, MapError, TileMap
 
-from . import endgame, endurance, hunting, looks, ordeals, passive_tree, tides
+from . import drawings, endgame, endurance, honors, hunting, looks, ordeals, passive_tree, tides
 from .models import (
     Chest, ContentRevision, GameMap, GameRules, ItemDef, MapLink, MonsterAbility, MonsterDef, MonsterLoot, MonsterSpawn, Npc, NpcShopItem,
     Quest, Town, Zone,
@@ -40,7 +40,7 @@ MAX_PHASES = 5
 # What using a potion or rune does. Healing and mana are for potions, the rest for runes.
 USE = {"effect", "target", "element", "power", "range_tiles", "size", "cooldown_ms", "magic_required"}
 RUNE_TARGETS = ("SINGLE", "SPOT", "AROUND")
-FILES = ("world.json", "items.json", "spells.json", "monsters.json", "quests.json", "tileset.json", "forge.json", "enchants.json", "store.json", "wheel.json", "strains.json", "raids.json", "tree.json", *endgame.FILES, *hunting.FILES, *ordeals.FILES, *endurance.FILES, *tides.FILES)
+FILES = ("world.json", "items.json", "spells.json", "monsters.json", "quests.json", "tileset.json", "forge.json", "enchants.json", "store.json", "wheel.json", "strains.json", "raids.json", "tree.json", *endgame.FILES, *hunting.FILES, *ordeals.FILES, *endurance.FILES, *tides.FILES, *honors.FILES, drawings.FILE)
 # What makes a map a dungeon that every group gets its own copy of.
 DUNGEON = {"level": (1, 1000), "max_players": (1, 5), "minutes": (2, 240), "lockout_minutes": (0, 20_160)}
 WEEKDAYS = 7
@@ -100,6 +100,7 @@ def publish() -> None:
 
 def _publish() -> None:
     world, monsters = read("world.json"), read("monsters.json")
+    _drawings()
     kept = [entry["key"] for entry in monsters]
     items = _items(read("items.json"), {entry["key"] for entry in world["vocations"]})
     _workshop(read("forge.json"), read("enchants.json"), items)
@@ -112,6 +113,8 @@ def _publish() -> None:
     _monsters(monsters, items)
     _strains(read("strains.json"))
     hunting.publish(sys.modules[__name__], {strain["key"] for strain in read("strains.json")["strains"]})
+    _rules("achievements", honors.check_achievements(sys.modules[__name__], read("achievements.json")))
+    _rules("vip", honors.check_vip(sys.modules[__name__], read("vip.json")))
     _rules("tree", passive_tree.check(sys.modules[__name__], read("tree.json"), world["vocations"]))
     MonsterSpawn.objects.all().delete()
     Zone.objects.all().delete()
@@ -130,8 +133,23 @@ def _publish() -> None:
         for kind, brackets in DEFAULT_RATES.items():
             RateStage.replace(kind, brackets)
 
+    _tell()
+
+
+def _drawings() -> None:
+    drawings.check(sys.modules[__name__], read(drawings.FILE), {picture["group"] for picture in looks.built_in()["items"].values()})
+
+
+def publish_drawings() -> None:
+    """Enough when only sprites were drawn, and much faster. None that is in use may be gone."""
+    _drawings()
+    _tell()
+
+
+def _tell() -> None:
+    """Lets the game know that there is something new."""
     digest = hashlib.sha256()
-    for name in (*FILES, *(entry["file"] for entry in world["maps"])):
+    for name in (*FILES, *(entry["file"] for entry in read("world.json")["maps"])):
         digest.update((settings.CONTENT_DIR / name).read_bytes())
     if ContentRevision.current() != digest.hexdigest():
         ContentRevision.objects.update_or_create(pk=1, defaults={"checksum": digest.hexdigest()})

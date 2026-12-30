@@ -14,3 +14,7 @@ The licence asks for this credit wherever the game is shown, so keep the line on
 the login screen, or put an equal one in its place.
 
 The spell icons were drawn for this game by `tools/make_icons.py`.
+
+The flying eye, great serpent, cave troll, brown bear, blighted treant, dragon, bone
+dragon and dread beast were drawn for this game by `tools/creatures.py`, after the
+pack's pictures and in their colours.

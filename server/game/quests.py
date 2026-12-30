@@ -197,7 +197,6 @@ def become(world, player: Player, vocation) -> None:
     before, player.vocation = player.vocation, vocation
     new = [s for s in world.content.spells.values() if s.level <= player.level and not s.mastery and vocation.is_a(s.vocations) and not before.is_a(s.vocations)]
     combat.tell_learned(player, new)
-    world.set_look(player, player.outfit or vocation.look)
     player.recompute()
     player.hp, player.mp = player.max_hp, player.max_mp
     player.next_marks_at = 0.0

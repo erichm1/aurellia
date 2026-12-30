@@ -12,7 +12,7 @@ from . import items
 from . import protocol as p
 from .content import EnchantDef, ItemDef
 from .creatures import Npc, Player
-from .gear import BAG, WORN, Item, refits
+from .gear import BAG, WORN, Item, refits, serves
 from .words import coins
 
 TRANSFER_FROM = 2  # the lowest tier that can be moved; it arrives one lower
@@ -165,7 +165,7 @@ def tell(player: Player, worked: bool, text: str) -> None:
 
 
 def suits(enchant: EnchantDef, kind: ItemDef) -> bool:
-    return kind.slot in enchant.slots and kind.enchant_slots > 0
+    return kind.slot in enchant.slots and kind.enchant_slots > 0 and serves(kind, enchant.effect, enchant.target)
 
 
 @refits

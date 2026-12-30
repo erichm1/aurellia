@@ -9,7 +9,7 @@ from game import rules
 from .access import StaffView
 
 FILES = (
-    "monsters", "items", "spells", "quests", "recipes", "enchants", "pets", "store", "wheel", "forge", "refining", "rarities", "gems",
+    "monsters", "items", "spells", "quests", "recipes", "enchants", "pets", "store", "wheel", "achievements", "vip", "forge", "refining", "rarities", "gems",
     "evolution", "bestiary", "raids", "strains", "echoes", "endurance", "ordeals", "tides",
 )  # fmt: skip
 TOLD = ("NOTABLE", "KEYSTONE")  # of the two thousand nodes of the passive tree, those with a name of their own

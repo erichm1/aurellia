@@ -2,7 +2,7 @@
 
 import time
 
-from . import items, packs
+from . import achievements, items, packs
 from . import protocol as p
 from .content import ProductDef
 from .creatures import Player
@@ -44,6 +44,7 @@ def buy(world, player: Player, key: str, price: int) -> str | None:
             return "You already have that for a month to come."
     operation = world.journal.operation()
     change_crowns(world, player, -price, "STORE", operation, product=key)
+    achievements.add_points(world, player, price)
     if product.boost:
         player.boosts[kind] = (percent, until)
         world.journal.boosts(player)

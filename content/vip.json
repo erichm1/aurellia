@@ -1,0 +1,18 @@
+[
+ {"points": 0, "xp": 0, "skill": 0, "loot": 0, "death": 0},
+ {"points": 10, "xp": 2, "skill": 2, "loot": 1, "death": 2},
+ {"points": 30, "xp": 4, "skill": 4, "loot": 2, "death": 4},
+ {"points": 60, "xp": 6, "skill": 6, "loot": 3, "death": 6},
+ {"points": 110, "xp": 8, "skill": 8, "loot": 4, "death": 8},
+ {"points": 180, "xp": 10, "skill": 10, "loot": 5, "death": 10},
+ {"points": 270, "xp": 12, "skill": 12, "loot": 6, "death": 12},
+ {"points": 380, "xp": 14, "skill": 14, "loot": 7, "death": 14},
+ {"points": 520, "xp": 16, "skill": 16, "loot": 8, "death": 16},
+ {"points": 700, "xp": 18, "skill": 18, "loot": 9, "death": 18},
+ {"points": 950, "xp": 20, "skill": 20, "loot": 10, "death": 20},
+ {"points": 1300, "xp": 22, "skill": 22, "loot": 11, "death": 22},
+ {"points": 1800, "xp": 24, "skill": 24, "loot": 12, "death": 24},
+ {"points": 2500, "xp": 26, "skill": 26, "loot": 13, "death": 26},
+ {"points": 3500, "xp": 28, "skill": 28, "loot": 14, "death": 28},
+ {"points": 5000, "xp": 30, "skill": 30, "loot": 15, "death": 30}
+]

@@ -3,7 +3,7 @@
 import time
 from dataclasses import dataclass
 
-from . import ai, bestiary, bosses, endurance, forge, hunt, items, ordeals, outfit, party, pets, quests, rules, wheel
+from . import achievements, ai, bestiary, bosses, endurance, forge, hunt, items, ordeals, outfit, party, pets, quests, rules, wheel
 from . import protocol as p
 from .content import AbilityDef, SpellDef
 from .creatures import Monster, Player
@@ -90,6 +90,7 @@ def update_player(world, player: Player) -> None:
         if player.enchanted and now < player.combat_until:
             forge.wear(world, player)
         outfit.tick(world, player)
+        achievements.tick(world, player)
         if player.jailed and time.time() >= player.jailed:
             world.release(player)
             player.events.append((p.E_NOTE, "Your time in jail is over."))
@@ -342,9 +343,14 @@ def hurt_player(world, player: Player, power: float, element: str, monster: Mons
 
 def _player_dies(world, player: Player, killer: Monster) -> None:
     world.show(player.x, player.y, p.E_DEATH, player.x, player.y)
-    lost = 0 if endurance.spares(world, player) else rules.xp_lost_on_death(player.xp, player.level, player.vocation.death_loss_bp)
+    place = world.where(player.x, player.y)[0]
+    lost = 0 if endurance.spares(world, player) else achievements.lost_to_death(world, player)
     player.xp -= lost
-    player.level = rules.level_for_xp(player.xp)  # points already spent are kept
+    before, player.level = player.level, rules.level_for_xp(player.xp)  # points already spent are kept
+    if lost:
+        world.journal.progress(player, lost_xp=lost, lost_levels=before - player.level)
+    if not player.cpu:
+        world.journal.death(player, killer.name, place, before, max(0, before - player.level), lost, time.time())
     player.haste, player.combat_until = 1.0, 0.0
     player.recompute()
     player.hp, player.mp = player.max_hp, player.max_mp

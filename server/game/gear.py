@@ -10,6 +10,9 @@ BAG, WORN, DEPOT, PACKS = range(4)  # PACKS: the backpacks and bags somebody car
 MAIN_HAND, OFF_HAND, AMMO, BACKPACK = (SLOTS.index(slot) for slot in ("MAIN_HAND", "OFF_HAND", "AMMO", "BACKPACK"))
 
 ATTRIBUTE_FOR = dict.fromkeys(rules.SKILLS, "STRENGTH") | {"DISTANCE": "DEXTERITY", "MAGIC": "INTELLIGENCE"}
+# The attributes that go with each kind of weapon. Those, and the skills, are of no use to anybody else: see serves.
+MAIN = {"SWORD": {"STRENGTH"}, "AXE": {"STRENGTH"}, "CLUB": {"STRENGTH"}, "MELEE": {"STRENGTH", "DEXTERITY"}, "DISTANCE": {"DEXTERITY"}, "MAGIC": {"INTELLIGENCE"}}
+SPECIAL = frozenset({"STRENGTH", "DEXTERITY", "INTELLIGENCE", *rules.SKILLS})
 UNARMED = ItemDef(0, "", "Fists", "EQUIPMENT", "MAIN_HAND", attack=5, weapon_skill="MELEE")
 MAX_RESIST = 75  # percent
 LEECHES = ("LIFE_LEECH", "MANA_LEECH")  # percent of your damage that comes back; items can have them among their own bonuses
@@ -121,6 +124,43 @@ def unusable(level: int, vocation: VocationDef, kind: ItemDef) -> str | None:
     if kind.vocations and not vocation.is_a(kind.vocations):
         return f"Your class cannot use {kind.name}."
     return None
+
+
+def weapon_skills(vocation: VocationDef) -> set[str]:
+    """What a class is best with. Bare hands only count if there is nothing else, which makes a monk."""
+    skills = {skill: vocation.skill_factors.get(skill, 9.0) for skill in MAIN}
+    best = {skill for skill, factor in skills.items() if factor == min(skills.values())}
+    return best - {"MELEE"} or best
+
+
+def good_at(vocation: VocationDef) -> frozenset[str]:
+    """The skills and attributes that are a class's own. Vitality, defense and luck are everybody's."""
+    skills, factors = weapon_skills(vocation), vocation.skill_factors
+    shield = {"SHIELDING"} if factors.get("SHIELDING", 9.0) <= min(factors.values(), default=0) else set()
+    return frozenset(skills.union(shield, *(MAIN[skill] for skill in skills)))
+
+
+def made_for(kind: ItemDef) -> tuple[frozenset[str], ...]:
+    """What it may help with, as one set for each class that could use it. A weapon helps with itself and nothing else."""
+    if kind.slot == "MAIN_HAND" and kind.weapon_skill in MAIN:
+        return (frozenset({kind.weapon_skill, *MAIN[kind.weapon_skill]}),)
+    return kind.made_for or (SPECIAL,)
+
+
+def special(effect: str, target: str) -> str:
+    """The attribute or skill that something adds to, if that is only of use to some classes."""
+    return target if effect in ("ATTRIBUTE", "SKILL") and target in SPECIAL else ""
+
+
+def serves(kind: ItemDef, effect: str, target: str) -> bool:
+    """Whether a bonus, a gem or an enchantment does anything for somebody who would use this: no axe skill on a sword."""
+    wanted = special(effect, target)
+    return not wanted or any(wanted in own for own in made_for(kind))
+
+
+def gem_effect(gem: ItemDef, kind: ItemDef) -> tuple[str, str, int]:
+    """What a gem does in some item, as (effect, target, value)."""
+    return gem.gem.weapon if kind.slot == "MAIN_HAND" else gem.gem.armor
 
 
 def improved(item: Item, workshop: Workshop) -> ItemDef:

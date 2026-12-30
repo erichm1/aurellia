@@ -1,7 +1,8 @@
 """How something looks: a sprite, recoloured and resized by a few numbers.
 
 The client paints it (client/src/game/art.ts). The sprites are listed in
-content/tileset.json; a look only ever names one of them.
+content/tileset.json, and those drawn in the studio in content/drawn.json; a
+look only ever names one of them.
 """
 
 import functools
@@ -23,9 +24,29 @@ def _read(path, _changed):
     return json.loads(path.read_text("utf-8"))
 
 
-def tileset() -> dict:
+def built_in() -> dict:
     path = settings.CONTENT_DIR / "tileset.json"
     return _read(path, path.stat().st_mtime_ns)
+
+
+def tileset() -> dict:
+    """The game's own sprites and those drawn in the studio."""
+    path = settings.CONTENT_DIR / "drawn.json"
+    return _together(built_in(), _read(path, path.stat().st_mtime_ns)) if path.exists() else built_in()
+
+
+_latest: tuple = (None, None, None)
+
+
+def _together(own: dict, drawn: list) -> dict:
+    global _latest
+    known, seen, result = _latest
+    if known is not own or seen is not drawn:
+        looks = {it["key"]: {"label": it["name"], "group": it["kind"]} | ({"mask": 0} if "mask" in it else {}) for it in drawn if it["kind"] != "item"}
+        items = {it["key"]: {"label": it["name"], "group": it["group"]} for it in drawn if it["kind"] == "item"}
+        result = own | {"looks": own["looks"] | looks, "items": own["items"] | items}
+        _latest = own, drawn, result
+    return result
 
 
 def color(value) -> str:

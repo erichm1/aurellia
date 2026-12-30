@@ -299,7 +299,7 @@ function MonsterForm({ monster, studio, onChange }: { monster: MonsterEntry; stu
           <NumberField label="Notices from (tiles)" value={monster.aggro_range ?? 7} max={14} onChange={(aggro_range) => set({ aggro_range })} />
           <NumberField label="Chases up to (tiles)" value={monster.leash_range ?? 20} min={1} max={60} onChange={(leash_range) => set({ leash_range })} />
           <NumberField label="Keeps a distance of" value={monster.preferred_range ?? 1} min={1} max={9} hint="1 means it fights up close" onChange={(preferred_range) => set({ preferred_range })} />
-          <NumberField label="Flees below % health" value={monster.flee_hp_bp ?? 0} max={10000} per={100} onChange={(flee_hp_bp) => set({ flee_hp_bp })} />
+          <NumberField label="Flees below % health" value={monster.flee_hp_bp ?? 0} max={10000} per={100} hint="Only those that keep a distance. Whoever fights close never backs off" onChange={(flee_hp_bp) => set({ flee_hp_bp })} />
           <Choice label="Attacks" value={monster.retarget_rule ?? "HIGHEST_THREAT"} options={TARGETS} onChange={(retarget_rule) => set({ retarget_rule })} />
           <NumberField label="Thinks again every (s)" value={monster.retarget_ms ?? 4000} max={600000} per={1000} onChange={(retarget_ms) => set({ retarget_ms })} />
         </div>

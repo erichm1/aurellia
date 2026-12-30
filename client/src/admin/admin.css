@@ -62,6 +62,10 @@ table.ranking > :not(caption) > * > * { padding: 0.35rem 0.4rem; }
 .ranking th[aria-sort] button::after { content: " ▾"; }
 .ranking td small { display: block; color: var(--bs-secondary-color); }
 .ranking td.name small { display: inline; }
+.badge.change { font-weight: 600; font-variant-numeric: tabular-nums; }
+.badge.change.up { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
+.badge.change.down { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); }
+.ranking td .badge.change { display: block; width: max-content; margin: 0.15rem 0 0 auto; }
 .ranking .zero, .ranking tfoot td { color: var(--bs-secondary-color); }
 .ranking tfoot td { border-top: 2px solid var(--bs-border-color); border-bottom: 0; }
 
@@ -118,7 +122,7 @@ dialog.card .line > * { flex: 1 1 8rem; }
 .chart .dot { fill: var(--series); stroke: var(--bs-body-bg); stroke-width: 2; }
 .chart-tip { position: absolute; top: 0; padding: 0.15rem 0.5rem; background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 4px; box-shadow: var(--bs-box-shadow-sm); font-size: 0.85rem; pointer-events: none; white-space: nowrap; }
 
-.item-icon { display: inline-block; flex: none; width: 32px; height: 32px; background: url("/sprites/items.png") no-repeat; image-rendering: pixelated; vertical-align: middle; }
+.item-icon { display: inline-block; flex: none; width: 32px; height: 32px; background: var(--item-sheet, url("/sprites/items.png")) no-repeat; image-rendering: pixelated; vertical-align: middle; }
 
 @media (max-width: 56rem) {
   .card-body { overflow-x: auto; }

@@ -105,11 +105,15 @@ export class Glide {
   private from: { x: number; y: number };
   private steps: Step[] = [];
   private elapsed = 0;
+  /** How many steps it has finished: which leg is next. */
+  private walked = 0;
 
   constructor(
     public x: number,
     public y: number,
     public direction: number,
+    /** Trail this many ms behind, so that a next step which arrives a little late still joins on without a stop. */
+    private readonly slack = 0,
   ) {
     this.from = { x, y };
   }
@@ -120,10 +124,17 @@ export class Glide {
 
   /** 0 to 1 through the current step. */
   get progress(): number {
-    return this.moving ? this.elapsed / this.steps[0].ms : 0;
+    return this.moving ? Math.max(0, this.elapsed) / this.steps[0].ms : 0;
+  }
+
+  /** Which picture of a walk to show: one leg, together, the other leg, together. */
+  get leg(): 0 | 1 | 2 {
+    if (!this.moving || this.elapsed < 0 || this.progress >= 0.5) return 0;
+    return this.walked % 2 ? 2 : 1;
   }
 
   push(step: Step): void {
+    if (!this.moving) this.elapsed = -this.slack;
     this.steps.push(step);
     if (this.steps.length > 5) this.snap(step.x, step.y, step.direction); // e.g. the tab was in the background
   }
@@ -139,14 +150,15 @@ export class Glide {
 
   /** Advances by `dt` ms and returns the time left over once every step is done. */
   advance(dt: number): number {
-    // Catch up gently when steps bunch up after a network hiccup.
-    dt *= 1 + 0.25 * Math.max(0, this.steps.length - 1);
+    // Catch up gently when steps bunch up after a network hiccup. What is left before the last step is how late we are.
+    const late = this.steps.slice(0, -1).reduce((ms, step) => ms + step.ms, -this.elapsed);
+    if (this.steps.length > 1 && late > this.slack * 1.5) dt *= 1 + 0.25 * (this.steps.length - 1);
     while (this.steps.length) {
       const step = this.steps[0];
       this.direction = step.direction;
       this.elapsed += dt;
       if (this.elapsed < step.ms) {
-        const t = this.elapsed / step.ms;
+        const t = Math.max(0, this.elapsed) / step.ms;
         this.x = this.from.x + (step.x - this.from.x) * t;
         this.y = this.from.y + (step.y - this.from.y) * t;
         return 0;
@@ -154,6 +166,7 @@ export class Glide {
       dt = this.elapsed - step.ms;
       this.elapsed = 0;
       this.steps.shift();
+      this.walked++;
       this.x = step.x;
       this.y = step.y;
       this.from = { x: step.x, y: step.y };

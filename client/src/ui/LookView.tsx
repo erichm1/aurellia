@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { type Art, FRAME, loadArt, lookKey, paint } from "../game/art";
+import { type Art, FRAME, loadArt, lookKey, paint, shape, watchArt } from "../game/art";
 import type { Look } from "../game/worldmap";
 
 /** The sprite sheets, or null while they load. */
 export function useArt(): Art | null {
   const [art, setArt] = useState<Art | null>(null);
   useEffect(() => {
-    loadArt().then(setArt, () => undefined); // without pictures the forms still work
+    const load = () => void loadArt().then(setArt, () => undefined); // without pictures the forms still work
+    load();
+    return watchArt(load);
   }, []);
   return art;
 }
@@ -47,7 +49,7 @@ export function LookView({ look, zoom = 1, facing = 2, walking = false, fit }: P
     context.imageSmoothingEnabled = false;
     const size = Math.round(FRAME * Math.min(1, scale));
     // Sprites stand in the bottom right corner of their frame; show them in the middle.
-    const { center = FRAME / 2, height = FRAME } = art.tileset.looks[look.sprite] ?? {};
+    const { center, height } = shape(art, look);
     const left = Math.round(FRAME / 2 - (center * size) / FRAME);
     const top = Math.round((FRAME - size) / 2 + ((height - FRAME) * size) / FRAME / 2);
     const frame = (facing * 3 + STEPS[step]) * FRAME;

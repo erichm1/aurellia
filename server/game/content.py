@@ -153,6 +153,8 @@ class ItemDef:
     most_stage: int = 0  # how often it can evolve
     gem: GemDef | None = None
     use: SpellDef | None = None
+    sprite: str = ""  # its picture, which also dresses whoever wears it
+    made_for: tuple[frozenset[str], ...] = ()  # what each class that can use it is good at, see gear.serves; empty: not known
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -737,6 +739,31 @@ class Rates:
         return found
 
 
+@dataclass(frozen=True, slots=True)
+class AchievementDef:
+    """Something to be proud of, see achievements.py."""
+
+    key: str
+    name: str
+    description: str
+    account: bool  # once for the whole account; otherwise every character can earn it
+    points: int
+    measure: str
+    amount: int
+    level: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class VipDef:
+    """What a VIP level takes, and what it gives in percent."""
+
+    points: int = 0
+    xp: int = 0
+    skill: int = 0
+    loot: int = 0
+    death: int = 0  # less is lost
+
+
 @dataclass(slots=True)
 class Content:
     vocations: dict[str, VocationDef] = field(default_factory=dict)
@@ -758,6 +785,8 @@ class Content:
     npcs: list[NpcDef] = field(default_factory=list)
     workshop: Workshop = field(default_factory=Workshop)
     store: dict[str, ProductDef] = field(default_factory=dict)
+    achievements: dict[str, AchievementDef] = field(default_factory=dict)
+    vip: tuple[VipDef, ...] = ()
     wheel: WheelDef = field(default_factory=WheelDef)
     tree: TreeDef = field(default_factory=TreeDef)
     maps: dict[int, MapDef] = field(default_factory=dict)  # by slot

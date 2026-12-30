@@ -4,7 +4,7 @@ import type { GameClient, Owned } from "../game/GameClient";
 import type { Goods, ItemKind } from "../net/api";
 import { BAG, type Npc, WORN } from "../net/protocol";
 import { Coins, itemName, KeyIcon, ThingIcon, ThingName, thingName, TipIcon } from "./items";
-import { enchantEffect, improved, mostTiers, STRENGTHS, tierEffect, tierPrice, timeLeft, titled } from "./tiers";
+import { enchantEffect, improved, mostTiers, serves, STRENGTHS, tierEffect, tierPrice, timeLeft, titled } from "./tiers";
 import { useClientEvents } from "./useClient";
 
 /** What something costs. Red is what you do not have. */
@@ -255,7 +255,7 @@ export function Enchanter({ client, npc }: { client: GameClient; npc: Npc }) {
           </div>
           <ul className="rows offers">
             {workshop.enchants
-              .filter((enchant) => enchant.slots.includes(kind.slot) && enchant.levels.length >= level)
+              .filter((enchant) => enchant.slots.includes(kind.slot) && serves(kind, enchant) && enchant.levels.length >= level)
               .map((enchant) => {
                 const step = enchant.levels[level - 1];
                 const old = item.enchants.find(([key]) => key === enchant.key);

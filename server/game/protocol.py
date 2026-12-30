@@ -56,6 +56,7 @@ C_TREE = 40  # [op, "learn", [[node, attribute or null]...]], [op, "forget", nod
 C_BOSSES = 41  # [op], what bosses and raids there are
 C_BOOK = 43  # [op] to read the bestiary, [op, "track", "buy", "mark" or "favor", key, value]: see bestiary.py
 C_AUTOSELL = 42  # [op, mode, all common equipment, item key or "", on the list or off it, whether all goes when there is no room]: see autosell.py
+C_HONORS = 51  # [op], how far you are with your achievements
 C_HUNT = 44  # [op, "mine" or "group"], start the sums of the hunt analyser again: see hunt.py
 # [op, "place", item_id, inside item_id or 0, before item_id or 0], [op, "name", item_id, text], [op, "holds", item_id, sort or ""],
 # [op, "sort", number] or [op, "organise"]: backpacks, see arrange.py
@@ -64,7 +65,7 @@ C_WHEEL = 47  # [op, attribute_index, points] to fill a slice of the wheel of de
 C_SELL_MANY = 48  # [op, npc_id, [item_id...], whether also what a quest asks for], all of each
 C_TRIPS = 50  # [op, whether a cavebot takes things to town itself when there is no room, [[item key, how many it needs]...]]: see autosell.make_room
 C_LOCK = 49  # [op, [item_id...], on or off]: what is locked is not sold, dropped or traded
-C_OUTFIT = 46  # [op, "on", "off" or "best"]: whether better things go on by themselves, or do it now with everything: see outfit.py
+C_OUTFIT = 46  # [op, "on", "off", "best", "show" or "hide"]: whether better things go on by themselves, or do it now with everything, or whether others see what you wear: see outfit.py
 
 # Server to client
 S_WELCOME = 101  # [op, info]
@@ -86,6 +87,7 @@ S_BOOK = 117  # [op, the whole bestiary as somebody knows it]
 S_TRACK = 118  # [op, creatures they follow, the echo raid around them or null]: see bestiary.tracker
 S_HUNT = 119  # [op, what your hunt brought, what that of your group did or null]: see hunt.describe
 S_PACKS = 120  # [op, [[item_id, inside item_id or 0, name, sort or ""]...]], how somebody's backpacks are arranged
+S_HONORS = 121  # [op, VIP points, VIP level, when you earned which, likewise the account, how far you are with the rest]: see achievements.describe
 S_CLASS = 113  # [op, class_key], you were promoted: load your spells again
 
 # Things that happen, inside S_STATE
@@ -414,6 +416,11 @@ class Whisper:
 
 
 @dataclass(slots=True, frozen=True)
+class AskHonors:
+    pass
+
+
+@dataclass(slots=True, frozen=True)
 class ClearHunt:
     whose: str  # "mine" or "group"
 
@@ -457,7 +464,7 @@ Message = (
     | MoveItem | Use | Drop | Look | Take | Gather | AskBosses | AutoSell | Arrange | Outfit | Wheel | Book | Talk | Buy | Sell | SellMany | Trips | Lock | Bank | AskTrade | Offer | Accept
     | Answer | Abandon | Touch | AskParty | Fuse | Transfer | Enchant
     | OpenMarket | CloseMarket | MakeOffer | TakeOffer | CancelOffer | Collect | BuyProduct
-    | Whisper | LeadParty | GuildAct | Workshop | PetAct | Passive
+    | AskHonors | ClearHunt | Whisper | LeadParty | GuildAct | Workshop | PetAct | Passive
 )  # fmt: skip
 MAX_KEY = 50
 MAX_BATCH = 200
@@ -540,7 +547,7 @@ def decode(raw: bytes | str) -> Message:
             return Arrange("sort", number)
         case [op, "organise"] if op == C_PACKS:
             return Arrange("organise")
-        case [op, "on" | "off" | "best" as action] if op == C_OUTFIT:
+        case [op, "on" | "off" | "best" | "show" | "hide" as action] if op == C_OUTFIT:
             return Outfit(action)
         case [op, attribute, points] if op == C_WHEEL and _ints(attribute, points) and 0 <= attribute < 6 and points > 0:
             return Wheel(attribute, points)
@@ -613,6 +620,8 @@ def decode(raw: bytes | str) -> Message:
             _count(value) or (isinstance(value, str) and len(value) <= MAX_KEY) for value in (a, b)
         ):
             return Workshop(npc_id, action, a, b)
+        case [op] if op == C_HONORS:
+            return AskHonors()
         case [op, "mine" | "group" as whose] if op == C_HUNT:
             return ClearHunt(whose)
         case [op, "call" | "evolve" as action, str(key)] if op == C_PET and len(key) <= MAX_KEY:

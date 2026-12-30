@@ -14,6 +14,8 @@ from .hunt import Tally
 VIEW_X = 14  # the client draws at most 13 x 8 tiles around you; one or two spare hide pop-in
 VIEW_Y = 10
 
+VISIBLE = frozenset(("HEAD", "CHEST", "LEGS", "FEET", "MAIN_HAND", "OFF_HAND", "BACKPACK"))  # what others see somebody wear
+
 
 class Creature:
     is_player = False
@@ -107,9 +109,10 @@ class AutoSell:
     wear: bool = True  # not selling, but as automatic: better things go on by themselves, see outfit.py
     locked: set[int] = field(default_factory=set)  # ids of items that they want to keep, see items.lock
     full: bool = True  # everything that is not locked goes when there is no room left
+    show: bool = True  # what they wear can be seen on them, instead of the outfit they chose
 
     def stored(self) -> dict:
-        return {"mode": self.mode, "common": self.common, "keys": sorted(self.keys), "wear": self.wear, "locked": sorted(self.locked), "full": self.full}
+        return {"mode": self.mode, "common": self.common, "keys": sorted(self.keys), "wear": self.wear, "locked": sorted(self.locked), "full": self.full, "show": self.show}
 
 
 @dataclass(slots=True)
@@ -261,6 +264,13 @@ class Player(Creature):
         self.looking_changed = False
         self.trade_changed = False
         self.autosell = AutoSell()
+        self.vip_points = 0  # of the whole account, see achievements.py
+        self.vip = 0
+        self.achieved: dict[str, float] = {}  # when they earned what, by the clock on the wall
+        self.honors: dict[str, float] = {}  # likewise, of the whole account
+        self.family: list[tuple[str, int]] = []  # class and level of the other characters of the account
+        self.honors_changed = True
+        self.next_honors_at = 0.0
         self.hauls = False  # their cavebot walks to town when there is no room, see autosell.make_room
         self.keeps: dict[str, int] = {}  # what it needs of each kind, such as potions, so that these stay
         self.autosell_changed = True
@@ -309,9 +319,16 @@ class Player(Creature):
         """How much more an attribute does for a higher class."""
         return self.vocation.scaling.get(key, 1.0)
 
+    def dressed(self) -> dict:
+        """What others see: the outfit or the clothes of the class, and over it what they wear."""
+        look = self.outfit or self.vocation.look
+        worn = {SLOTS[slot]: item.kind.sprite for slot, item in sorted(self.places[WORN].items()) if SLOTS[slot] in VISIBLE and item.kind.sprite}
+        return look | {"worn": worn} if worn and self.autosell.show else look
+
     def recompute(self) -> None:
         """Call after a change of level, attributes or equipment."""
         self.gear_changed = False
+        self.look_changed = True
         self._add_up_gear()
         self.max_hp = rules.max_hp(self.vocation.hp_per_level, self.level, self.attribute("VITALITY"), self.scale("VITALITY"))
         self.max_mp = rules.max_mp(

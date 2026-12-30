@@ -5,7 +5,7 @@ import { ARTICLES } from "../src/admin/wiki/guide";
 
 const files = import.meta.glob<any>("../../content/*.json", { eager: true, import: "default" });
 const read = (name: string) => files[`../../content/${name}.json`];
-const NAMES = ["monsters", "items", "spells", "quests", "recipes", "enchants", "pets", "store", "wheel", "forge", "refining", "rarities", "gems", "evolution", "bestiary", "raids", "strains", "echoes", "endurance", "ordeals", "tides"];
+const NAMES = ["monsters", "items", "spells", "quests", "recipes", "enchants", "pets", "store", "achievements", "vip", "wheel", "forge", "refining", "rarities", "gems", "evolution", "bestiary", "raids", "strains", "echoes", "endurance", "ordeals", "tides"];
 const tree = read("tree");
 const content = {
   ...Object.fromEntries(NAMES.map((name) => [name, read(name)])),

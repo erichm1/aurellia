@@ -21,19 +21,22 @@ def test_attributes_have_diminishing_returns_and_a_cap():
 
 
 def test_spending_points():
-    world, p = make_world(), make_player(points=100, attributes={"STRENGTH": 2950})
-    assert world.spend_points(p, "STRENGTH", 100) == 50  # stops at the cap and keeps the rest
-    assert (p.attributes["STRENGTH"], p.points) == (3000, 50)
-    assert world.spend_points(p, "STRENGTH", 1) == 0
+    world, p = make_world(), make_player(points=200, attributes=dict.fromkeys(rules.ATTRIBUTES, 10) | {"STRENGTH": 2800})
+    world.add(p)
     before = p.max_hp
-    assert world.spend_points(p, "VITALITY", 9999) == 50
-    assert (p.points, p.max_hp) == (0, before + 100)
+    assert world._sheet(p)["points"] == 150  # no more than there is room for
+    assert world.spend_points(p, "VITALITY", 50) == 50
+    assert (p.points, p.max_hp) == (150, before + 100)
+    assert world.spend_points(p, "STRENGTH", 9999) == 100  # all of them together stop at the cap, and the rest is kept
+    assert (sum(p.attributes.values()), p.points, world._sheet(p)["points"]) == (rules.ATTRIBUTE_CAP, 50, 0)
+    assert not any(world.spend_points(p, key, 1) for key in rules.ATTRIBUTES)
 
 
 def test_staff_override_is_not_reduced_or_raised_by_spending():
     world, p = make_world(), make_player(points=10, attributes={"LUCK": 5000}, overrides=frozenset({"LUCK"}))
     assert world.spend_points(p, "LUCK", 10) == 0
     assert (p.attribute("LUCK"), p.points) == (5000, 10)
+    assert world.spend_points(p, "VITALITY", 10) == 10  # and leaves the others their room
 
 
 def test_levels_grant_points_once():

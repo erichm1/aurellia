@@ -164,6 +164,8 @@ class DailyProgress(models.Model):
     day = models.DateField(db_index=True)
     xp = models.PositiveBigIntegerField(default=0)  # earned; what deaths cost is not taken off
     levels = models.PositiveIntegerField(default=0)  # level-ups, also to a level that a death had taken
+    lost_xp = models.PositiveBigIntegerField(default=0)  # by dying
+    lost_levels = models.PositiveIntegerField(default=0)
 
     class Meta:
         db_table = "daily_progress"
@@ -303,3 +305,50 @@ class GuildMember(models.Model):
 
     class Meta:
         db_table = "guild_members"
+
+
+class CharacterDeath(models.Model):
+    """Written by the game server. Those of computer players are not kept."""
+
+    character = models.ForeignKey(Character, on_delete=models.CASCADE, related_name="deaths")
+    killer = models.CharField(max_length=80)
+    map = models.CharField(max_length=80)
+    level = models.PositiveIntegerField()  # before it
+    levels_lost = models.PositiveIntegerField(default=0)
+    xp_lost = models.PositiveBigIntegerField(default=0)
+    died_at = models.DateTimeField()
+
+    class Meta:
+        db_table = "character_deaths"
+
+    @classmethod
+    def told(cls, character, most: int) -> dict:
+        """How often somebody died, and the latest times."""
+        rows = cls.objects.filter(character=character)
+        latest = rows.order_by("-id").values("killer", "map", "level", "levels_lost", "xp_lost", "died_at")
+        return {"count": rows.count(), "latest": list(latest[:most])}
+
+
+class CharacterAchievement(models.Model):
+    """Every character can earn it for itself. Only the game server writes these two; the keys are in content/achievements.json."""
+
+    character = models.ForeignKey(Character, on_delete=models.CASCADE, related_name="achievements")
+    key = models.CharField(max_length=40)
+    earned_at = models.DateTimeField()
+
+    class Meta:
+        db_table = "character_achievements"
+        constraints = [models.UniqueConstraint(fields=["character", "key"], name="achievement_once_per_character")]
+
+
+class AccountAchievement(models.Model):
+    """Earned once for the whole account, by the character that got there."""
+
+    account = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="achievements")
+    character = models.ForeignKey(Character, on_delete=models.SET_NULL, null=True, related_name="+")
+    key = models.CharField(max_length=40)
+    earned_at = models.DateTimeField()
+
+    class Meta:
+        db_table = "account_achievements"
+        constraints = [models.UniqueConstraint(fields=["account", "key"], name="achievement_once_per_account")]

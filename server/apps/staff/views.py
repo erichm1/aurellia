@@ -7,7 +7,7 @@ is a command that the game carries out and logs.
 from datetime import date, datetime, timedelta
 
 from django.db import transaction
-from django.db.models import Count, F, Q, Sum
+from django.db.models import BigIntegerField, Count, F, Q, Sum
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -19,7 +19,7 @@ from rest_framework.views import APIView
 
 from apps.accounts.models import Account, LoginEvent
 from apps.accounts.tokens import revoke_everything
-from apps.characters.models import Character, DailyProgress, Guild, GuildMember, Vocation
+from apps.characters.models import Character, CharacterDeath, DailyProgress, Guild, GuildMember, Vocation
 from apps.characters.serializers import CharacterNameField
 from apps.items import checks
 from apps.items.ledgers import first_since
@@ -28,6 +28,8 @@ from apps.liveops import backups, commands
 from apps.liveops.models import BossKill, ChatMessage, RateEvent, RateKind, RateStage, ServerStatus, Upkeep
 from apps.world.models import GameRules, ItemDef, Zone
 from game import rules
+from game.achievements import vip_level
+from game.content import VipDef
 from game.journal import SPAN
 
 from . import serializers as inputs
@@ -324,9 +326,12 @@ class CharacterView(PanelView):
             brief(row)
             | {
                 "account": row.account_id, "username": row.account.username, "xp": row.xp, "points": row.attribute_points,
-                "hp": row.hp, "mp": row.mp, "gold": row.gold, "bank": row.bank_gold, "crowns": row.account.crowns, "ascension": row.ascension, "map": row.map.name, "x": row.x, "y": row.y,
+                "hp": row.hp, "mp": row.mp, "gold": row.gold, "bank": row.bank_gold, "crowns": row.account.crowns,
+                "vip_points": row.account.vip_points, "vip": vip_level(tuple(VipDef(**x) for x in GameRules.of("vip")), row.account.vip_points),
+                "achievements": {"character": row.achievements.count(), "account": row.account.achievements.count()}, "ascension": row.ascension, "map": row.map.name, "x": row.x, "y": row.y,
                 "created_at": row.created_at, "last_seen_at": row.last_seen_at,
                 "days": [[day, *done.get(day, (0, 0))] for day in days],
+                "deaths": CharacterDeath.told(row, 50),
                 "attributes": {key: attributes.get(key, 10) for key in rules.ATTRIBUTES},
                 "skills": {key: skills.get(key, start) for key, start in rules.SKILL_START.items()},
                 "quests": [
@@ -361,7 +366,9 @@ class CharacterView(PanelView):
         self.require_rank(character.account_id, or_self=True)
         data = self.input(inputs.EditSerializer)
         changes = data["changes"]
-        if any(value > rules.ATTRIBUTE_CAP for value in changes.get("attributes", {}).values()):
+        wanted = changes.get("attributes", {})
+        after = {a.key: a.base_value for a in character.attributes.filter(cap_override=False)} | wanted
+        if wanted and sum(after.values()) > rules.ATTRIBUTE_CAP:
             self.require("players.override_cap")
         return Response({"changed": self.ask("EDIT", {"character": pk, "changes": changes}, data["reason"])})
 
@@ -371,7 +378,7 @@ class CharacterActionView(PanelView):
 
     ACTIONS = {
         "kick": "players.punish", "move": "players.move", "rename": "players.edit", "give": "items.test", "take": "players.edit",
-        "improve": "players.edit", "crowns": "crowns.edit",
+        "improve": "players.edit", "crowns": "crowns.edit", "vip": "crowns.edit",
     }  # fmt: skip
 
     @property
@@ -404,6 +411,10 @@ class CharacterActionView(PanelView):
     def crowns(self, target):
         data = self.input(inputs.CrownsSerializer)
         return self.ask("CROWNS", target | {"amount": data["amount"]}, data["reason"])
+
+    def vip(self, target):
+        data = self.input(inputs.CrownsSerializer)
+        return self.ask("VIP", target | {"amount": data["amount"]}, data["reason"])
 
     def improve(self, target):
         data = self.input(inputs.ImproveSerializer)
@@ -771,12 +782,13 @@ class LogsView(PanelView):
 class RankingView(PanelView):
     """The best players, and what they have achieved on each day of a week.
 
-    `sort` is "level", "week" or one of the days, `by` what counts on those days, and `until` the last day of the week.
+    `sort` is "level", "week" or one of the days, `by` what counts on those days, less what deaths took of it, and `until` the last day of the week.
     """
 
     permission = "players.view"
     MOST = 100
     KINDS = ("xp", "levels")
+    COUNTS = ("xp", "levels", "lost_xp", "lost_levels")
 
     def get(self, request):
         asked = request.query_params
@@ -793,12 +805,12 @@ class RankingView(PanelView):
             ranked = ranked.order_by("-level", "-xp", "id")
         else:
             wanted = [_day(sort)] if _day(sort) in days else days
-            ranked = ranked.annotate(done=Coalesce(Sum(f"days__{by}", filter=Q(days__day__in=wanted)), 0)).order_by("-done", "-level", "-xp", "id")
+            ranked = ranked.annotate(done=Coalesce(Sum(F(f"days__{by}") - F(f"days__lost_{by}"), filter=Q(days__day__in=wanted), output_field=BigIntegerField()), 0)).order_by("-done", "-level", "-xp", "id")
         rows = list(ranked[: self.MOST])
         progress = DailyProgress.objects.filter(day__in=days)
-        done = {(p.character_id, p.day): [p.xp, p.levels] for p in progress.filter(character__in=rows)}
-        totals = {row["day"]: [row[key] for key in self.KINDS] for row in progress.filter(character__in=people).values("day").annotate(**{key: Sum(key) for key in self.KINDS})}
-        nothing = [0, 0]
+        done = {(p.character_id, p.day): [getattr(p, key) for key in self.COUNTS] for p in progress.filter(character__in=rows)}
+        totals = {row["day"]: [row[key] for key in self.COUNTS] for row in progress.filter(character__in=people).values("day").annotate(**{key: Sum(key) for key in self.COUNTS})}
+        nothing = [0] * len(self.COUNTS)
         return Response(
             {
                 "today": today, "days": days, "players": people.count(),

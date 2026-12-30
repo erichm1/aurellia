@@ -1,6 +1,7 @@
 // The staff part of the API. The server checks every permission again.
 import type { Enchanted } from "../ui/tiers";
 import { request } from "../net/api";
+import type { Deaths } from "../net/api";
 import type { RaidNews } from "../net/protocol";
 import type { Content } from "./wiki/book";
 
@@ -140,6 +141,10 @@ export interface CharacterDetail extends Brief {
   bank: number;
   /** Of the whole account. */
   crowns: number;
+  vip_points: number;
+  vip: number;
+  achievements: { character: number; account: number };
+  deaths: Deaths;
   ascension: number;
   /** From the passive tree: how many nodes, and the names of notables and keystones. */
   passives: { learned: number; notable: string[]; gems: string[] };
@@ -331,12 +336,12 @@ export const liftPunishment = (id: number, reason: string) => post(`punishments/
 export const getCharacter = (id: number) => get<CharacterDetail>(`characters/${id}`);
 export const editCharacter = (id: number, changes: Record<string, unknown>, reason: string) =>
   request<{ changed: Record<string, [unknown, unknown]> }>("PATCH", `staff/characters/${id}`, { changes, reason });
-export const actOn = (id: number, action: "kick" | "move" | "rename" | "give" | "take" | "improve" | "crowns", data: Record<string, unknown>) =>
+export const actOn = (id: number, action: "kick" | "move" | "rename" | "give" | "take" | "improve" | "crowns" | "vip", data: Record<string, unknown>) =>
   post(`characters/${id}/${action}`, data);
 
 export type RankBy = "xp" | "levels";
 /** What was achieved on one day. */
-export type DayDone = [xp: number, levels: number];
+export type DayDone = [xp: number, levels: number, lostXp: number, lostLevels: number];
 export interface Ranking {
   /** By the server's clock, "2026-12-28". */
   today: string;

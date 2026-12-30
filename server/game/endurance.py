@@ -28,7 +28,6 @@ CHAMPION = {"hp": 3.0, "damage": 1.4, "xp": 4.0}  # the last one of some rooms, 
 GEAR_CHANCE = 0.30  # of something to wear, for each room; certain where there was a champion
 BOSS_GEAR_CHANCE = 0.08  # that a champion has something which otherwise only bosses leave
 CLOTHES = ("HEAD", "CHEST", "LEGS", "FEET")
-MAIN = {"SWORD": {"STRENGTH"}, "AXE": {"STRENGTH"}, "CLUB": {"STRENGTH"}, "MELEE": {"STRENGTH", "DEXTERITY"}, "DISTANCE": {"DEXTERITY"}, "MAGIC": {"INTELLIGENCE"}}
 
 
 @dataclass(slots=True, eq=False)
@@ -203,18 +202,11 @@ def _check(world, run: Run) -> None:
 # -------------------------------------------------------------------- loot
 
 
-def weapon_skills(vocation: VocationDef) -> set[str]:
-    """What a class is best with. Bare hands only count if there is nothing else, which makes a monk."""
-    skills = {skill: vocation.skill_factors.get(skill, 9.0) for skill in MAIN}
-    best = {skill for skill, factor in skills.items() if factor == min(skills.values())}
-    return best - {"MELEE"} or best
-
-
 def suits(player: Player, kind: ItemDef) -> bool:
     """Whether something is made for a class, and not just allowed."""
     if gear.unusable(player.level, player.vocation, kind):
         return False
-    skills, factors = weapon_skills(player.vocation), player.vocation.skill_factors
+    skills, factors = gear.weapon_skills(player.vocation), player.vocation.skill_factors
     if kind.kind == "POTION":
         return kind.use.effect != "MANA" or player.vocation.mp_per_level >= player.vocation.hp_per_level
     if kind.kind == "RUNE":
@@ -228,7 +220,7 @@ def suits(player: Player, kind: ItemDef) -> bool:
         return kind.weapon_skill in skills
     if kind.slot == "OFF_HAND" and not kind.vocations:  # a shield
         return factors.get("SHIELDING", 9.0) <= min(factors.values())
-    wanted, own = set(kind.bonuses) & {"STRENGTH", "DEXTERITY", "INTELLIGENCE"}, set().union(*(MAIN[skill] for skill in skills))
+    wanted, own = set(kind.bonuses) & {"STRENGTH", "DEXTERITY", "INTELLIGENCE"}, set().union(*(gear.MAIN[skill] for skill in skills))
     return not wanted or bool(wanted & own)
 
 

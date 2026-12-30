@@ -12,14 +12,34 @@ export function moveDay(day: string, by: number): string {
   return date.toISOString().slice(0, 10);
 }
 
-const total = (days: DayDone[]): DayDone => [days.reduce((sum, [xp]) => sum + xp, 0), days.reduce((sum, [, levels]) => sum + levels, 0)];
+const total = (days: DayDone[]): DayDone => days.reduce<DayDone>((sum, day) => sum.map((value, i) => value + day[i]) as DayDone, [0, 0, 0, 0]);
 
-function Done({ done: [xp, levels] }: { done: DayDone }) {
-  if (!xp && !levels) return <td className="number zero">–</td>;
+/** How much something went up or down: gained, less what deaths took. */
+export function change(gained: number, lost: number): { by: number; text: string; tone: "up" | "down" } | null {
+  const by = gained - lost;
+  return by ? { by, text: `${by > 0 ? "▲" : "▼"} ${short(Math.abs(by))}`, tone: by > 0 ? "up" : "down" } : null;
+}
+
+function Change({ gained, lost, what, when }: { gained: number; lost: number; what: "XP" | "lvl"; when?: string }) {
+  const it = change(gained, lost);
+  if (!it) return null;
+  const unit = what === "XP" ? "experience" : Math.abs(it.by) === 1 ? "level" : "levels";
+  const hint = `${it.by > 0 ? "Up" : "Down"} ${number(Math.abs(it.by))} ${unit}${when ? ` ${when}` : ""}${lost ? `: ${number(gained)} gained, ${number(lost)} lost by dying` : ""}`;
   return (
-    <td className="number" title={`${number(xp)} experience, ${number(levels)} level-ups`}>
-      {short(xp)}
-      <small className="text-body-secondary">+{number(levels)} lvl</small>
+    <span className={`badge change ${it.tone}`} title={hint}>
+      {it.text} {what}
+    </span>
+  );
+}
+
+function Done({ done }: { done: DayDone }) {
+  const [xp, levels, lostXp, lostLevels] = done;
+  if (!done.some(Boolean)) return <td className="number zero">–</td>;
+  return (
+    <td className="number">
+      <Change gained={xp} lost={lostXp} what="XP" />
+      <Change gained={levels} lost={lostLevels} what="lvl" />
+      {xp === lostXp && levels === lostLevels && "±0"}
     </td>
   );
 }
@@ -33,6 +53,7 @@ export function RankingPage() {
   const [cpu, setCpu] = useState(true);
   const { data, error, reload } = useLoad(() => getRanking({ sort, by, until, cpu: cpu ? undefined : 0 }), [sort, by, until, cpu], 15000);
 
+  const thisWeek = data?.days[0] === data?.today;
   const go = (weeks: number) => {
     const day = moveDay(data!.days[0], weeks * WEEK);
     setUntil(day < data!.today ? day : undefined);
@@ -57,7 +78,7 @@ export function RankingPage() {
       }
     >
       <p className="text-body-secondary">
-        Experience earned and level-ups of each day, by the server's clock. Experience lost by dying is not taken off. Click a heading to rank by it.
+        How much experience and how many levels everybody went <span className="badge change up">▲ up</span> or <span className="badge change down">▼ down</span> on each day, by the server's clock. Before version 1.3, what dying costs was not counted. Click a heading to rank by it.
       </p>
       <div className="buttons ranking-tools">
         <label className="check">
@@ -67,7 +88,7 @@ export function RankingPage() {
           Rank days by{" "}
           <select className="form-select form-select-sm" value={by} onChange={(event) => setBy(event.target.value as RankBy)}>
             <option value="xp">experience</option>
-            <option value="levels">level-ups</option>
+            <option value="levels">levels</option>
           </select>
         </label>
         {data && (
@@ -108,10 +129,12 @@ export function RankingPage() {
                     </td>
                     <td className="number">
                       {number(row.level)}
+                      {thisWeek && <Change gained={row.days[0][1]} lost={row.days[0][3]} what="lvl" when="today" />}
                       {row.ascension > 0 && <small className="text-body-secondary">ascended {row.ascension}×</small>}
                     </td>
                     <td className="number" title={number(row.xp)}>
                       {short(row.xp)}
+                      {thisWeek && <Change gained={row.days[0][0]} lost={row.days[0][2]} what="XP" when="today" />}
                     </td>
                     {row.days.map((done, day) => (
                       <Done key={data.days[day]} done={done} />

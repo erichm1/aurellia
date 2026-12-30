@@ -20,7 +20,7 @@ from django.utils import timezone
 
 from apps.accounts.models import Account
 from apps.accounts.tokens import hash_token
-from apps.characters.models import Character, CharacterAttribute, CharacterChest, CharacterPet, CharacterQuest, CharacterSkill, DailyProgress, DungeonLockout, Guild as GuildRow, GuildMember, Spell, Vocation
+from apps.characters.models import AccountAchievement, Character, CharacterAchievement, CharacterAttribute, CharacterChest, CharacterDeath, CharacterPet, CharacterQuest, CharacterSkill, DailyProgress, DungeonLockout, Guild as GuildRow, GuildMember, Spell, Vocation
 from apps.characters.services import computer_players
 from apps.items.ledgers import settle
 from apps.items.models import CrownLedger, GoldLedger, Item as ItemRow, ItemLedger, LedgerMark, MarketOffer, MarketParcel
@@ -35,14 +35,15 @@ from apps.world.models import (
 )  # fmt: skip
 from apps.world.sync import map_checksum
 
+from .anvil import mended
 from .content import (
-    AbilityDef, AffixDef, AscensionDef, BestiaryDef, BossRules, ChestDef, Content, DungeonDef, EchoGroup, EchoRules, EnchantDef, EnchantLevel, EnduranceDef, EvolutionDef, EvolveDef, ForgeDef, GemDef,
+    AbilityDef, AchievementDef, AffixDef, AscensionDef, BestiaryDef, BossRules, ChestDef, Content, DungeonDef, EchoGroup, EchoRules, EnchantDef, EnchantLevel, EnduranceDef, EvolutionDef, EvolveDef, ForgeDef, GemDef,
     GemsDef, GradeDef, ItemDef, LadderDef, LinkDef, LootDef, MapDef, MarkDef, MonsterDef as Kind, NodeDef, NpcDef, ObjectiveDef, OrdealDef, PetDef, PhaseDef, ProductDef, QuestDef,
     RaidDef, RankDef, RaritiesDef, RarityDef, Rates, RecipeDef, RefineDef, RefiningDef, SliceDef, SpawnDef, SpellDef, StageDef, StrainDef, TaintDef, TideDef, TierDef, TreeDef, VeinDef,
-    VocationDef, WaveDef, WheelDef, Workshop,
+    VipDef, VocationDef, WaveDef, WheelDef, Workshop,
 )  # fmt: skip
 from .creatures import Pet, Progress
-from .gear import PLAIN
+from .gear import PLAIN, good_at
 from .guild import LEADER, Guild, Member
 from .journal import Batch
 from .market import Offer, Parcel
@@ -89,6 +90,10 @@ class CharacterData:
     gold: int
     bank: int
     crowns: int  # of the account
+    vip_points: int  # likewise
+    achieved: dict[str, float]
+    honors: dict[str, float]  # achievements of the account
+    family: list[tuple[str, int]]  # class and level of the other characters of the account
     boosts: dict[str, tuple[int, float]]
     items: list[tuple]  # id, item key, quantity, place, slot, test, tier, enchantments, craft
     ascension: int
@@ -219,6 +224,10 @@ class Persistence:
         """The account and the character of each. See characters/services.py."""
         return await self._run(computer_players)
 
+    async def mend(self, content: Content) -> int:
+        """Replaces bonuses that do nothing for whoever could use an item. Only before anybody plays. Returns how many items had some."""
+        return await self._run(mend, content)
+
     async def tidy(self) -> int:
         return await self._run(tidy)
 
@@ -335,10 +344,11 @@ class Persistence:
 
     @staticmethod
     def _commit_progress(batch: Batch) -> None:
-        for character_id, day, xp, levels in batch.progress:
+        for character_id, day, *done in batch.progress:
+            more = dict(zip(("xp", "levels", "lost_xp", "lost_levels"), done, strict=True))
             today = DailyProgress.objects.filter(character=character_id, day=day)
-            if not today.update(xp=F("xp") + xp, levels=F("levels") + levels):
-                DailyProgress.objects.create(character_id=character_id, day=day, xp=xp, levels=levels)
+            if not today.update(**{key: F(key) + value for key, value in more.items()}):
+                DailyProgress.objects.create(character_id=character_id, day=day, **more)
         for character_id, quest_id, state in batch.quests:
             if state is None:
                 CharacterQuest.objects.filter(character=character_id, quest=quest_id).delete()
@@ -390,6 +400,20 @@ class Persistence:
             )
             for operation, character_id, delta, balance, reason, detail in batch.crown_log
         )  # fmt: skip
+        if batch.vips or batch.achievements:
+            owners = dict(Character.objects.filter(pk__in={row[0] for row in (*batch.vips, *batch.achievements)}).values_list("pk", "account_id"))
+            for character_id, points in batch.vips:
+                Account.objects.filter(pk=owners[character_id]).update(vip_points=points)
+            CharacterAchievement.objects.bulk_create(
+                [CharacterAchievement(character_id=pk, key=key, earned_at=_moment(at)) for pk, key, account, at in batch.achievements if not account], ignore_conflicts=True
+            )
+            AccountAchievement.objects.bulk_create(
+                [AccountAchievement(account_id=owners[pk], character_id=pk, key=key, earned_at=_moment(at)) for pk, key, account, at in batch.achievements if account], ignore_conflicts=True
+            )
+        CharacterDeath.objects.bulk_create(
+            CharacterDeath(character_id=pk, killer=killer[:80], map=place[:80], level=level, levels_lost=levels, xp_lost=xp, died_at=_moment(at))
+            for pk, killer, place, level, levels, xp, at in batch.deaths
+        )
         for character_id, boosts in batch.boosts:
             Character.objects.filter(pk=character_id).update(boosts=boosts)
 
@@ -599,13 +623,22 @@ class Persistence:
         done = owned(CharacterQuest, "quest__key", "quest_id", "state", "stage", "counts", "times_completed", "available_at")
         chests = owned(CharacterChest, "chest_id", "opened_at")
         lockouts = owned(DungeonLockout, "map_id", "locked_until")
+        achieved = owned(CharacterAchievement, "key", "earned_at")
+        accounts = {row.account_id for row in rows.values()}
+        honors, family = defaultdict(dict), defaultdict(list)
+        for account, key, at in AccountAchievement.objects.filter(account__in=accounts).values_list("account_id", "key", "earned_at"):
+            honors[account][key] = at.timestamp()
+        for account, pk, key, level in Character.objects.filter(account__in=accounts, deleted_at=None).values_list("account_id", "pk", "vocation__key", "level"):
+            family[account].append((pk, key, level))
         standings = Persistence._standings([row.account_id for row in rows.values()])
         return [
             row and CharacterData(
                 id=row.id, account_id=row.account_id, name=row.name, vocation=row.vocation.key,
                 **dict(zip(("x", "y"), on_plane(row.map.slot, row.x, row.y), strict=True)),
                 town=on_plane(row.town.map.slot, row.town.x, row.town.y), town_id=row.town_id, outfit=row.outfit, xp=row.xp, peak_level=row.peak_level,
-                points=row.attribute_points, hp=row.hp, mp=row.mp, gold=row.gold, bank=row.bank_gold, crowns=row.account.crowns,
+                points=row.attribute_points, hp=row.hp, mp=row.mp, gold=row.gold, bank=row.bank_gold, crowns=row.account.crowns, vip_points=row.account.vip_points,
+                achieved={key: at.timestamp() for key, at in achieved[row.id]}, honors=dict(honors[row.account_id]),
+                family=[(key, level) for pk, key, level in family[row.account_id] if pk != row.id],
                 boosts={kind: tuple(boost) for kind, boost in row.boosts.items()}, has_kit=row.has_kit, autosell=row.autosell, packs=row.packs, wheel=row.wheel, book=row.book, trials=row.trials, endurance=row.endurance,
                 items=[(*values[:8], list(values[8:])) for values in items[row.id]],
                 ascension=row.ascension,
@@ -664,7 +697,24 @@ def _moment(at: float) -> datetime:
     return datetime.fromtimestamp(at, UTC)
 
 
-def _load_item(row: ItemKind) -> ItemDef:
+@transaction.atomic
+def mend(content: Content) -> int:
+    kinds, rules, changed, log = {kind.id: kind for kind in content.items.values()}, content.workshop.rarity, [], []
+    for row in ItemRow.objects.exclude(affixes=[]).order_by("id"):
+        kind = kinds.get(row.item_def_id)
+        fresh = kind and mended(rules, kind, row.rarity, max(row.level, kind.level), row.affixes)
+        if kind and fresh != row.affixes:
+            detail = {"before": row.affixes, "after": fresh, "why": "of no use to its class"}
+            log.append(ItemLedger(operation=uuid.uuid4().hex, kind="REFORGE", item_id=row.pk, item_def_id=kind.id, quantity_delta=0, from_character_id=row.character_id, to_character_id=row.character_id, detail=detail))
+            row.affixes = fresh
+            changed.append(row)
+    ItemRow.objects.bulk_update(changed, ["affixes"], batch_size=500)
+    ItemLedger.objects.bulk_create(log, batch_size=500)
+    return len(changed)
+
+
+def _load_item(row: ItemKind, classes: dict[str, VocationDef]) -> ItemDef:
+    made_for = tuple({good_at(it) for it in classes.values() if it.tier == 1 and (not row.vocations or it.key in row.vocations)}) if row.slot else ()
     use = None
     if row.use:
         potion = row.kind == "POTION"
@@ -680,7 +730,7 @@ def _load_item(row: ItemKind) -> ItemDef:
         vocations=frozenset(row.vocations), stack=row.max_stack, value=row.value, armor=row.armor, attack=row.attack,
         attack_range=row.attack_range, weapon_skill=row.weapon_skill, element=row.element, ammo=row.ammo, bonuses=row.bonuses,
         resist=row.resist, room=row.room, use=use, tier_class=row.tier_class, enchant_slots=row.enchant_slots,
-        most_plus=row.most_plus, sockets=row.sockets, most_stage=row.most_stage,
+        most_plus=row.most_plus, sockets=row.sockets, most_stage=row.most_stage, made_for=made_for, sprite=row.sprite,
         gem=GemDef(row.gem["family"], row.gem["grade"], *(_effect(row.gem[where]) for where in ("weapon", "armor"))) if row.gem else None,
     )  # fmt: skip
 
@@ -779,6 +829,14 @@ def _load_store(items: dict[str, ItemDef]) -> dict[str, ProductDef]:
         )
         for x in (row.data if row else ())
     }  # fmt: skip
+
+
+def _load_achievements() -> dict:
+    achievements, vip = (GameRules.objects.filter(pk=key).first() for key in ("achievements", "vip"))
+    return {
+        "achievements": {x["key"]: AchievementDef(**x) for x in (achievements.data if achievements else ())},
+        "vip": tuple(VipDef(**x) for x in (vip.data if vip else ())),
+    }
 
 
 def _load_wheel() -> WheelDef:
@@ -941,7 +999,8 @@ def _load_content(maps: list[GameMap]) -> Content:
     def area(zone):
         return *on_plane(slot[zone.map_id], zone.x1, zone.y1), *on_plane(slot[zone.map_id], zone.x2, zone.y2)
 
-    items = {row.pk: _load_item(row) for row in ItemKind.objects.all()}
+    classes = _load_classes()
+    items = {row.pk: _load_item(row, classes) for row in ItemKind.objects.all()}
     by_key = {kind.key: kind for kind in items.values()}
     kinds = {
         m.pk: Kind(
@@ -975,7 +1034,7 @@ def _load_content(maps: list[GameMap]) -> Content:
         ordeals=_load_ordeals({game_map.key: game_map.slot for game_map in maps}),
         endurance=_load_endurance({game_map.key: game_map.slot for game_map in maps}),
         tides=_load_tides({game_map.key: game_map.slot for game_map in maps}),
-        vocations=_load_classes(),
+        vocations=classes,
         spells={
             s.pk: SpellDef(
                 id=s.pk, key=s.key, name=s.name, vocations=frozenset(v.key for v in s.vocations.all()),
@@ -993,6 +1052,7 @@ def _load_content(maps: list[GameMap]) -> Content:
         workshop=_load_workshop(by_key),
         store=_load_store(by_key),
         wheel=_load_wheel(),
+        **_load_achievements(),
         tree=_load_tree(),
         npcs=[
             NpcDef(

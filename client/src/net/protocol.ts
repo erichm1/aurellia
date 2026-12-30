@@ -50,6 +50,7 @@ export const C_BOSSES = 41;
 export const C_AUTOSELL = 42;
 export const C_BOOK = 43;
 export const C_HUNT = 44;
+export const C_HONORS = 51;
 export const C_PACKS = 45;
 export const C_OUTFIT = 46;
 export const C_WHEEL = 47;
@@ -76,6 +77,7 @@ export const S_AUTOSELL = 116;
 export const S_BOOK = 117;
 export const S_TRACK = 118;
 export const S_HUNT = 119;
+export const S_HONORS = 121;
 export const S_PACKS = 120;
 
 export const E_HIT = 1;
@@ -329,9 +331,12 @@ export interface Sheet {
   /** What you bought in the store, by rate: percent more, and until when in seconds since 1970. */
   boosts: Record<string, [percent: number, until: number]>;
   ascension: number;
+  /** The VIP level of your account, and percent more experience for it. */
+  vip: [level: number, xp: number];
 }
 
 export const ATTRIBUTES = ["Strength", "Dexterity", "Intelligence", "Vitality", "Defense", "Luck"];
+/** Of points in all attributes together, and of what a single one counts for. */
 export const ATTRIBUTE_CAP = 3000;
 export const SKILLS = ["Unarmed", "Sword", "Axe", "Club", "Distance", "Shielding", "Magic"];
 
@@ -521,10 +526,11 @@ export type ServerMessage =
   | [typeof S_CLASS, key: string]
   | [typeof S_MARKET, Market]
   | [typeof S_BOSSES, Board]
-  | [typeof S_AUTOSELL, mode: number, common: boolean, keys: string[], percent: number, wear: boolean, locked: number[], full: boolean]
+  | [typeof S_AUTOSELL, mode: number, common: boolean, keys: string[], percent: number, wear: boolean, locked: number[], full: boolean, show: boolean]
   | [typeof S_PACKS, Arranged[]]
   | [typeof S_BOOK, Bestiary]
   | [typeof S_TRACK, rows: Followed[], echo: EchoNews | null]
+  | [typeof S_HONORS, points: number, vip: number, mine: Record<string, number>, account: Record<string, number>, progress: Record<string, number>]
   | [typeof S_HUNT, mine: Hunt, group: GroupHunt | null];
 
 export const encode = (...message: unknown[]) => pack(message);

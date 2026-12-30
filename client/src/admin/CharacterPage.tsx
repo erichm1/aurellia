@@ -51,6 +51,18 @@ export function CharacterPage({ id }: { id: number }) {
             <dd>{number(data.crowns)}, for the whole account</dd>
           </div>
           <div>
+            <dt>VIP</dt>
+            <dd>
+              Level {data.vip}, {number(data.vip_points)} points, for the whole account
+            </dd>
+          </div>
+          <div>
+            <dt>Achievements</dt>
+            <dd>
+              {data.achievements.character}, and {data.achievements.account} of the account
+            </dd>
+          </div>
+          <div>
             <dt>Created</dt>
             <dd>{when(data.created_at)}</dd>
           </div>
@@ -79,6 +91,7 @@ export function CharacterPage({ id }: { id: number }) {
       </Card>
       <Values key={JSON.stringify([data.level, data.ascension, data.points, data.class, data.gold, data.bank, data.attributes, data.skills])} character={data} onDone={reload} />
       <Days days={data.days} />
+      <DeathCard deaths={data.deaths} />
       <Items character={data} onDone={reload} />
       <Pets character={data} />
       {data.passives.learned > 0 && (
@@ -115,6 +128,23 @@ function Actions({ character, onDone }: { character: CharacterDetail; onDone: ()
           <p className="text-body-secondary">They have {number(character.crowns)}. Crowns belong to the account and pay for things in the store.</p>
         </Ask>
       )}
+      {may("crowns.edit") && (
+        <Ask
+          label="VIP"
+          title={`Give or take VIP points: ${name}`}
+          confirm="Change"
+          onDone={onDone}
+          onSend={(form, reason) => actOn(id, "vip", { amount: Number(form.get("amount")), reason })}
+        >
+          <label>
+            How many points to add. Below zero takes them away
+            <input className="form-control form-control-sm" name="amount" type="number" required min={-1e6} max={1e6} />
+          </label>
+          <p className="text-body-secondary">
+            The account is VIP {character.vip} with {number(character.vip_points)} points. The wiki says how many each level takes.
+          </p>
+        </Ask>
+      )}
       {may("players.move") && <Move character={character} onDone={onDone} />}
       {may("players.edit") && (
         <Ask label="Rename" title={`Rename ${name}`} onDone={onDone} onSend={(form, reason) => actOn(id, "rename", { name: String(form.get("name")).trim(), reason })}>
@@ -131,6 +161,44 @@ function Actions({ character, onDone }: { character: CharacterDetail; onDone: ()
         </Ask>
       )}
     </>
+  );
+}
+
+function DeathCard({ deaths }: { deaths: CharacterDetail["deaths"] }) {
+  return (
+    <Card title={`Deaths: ${number(deaths.count)}`} icon="heartbreak-fill">
+      {deaths.count ? (
+        <div className="table-responsive">
+          <table className="table table-hover">
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Killed by</th>
+                <th>Where</th>
+                <th className="number">At level</th>
+                <th className="number">Levels lost</th>
+                <th className="number">Experience lost</th>
+              </tr>
+            </thead>
+            <tbody>
+              {deaths.latest.map((it) => (
+                <tr key={it.died_at}>
+                  <td>{when(it.died_at)}</td>
+                  <td>{it.killer}</td>
+                  <td>{it.map}</td>
+                  <td className="number">{number(it.level)}</td>
+                  <td className="number">{number(it.levels_lost)}</td>
+                  <td className="number">{number(it.xp_lost)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p>None since deaths are being written down. Those of computer players are not kept.</p>
+      )}
+      {deaths.count > deaths.latest.length && <p className="text-body-secondary">The latest {deaths.latest.length}.</p>}
+    </Card>
   );
 }
 
@@ -327,7 +395,7 @@ function Values({ character, onDone }: { character: CharacterDetail; onDone: () 
             </label>
             {field("gold", "Gold", character.gold, 0, 1e15)}
             {field("bank", "Gold in the bank", character.bank, 0, 1e15)}
-            {field("points", "Points to spend", character.points, 0, 1e6)}
+            {field("points", "Points not spent", character.points, 0, 1e6)}
             {field("ascension", "Ascended (times)", character.ascension, 0, 10)}
           </div>
         </Card>

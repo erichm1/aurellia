@@ -101,3 +101,29 @@
 .spot-picker { display: grid; gap: 0.3rem; }
 .spot-picker canvas { width: 100%; cursor: crosshair; border: 1px solid var(--line); border-radius: 4px; }
 .tree-edit { height: 32rem; display: grid; }
+
+/* The pixel editor */
+.sprite-form { grid-template-columns: minmax(0, 1fr); }
+.sprite-form > * { max-width: 78rem; }
+.pixel-editor { display: grid; grid-template-columns: 15rem minmax(0, 1fr) auto; gap: 1rem; align-items: start; }
+.pixel-tools { display: grid; gap: 0.6rem; }
+.pixel-tools button, .pixel-tools .file { padding: 0.25rem 0.5rem; font-size: 0.9rem; }
+.pixel-board { display: grid; gap: 0.4rem; min-width: 0; overflow: auto; max-height: 82vh; }
+.pixel-board canvas { touch-action: none; cursor: crosshair; image-rendering: pixelated; border: 1px solid var(--line); }
+.pixel-preview { margin: 0; display: grid; gap: 0.3rem; justify-items: center; }
+.pixel-preview canvas { zoom: 1.5; image-rendering: pixelated; border: 1px solid var(--line); }
+.pixel-preview figcaption { color: var(--muted); font-size: 0.9rem; }
+.swatches { display: flex; flex-wrap: wrap; gap: 3px; }
+.studio .swatches button { width: 1.3rem; height: 1.3rem; padding: 0; border: 1px solid #0008; border-radius: 2px; }
+.studio .swatches button[aria-pressed="true"] { outline: 2px solid var(--accent); }
+.swatch { display: inline-block; width: 0.8rem; height: 0.8rem; vertical-align: -1px; border-radius: 2px; }
+.studio input[type="color"] { width: 3rem; height: 2rem; padding: 2px; }
+.studio .file { position: relative; display: inline-block; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; overflow: hidden; }
+.studio .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.studio .file:focus-within { outline: 2px solid var(--accent); }
+.pixel-frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.6rem; }
+.pixel-frames > div { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.3rem; }
+.pixel-frames > div > span { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; }
+.pixel-frames button { padding: 2px; background: #313b36; }
+.pixel-frames canvas { display: block; image-rendering: pixelated; }
+@media (max-width: 70rem) { .pixel-editor { grid-template-columns: 1fr; } }

@@ -57,6 +57,35 @@ describe("Glide", () => {
     expect(glide.advance(170)).toBeCloseTo(20);
     expect([glide.x, glide.moving]).toEqual([1, false]);
   });
+  it("puts one leg forward, then the other, whichever way it goes", () => {
+    for (const [direction, dx, dy] of [[2, 1, 0], [3, 1, 1]]) {
+      const glide = new Glide(0, 0, 4);
+      const legs: number[] = [glide.leg];
+      for (let i = 1; i <= 4; i++) {
+        glide.push({ x: dx * i, y: dy * i, direction, ms: 200 });
+        glide.advance(50);
+        legs.push(glide.leg);
+        glide.advance(100);
+        legs.push(glide.leg);
+        glide.advance(50);
+      }
+      expect(legs).toEqual([0, 1, 0, 2, 0, 1, 0, 2, 0]);
+    }
+  });
+  it("does not stop between steps that come a little late, and does not fall further behind", () => {
+    const glide = new Glide(0, 0, 4, 60);
+    const arrivals = [0, 450, 800, 1250, 1600]; // every 400 ms, give or take a tick
+    let [next, stops, before] = [0, 0, 0];
+    for (let now = 0; now < 2000; now += 10) {
+      if (arrivals[next] === now) glide.push({ x: ++next, y: 0, direction: 2, ms: 400 });
+      glide.advance(10);
+      if (now > 80 && glide.x === before) stops++;
+      before = glide.x;
+    }
+    expect(stops).toBe(0);
+    glide.advance(70);
+    expect([glide.x, glide.moving]).toEqual([5, false]);
+  });
   it("jumps to the end when far behind", () => {
     const glide = new Glide(0, 0, 4);
     for (let x = 1; x <= 6; x++) glide.push({ x, y: 0, direction: 2, ms: 200 });

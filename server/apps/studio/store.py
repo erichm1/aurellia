@@ -80,12 +80,12 @@ class Edit:
 
 
 @contextlib.contextmanager
-def editing():
+def editing(publish=sync.publish):
     edit = Edit()
     try:
         with transaction.atomic():
             yield edit
-            sync.publish()
+            publish()
     except BaseException:
         edit.undo()
         raise

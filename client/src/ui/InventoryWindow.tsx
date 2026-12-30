@@ -90,6 +90,10 @@ export function BackpacksPanel({ client, layout, selection }: PanelProps) {
           <input type="checkbox" checked={client.autosell.wear} onChange={(event) => client.setOutfit(event.target.checked ? "on" : "off")} />
           Wear better items by itself
         </label>
+        <label className="check" title="Everybody sees what you wear, in its own colours. Without this they see the outfit you chose.">
+          <input type="checkbox" checked={client.autosell.show} onChange={(event) => client.setOutfit(event.target.checked ? "show" : "hide")} />
+          Show what I wear on my character
+        </label>
         <button onClick={() => client.setOutfit("best")} title="Compares everything you carry with what you wear. Gems and enchantments move over.">
           Wear the best now
         </button>

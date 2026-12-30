@@ -12,7 +12,7 @@ from django.conf import settings
 from websockets.asyncio.server import ServerConnection, broadcast, serve
 from websockets.exceptions import ConnectionClosed
 
-from . import anvil, arrange, autosell, bestiary, bosses, combat, cpu, forge, hunt, items, ordeals, outfit, packs, party, passives, pets, quests, rules, store, trade
+from . import achievements, anvil, arrange, autosell, bestiary, bosses, combat, cpu, forge, hunt, items, ordeals, outfit, packs, party, passives, pets, quests, rules, store, trade
 from . import protocol as p
 from .creatures import Book, Player, no_answer
 from .desk import Desk
@@ -175,6 +175,8 @@ class GameServer:
             self.maps = [game_map.describe() for game_map in published.content.maps.values()]
             self.items_checksum = published.items_checksum
             self.world = World(published.tiles, published.content, journal=Journal(await self.db.next_item_id()))
+            if mended := await self.db.mend(published.content):
+                log.info("%d items had bonuses that are of no use to their class, and have others now", mended)
             self.world.rates = await self.db.load_rates()
             self.world.resume(*await self.db.load_bosses(), asyncio.get_running_loop().time())
             self.world.market.load(*await self.db.load_market())
@@ -267,7 +269,10 @@ class GameServer:
                 session.send(p.S_TRADE, deal.describe(session.player) if deal else None)
             if session.player.autosell_changed:
                 session.player.autosell_changed, mine = False, session.player.autosell
-                session.send(p.S_AUTOSELL, mine.mode, mine.common, sorted(mine.keys), self.world.auto_sell_percent, mine.wear, sorted(mine.locked), mine.full)
+                session.send(p.S_AUTOSELL, mine.mode, mine.common, sorted(mine.keys), self.world.auto_sell_percent, mine.wear, sorted(mine.locked), mine.full, mine.show)
+            if session.player.honors_changed:
+                session.player.honors_changed = False
+                session.send(p.S_HONORS, *achievements.describe(self.world, session.player))
             if session.player.arrangement_changed:
                 session.player.arrangement_changed = False
                 session.send(p.S_PACKS, arrange.describe(session.player))
@@ -523,6 +528,8 @@ class GameServer:
         player.arrangement = arrange.load(data.packs)
         player.book, player.trials = Book.load(data.book), ordeals.load(data.trials)
         player.endurance = data.endurance
+        player.vip_points, player.achieved, player.honors, player.family = data.vip_points, data.achieved, data.honors, data.family
+        achievements.welcome(self.world, player)
         return Session(socket, data.account_id, data.lease, player, dict(data.attributes), dict(data.skills), data.standing)
 
     def apply_standing(self, session: Session, standing: Standing) -> None:
@@ -680,6 +687,8 @@ class GameServer:
                 party.leave(me)
             case p.AskParty(player_id):
                 return party.ask(world, me, player_id)
+            case p.AskHonors():
+                me.honors_changed = True
             case p.ClearHunt(whose):
                 return hunt.clear(world, me, whose)
             case p.LeadParty(action, player_id):

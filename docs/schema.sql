@@ -102,6 +102,7 @@ CREATE TABLE accounts (
     is_active          BOOLEAN NOT NULL DEFAULT TRUE CHECK (is_active IN (0, 1)),
     max_characters     INTEGER NOT NULL DEFAULT 8 CHECK (max_characters BETWEEN 1 AND 50),
     last_login_at      TEXT,
+    vip_points         INTEGER NOT NULL DEFAULT 0 CHECK (vip_points >= 0), -- from achievements and the store; the levels are in content/vip.json
     created_at         TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -458,9 +459,40 @@ CREATE TABLE daily_progress (                               -- for the ranking i
     day           TEXT NOT NULL,                            -- by the server's clock
     xp            INTEGER NOT NULL DEFAULT 0 CHECK (xp >= 0),         -- earned; what deaths cost is not taken off
     levels        INTEGER NOT NULL DEFAULT 0 CHECK (levels >= 0),     -- level-ups
+    lost_xp       INTEGER NOT NULL DEFAULT 0 CHECK (lost_xp >= 0),    -- by dying
+    lost_levels   INTEGER NOT NULL DEFAULT 0 CHECK (lost_levels >= 0),
     UNIQUE (character_id, day)
 );
 CREATE INDEX daily_progress_day_idx ON daily_progress (day);
+
+CREATE TABLE character_deaths (                             -- not those of computer players
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    character_id  INTEGER NOT NULL REFERENCES characters ON DELETE CASCADE,
+    killer        TEXT NOT NULL,
+    map           TEXT NOT NULL,
+    level         INTEGER NOT NULL CHECK (level >= 0),      -- before it
+    levels_lost   INTEGER NOT NULL DEFAULT 0 CHECK (levels_lost >= 0),
+    xp_lost       INTEGER NOT NULL DEFAULT 0 CHECK (xp_lost >= 0),
+    died_at       TEXT NOT NULL
+);
+CREATE INDEX character_deaths_character_idx ON character_deaths (character_id);
+
+CREATE TABLE character_achievements (                       -- every character earns them for itself
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    character_id  INTEGER NOT NULL REFERENCES characters ON DELETE CASCADE,
+    key           TEXT NOT NULL,                            -- in content/achievements.json
+    earned_at     TEXT NOT NULL,
+    UNIQUE (character_id, key)
+);
+
+CREATE TABLE account_achievements (                         -- once for the whole account
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id    INTEGER NOT NULL REFERENCES accounts ON DELETE CASCADE,
+    character_id  INTEGER REFERENCES characters ON DELETE SET NULL, -- the one that got there
+    key           TEXT NOT NULL,
+    earned_at     TEXT NOT NULL,
+    UNIQUE (account_id, key)
+);
 
 CREATE TABLE character_pets (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,

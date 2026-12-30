@@ -1,27 +1,52 @@
 // Loads the sprite sheets once and paints looks: outfit colours, tint and aura.
-import type { Look, Tileset } from "./worldmap";
+import { dress, type Icon } from "./dress";
+import type { Look, SpriteInfo, Tileset } from "./worldmap";
 
 export const FRAME = 64;
 export const FRAMES = 12;
+
+type Sheet = HTMLImageElement | HTMLCanvasElement;
 
 export interface Art {
   tileset: Tileset;
   ground: HTMLImageElement;
   objects: HTMLImageElement;
-  creatures: HTMLImageElement;
-  masks: HTMLImageElement;
-  items: HTMLImageElement;
+  creatures: Sheet;
+  masks: Sheet;
+  items: Sheet;
+  /** Armour to be coloured like what somebody wears: helmets, then shoulders and knees, then the backpack. */
+  gear: HTMLImageElement;
+  /** Another number each time the sprites were loaded again. */
+  version: number;
+}
+
+/** A sprite that was drawn in the studio, as it is in content/drawn.json. Pictures are PNG in base64. */
+export interface Drawing {
+  key: string;
+  name: string;
+  kind: "outfit" | "creature" | "item";
+  /** Twelve frames side by side for a look, one small one for an item. */
+  picture: string;
+  /** Which parts can be coloured. */
+  mask?: string;
+  height?: number;
+  center?: number;
+  flies?: boolean;
+  /** For an item: what sort of thing it shows. */
+  group?: string;
 }
 
 export const ITEM_COLUMNS = 16;
 export const ITEM_SIZE = 32;
 
-function image(name: string): Promise<HTMLImageElement> {
+const image = (name: string) => picture(`/sprites/${name}.png`);
+
+export function picture(address: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
-    const picture = new Image();
-    picture.onload = () => resolve(picture);
-    picture.onerror = () => reject(new Error("The game's pictures could not be loaded."));
-    picture.src = `/sprites/${name}.png`;
+    const found = new Image();
+    found.onload = () => resolve(found);
+    found.onerror = () => reject(new Error("The game's pictures could not be loaded."));
+    found.src = address;
   });
 }
 
@@ -31,25 +56,104 @@ export function itemFrame(art: Art, kinds: Map<string, { sprite: string }>, key:
   return art.tileset.items[sprite ?? "satchel"]?.frame ?? 0;
 }
 
+/** The sprites drawn in the studio. Without them the game still works. */
+async function drawings(): Promise<Drawing[]> {
+  try {
+    const response = await fetch("/drawn.json");
+    const found = response.ok ? await response.json() : [];
+    return Array.isArray(found) ? found : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Where everything goes: one row for each look and each mask, one place for each item, after those that are there already. */
+export function placed(tileset: Tileset, drawn: Drawing[]): Tileset {
+  const [looks, items] = [{ ...tileset.looks }, { ...tileset.items }];
+  let row = Math.max(-1, ...Object.values(looks).map((it) => it.row)) + 1;
+  let mask = Math.max(-1, ...Object.values(looks).map((it) => it.mask ?? -1)) + 1;
+  let frame = Math.max(-1, ...Object.values(items).map((it) => it.frame)) + 1;
+  for (const it of drawn) {
+    if (it.kind === "item") items[it.key] = { label: it.name, group: it.group ?? "Goods", frame: frame++ };
+    else looks[it.key] = { label: it.name, group: it.kind, row: row++, height: it.height ?? FRAME, center: it.center ?? FRAME / 2, ...(it.mask && { mask: mask++ }), ...(it.flies && { flies: true }) };
+  }
+  return { ...tileset, looks, items };
+}
+
+/** A sheet with room for more at its end. */
+function longer(sheet: Sheet, height: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
+  const canvas = document.createElement("canvas");
+  canvas.width = sheet.width;
+  canvas.height = Math.max(sheet.height, height);
+  const context = canvas.getContext("2d")!;
+  context.drawImage(sheet, 0, 0);
+  return [canvas, context];
+}
+
+async function withDrawings(art: Art, drawn: Drawing[]): Promise<Art> {
+  const load = (data?: string) => (data ? picture(`data:image/png;base64,${data}`) : Promise.resolve(null));
+  const loaded = await Promise.all(drawn.map(async (it) => ({ it, picture: await load(it.picture).catch(() => null), mask: await load(it.mask).catch(() => null) })));
+  const good = loaded.filter((entry) => entry.picture);
+  if (!good.length) return art;
+  const tileset = placed(art.tileset, good.map(({ it, mask }) => (mask ? it : { ...it, mask: undefined })));
+  const rows = Object.values(tileset.looks);
+  const most = (numbers: number[]) => Math.max(0, ...numbers.map((n) => n + 1));
+  const [creatures, onCreatures] = longer(art.creatures, most(rows.map((it) => it.row)) * FRAME);
+  const [masks, onMasks] = longer(art.masks, most(rows.map((it) => it.mask ?? -1)) * FRAME);
+  const [items, onItems] = longer(art.items, Math.ceil(most(Object.values(tileset.items).map((it) => it.frame)) / ITEM_COLUMNS) * ITEM_SIZE);
+  for (const { it, picture, mask } of good) {
+    if (it.kind === "item") {
+      const { frame } = tileset.items[it.key];
+      onItems.drawImage(picture!, (frame % ITEM_COLUMNS) * ITEM_SIZE, Math.floor(frame / ITEM_COLUMNS) * ITEM_SIZE);
+    } else {
+      onCreatures.drawImage(picture!, 0, tileset.looks[it.key].row * FRAME);
+      if (mask) onMasks.drawImage(mask, 0, tileset.looks[it.key].mask! * FRAME);
+    }
+  }
+  const sheet = await new Promise<Blob | null>((resolve) => items.toBlob(resolve));
+  if (sheet) document.documentElement.style.setProperty("--item-sheet", `url("${URL.createObjectURL(sheet)}")`); // for the icons in windows
+  return { ...art, tileset, creatures, masks, items };
+}
+
 let loading: Promise<Art> | null = null;
+let version = 0;
 export function loadArt(): Promise<Art> {
   loading ??= (async () => {
     const response = await fetch("/tileset.json");
     if (!response.ok) throw new Error("The game's pictures could not be loaded.");
-    const [tileset, ground, objects, creatures, masks, items] = await Promise.all([
+    const [tileset, drawn, ground, objects, creatures, masks, items, gear] = await Promise.all([
       response.json(),
+      drawings(),
       image("ground"),
       image("objects"),
       image("creatures"),
       image("masks"),
       image("items"),
+      image("gear"),
     ]);
-    return { tileset, ground, objects, creatures, masks, items };
+    return withDrawings({ tileset, ground, objects, creatures, masks, items, gear, version: ++version }, drawn);
   })().catch((error) => {
     loading = null; // so that trying again can work
     throw error;
   });
   return loading;
+}
+
+const watching = new Set<() => void>();
+
+/** Calls back whenever there are new sprites. */
+export function watchArt(call: () => void): () => void {
+  watching.add(call);
+  return () => watching.delete(call);
+}
+
+/** Loads the sprites again, because somebody drew new ones. */
+export async function refreshArt(): Promise<Art> {
+  loading = null;
+  const art = await loadArt();
+  painted.clear();
+  for (const call of watching) call();
+  return art;
 }
 
 export const parseColor = (hex: string): [number, number, number] => {
@@ -58,8 +162,8 @@ export const parseColor = (hex: string): [number, number, number] => {
 };
 
 /** Identifies a painted strip. Size is not part of it, because that is only applied when drawing. */
-export const lookKey = ({ sprite, colors, tint, strength, aura }: Look) =>
-  [sprite, colors?.join(""), tint, tint && (strength ?? 60), aura].join("|");
+export const lookKey = ({ sprite, colors, tint, strength, aura, worn }: Look) =>
+  [sprite, colors?.join(""), tint, tint && (strength ?? 60), aura, worn && Object.entries(worn).join()].join("|");
 
 /** Which of the four colours a mask pixel stands for: yellow head, red body, green legs, blue details. */
 const partOf = (r: number, g: number, b: number) => (r > 127 ? (g > 127 ? 0 : 1) : g > 127 ? 2 : b > 127 ? 3 : -1);
@@ -111,31 +215,72 @@ export function outline(pixels: Uint8ClampedArray, width: number, height: number
 const painted = new Map<string, HTMLCanvasElement>();
 const MOST_PAINTED = 400; // about 80 MB; the oldest are painted again if needed
 
+/** Whoever wears something is drawn as this figure, which has a colour mask for each part of the body. */
+const FIGURE = "soldier";
+
+/** How large the picture of a look is, and where. */
+export function shape({ tileset: { looks } }: Art, look: Look): SpriteInfo {
+  return looks[look.worn ? FIGURE : look.sprite] ?? Object.values(looks)[0];
+}
+
+/** Colours for an outfit that cannot be coloured: those it is drawn in. */
+function colorsOf(pixels: Uint8ClampedArray): string[] {
+  const sum = [0, 0, 0];
+  let count = 0;
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (pixels[i + 3] < 128 || pixels[i] + pixels[i + 1] + pixels[i + 2] < 90) continue;
+    count++;
+    for (let c = 0; c < 3; c++) sum[c] += pixels[i + c];
+  }
+  const hex = (scale: number) => `#${sum.map((v) => Math.min(255, Math.round((v / Math.max(1, count)) * scale)).toString(16).padStart(2, "0")).join("")}`;
+  return ["#8a5a2b", hex(1.15), hex(0.8), "#5a3a22"];
+}
+
+function icon({ tileset, items }: Art, name: string): Icon | null {
+  const found = tileset.items[name];
+  if (!found) return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = ITEM_SIZE;
+  const context = canvas.getContext("2d", { willReadFrequently: true })!;
+  context.drawImage(items, (found.frame % ITEM_COLUMNS) * ITEM_SIZE, Math.floor(found.frame / ITEM_COLUMNS) * ITEM_SIZE, ITEM_SIZE, ITEM_SIZE, 0, 0, ITEM_SIZE, ITEM_SIZE);
+  return { pixels: context.getImageData(0, 0, ITEM_SIZE, ITEM_SIZE).data, group: found.group };
+}
+
 /** All twelve frames of a look side by side: north, east, south, west, each standing, left and right. */
 export function paint(art: Art, look: Look): HTMLCanvasElement {
   const key = lookKey(look);
   const known = painted.get(key);
   if (known) return known;
-  const { looks } = art.tileset;
-  const info = looks[look.sprite] ?? Object.values(looks)[0];
+  const info = shape(art, look);
   const canvas = document.createElement("canvas");
   canvas.width = FRAME * FRAMES;
   canvas.height = FRAME;
   const context = canvas.getContext("2d", { willReadFrequently: true })!;
-  const row = (sheet: HTMLImageElement, index: number) => {
+  const row = (sheet: Sheet, index: number) => {
     context.clearRect(0, 0, canvas.width, FRAME);
     context.drawImage(sheet, 0, index * FRAME, canvas.width, FRAME, 0, 0, canvas.width, FRAME);
     return context.getImageData(0, 0, canvas.width, FRAME);
   };
-  const mask = look.colors && info.mask !== undefined ? row(art.masks, info.mask).data : undefined;
+  const colors = look.worn && !look.colors ? colorsOf(row(art.creatures, art.tileset.looks[look.sprite]?.row ?? info.row).data) : look.colors;
+  const mask = colors && info.mask !== undefined ? row(art.masks, info.mask).data : undefined;
   const picture = row(art.creatures, info.row);
-  if (mask || look.tint) recolor(picture.data, look, mask);
+  if (mask || look.tint) recolor(picture.data, { ...look, colors }, mask);
+  if (look.worn && mask) {
+    const icons = Object.entries(look.worn).map(([slot, name]) => [slot, icon(art, name)]);
+    const [helmet, plates, pack] = [0, 1, 2].map((index) => row(art.gear, index).data);
+    picture.data.set(dress({ base: picture.data, mask, helmet, plates, pack }, Object.fromEntries(icons.filter(([, found]) => found)), look.worn));
+  }
   if (look.aura) outline(picture.data, canvas.width, FRAME, look.aura);
   context.putImageData(picture, 0, 0);
   if (painted.size >= MOST_PAINTED) painted.delete(painted.keys().next().value!);
   painted.set(key, canvas);
   return canvas;
 }
+
+const WINGBEAT_MS = 130;
+
+/** Which picture of a flying creature to show: its wings go up, level, down and level again, also when it stays in place. */
+export const wingbeat = (ms: number) => [1, 0, 2, 0][Math.floor(ms / WINGBEAT_MS) % 4];
 
 /** Eight directions onto the four that are drawn: north, east, south, west. */
 export const FACING = [0, 1, 1, 1, 2, 3, 3, 3];

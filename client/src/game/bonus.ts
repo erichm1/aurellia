@@ -18,13 +18,15 @@ function left(seconds: number): string {
 }
 
 /** `now` is in seconds since 1970. Marks from the bestiary are not in it, because they are for one kind of monster only. */
-export function xpBonus({ rates, boosts }: Pick<Sheet, "rates" | "boosts">, party: Pick<Party, "shared" | "problem" | "bonus"> | null, now: number): XpBonus {
+export function xpBonus({ rates, boosts, vip }: Pick<Sheet, "rates" | "boosts"> & Partial<Pick<Sheet, "vip">>, party: Pick<Party, "shared" | "problem" | "bonus"> | null, now: number): XpBonus {
   const [bought, until] = boosts.XP ?? [0, 0];
   const boost = until > now ? bought : 0;
   const group = party?.shared && !party.problem ? party.bonus : 0;
-  const server = rates[0] / (1 + boost / 100); // the server has already put the boost into the rate
+  const [level, honored] = vip ?? [0, 0];
+  const server = Math.round((rates[0] / (1 + boost / 100) / (1 + honored / 100)) * 1000) / 1000; // the server has already put these into the rate
   const parts: XpBonus["parts"] = [["Server rate", `${number(server)}×`]];
   if (boost) parts.push([`Store boost, ${left(until - now)}`, percentText(boost)]);
+  if (honored) parts.push([`VIP ${level}`, percentText(honored)]);
   if (group) parts.push(["Shared in group", percentText(group)]);
   return { percent: Math.round((rates[0] * (1 + group / 100) - 1) * 1000) / 10, parts };
 }

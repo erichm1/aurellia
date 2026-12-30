@@ -50,7 +50,12 @@ export interface Look {
   /** Percent. */
   scale?: number;
   aura?: string;
+  /** The pictures of what somebody wears, by slot. It is seen instead of `sprite`, see dress.ts. */
+  worn?: Partial<Record<Visible, string>>;
 }
+
+/** The slots that can be seen on somebody. */
+export type Visible = "HEAD" | "CHEST" | "LEGS" | "FEET" | "MAIN_HAND" | "OFF_HAND" | "BACKPACK";
 
 export interface SpriteInfo {
   label: string;
@@ -60,7 +65,8 @@ export interface SpriteInfo {
   mask?: number;
   height: number;
   center: number;
-  one_view?: boolean;
+  /** Its wings beat all the time. */
+  flies?: boolean;
 }
 
 export interface Tileset {

@@ -25,7 +25,7 @@
 	}
 
 	# The parts of the content folder that the client loads. The rest would give away loot and quests.
-	@content path /sprites/* /maps/* /tileset.json /CREDITS.md
+	@content path /sprites/* /maps/* /tileset.json /drawn.json /CREDITS.md
 	handle @content {
 		root * {vars.project}/content
 		header Cache-Control "no-cache" # asks each time whether there is something newer

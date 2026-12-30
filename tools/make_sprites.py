@@ -11,6 +11,7 @@ rename one that is in use.
 import json
 from pathlib import Path
 
+import creatures
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -293,16 +294,10 @@ def big(sheet, row):
     return [(sheet, row + i // 8 * 2, i % 8 * 2, BIG) for i in range(12)]
 
 
-def columns(sheet, row, column, size=BIG):
+def columns(sheet, row, column, size=BIG, frames=(0, 1, 2)):
     """One band per walking frame, with the four directions side by side."""
     step = size // T
-    return [(sheet, row + frame * step, column + facing * step, size) for facing in range(4) for frame in range(3)]
-
-
-def one_view(sheet, *cells):
-    """Drawn from one side only: the same frames whichever way it walks."""
-    frames = [cells[i % len(cells)] for i in range(3)]
-    return [(sheet, *at, BIG) for at in frames] * 4
+    return [(sheet, row + frame * step, column + facing * step, size) for facing in range(4) for frame in frames]
 
 
 def layered(sheet, row, layer):
@@ -316,7 +311,7 @@ def nogard(back, right, front, left):
 
 soldier, warrior = [[layered(s, r, i) for i in range(5)] for s, r in (("c3", 0), ("c2", 18))]
 bear = [("c1", 8 + (i // 8) * 2, i % 8 * 2, BIG) for i in (0, 2, 5, 7, 9, 12, 14, 16, 19, 21, 23, 26)]
-boar = [("c1", 6, i * 2, BIG) for i in (0, 1, 0, 2, 3, 2, 4, 5, 4, 6, 7, 6)]
+boar = [("c1", 6, i * 2, BIG) for i in (0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7)]  # drawn with one step only
 
 # label, frames, colour mask frames, layers drawn on top, masks of those layers
 OUTFITS = {
@@ -352,17 +347,18 @@ CREATURES = {
     "ghost": ("Ghost", small("c1", 3, 7)),
     "seraph": ("Seraph", small("c1", 16, 0)),
     "valkyrie": ("Valkyrie", small("c1", 16, 12)),
-    "lizard": ("Lizardman", columns("c2", 6, 0)),
-    "watcher": ("Flying eye", one_view("galiant", (1, 0), (1, 4), (1, 8))),
-    "serpent": ("Great serpent", one_view("galiant", (6, 0))),
-    "troll": ("Cave troll", one_view("galiant", (9, 6))),
-    "brown_bear": ("Brown bear", one_view("galiant", (19, 0), (19, 6), (19, 14))),
-    "treant": ("Blighted treant", one_view("galiant", (23, 0), (23, 2), (23, 4))),
-    "dragon": ("Dragon", one_view("galiant", (23, 6))),
-    "bone_dragon": ("Bone dragon", one_view("galiant", (23, 10))),
-    "dread_beast": ("Dread beast", one_view("galiant", (23, 12), (23, 14))),
+    "lizard": ("Lizardman", columns("c2", 6, 0, frames=(0, 2, 4))),
+    # The pack shows these from one side only, so tools/creatures.py models them.
+    "watcher": ("Flying eye", None),
+    "serpent": ("Great serpent", None),
+    "troll": ("Cave troll", None),
+    "brown_bear": ("Brown bear", None),
+    "treant": ("Blighted treant", None),
+    "dragon": ("Dragon", None),
+    "bone_dragon": ("Bone dragon", None),
+    "dread_beast": ("Dread beast", None),
 }
-ONE_VIEW = {"watcher", "serpent", "troll", "brown_bear", "treant", "dragon", "bone_dragon", "dread_beast"}
+FLIES = {"bird", "wasp", "watcher"}  # their wings never rest
 
 
 def frame_image(at):
@@ -382,17 +378,49 @@ def strip(*layers):
     return row
 
 
+def check(name, image):
+    """Everybody turns, and moves when they walk."""
+    frames = [image.crop((i * BIG, 0, (i + 1) * BIG, BIG)).tobytes() for i in range(12)]
+    if len(set(frames[::3])) < 4:
+        raise SystemExit(f"{name} looks the same in two directions")
+    for i in range(0, 12, 3):
+        if frames[i] in frames[i + 1 : i + 3]:
+            raise SystemExit(f"{name} does not move its legs in direction {i // 3}")
+
+
+def armor():
+    """The pack's armour in three rows, to be coloured like whatever somebody wears: the helmet, then shoulders and knees, then the backpack."""
+    whole, parts = strip(soldier[2]), strip(soldier[1])
+    helmet, plates = (Image.new("RGBA", whole.size) for _ in range(2))
+    for x in range(whole.width):
+        left = x // BIG * BIG
+        for y in range(BIG):
+            if (pixel := whole.getpixel((x, y)))[3]:
+                around = parts.crop((max(left, x - 3), max(0, y - 3), min(left + BIG, x + 4), min(BIG, y + 4))).get_flattened_data()
+                head = any(a and r > 127 and g > 127 for r, g, _, a in around)
+                (helmet if head else plates).putpixel((x, y), pixel)
+    figure = strip(soldier[0])
+    for x in range(whole.width):  # a few pixels hang in the air without a helmet
+        left = x // BIG * BIG
+        for y in range(BIG):
+            around = (max(left, x - 1), max(0, y - 1), min(left + BIG, x + 2), min(BIG, y + 2))
+            if plates.getpixel((x, y))[3] and sum(a > 0 for part in (plates, figure) for *_, a in part.crop(around).get_flattened_data()) < 2:
+                plates.putpixel((x, y), (0, 0, 0, 0))
+    return [helmet, plates, strip(soldier[3])]
+
+
 rows, masks, looks = [], [], {}
 for group, entries in (("outfit", OUTFITS), ("creature", CREATURES)):
     for name, (label, frames, *more) in entries.items():
         mask, over, over_masks = more or (None, [], [])
-        image = strip(frames, *over)
+        image = strip(frames, *over) if frames else creatures.strip(name)
+        check(name, image)
         front = image.crop((BIG * 6, 0, BIG * 7, BIG)).getbbox()
         looks[name] = {
             "label": label, "group": group, "row": len(rows), "height": BIG - front[1], "center": (front[0] + front[2]) // 2,
         }  # fmt: skip
-        if name in ONE_VIEW:
-            looks[name]["one_view"] = True
+        if name in FLIES:
+            looks[name]["flies"] = True
         if mask:
             # Armour covers the clothes underneath, so it hides their mask too.
             painted = strip(mask)
@@ -651,7 +679,7 @@ def stack(strips):
 
 
 sprites = OUT / "sprites"
-sheets = {"ground": grid(ground, T, 1), "objects": grid(objects, BIG), "creatures": stack(rows), "masks": stack(masks), "items": grid(item_images, T)}
+sheets = {"ground": grid(ground, T, 1), "objects": grid(objects, BIG), "creatures": stack(rows), "masks": stack(masks), "gear": stack(armor()), "items": grid(item_images, T)}
 for name, image in sheets.items():
     image.save(sprites / f"{name}.png", optimize=True)
 tileset = {"columns": COLUMNS, "ground_tiles": len(ground), "terrains": terrains, "objects": kinds, "looks": looks, "items": item_sprites}

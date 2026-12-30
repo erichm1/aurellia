@@ -109,7 +109,7 @@ def test_the_list():
     assert autosell.change(world, me, 1, False, "nonsense", True) == "No merchant buys that."
     autosell.change(world, me, 1, True, "gem", True)
     [(who, stored)] = world.journal.take(1.0).autosell
-    assert who == me.id and stored == {"mode": 1, "common": True, "keys": ["gem"], "wear": True, "locked": [], "full": True} and autosell.load(stored) == me.autosell
+    assert who == me.id and stored == {"mode": 1, "common": True, "keys": ["gem"], "wear": True, "locked": [], "full": True, "show": True} and autosell.load(stored) == me.autosell
     autosell.change(world, me, 0, True, "gem", False)
     assert not me.autosell.keys
     items.receive(world, me, Item(0, GEM, 1))

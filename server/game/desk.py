@@ -17,7 +17,7 @@ from apps.liveops import backups
 
 from . import bosses as fights
 from . import protocol as p
-from . import staff, store
+from . import achievements, staff, store
 from .persistence import Plan
 from .raids import next_time
 from .staff import Refused
@@ -83,7 +83,7 @@ class Desk:
             "FLUSH": self._flush, "REFRESH_ACCOUNT": self._refresh_account, "ANNOUNCE": self._announce, "SAVE": self._save,
             "RESTART": self._restart, "CANCEL_RESTART": self._cancel_restart, "KICK": self._kick, "MOVE": self._move,
             "EDIT": self._edit, "RENAME": self._rename, "GIVE": self._give, "TAKE": self._take, "IMPROVE": self._improve,
-            "CROWNS": self._crowns, "END_OFFER": self._end_offer, "END_GUILD": self._end_guild,
+            "CROWNS": self._crowns, "VIP": self._vip, "END_OFFER": self._end_offer, "END_GUILD": self._end_guild,
             "RAID": self._raid, "BOSS_BACK": self._boss_back,
         }  # fmt: skip
 
@@ -434,7 +434,25 @@ class Desk:
         return given, self._about(player, "items.test" if payload["test"] else "players.edit", {"gave": given})
 
     async def _crowns(self, payload, command):
-        """Crowns belong to the account, so they go through whichever of its characters is in the game."""
+        def change(world, player, amount):
+            if not 0 <= player.crowns + amount <= store.MOST_CROWNS:
+                raise Refused(f"They have {player.crowns:,} crowns.")
+            store.change_crowns(world, player, amount, "STAFF", world.journal.operation(), by=command.actor.username if command.actor else "server")
+            return {"crowns": player.crowns}
+
+        return await self._for_account(payload, change, "crowns", "crowns.edit")
+
+    async def _vip(self, payload, command):
+        def change(world, player, amount):
+            if not 0 <= player.vip_points + amount <= achievements.MOST_POINTS:
+                raise Refused(f"They have {player.vip_points:,} VIP points.")
+            achievements.add_points(world, player, amount)
+            return {"vip_points": player.vip_points, "vip": player.vip}
+
+        return await self._for_account(payload, change, "VIP points", "vip.edit")
+
+    async def _for_account(self, payload, change, what: str, action: str):
+        """For what belongs to the account and goes through whichever of its characters is in the game."""
         server, amount = self.server, payload["amount"]
         account_id = await server.db.account_of(payload["character"])
         async with server.locks[account_id]:
@@ -444,14 +462,10 @@ class Desk:
                 raise Refused("That character was deleted.")
             online, session = session, session or server.new_session(None, data)
             player = session.player
-            if not 0 <= player.crowns + amount <= store.MOST_CROWNS:
-                raise Refused(f"They have {player.crowns:,} crowns.")
-            actor = command.actor.username if command.actor else "server"
-            store.change_crowns(server.world, player, amount, "STAFF", server.world.journal.operation(), by=actor)
+            done = {"amount": amount} | change(server.world, player, amount)
             await server.save_items_of(player)
-        self._note(online, f"A member of staff {'gave you' if amount > 0 else 'took from you'} {abs(amount):,} crowns.")
-        done = {"amount": amount, "crowns": player.crowns}
-        return done, self._about(player, "crowns.edit", done)
+        self._note(online, f"A member of staff {'gave you' if amount > 0 else 'took from you'} {abs(amount):,} {what}.")
+        return done, self._about(player, action, done)
 
     async def _end_offer(self, payload, command):
         market = self.server.world.market

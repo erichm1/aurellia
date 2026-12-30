@@ -6,6 +6,7 @@ import random
 from rest_framework import status
 from rest_framework.response import Response
 
+from apps.characters.models import Character
 from apps.staff import services
 from apps.staff.access import StaffView
 from apps.world import sync
@@ -66,6 +67,7 @@ class OverviewView(StudioView):
                 "pets": [with_version(entry) for entry in sync.read("pets.json")],
                 "store": [with_version(entry) for entry in sync.read("store.json")],
                 "wheel": with_version(sync.read("wheel.json")),
+                "drawn": [with_version(entry) for entry in sync.read("drawn.json")],
                 "quests": [with_version(entry) for entry in sync.read("quests.json")],
                 "classes": [with_version(entry) for entry in world["vocations"]],
                 "maps": [map_summary(entry) for entry in world["maps"]],
@@ -164,6 +166,18 @@ def quest_used_by(key: str) -> str | None:
     return None
 
 
+def shown_by(key: str) -> str | None:
+    """What still looks like a sprite that was drawn here."""
+    for file, what in (("items.json", ""), ("store.json", ""), ("enchants.json", ""), ("pets.json", ""), ("monsters.json", ""), ("wheel.json", "the wheel"), ("world.json", "a class or somebody on a map")):
+        data = sync.read(file)
+        for entry in data if isinstance(data, list) else [data]:
+            if f'"{key}"' in json.dumps(entry):
+                return f"{what or entry['name']} looks like this"
+    if worn := Character.objects.filter(outfit__sprite=key, deleted_at=None).first():
+        return f"{worn.name} wears it"
+    return None
+
+
 class EntryView(StudioView):
     """PUT creates or replaces one entry of a content file. `version` is null for a new one."""
 
@@ -171,6 +185,7 @@ class EntryView(StudioView):
     noun: str
     needs: dict[str, type]
     used_by = None
+    publish = staticmethod(sync.publish)
 
     def put(self, request, key):
         entry, expected = self.body("value", "version")
@@ -178,7 +193,7 @@ class EntryView(StudioView):
             raise sync.ContentError("The key may only use lower case letters, digits and underscores.")
         if not all(isinstance(entry.get(field), kind) for field, kind in self.needs.items()):
             raise sync.ContentError(f"This {self.noun} needs {' and '.join(self.needs)}.")
-        with store.editing() as edit:
+        with store.editing(self.publish) as edit:
             entries = sync.read(self.file)
             index = next((i for i, other in enumerate(entries) if other["key"] == key), None)
             if index is None:
@@ -190,12 +205,16 @@ class EntryView(StudioView):
             elif store.version(entries[index]) != expected:
                 raise store.Conflict(f"Somebody else changed this {self.noun}. Reload the studio to see their version.")
             else:
+                self.check_change(entries[index], entry)
                 entries[index] = entry
             edit.write(self.file, entries)
         return Response(with_version(entry))
 
+    def check_change(self, old: dict, new: dict) -> None:
+        """Raises Conflict if this must not become that."""
+
     def delete(self, request, key):
-        with store.editing() as edit:
+        with store.editing(self.publish) as edit:
             if reason := type(self).used_by(key):
                 raise store.Conflict(f"This {self.noun} cannot be deleted: {reason}.")
             edit.write(self.file, [entry for entry in sync.read(self.file) if entry["key"] != key])
@@ -224,6 +243,18 @@ class EnchantView(EntryView):
 class ProductView(EntryView):
     file, noun, needs = "store.json", "product", {"name": str, "price": int}
     used_by = staticmethod(lambda key: None)
+
+
+class DrawingView(EntryView):
+    """A sprite of our own, see apps/world/drawings.py."""
+
+    file, noun, needs = "drawn.json", "sprite", {"name": str, "kind": str, "picture": str}
+    used_by = staticmethod(shown_by)
+    publish = staticmethod(sync.publish_drawings)
+
+    def check_change(self, old, new):
+        if new.get("kind") != old["kind"] and (reason := shown_by(old["key"])):
+            raise store.Conflict(f"This has to stay what it is: {reason}.")
 
 
 class RecipeView(EntryView):

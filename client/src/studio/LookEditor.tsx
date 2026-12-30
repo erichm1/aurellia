@@ -26,11 +26,11 @@ export function LookEditor({ look, onChange }: { look: Look; onChange: (look: Lo
       </button>
       <div className="look-options">
         <div className="choices tall" role="group" aria-label="Sprite">
-          {sprites.map(([sprite, { label, one_view }]) => (
+          {sprites.map(([sprite, { label }]) => (
             <button
               key={sprite}
               type="button"
-              title={one_view ? `${label} (drawn from one side only)` : label}
+              title={label}
               aria-label={label}
               aria-pressed={sprite === look.sprite}
               onClick={() => change({ colors: undefined, ...plain(sprite) })}

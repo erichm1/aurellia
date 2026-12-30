@@ -1,7 +1,7 @@
 // The wiki's knowledge: the content of the game, and everything that follows from it, such as who leaves an item behind.
 
 import type {
-  BestiaryRules, BossRules, ClassEntry, DungeonRules, EchoEntry, EnchantEntry, EvolutionRules, ForgeRules, GemRules, Goods, ItemEntry, Chest, MapDocument, MonsterEntry, NpcEntry, PetEntry, Product, QuestEntry, RarityRules, Recipe, RefiningRules, Spawn, StrainEntry, TreeNode, TreeRules, Ultimate, Vein, Way, Wheel, Zone,
+  Achievement, BestiaryRules, BossRules, ClassEntry, DungeonRules, EchoEntry, EnchantEntry, EvolutionRules, ForgeRules, GemRules, Goods, ItemEntry, Chest, MapDocument, MonsterEntry, NpcEntry, PetEntry, Product, QuestEntry, RarityRules, Recipe, RefiningRules, Spawn, StrainEntry, TreeNode, TreeRules, Ultimate, Vein, VipLevel, Way, Wheel, Zone,
 } from "../../net/api"; // prettier-ignore
 
 export interface Place {
@@ -67,6 +67,8 @@ export interface Content {
   enchants: EnchantEntry[];
   pets: PetEntry[];
   store: Product[];
+  achievements: Achievement[];
+  vip: VipLevel[];
   wheel: Wheel;
   forge: ForgeRules;
   refining: RefiningRules;

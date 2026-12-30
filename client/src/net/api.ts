@@ -1,3 +1,4 @@
+import type { Drawing } from "../game/art";
 import type { Look, WorldMap } from "../game/worldmap";
 
 export interface Vocation {
@@ -19,6 +20,8 @@ export interface Character {
   vocation: Vocation;
   /** Chosen by the player, or null to dress like the class. */
   outfit: Look | null;
+  /** What others see on them, unless they hide it. */
+  worn: Look["worn"];
   online: boolean;
 }
 
@@ -441,7 +444,42 @@ export interface BossRecord {
   best: number;
   last: string;
 }
+/** One time somebody died. `level` is the one before it. */
+export interface Death {
+  killer: string;
+  map: string;
+  level: number;
+  levels_lost: number;
+  xp_lost: number;
+  died_at: string;
+}
+export interface Deaths {
+  count: number;
+  /** The latest first. */
+  latest: Death[];
+}
+export const getDeaths = (id: number) => request<Deaths>("GET", `characters/${id}/deaths`);
 export const getBossRecord = (id: number) => request<BossRecord[]>("GET", `characters/${id}/bosses`);
+export interface Achievement {
+  key: string;
+  name: string;
+  description: string;
+  /** Once for the whole account. Otherwise every character can earn it. */
+  account: boolean;
+  /** VIP points it brings. */
+  points: number;
+  amount: number;
+  measure: string;
+}
+export interface VipLevel {
+  points: number;
+  /** Percent more experience, faster skills, more loot, and less lost by dying. */
+  xp: number;
+  skill: number;
+  loot: number;
+  death: number;
+}
+export const getAchievements = () => request<{ achievements: Achievement[]; vip: VipLevel[] }>("GET", "achievements");
 export const getWheel = () => request<Wheel>("GET", "wheel");
 export const getWorkshop = () => request<Workshop>("GET", "workshop");
 
@@ -846,6 +884,8 @@ export interface BossRules {
 }
 
 export interface Studio {
+  /** Sprites drawn in the studio. */
+  drawn: Versioned<Drawing>[];
   monsters: Versioned<MonsterEntry>[];
   classes: Versioned<ClassEntry>[];
   items: Versioned<ItemEntry>[];
@@ -974,6 +1014,8 @@ export const deleteMonster = (key: string) => request<void>("DELETE", `studio/mo
 export const saveItem = ({ value, version }: Versioned<ItemEntry>) =>
   request<Versioned<ItemEntry>>("PUT", `studio/items/${value.key}`, { value, version });
 export const deleteItem = (key: string) => request<void>("DELETE", `studio/items/${key}`);
+export const saveDrawing = ({ value, version }: Versioned<Drawing>) => request<Versioned<Drawing>>("PUT", `studio/drawn/${value.key}`, { value, version });
+export const deleteDrawing = (key: string) => request<void>("DELETE", `studio/drawn/${key}`);
 export const saveForge = (rules: Versioned<ForgeRules>) => request<Versioned<ForgeRules>>("PUT", "studio/forge", rules);
 export const saveEnchant = ({ value, version }: Versioned<EnchantEntry>) =>
   request<Versioned<EnchantEntry>>("PUT", `studio/enchants/${value.key}`, { value, version });

@@ -18,6 +18,7 @@ import { CamLight, CamWindow } from "./CamWindow";
 import { CharacterWindow } from "./CharacterWindow";
 import { Chat } from "./Chat";
 import { GuildWindow } from "./GuildWindow";
+import { AchievementsWindow } from "./AchievementsWindow";
 import { ActionBar, ButtonWindow } from "./ActionBar";
 import { HotkeyWindow } from "./HotkeyWindow";
 import { draggedItem, isItemDrag, TipArea } from "./items";
@@ -39,7 +40,7 @@ import { useClientEvents } from "./useClient";
 import { WheelWindow } from "./WheelWindow";
 import { Announcement, BossFrame, Darkness, Hint, PartyFrame, PlaceName, QuestTracker, TargetFrame } from "./Hud";
 
-type WindowName = DockName | "character" | "spells" | "bosses" | "bestiary" | "wheel" | "tree" | "quests" | "guild" | "pets" | "store" | "hotkeys" | "bots" | "cam" | "staff";
+type WindowName = DockName | "character" | "spells" | "bosses" | "bestiary" | "wheel" | "tree" | "quests" | "guild" | "pets" | "store" | "hotkeys" | "bots" | "cam" | "achievements" | "staff";
 const WINDOW_KEYS: Record<string, WindowName> = {
   KeyI: "inventory", KeyL: "battle", KeyV: "skills", KeyR: "bosses", KeyY: "bestiary", KeyO: "tracker", KeyC: "character", KeyX: "spells", KeyK: "wheel", KeyZ: "analyser", KeyT: "tree", KeyJ: "quests", KeyU: "guild", KeyP: "pets", KeyB: "store", KeyH: "hotkeys", KeyN: "bots", KeyG: "staff",
 };
@@ -48,7 +49,7 @@ const isDock = (name: WindowName): name is DockName => (DOCKS as WindowName[]).i
 /** What the menu offers, in this order. */
 const MENU: [name: WindowName, label: string][] = [
   ["inventory", "Inventory"], ["backpacks", "Backpacks"], ["battle", "Battle"], ["skills", "Skills"], ["character", "Character"], ["spells", "Spells"], ["tree", "Tree"], ["wheel", "Wheel"], ["quests", "Quests"], ["bosses", "Bosses"], ["bestiary", "Bestiary"], ["tracker", "Tracker"], ["analyser", "Analyser"],
-  ["guild", "Guild"], ["pets", "Pets"], ["store", "Store"], ["bots", "Bots"], ["cam", "Cam"], ["hotkeys", "Hotkeys"], ["staff", "Staff"],
+  ["guild", "Guild"], ["pets", "Pets"], ["achievements", "Achievements"], ["store", "Store"], ["bots", "Bots"], ["cam", "Cam"], ["hotkeys", "Hotkeys"], ["staff", "Staff"],
 ];
 const keyOf = (name: WindowName) => Object.keys(WINDOW_KEYS).find((code) => WINDOW_KEYS[code] === name)?.slice(3);
 
@@ -276,6 +277,7 @@ export function GameScreen({ character, onLeave }: Props) {
               {open === "tree" && <TreeWindow client={client} onClose={close} />}
               {open === "guild" && <GuildWindow client={client} onClose={close} />}
               {open === "pets" && <PetWindow client={client} onClose={close} />}
+              {open === "achievements" && <AchievementsWindow client={client} onClose={close} />}
               {open === "store" && <StoreWindow client={client} onClose={close} />}
               {open === "quests" && <QuestWindow client={client} onClose={close} />}
               {open === "bosses" && <BossWindow client={client} bot={bot} characterId={character.id} onClose={close} />}

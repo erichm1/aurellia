@@ -16,7 +16,7 @@ from collections import Counter
 from . import forge, items
 from .content import AffixDef, ItemDef
 from .creatures import Player
-from .gear import AMMO, BACKPACK, BAG, PLAIN, RARITIES, SLOTS, STAGES, WORN, Item, refits
+from .gear import AMMO, BACKPACK, BAG, PLAIN, RARITIES, SLOTS, STAGES, WORN, Item, gem_effect, made_for, refits, serves, special
 
 MOST_TIMES = 100  # of one recipe at once
 CRAFTED_AHEAD = 10  # how far the level of whoever makes something can lift its item level
@@ -35,15 +35,56 @@ def _fits(affix: AffixDef, kind: ItemDef, rarity: int) -> bool:
     return kind.slot in affix.slots and affix.rank <= rarity
 
 
+def _classes(kind: ItemDef) -> list[frozenset[str]]:
+    """What the classes it is meant for are good at: those that need all of what every one of its kind adds, if there are such."""
+    own = {key for key, value in kind.bonuses.items() if value > 0 and special("ATTRIBUTE", key)}
+    return [good for good in made_for(kind) if own <= good] or list(made_for(kind))
+
+
+def _narrow(classes: list[frozenset[str]], affix: AffixDef) -> list[frozenset[str]]:
+    """Which of these classes it is still good for with another bonus. None: it does not go with the others."""
+    wanted = special(affix.effect, affix.target)
+    return [good for good in classes if not wanted or wanted in good]
+
+
 def _bonuses(world, kind: ItemDef, rarity: int, level: int) -> list[list]:
     """As many different bonuses as the rarity gives, with values that grow with the item level."""
     rules, rng = world.content.workshop.rarity, world.rng
-    left, found = [affix for affix in rules.affixes.values() if _fits(affix, kind, rarity)], []
-    while left and len(found) < rules.ranks[rarity].affixes:
+    left, found, classes = [affix for affix in rules.affixes.values() if _fits(affix, kind, rarity)], [], _classes(kind)
+    while (left := [affix for affix in left if _narrow(classes, affix)]) and len(found) < rules.ranks[rarity].affixes:
         [affix] = rng.choices(left, [affix.weight for affix in left])
         left.remove(affix)
+        classes = _narrow(classes, affix)
         found.append([affix.key, _value(affix, level, rng.randint(affix.low, affix.high))])
     return found
+
+
+def mended(rules, kind: ItemDef, rarity: int, level: int, bonuses: list[list]) -> list[list]:
+    """The same bonuses, but for those that nobody who uses it needs: others that are as strong take their place.
+    It always does the same, and nothing to what is already right."""
+    classes, found = _classes(kind), []
+    for key, value in bonuses:
+        affix = rules.affixes.get(key)
+        fits = _narrow(classes, affix) if affix else classes
+        classes = fits or classes
+        found.append([key, value] if fits else None)
+    for n, (key, value) in enumerate(bonuses):
+        if found[n]:
+            continue
+        old, used = rules.affixes[key], {entry[0] for entry in found if entry}
+        choice = [affix for affix in rules.affixes.values() if affix.key not in used and _fits(affix, kind, rarity) and _narrow(classes, affix)]
+
+        def order(affix):  # something of the same sort, best what all these classes are good at; else what is most common
+            wanted = special(affix.effect, affix.target)
+            return affix.effect != old.effect, bool(wanted) and len(_narrow(classes, affix)) < len(classes), not wanted, -affix.weight
+
+        if choice:
+            new = min(choice, key=order)
+            classes = _narrow(classes, new)
+            low, high, least, most = _value(old, level, old.low), _value(old, level, old.high), _value(new, level, new.low), _value(new, level, new.high)
+            share = min(1, max(0, (value - low) / (high - low))) if high > low else 1
+            found[n] = [new.key, round(least + share * (most - least))]
+    return [entry for entry in found if entry]
 
 
 def _value(affix: AffixDef, level: int, rolled: int) -> int:
@@ -264,6 +305,9 @@ def set_gem(world, player: Player, item_id: int, key: str) -> str | None:
         return "That is not a gem."
     if len(item.gems) >= item.kind.sockets:
         return f"{item.name} has no free socket." if item.kind.sockets else f"{item.kind.name} has no sockets."
+    effect, target, _ = gem_effect(gem, item.kind)
+    if not serves(item.kind, effect, target):
+        return f"{gem.name} adds {target.lower()} here, and nobody who uses {item.kind.name} needs that."
     if problem := forge.missing(player, 0, [(gem, 1)]):
         return problem
     operation = world.journal.operation()

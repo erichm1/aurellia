@@ -8,6 +8,7 @@ from .movement import DIRECTIONS, direction_to, distance, find_path, try_step
 
 GIVE_UP_AFTER = 4.0  # seconds without any way to reach the target
 CROWD_COST = 4.0  # prefer walking around others to waiting behind them
+DIAGONAL_COST = 3.0  # monsters walk straight, and only step diagonally past something that is in the way
 
 
 def think(world, m: Monster) -> None:
@@ -44,7 +45,7 @@ def think(world, m: Monster) -> None:
     if now < m.next_step_at or now < m.busy_until:
         return
     gap = distance(m.x, m.y, target.x, target.y)
-    if m.hp < m.max_hp * m.kind.flee_below:
+    if m.hp < m.max_hp * m.kind.flee_below and m.kind.preferred_range > 1:  # who fights with teeth and claws never backs off
         _step_away(world, m, target)
     elif gap > m.kind.preferred_range or not world.tiles.in_sight(m.x, m.y, target.x, target.y):
         reached = _approach(world, m, target)
@@ -237,13 +238,19 @@ def _enter(world, m: Monster, direction: int) -> bool:
     return True
 
 
+def _straight(m: Monster, goal: tuple[int, int], reach: int) -> list[int]:
+    """The straight steps that bring it closer, best first: it goes on the way it faces for as long as that helps, instead of zigzagging."""
+    dx, dy = goal[0] - m.x, goal[1] - m.y
+    ways = [(abs(dx), 2 if dx > 0 else 6), (abs(dy), 4 if dy > 0 else 0)]
+    return [way for gap, way in sorted(ways, key=lambda it: (it[1] != m.direction, -it[0])) if gap > reach]
+
+
 def _walk_to(world, m: Monster, goal: tuple[int, int], reach: int) -> bool:
     """One step towards a tile. Returns False only when there is no way there at all."""
     if m.path_goal is None or distance(*m.path_goal, *goal) > 1:
         m.path.clear()
     if not m.path:
-        direct = direction_to(m.x, m.y, *goal)
-        if direct is not None and _enter(world, m, direct):
+        if any(_enter(world, m, way) for way in _straight(m, goal, reach)):
             return True
 
         def cost(x, y):
@@ -253,7 +260,7 @@ def _walk_to(world, m: Monster, goal: tuple[int, int], reach: int) -> bool:
                 return None
             return CROWD_COST if (x, y) in world.monster_at else 0
 
-        found = find_path(world.tiles, (m.x, m.y), goal, reach, cost)
+        found = find_path(world.tiles, (m.x, m.y), goal, reach, cost, diagonal=DIAGONAL_COST)
         if found is None:
             m.next_step_at = world.now + 1  # searching is the expensive part, so do not repeat it at once
             return False
@@ -281,10 +288,8 @@ def _step_away(world, m: Monster, target: Player) -> None:
         return (x - target.x) ** 2 + (y - target.y) ** 2
 
     here = (m.x - target.x) ** 2 + (m.y - target.y) ** 2
-    for direction in sorted(range(8), key=score, reverse=True):
-        if score(direction) <= here:
-            break
-        if _enter(world, m, direction):
+    for direction in sorted(range(8), key=lambda way: (way % 2, -score(way))):  # straight if there is any way
+        if score(direction) > here and _enter(world, m, direction):
             return
     world.turn(m, direction_to(m.x, m.y, target.x, target.y))  # cornered
 
@@ -292,10 +297,11 @@ def _step_away(world, m: Monster, target: Player) -> None:
 def _patrol(world, m: Monster) -> None:
     if world.now < m.next_step_at:
         return
-    direction = world.rng.randrange(8)
-    dx, dy = DIRECTIONS[direction]
-    if distance(m.x + dx, m.y + dy, *m.home) <= m.spawn.radius:
-        _enter(world, m, direction)
+    straight, across = [0, 2, 4, 6], [1, 3, 5, 7]
+    world.rng.shuffle(straight)
+    world.rng.shuffle(across)
+    inside = lambda way: distance(m.x + DIRECTIONS[way][0], m.y + DIRECTIONS[way][1], *m.home) <= m.spawn.radius  # noqa: E731
+    any(inside(way) and _enter(world, m, way) for way in straight + across)
     m.next_step_at = world.now + world.rng.uniform(1.5, 5)
 
 

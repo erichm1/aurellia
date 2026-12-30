@@ -22,7 +22,7 @@ MOST_KEYS = 200
 
 
 def load(stored: dict) -> AutoSell:
-    return AutoSell(stored.get("mode", OFF), stored.get("common", False), set(stored.get("keys", ())), stored.get("wear", True), set(stored.get("locked", ())), stored.get("full", True))
+    return AutoSell(stored.get("mode", OFF), stored.get("common", False), set(stored.get("keys", ())), stored.get("wear", True), set(stored.get("locked", ())), stored.get("full", True), stored.get("show", True))
 
 
 def change(world, player: Player, mode: int, common: bool, key: str, on: bool, full: bool | None = None) -> str | None:

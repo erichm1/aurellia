@@ -4,7 +4,7 @@ import { type Arranged, arranged, type Pack, type Purpose } from "./packs";
 import { canComeBack } from "./reconnect";
 import * as p from "../net/protocol";
 import type { Craft, Enchanted } from "../ui/tiers";
-import { type Art, loadArt } from "./art";
+import { type Art, loadArt, refreshArt } from "./art";
 import { Atlas } from "./atlas";
 import { CollisionMap, Glide, NOWHERE, Predictor, stepDuration } from "./movement";
 import { type BattleOptions, inOrder, loadBattle, storeBattle } from "./battle";
@@ -57,6 +57,14 @@ export interface Owned {
 const SOLD_AT_ONCE = 150;
 
 /** What you sell without lifting a finger. */
+export interface Honors {
+  points: number;
+  vip: number;
+  mine: Record<string, number>;
+  account: Record<string, number>;
+  progress: Record<string, number>;
+}
+
 export interface AutoSell {
   /** 0 is off, 1 at merchants, 2 at once when you find it. */
   mode: number;
@@ -69,6 +77,8 @@ export interface AutoSell {
   wear: boolean;
   /** Whether everything that is not locked goes when there is no room left. */
   full: boolean;
+  /** Whether what you wear can be seen on your character. */
+  show: boolean;
   /** Ids of what you have locked: it is not sold, dropped or traded. */
   locked: ReadonlySet<number>;
 }
@@ -133,6 +143,7 @@ interface Events {
   trade: void;
   depot: void;
   autosell: void;
+  honors: void;
   bestiary: void;
   tracker: void;
   /** New sums for the analyser. */
@@ -162,6 +173,8 @@ interface Events {
 
 /** Longest leftover time carried into the next step, so a stalled tab cannot bank steps. */
 const MAX_CARRY_MS = 50;
+/** The steps of others start on a tick of the server, so they come up to this much late. */
+const LATE_STEP_MS = 60;
 
 const RETRY_MS = 1500;
 /** Marked ground counts as dangerous for a moment longer, because the news travels. */
@@ -220,7 +233,9 @@ export class GameClient {
   passives: ReadonlyMap<number, number | null> = new Map();
   /** Gems in the sockets of the tree, by node. */
   augments: ReadonlyMap<number, string> = new Map();
-  autosell: AutoSell = { mode: 0, common: false, keys: new Set(), percent: 0, wear: true, locked: new Set(), full: true };
+  /** What you have achieved, by key and since when, and how far you are with the rest. */
+  honors: Honors = { points: 0, vip: 0, mine: {}, account: {}, progress: {} };
+  autosell: AutoSell = { mode: 0, common: false, keys: new Set(), percent: 0, wear: true, locked: new Set(), full: true, show: true };
   /** How your backpacks are arranged, as the server says. */
   private arrangement: Arranged[] = [];
   /** Everything you know about creatures, once something has asked. */
@@ -282,6 +297,7 @@ export class GameClient {
     trade: new Set(),
     depot: new Set(),
     autosell: new Set(),
+    honors: new Set(),
     bestiary: new Set(),
     tracker: new Set(),
     hunt: new Set(),
@@ -527,7 +543,12 @@ export class GameClient {
   }
 
   /** Whether better things go on by themselves, or "best": now, with everything you carry. */
-  setOutfit(action: "on" | "off" | "best"): void {
+  /** Asks how far you are with your achievements. */
+  askHonors(): void {
+    this.send(p.C_HONORS);
+  }
+
+  setOutfit(action: "on" | "off" | "best" | "show" | "hide"): void {
     this.send(p.C_OUTFIT, action);
   }
 
@@ -993,13 +1014,13 @@ export class GameClient {
   }
 
   private begin(welcome: p.Welcome): void {
-    this.me = this.entity(welcome.you);
+    this.me = this.entity(welcome.you, 0); // your own steps are foretold, never late
     this.maps = welcome.maps;
     this.predictor = new Predictor(NOWHERE, welcome.you.x, welcome.you.y, (x, y) => this.monsterAt(x, y));
   }
 
-  private entity(info: p.EntityInfo): Entity {
-    return { info, glide: new Glide(info.x, info.y, info.dir) };
+  private entity(info: p.EntityInfo, slack = LATE_STEP_MS): Entity {
+    return { info, glide: new Glide(info.x, info.y, info.dir, slack) };
   }
 
   private receive(message: p.ServerMessage): void {
@@ -1027,6 +1048,7 @@ export class GameClient {
         break;
       case p.S_ITEMS:
         void this.loadKinds().catch(() => undefined); // what we know still works
+        void refreshArt().then((art) => (this.art = art), () => undefined);
         break;
       case p.S_NPC:
         this.npc = message[1];
@@ -1049,13 +1071,19 @@ export class GameClient {
         this.tracker = { rows: message[1], echo: message[2] };
         this.emit("tracker", undefined);
         break;
+      case p.S_HONORS: {
+        const [, points, vip, mine, account, progress] = message;
+        this.honors = { points, vip, mine, account, progress };
+        this.emit("honors", undefined);
+        break;
+      }
       case p.S_HUNT:
         this.analysis.learn(message[1], message[2], Date.now());
         this.emit("hunt", undefined);
         break;
       case p.S_AUTOSELL: {
-        const [, mode, common, keys, percent, wear, locked, full] = message;
-        this.autosell = { mode, common, keys: new Set(keys), percent, wear, locked: new Set(locked), full };
+        const [, mode, common, keys, percent, wear, locked, full, show] = message;
+        this.autosell = { mode, common, keys: new Set(keys), percent, wear, locked: new Set(locked), full, show };
         this.emit("autosell", undefined);
         break;
       }

@@ -15,6 +15,12 @@ describe("the experience bonus", () => {
     expect(xpBonus(sheet(20, { XP: [50, 5400] }), null, 5400).parts).toEqual([["Server rate", "20×"]]); // over
   });
 
+  it("names what the VIP level gives", () => {
+    const vip = [10, 20] as [number, number];
+    expect(xpBonus({ ...sheet(36, { XP: [50, 60] }), vip }, null, 0)).toEqual({ percent: 3500, parts: [["Server rate", "20×"], ["Store boost, 1 min", "+50%"], ["VIP 10", "+20%"]] });
+    expect(xpBonus({ ...sheet(1), vip: [0, 0] }, null, 0).parts).toHaveLength(1);
+  });
+
   it("counts the group only while it really shares", () => {
     const party = { shared: true, problem: "", bonus: 35 };
     expect(xpBonus(sheet(2), party, 0)).toEqual({ percent: 170, parts: [["Server rate", "2×"], ["Shared in group", "+35%"]] }); // prettier-ignore

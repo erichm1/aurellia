@@ -4,7 +4,7 @@ import type { GameClient, Owned } from "../game/GameClient";
 import type { Goods, ItemKind } from "../net/api";
 import { BAG, type Npc, WORN } from "../net/protocol";
 import { amount, coinWords, facts, itemName, ThingIcon, ThingName, thingName, TipIcon } from "./items";
-import { type Craft, enchantEffect, gemEffect, improved, itemLevel, melted, PLAIN, RARITIES, refineOdds, STAGES, titled, WEARABLE } from "./tiers";
+import { type Craft, enchantEffect, gemEffect, improved, itemLevel, melted, PLAIN, RARITIES, refineOdds, serves, STAGES, titled, WEARABLE } from "./tiers";
 import { useClientEvents } from "./useClient";
 import { affordable, byName, Price, Result } from "./WorkshopParts";
 
@@ -355,7 +355,9 @@ function Sockets({ client, npc }: Props) {
                         {gem.name} <small>{enchantEffect(does, does.value)}</small>
                       </span>
                       <small>×{client.spare(gem.key)}</small>
-                      <button onClick={() => client.craft(npc, "set", item.id, gem.key)}>Set</button>
+                      <button disabled={!serves(kind, does)} title={serves(kind, does) ? undefined : "Of no use to anybody who can use this"} onClick={() => client.craft(npc, "set", item.id, gem.key)}>
+                        Set
+                      </button>
                     </li>
                   );
                 })}

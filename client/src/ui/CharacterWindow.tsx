@@ -1,8 +1,11 @@
+import { useEffect, useState } from "react";
 import type { GameClient } from "../game/GameClient";
+import { type Deaths, getDeaths } from "../net/api";
 import { ATTRIBUTE_CAP, ATTRIBUTES, SKILLS } from "../net/protocol";
 import { enchantEffect, LEECHES, powerText } from "./tiers";
 import { useClientEvents } from "./useClient";
 import { Window } from "./Window";
+import { amount } from "./words";
 
 const EFFECTS = [
   "Sword, axe and club damage",
@@ -13,18 +16,66 @@ const EFFECTS = [
   "Critical hit chance",
 ];
 
+/** How long the server may take until a death is stored. */
+const STORED_MS = 2000;
+
+/** Who killed you, when, where and what it cost, the latest first. */
+function DeathList({ client }: { client: GameClient }) {
+  const [deaths, setDeaths] = useState<Deaths | null>(null);
+  const { id } = client.me.info;
+  useEffect(() => {
+    const load = () => void getDeaths(id).then(setDeaths, () => undefined);
+    let timer = 0;
+    load();
+    const stop = client.on("died", () => {
+      timer = window.setTimeout(load, STORED_MS);
+    });
+    return () => {
+      stop();
+      clearTimeout(timer);
+    };
+  }, [client, id]);
+  if (!deaths) return null;
+  return (
+    <>
+      <h3>
+        Deaths <small>{amount(deaths.count)}</small>
+      </h3>
+      {!deaths.count && <p className="muted">None since deaths are being written down.</p>}
+      <ul className="deaths">
+        {deaths.latest.map((it) => (
+          <li key={it.died_at}>
+            <small>{new Date(it.died_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</small>
+            <span>
+              Killed at level {amount(it.level)} by <strong>{it.killer}</strong>
+              {it.map && ` in ${it.map}`}
+            </span>
+            <small className="muted">{it.xp_lost ? `Lost ${amount(it.xp_lost)} experience${it.levels_lost ? ` and ${amount(it.levels_lost)} level${it.levels_lost > 1 ? "s" : ""}` : ""}` : "Lost nothing"}</small>
+          </li>
+        ))}
+      </ul>
+      {deaths.count > deaths.latest.length && <small className="muted">The latest {deaths.latest.length}.</small>}
+    </>
+  );
+}
+
 export function CharacterWindow({ client, onClose, onWheel }: { client: GameClient; onClose: () => void; onWheel: () => void }) {
   useClientEvents(client, "sheet");
   const sheet = client.sheet;
   if (!sheet) return null;
+  const used = sheet.attributes.reduce((sum, value) => sum + value, 0);
   return (
     <Window title="Character" onClose={onClose}>
       <p>
         Level {sheet.level} {sheet.class}
+        {sheet.vip[0] > 0 && <span className="vip"> VIP {sheet.vip[0]}</span>}
         {sheet.ascension > 0 && <span className="bonus"> Ascended {["once", "twice"][sheet.ascension - 1] ?? `${sheet.ascension} times`}</span>}
       </p>
       <h3>
-        Attributes <small>{sheet.points} points to spend</small>
+        Attributes{" "}
+        <small>
+          {amount(used)} of {amount(ATTRIBUTE_CAP)} used, {amount(sheet.points)} to spend
+        </small>
       </h3>
       <table>
         <tbody>
@@ -42,7 +93,15 @@ export function CharacterWindow({ client, onClose, onWheel }: { client: GameClie
                 </th>
                 <td className="number">
                   {value}
-                  {sheet.bonuses[i] !== 0 && <span className="bonus"> {sheet.bonuses[i] > 0 ? "+" : ""}{sheet.bonuses[i]}</span>}
+                  {value + sheet.bonuses[i] > ATTRIBUTE_CAP ? (
+                    <span className="bonus" title={`${value} of your own and ${sheet.bonuses[i]} from what you wear, but no more than ${ATTRIBUTE_CAP} count`}>
+                      {" "}
+                      {value < ATTRIBUTE_CAP && `+${ATTRIBUTE_CAP - value} `}
+                      limit
+                    </span>
+                  ) : (
+                    sheet.bonuses[i] !== 0 && <span className="bonus"> {sheet.bonuses[i] > 0 ? "+" : ""}{sheet.bonuses[i]}</span>
+                  )}
                 </td>
                 <td className="steps">
                   {[1, 10, 100, 1000].map((step) => (
@@ -63,7 +122,8 @@ export function CharacterWindow({ client, onClose, onWheel }: { client: GameClie
       </table>
       <p>
         <small>
-          The limit is {ATTRIBUTE_CAP}, including what your equipment adds. Points above 1000 count half, and above 2000 a quarter.
+          All six together can have {amount(ATTRIBUTE_CAP)} points. What your equipment adds comes on top, but no attribute counts for more than {amount(ATTRIBUTE_CAP)}. Points above 1,000 in one count half,
+          and above 2,000 a quarter.
         </small>{" "}
         <button className="link" onClick={onWheel}>
           Wheel of destiny{sheet.wheel_points > 0 && ` (${sheet.wheel_points} points)`}
@@ -115,6 +175,7 @@ export function CharacterWindow({ client, onClose, onWheel }: { client: GameClie
           Current rates: experience {sheet.rates[0]}×, skills {sheet.rates[1]}×, magic {sheet.rates[2]}×, loot {sheet.rates[3]}×
         </small>
       </p>
+      <DeathList client={client} />
     </Window>
   );
 }

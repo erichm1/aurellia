@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { roundUp } from "../src/admin/LineChart";
-import { moveDay } from "../src/admin/RankingPage";
+import { change, moveDay } from "../src/admin/RankingPage";
 import { dayName, describe as say, duration, short } from "../src/admin/words";
 
 describe("the staff log in words", () => {
@@ -26,6 +26,12 @@ it("goes through the days of the ranking", () => {
   expect([moveDay("2026-12-28", -7), moveDay("2026-12-28", 7), moveDay("2026-03-01", -1)]).toEqual(["2026-12-21", "2027-01-04", "2026-02-28"]);
   expect(dayName("2026-12-28")).toBe("Mon 28 Dec");
   expect([0, 950, 1_240_000_000].map(short)).toEqual(["0", "950", "1.24B"]);
+});
+
+it("points up or down in the ranking", () => {
+  expect(change(1_240_000, 0)).toEqual({ by: 1_240_000, text: "▲ 1.24M", tone: "up" });
+  expect(change(2, 5)).toEqual({ by: -3, text: "▼ 3", tone: "down" });
+  expect([change(0, 0), change(7, 7)]).toEqual([null, null]);
 });
 
 it("writes durations", () => {

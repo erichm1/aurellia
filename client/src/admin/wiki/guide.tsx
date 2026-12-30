@@ -1,5 +1,6 @@
 // The articles of the wiki. Every number that staff can change comes from the content, not from the text.
 import type { ReactNode } from "react";
+import { ATTRIBUTE_CAP } from "../../net/protocol";
 import { capital } from "../../ui/items";
 import { bonusText, CLASSES, enchantEffect, powerText, RARITIES, STAGES } from "../../ui/tiers";
 import { duration, number } from "../words";
@@ -132,6 +133,43 @@ export const ARTICLES: Article[] = [
   },
   // -------------------------------------------------------------- characters
   {
+    key: "achievements", title: "Achievements and VIP", icon: "star-fill", group: "Your character", about: "What there is to achieve, and what VIP 0 to 15 gives",
+    body: ({ content: { achievements, vip } }) => (
+      <>
+        <p>
+          Achievements bring points for the <strong>VIP level</strong> of the account, and so does every crown spent in the store. The level counts for all characters of the account.
+          What somebody did before counts at once. Computer players earn none.
+        </p>
+        <Rows heads={["VIP", "#Points", "#Experience", "#Skills", "#Loot", "#Lost by dying"]}>
+          {vip.map((level, n) => (
+            <tr key={level.points}>
+              <td><strong>{n}</strong></td>
+              <td className="number">{level.points.toLocaleString("en")}</td>
+              <td className="number">+{level.xp}%</td>
+              <td className="number">+{level.skill}%</td>
+              <td className="number">+{level.loot}%</td>
+              <td className="number">−{level.death}%</td>
+            </tr>
+          ))}
+        </Rows>
+        {[false, true].map((account) => (
+          <div key={String(account)}>
+            <h3>{account ? "Once for the whole account" : "For every character, each for itself"}</h3>
+            <Rows heads={["Achievement", "What to do", "#VIP points"]}>
+              {achievements.filter((it) => it.account === account).map((it) => (
+                <tr key={it.key}>
+                  <td><strong>{it.name}</strong></td>
+                  <td className="wide">{it.description}</td>
+                  <td className="number">{it.points}</td>
+                </tr>
+              ))}
+            </Rows>
+          </div>
+        ))}
+      </>
+    ),
+  },
+  {
     key: "wheel", title: "Wheel of destiny", icon: "bullseye", group: "Your character", about: "Four sides, and an ultimate spell on each",
     body: ({ content: { wheel }, className }) => (
       <>
@@ -165,6 +203,10 @@ export const ARTICLES: Article[] = [
     key: "tree", title: "Passive tree", icon: "diagram-3-fill", group: "Your character", about: "Two thousand nodes, and what the keystones do",
     body: ({ content: { tree } }) => (
       <>
+        <p>
+          The tree has points of its own. Those for the six attributes are others: five for every level, spent in the Character window. All six
+          attributes together can have {number(ATTRIBUTE_CAP)}, and equipment, the tree and gems add to that, up to {number(ATTRIBUTE_CAP)} for a single one.
+        </p>
         <p>
           Every level gives {tree.per_level === 1 ? "a point" : `${tree.per_level} points`}, and each ascension {tree.per_ascension} more. They are spent in a web of {number(tree.size)} nodes, where each class begins in another place. A small step adds {tree.attribute} to an attribute. A <strong>socket</strong> makes a gem count{" "}
           {times(tree.socket)} as much as in armor. Forgetting is free below level {tree.free_until}. With many points, the tree can fill itself.
@@ -378,6 +420,7 @@ export const ARTICLES: Article[] = [
             ))}
           </Rows>
           <h3>Bonuses</h3>
+          <p>Items only get what their class can use. A weapon can have its own skill and attribute, but not those of others: a sword never has axe skill. Clothes for one class suit that class, and on things for everybody the bonuses go together. The same goes for gems and enchantments.</p>
           <Rows heads={["Name", "What it does", "Appears from", "On"]}>
             {rarities.affixes.map((it) => (
               <tr key={it.key}>

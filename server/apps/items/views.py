@@ -39,6 +39,13 @@ class WheelView(APIView):
         return Response(GameRules.of("wheel"))
 
 
+class AchievementsView(APIView):
+    """What there is to achieve, and what every VIP level takes and gives."""
+
+    def get(self, request):
+        return Response({"achievements": GameRules.of("achievements"), "vip": GameRules.of("vip")})
+
+
 class TreeView(APIView):
     def get(self, request):
         return Response(GameRules.of("tree") | {"caps": EFFECTS})

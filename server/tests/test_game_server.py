@@ -320,7 +320,7 @@ async def test_edits_reach_players_without_a_restart(
         [maps] = await client.until(p.S_MAP)
         assert maps[0]["checksum"] != old and [m["slot"] for m in maps] == list(range(len(sync.read("world.json")["maps"])))
         assert server.world.tiles.walkable(48, 43) and not any(m.x < 1024 for m in server.world.monsters.values())
-        assert server.world.players[character.pk].look == {"sprite": "warrior"}
+        assert server.world.players[character.pk].look["sprite"] == "warrior"
         await client.send(p.C_MOVE, 1, 0)
         await client.until(p.S_STATE, lambda s: "a" in s)  # still connected and walking
 

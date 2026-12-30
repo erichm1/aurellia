@@ -7,7 +7,7 @@ import { itemAction } from "../src/game/GameClient";
 import type { EnchantEntry, ForgeRules, ItemEntry, ItemKind } from "../src/net/api";
 import { SLOTS } from "../src/net/protocol";
 import { coinWords, facts, SKILL_NAMES, SLOT_NAMES } from "../src/ui/items";
-import { enchantEffect, improved, mostTiers, tierEffect, tierPrice, timeLeft } from "../src/ui/tiers";
+import { enchantEffect, improved, mostTiers, serves, tierEffect, tierPrice, timeLeft } from "../src/ui/tiers";
 
 const all = items as unknown as ItemEntry[];
 const find = (key: string) => all.find((item) => item.key === key)!;
@@ -84,5 +84,21 @@ describe("coins", () => {
 
   it("have a picture each", () => {
     for (const sprite of ["coins", "silver_coins", "crystal_coins", "purple_coins"]) expect(tileset.items).toHaveProperty(sprite);
+  });
+});
+
+describe("what is of use to whoever wears it", () => {
+  const kind = (key: string) => all.find((item) => item.key === key)!;
+  const skill = (target: string) => ({ effect: "SKILL", target });
+  const attribute = (target: string) => ({ effect: "ATTRIBUTE", target });
+
+  it("is only what goes with a weapon", () => {
+    expect(["SWORD", "AXE", "DISTANCE"].map((target) => serves(kind("riven_blade"), skill(target)))).toEqual([true, false, false]);
+    expect(["STRENGTH", "DEXTERITY", "INTELLIGENCE", "LUCK"].map((target) => serves(kind("riven_fists"), attribute(target)))).toEqual([true, true, false, true]);
+    expect(serves(kind("riven_bow"), { effect: "DAMAGE", target: "FIRE" })).toBe(true);
+  });
+  it("is what suits the class, and anything on what everybody can wear", () => {
+    expect([serves(kind("mystic_robe"), attribute("INTELLIGENCE")), serves(kind("mystic_robe"), attribute("STRENGTH"))]).toEqual([true, false]);
+    expect([serves(kind("scout_hood"), skill("AXE")), serves(kind("riven_helm"), skill("AXE"))]).toEqual([false, true]);
   });
 });

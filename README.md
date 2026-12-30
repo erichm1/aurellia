@@ -1,8 +1,30 @@
+[![Tests and builds](https://img.shields.io/github/actions/workflow/status/erichm1/aurellia/release.yml?branch=main&label=tests%20and%20builds&logo=githubactions&logoColor=white)](https://github.com/erichm1/aurellia/actions/workflows/release.yml)
+[![release](https://img.shields.io/github/v/release/erichm1/aurellia?label=release&color=blue)](https://github.com/erichm1/aurellia/releases/latest)
+[![Released](https://img.shields.io/github/release-date/erichm1/aurellia?label=released&color=blue)](https://github.com/erichm1/aurellia/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/erichm1/aurellia/total?label=downloads&color=blue)](https://github.com/erichm1/aurellia/releases)
+
+[![Windows](https://img.shields.io/github/v/release/erichm1/aurellia?label=Windows&color=0078D4)](https://github.com/erichm1/aurellia/releases/latest)
+[![Mac](https://img.shields.io/github/v/release/erichm1/aurellia?label=Mac&color=555555&logo=apple&logoColor=white)](https://github.com/erichm1/aurellia/releases/latest)
+[![Linux](https://img.shields.io/github/v/release/erichm1/aurellia?label=Linux&color=E3A008&logo=linux&logoColor=white)](https://github.com/erichm1/aurellia/releases/latest)
+
+![Python](https://img.shields.io/badge/python-3.15-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/django-6.1-092E20?logo=django&logoColor=white)
+![SQLite](https://img.shields.io/badge/sqlite-3-003B57?logo=sqlite&logoColor=white)
+![React](https://img.shields.io/badge/react-19-087EA4?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-7-3178C6?logo=typescript&logoColor=white)
+![Phaser](https://img.shields.io/badge/phaser-4-8B3FBF)
+![Electron](https://img.shields.io/badge/electron-45-47848F?logo=electron&logoColor=white)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
+
+<p align="center"><img src="desktop/build/icon.png" alt="Aurellia" width="96"></p>
+
 # Aurellia
 
 A 2D tile-based online RPG. Django + SQLite for accounts, a Python WebSocket
 server that decides everything that happens in the world, and a Phaser + React
 client.
+
+**[Download the newest version](https://github.com/erichm1/aurellia/releases/latest)** for Windows, Mac or Linux: see [The desktop program](#the-desktop-program).
 
 ## Settings and secrets
 
@@ -115,7 +137,8 @@ Every class has weapons of its own: swords, axes and clubs for vanguards, bows w
 rangers, wands for arcanists, rods for wardens and fist weapons for monks.
 
 Rare equipment has an **item level**, which depends on the monster that left it and on its rarity.
-A higher one makes it stronger, and sets the level you need to wear it.
+A higher one makes it stronger, and sets the level you need to wear it. Its bonuses, enchantments and gems are always of use to
+whoever wears it: a sword never raises Axe or Distance skill, and what only one class can wear raises only what that class fights with.
 
 In the chat, click a name to write to that player, invite, ignore or report them.
 **All** shows every channel and talks to those nearby. Group and guild have a tab
@@ -137,6 +160,9 @@ You are always in the middle of the small map. A click on it walks there, and th
 Now and then a monster appears as an **elite**, with 3 times the damage and health, or as an
 **infernal** one, with 10 times. They give much more experience, gold and loot, and
 better rarities. When an infernal one appears, everybody is told.
+
+Monsters walk straight and turn as little as they have to; they only step diagonally past something that is in the way. Those that
+fight close come right up to you and never back off, the others keep their distance.
 
 ### Bosses and raids
 
@@ -299,6 +325,24 @@ Pets are won over with an item and come along (P). They gain levels and evolve t
 level 100, Master Orin lets you **ascend**: you go back to level 60 and are stronger for
 good.
 
+### What others see of your equipment
+
+Your character is drawn with what you wear: weapon, shield, helmet, armour, legs, boots and backpack, in the colours of the item's
+picture. **Show what I wear on my character** in the inventory turns it off, and then you look like your outfit.
+
+### Attributes
+
+Every level gives five points for the attributes, under **Character**. All six together can have 3,000, so you choose what you are
+good at; points above 1,000 in one count half, and above 2,000 a quarter. What equipment adds comes on top, up to 3,000 for a single one.
+
+### Achievements and VIP
+
+**Achievements** in the menu has those of characters, which every one of your characters can earn for itself, and those of the
+account, which are earned once by whichever character gets there. What you did before counts. Each brings points for the **VIP
+level** of the account, 0 to 15, and so does every crown spent in the store. The level gives all your characters more experience,
+faster skills and more loot, and dying costs less. The lists are in `content/achievements.json` and `content/vip.json`;
+run `manage.py sync_content` after changing them. Computer players earn nothing.
+
 ### Market and store
 
 The market opens from any depot chest. What you offer is kept there while you are
@@ -392,6 +436,11 @@ craftsmen do, **Elites** how often stronger monsters appear and how strong they 
 learned something that you take away gets the points back. `tools\make_tree.py` draws the
 original tree again and replaces yours.
 
+**Sprites** is a pixel editor for your own creatures, outfits and pictures of items. Start with an empty picture, one of the game's
+own or a PNG file, draw the twelve pictures of a creature (four directions, each standing and with either foot in front), and watch it walk beside it.
+Afterwards you can choose it for monsters, pets and items, and players can wear outfits. What you draw is kept in
+`content/drawn.json`, apart from the game's own sprites, so `tools\make_sprites.py` never touches it. A sprite that is in use cannot be deleted.
+
 The studio writes the files in `content`, which are what the game is built from.
 The last 40 versions of each file are kept in `server/data/content-backups`; to go
 back, copy one over the file in `content` and run `manage.py sync_content`.
@@ -419,7 +468,8 @@ the confirmation emails.
 a service that watches it. Logs are in `server/data/logs`.
 
 **Ranking** in the staff panel lists the best players with the experience and the level-ups of each day (by the
-server's clock), week by week; the page of a character shows its last two weeks.
+server's clock), week by week, with a green ▲ for whoever went up and a red ▼ for whoever lost more than they gained by dying; the page of a character shows its last two weeks,
+and its deaths: when, by whom, where and what each cost. Players see their own in the **Character** window.
 
 **Economy** in the staff panel compares what players own with the item and gold logs, all at one moment, so
 it is right while they hunt. Computer players are left out, because their loot is never logged.
@@ -551,6 +601,7 @@ The load test uses its own temporary database.
 | `server/game/generator.py` | Families and fighting styles for generated monsters |
 | `content` | Maps, classes, monsters, items, quests, spells, the wheel, the store and sprites |
 | `tools/make_sprites.py` | Cuts the sprites out of `tools/art`; add new ones here |
+| `tools/creatures.py` | Models the monsters the art shows from one side only, so that they turn and walk; used by the one above |
 | `docs/schema.sql` | Approved database design for all phases |
 
 `tools/make_map.py --overwrite` builds the starter map again from scratch, and

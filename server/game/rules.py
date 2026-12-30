@@ -1,7 +1,7 @@
 """Every number that shapes progression and combat. Pure functions, no state."""
 
 ATTRIBUTES = ("STRENGTH", "DEXTERITY", "INTELLIGENCE", "VITALITY", "DEFENSE", "LUCK")
-ATTRIBUTE_CAP = 3000
+ATTRIBUTE_CAP = 3000  # of points in all attributes together, and of what a single one counts for with everything that adds to it
 POINTS_PER_LEVEL = 5
 
 SKILLS = ("MELEE", "SWORD", "AXE", "CLUB", "DISTANCE", "SHIELDING", "MAGIC")
@@ -25,6 +25,11 @@ def total_attribute(base: int, bonus: int = 0, cap_override: bool = False) -> in
     Higher classes get more out of each point (`scale` below), never more points.
     """
     return base + bonus if cap_override else min(base + bonus, ATTRIBUTE_CAP)
+
+
+def room(attributes: dict[str, int], overrides=frozenset()) -> int:
+    """How many more points all attributes together can take. What staff allowed past the cap does not count."""
+    return max(0, ATTRIBUTE_CAP - sum(value for key, value in attributes.items() if key not in overrides))
 
 
 def effective(value: int) -> float:

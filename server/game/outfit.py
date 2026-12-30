@@ -17,7 +17,7 @@ from math import log
 from . import combat, forge, items, rules
 from . import protocol as p
 from .creatures import Player
-from .gear import AMMO, BACKPACK, BAG, MAIN_HAND, OFF_HAND, SLOTS, WORN, Item, improved, refits, unusable
+from .gear import AMMO, BACKPACK, BAG, MAIN_HAND, OFF_HAND, SLOTS, WORN, Item, gem_effect, improved, refits, serves, unusable
 
 MAGIC = ("FIRE", "ICE", "NATURE", "ARCANE", "HOLY")
 BLOWS = 0.6  # how much of what hurts somebody comes from weapons and claws
@@ -78,7 +78,7 @@ def _moving(player: Player, old: Item | None, new: Item) -> tuple[list[str], lis
         return gems, stay, fresh, left
     kinds, enchants = player.workshop.gems.kinds, player.workshop.enchants
     for key in sorted((key for key in stay if key in kinds), key=lambda key: -kinds[key].gem.grade):
-        if len(gems) < new.kind.sockets:
+        if len(gems) < new.kind.sockets and serves(new.kind, *gem_effect(kinds[key], new.kind)[:2]):
             stay.remove(key)
             gems.append(key)
     for entry in sorted(left, key=lambda entry: (-entry[1], -entry[2])):
@@ -234,7 +234,7 @@ def tick(world, player: Player) -> None:
 
 
 def change(world, player: Player, action: str) -> str | None:
-    """Switches it on or off, or looks through everything they carry right now."""
+    """Switches it on or off, shows or hides what they wear, or looks through everything they carry right now."""
     if action == "best":
         if player.trade:
             return "Finish your trade first."
@@ -242,7 +242,10 @@ def change(world, player: Player, action: str) -> str | None:
             return None
         player.next_look_at = world.now + PAUSE
         return None if look(world, player, player.carried()) else "You already wear the best you have."
-    player.autosell.wear = action == "on"
+    if action in ("show", "hide"):
+        player.autosell.show, player.look_changed = action == "show", True
+    else:
+        player.autosell.wear = action == "on"
     player.autosell_changed = True
     world.journal.autosell(player)
     return None

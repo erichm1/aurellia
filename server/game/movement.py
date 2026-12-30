@@ -48,14 +48,17 @@ def find_path(
     reach: int,
     cost: Callable[[int, int], float | None],
     limit: int = 400,
+    diagonal: float = DIAGONAL_FACTOR,
 ) -> list[int] | None:
     """Directions that bring you within `reach` tiles of the goal, or None if there is no way.
 
     `cost` gives the extra price of entering a tile, or None if it is forbidden.
+    `diagonal` is the price of a diagonal step. From 2 on, two straight steps are never worse.
     """
 
     def remaining(x, y):
-        return max(0, distance(x, y, *goal) - reach)
+        dx, dy = max(0, abs(x - goal[0]) - reach), max(0, abs(y - goal[1]) - reach)
+        return dx + dy if diagonal >= 2 else max(dx, dy)
 
     came: dict[tuple[int, int], tuple[tuple[int, int], int]] = {}
     best = {start: 0.0}
@@ -80,7 +83,7 @@ def find_path(
             extra = cost(*there)
             if extra is None:
                 continue
-            price = best[here] + (DIAGONAL_FACTOR if direction % 2 else 1) + extra
+            price = best[here] + (diagonal if direction % 2 else 1) + extra
             if price < best.get(there, float("inf")):
                 best[there] = price
                 came[there] = here, direction

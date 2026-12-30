@@ -66,6 +66,18 @@ export function improved<T extends ItemEntry>(kind: T, shop: Partial<Workshop> |
 /** What a gem does in some item. */
 export const gemEffect = (gem: ItemEntry, slot: string | undefined): Bonus => gem.gem![slot === "MAIN_HAND" ? "weapon" : "armor"];
 
+/** The attributes and skills that go with each kind of weapon, and what each class is good at. */
+const WEAPONS: Record<string, string[]> = { SWORD: ["STRENGTH", "SWORD"], AXE: ["STRENGTH", "AXE"], CLUB: ["STRENGTH", "CLUB"], MELEE: ["STRENGTH", "DEXTERITY", "MELEE"], DISTANCE: ["DEXTERITY", "DISTANCE"], MAGIC: ["INTELLIGENCE", "MAGIC"] };
+const GOOD_AT: Record<string, string[]> = { vanguard: ["STRENGTH", "SWORD", "AXE", "CLUB", "SHIELDING"], ranger: WEAPONS.DISTANCE, arcanist: WEAPONS.MAGIC, warden: WEAPONS.MAGIC, monk: WEAPONS.MELEE };
+const SPECIAL = new Set(Object.values(GOOD_AT).flat());
+
+/** Whether a gem or an enchantment is of any use to somebody who can use an item. The server has the last word. */
+export function serves(kind: ItemEntry, { effect, target = "" }: { effect: string; target?: string }): boolean {
+  if ((effect !== "ATTRIBUTE" && effect !== "SKILL") || !SPECIAL.has(target)) return true;
+  if (kind.weapon_skill && WEAPONS[kind.weapon_skill]) return WEAPONS[kind.weapon_skill].includes(target);
+  return !kind.vocations?.length || kind.vocations.some((key) => !GOOD_AT[key] || GOOD_AT[key].includes(target));
+}
+
 /** The odds of a step of refining, in percent. A ward turns every harm into "nothing happens". */
 export function refineOdds(step: Workshop["refining"]["levels"][number], ward: boolean): [text: string, percent: number, good: boolean | null][] {
   const [fail, down, broken] = [step.fail_bp, step.downgrade_bp, step.break_bp];

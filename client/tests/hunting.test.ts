@@ -60,7 +60,7 @@ describe("containers", () => {
 
   it("mark what is sold by itself", () => {
     const sells = (key: string, more = {}) => sellsItself(client, { ...thing(1, key, p.BAG, 0), ...more } as never);
-    client.autosell = { mode: 0, common: true, keys: new Set(["bone"]), percent: 80, wear: true, locked: new Set(), full: false };
+    client.autosell = { mode: 0, common: true, keys: new Set(["bone"]), percent: 80, wear: true, locked: new Set(), full: false, show: true };
     expect(sells("bone")).toBe(false);
     client.autosell = { ...client.autosell, mode: 1 };
     expect([sells("bone"), sells("helmet"), sells("bag"), sells("dust")]).toEqual([true, true, false, false]);

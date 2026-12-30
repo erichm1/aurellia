@@ -21,6 +21,8 @@ interface Props {
   staff: boolean;
 }
 
+const dressed = ({ outfit, vocation, worn }: Character): Look => ({ ...(outfit ?? vocation.look), ...(Object.keys(worn ?? {}).length > 0 && { worn }) });
+
 export function CharacterScreen({ username, onPlay, onLogout, staff }: Props) {
   const [characters, setCharacters] = useState<Character[] | null>(null);
   const [vocations, setVocations] = useState<Vocation[]>([]);
@@ -122,7 +124,7 @@ export function CharacterScreen({ username, onPlay, onLogout, staff }: Props) {
           <ul className="characters">
             {characters.map((character) => (
               <li key={character.id}>
-                <LookView look={character.outfit ?? character.vocation.look} />
+                <LookView look={dressed(character)} />
                 <div>
                   <strong>{character.name}</strong>
                   <small>

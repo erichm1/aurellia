@@ -4,7 +4,7 @@ import random
 import time
 from collections import Counter, defaultdict, deque
 
-from . import ai, bestiary, bosses, combat, cpu, endurance, forge, packs, party, passives, pets, quests, rules, tree, wheel
+from . import achievements, ai, bestiary, bosses, combat, cpu, endurance, forge, packs, party, passives, pets, quests, rules, tree, wheel
 from .content import Content, MonsterDef, NpcDef, Rates, SpawnDef, StrainDef, fingerprint
 from .creatures import VIEW_X, VIEW_Y, Creature, Echo, Monster, Npc, Player
 from .echoes import Echoes
@@ -128,6 +128,7 @@ class World:
                 for item in place.values():
                     item.kind = content.items.get(item.kind.key, item.kind)
             player.workshop, player.wheel, player.tree = content.workshop, content.wheel, content.tree
+            achievements.welcome(self, player)
             player.vocation = content.vocations.get(player.vocation.key, player.vocation)
             player.town = content.towns.get(player.town_id, player.town)
             player.quests_changed |= player.quests.keys()
@@ -137,7 +138,7 @@ class World:
             packs.tidy(self, player)
             player.recompute()
             passives.tidy(self, player)
-            self.set_look(player, player.outfit or player.vocation.look)
+            self.set_look(player, player.dressed())
             if self.tides.settle(player.x, player.y) != (player.x, player.y):
                 self.teleport(player, player.x, player.y)
             if not tiles.walkable(player.x, player.y) and not self.noclip(player):
@@ -222,6 +223,7 @@ class World:
             if not self.tiles.walkable(creature.x, creature.y):  # the map changed since the last visit
                 creature.x, creature.y = creature.town
             self.players[creature.id] = creature
+            creature.look, creature.look_changed = creature.dressed(), False
             if creature.cpu:
                 self.minds[creature.id] = cpu.Mind(self, creature)
                 self.journal.unlogged.add(creature.id)
@@ -311,8 +313,8 @@ class World:
         return combat.cast(self, player, spell, spot) if spell else "You do not know that spell."
 
     def spend_points(self, player: Player, attribute: str, amount: int) -> int:
-        """Raise an attribute, never past the points available or the cap. Returns points spent."""
-        spent = max(0, min(amount, player.points, rules.ATTRIBUTE_CAP - player.attributes[attribute]))
+        """Raise an attribute, never past the points available or what all attributes together may have. Returns points spent."""
+        spent = 0 if attribute in player.overrides else max(0, min(amount, player.points, rules.room(player.attributes, player.overrides)))
         if spent:
             player.points -= spent
             player.attributes[attribute] += spent
@@ -367,6 +369,9 @@ class World:
             player.ack = player.ack or (seq, player.x, player.y)  # stairs have already answered
         for player in list(self.players.values()):
             combat.update_player(self, player)
+            if player.look_changed:
+                player.look_changed = False
+                self.set_look(player, player.dressed())
         for monster in list(self.monsters.values()):
             if now >= monster.next_think_at and monster.id in self.monsters:
                 ai.think(self, monster)
@@ -693,10 +698,10 @@ class World:
         return self.rates.get(kind, level, time.time())
 
     def rate_for(self, player: Player, kind: str) -> float:
-        """With what they bought in the store."""
+        """With what they bought in the store and what their VIP level gives."""
         percent, until = player.boosts.get(kind, (0, 0.0))
         boost = 1 + percent / 100 if percent and time.time() < until else 1
-        return round(self.rate(kind, player.level) * boost, 4)
+        return round(self.rate(kind, player.level) * boost * achievements.boost(self, player, kind), 4)
 
     def take_update(self, player: Player) -> dict | None:
         """Everything that changed for this player since the last call."""
@@ -772,7 +777,7 @@ class World:
             "xp": player.xp,
             "xp_from": rules.xp_for_level(player.level),
             "xp_to": rules.xp_for_level(player.level + 1),
-            "points": player.points,
+            "points": min(player.points, rules.room(player.attributes, player.overrides)),  # only those that can still be spent
             "passives": tree.points(player.tree, player),
             "wheel": [player.destiny.get(key, 0) for key in rules.ATTRIBUTES],
             "wheel_points": wheel.left(player.wheel, player),
@@ -790,4 +795,5 @@ class World:
             "added": player.added_damage,
             "rates": [self.rate_for(player, kind) for kind in ("XP", "SKILL", "MAGIC", "LOOT")],
             "boosts": player.boosts,
+            "vip": [player.vip, achievements.perks(self, player).xp],
         }

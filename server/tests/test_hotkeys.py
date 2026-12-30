@@ -1,6 +1,8 @@
+from importlib import import_module
 from io import StringIO
 
 import pytest
+from django.apps import apps
 from django.core.management import CommandError, call_command
 from django.db import IntegrityError, transaction
 
@@ -150,6 +152,24 @@ def test_database_enforces_the_rules_too(mine):
             row.save()
     CharacterAttribute.objects.create(character=character, key="LUCK", base_value=3001, cap_override=True)
     assert Character.objects.count() == 1
+
+
+def test_too_many_attribute_points_are_given_back(make_account, make_character):
+    give_back = import_module("apps.characters.migrations.0022_attribute_limit").give_back
+    many, few, staff = (make_character(make_account(name), name=name.capitalize()) for name in ("many", "few", "staff"))
+    start = many.vocation.base_attributes
+    for character in (many, few, staff):
+        CharacterAttribute.objects.bulk_create(CharacterAttribute(character=character, key=key, base_value=value) for key, value in start.items())
+    for character, values in ((many, {"LUCK": 3000, "VITALITY": 400}), (few, {"LUCK": 2000}), (staff, {"LUCK": 9000})):
+        for key, value in values.items():
+            character.attributes.filter(key=key).update(base_value=value, cap_override=character == staff)
+        Character.objects.filter(pk=character.pk).update(attribute_points=7)
+    give_back(apps, None)
+    for character in (many, few, staff):
+        character.refresh_from_db()
+    assert dict(many.attributes.values_list("key", "base_value")) == start
+    assert many.attribute_points == 7 + 3400 - start["LUCK"] - start["VITALITY"]
+    assert few.attribute_points == staff.attribute_points == 7 and few.attributes.get(key="LUCK").base_value == 2000
 
 
 def test_rates_command(content):

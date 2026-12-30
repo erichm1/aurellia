@@ -15,7 +15,7 @@ PERMISSIONS = {
     "players.edit": "Change characters, their items and their gold",
     "players.override_cap": "Raise attributes past the cap of 3000",
     "items.test": "Give out test items",
-    "crowns.edit": "Give and take crowns, the currency of the store",
+    "crowns.edit": "Give and take crowns, the currency of the store, and VIP points",
     "reports.handle": "Handle reports from players",
     "logs.view": "Read the staff, item, gold and chat logs",
     "roles.manage": "Give and take staff roles",

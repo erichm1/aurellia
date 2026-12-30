@@ -94,11 +94,64 @@ def test_ranged_monster_keeps_its_distance():
 def test_flees_when_nearly_dead():
     world, me = make_world(), make_player(x=20, y=20)
     world.add(me)
-    goblin = add_monster(world, 21, 20, flee_below=0.2, hp=100)
-    run(world, 1)
-    goblin.hp = 10
-    run(world, 2)
-    assert gap(goblin, me) > 3
+    slinger = add_monster(world, 21, 20, flee_below=0.2, hp=100, preferred_range=4, abilities=(ability(kind="RANGED", range=6),))
+    run(world, 0.2)
+    slinger.hp = 10
+    run(world, 3)
+    assert gap(slinger, me) > 4
+
+
+def test_who_fights_close_never_backs_off():
+    world, me = make_world(), make_player(x=20, y=20)
+    world.add(me)
+    wolf = add_monster(world, 24, 23, flee_below=0.5, hp=100)
+    wolf.hp = 5
+    run(world, 4)
+    assert gap(wolf, me) == 1 and me.hp < me.max_hp
+
+
+def steps(world, monster, seconds, each=lambda: None):
+    """Every step it takes, as how far it goes on both axes."""
+    found, last = [], [(monster.x, monster.y)]
+
+    def look():
+        each()
+        if (monster.x, monster.y) != last[0]:
+            found.append((monster.x - last[0][0], monster.y - last[0][1]))
+            last[0] = monster.x, monster.y
+
+    run(world, seconds, each=look)
+    return found
+
+
+def test_walks_straight_and_by_the_shortest_way():
+    for dx, dy in ((5, 5), (5, 3), (-4, 5), (2, -5), (-5, -1), (0, 5)):
+        world, me = make_world(), make_player(x=20, y=20)
+        world.add(me)
+        wolf = add_monster(world, 20 + dx, 20 + dy)
+        taken = steps(world, wolf, 5)
+        assert all(0 in step for step in taken), (dx, dy)
+        assert len(taken) == max(0, abs(dx) - 1) + max(0, abs(dy) - 1) and gap(wolf, me) == 1
+        assert sum(a != b for a, b in zip(taken, taken[1:])) <= 1  # it turns once, and does not zigzag
+
+
+def test_steps_diagonally_only_past_something_in_the_way():
+    world, me = make_world("." * 20, "." * 20, "." * 20), make_player(x=4, y=1)
+    world.add(me)
+    for y in (0, 1):
+        add_monster(world, 9, y, step_ms=60_000, aggro_range=0)
+    wolf = add_monster(world, 10, 1, step_ms=300)
+    taken = steps(world, wolf, 6)
+    assert gap(wolf, me) == 1
+    assert sum(0 not in step for step in taken) <= 1  # past the two, and straight from there
+
+
+def test_strolls_straight():
+    world, me = make_world(), make_player(x=20, y=20)
+    world.add(me)
+    rat = add_monster(world, 28, 20, radius=3, aggro_range=1)
+    taken = steps(world, rat, 60)
+    assert len(taken) > 5 and all(0 in step for step in taken)
 
 
 def test_switches_target():

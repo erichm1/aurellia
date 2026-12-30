@@ -46,7 +46,10 @@ class Batch:
     arranged: list[tuple[int, list]] = field(default_factory=list)  # character, how its backpacks are arranged
     books: list[tuple[int, dict]] = field(default_factory=list)  # character, what it has killed
     trials: list[tuple[int, dict, int]] = field(default_factory=list)  # character, how far it is in its ordeals, best room of endurance
-    progress: list[tuple] = field(default_factory=list)  # character, day, and what came on top: experience, level-ups
+    progress: list[tuple] = field(default_factory=list)  # character, day, and what came on top: experience, level-ups, and how much of each deaths took
+    vips: list[tuple[int, int]] = field(default_factory=list)  # character, VIP points its account has now
+    achievements: list[tuple] = field(default_factory=list)  # character, key, whether for its account, when
+    deaths: list[tuple] = field(default_factory=list)  # character, killer, map, level before it, levels and experience lost, when
     guilds: list[tuple] = field(default_factory=list)  # id, name, tag, notice, members as (character, rank). Nobody left: gone
 
 
@@ -80,6 +83,9 @@ class Journal:
         self._trials: dict[int, object] = {}  # likewise
         self._taken_trials: dict[int, object] = {}
         self._progress: dict[tuple[int, date], list[int]] = {}  # by player and day, since the last save
+        self._vips: dict[int, object] = {}  # players by id
+        self._achievements: list[tuple] = []
+        self._deaths: list[tuple] = []
         self._guilds: dict[int, object] = {}
         self._item_log: list[tuple] = []
         self._gold_log: list[tuple] = []
@@ -104,7 +110,7 @@ class Journal:
             self._items or self._purses or self._kits or self._item_log or self._gold_log
             or self._quests or self._chests or self._lockouts or self._classes or self._ascended or self._pets or self._passives
             or self._offers or self._parcels or self._crowns or self._boosts or self._guilds
-            or self._timers or self._kills or self._autosell or self._books or self._trials or self._arranged or self._destinies or self._progress
+            or self._timers or self._kills or self._autosell or self._books or self._trials or self._arranged or self._destinies or self._progress or self._vips or self._achievements or self._deaths
         )  # fmt: skip
 
     # ---------------------------------------------------------------- record
@@ -192,6 +198,15 @@ class Journal:
         self._crowns[player.id] = player
         self._crown_log.append((operation, player.id, delta, player.crowns, reason, detail))
 
+    def vip(self, player) -> None:
+        self._vips[player.id] = player
+
+    def death(self, player, *what) -> None:
+        self._deaths.append((player.id, *what))
+
+    def achievement(self, player, key: str, account: bool, at: float) -> None:
+        self._achievements.append((player.id, key, account, at))
+
     def boosts(self, player) -> None:
         self._boosts[player.id] = player
 
@@ -213,12 +228,12 @@ class Journal:
     def guild(self, guild) -> None:
         self._guilds[guild.id] = guild
 
-    def progress(self, player, xp: int, levels: int) -> None:
+    def progress(self, player, xp: int = 0, levels: int = 0, lost_xp: int = 0, lost_levels: int = 0) -> None:
         """For the ranking: added to what they have done today."""
-        self._add_progress((player.id, date.today()), (xp, levels))
+        self._add_progress((player.id, date.today()), (xp, levels, lost_xp, lost_levels))
 
-    def _add_progress(self, key: tuple[int, date], more: tuple[int, int]) -> None:
-        self._progress[key] = [a + b for a, b in zip(self._progress.get(key, (0, 0)), more, strict=True)]
+    def _add_progress(self, key: tuple[int, date], more: tuple[int, ...]) -> None:
+        self._progress[key] = [a + b for a, b in zip(self._progress.get(key, (0, 0, 0, 0)), more, strict=True)]
 
     # ------------------------------------------------------------------ save
 
@@ -264,6 +279,9 @@ class Journal:
             books=[(player.id, player.book.stored()) for player in self._books.values()],
             trials=[(player.id, ordeals.stored(player.trials), player.endurance) for player in self._trials.values()],
             progress=[(*key, *done) for key, done in self._progress.items()],
+            vips=[(player.id, player.vip_points) for player in self._vips.values()],
+            achievements=self._achievements,
+            deaths=self._deaths,
             guilds=[(g.id, g.name, g.tag, g.notice, [(m.id, m.rank) for m in g.members.values()]) for g in self._guilds.values()],
         )
         self._taken = self._items, self._purses, self._kits, self._quests, self._chests, self._lockouts, self._classes
@@ -274,6 +292,7 @@ class Journal:
         self._taken_arranged, self._arranged = self._arranged, {}
         self._taken_destinies, self._destinies = self._destinies, {}
         self._taken_trials, self._trials = self._trials, {}
+        self._taken_vips, self._vips, self._achievements, self._deaths = self._vips, {}, [], []
         self._progress = {}
         self._quests, self._chests, self._lockouts, self._classes = {}, {}, {}, {}
         self._offers, self._parcels, self._crowns, self._boosts, self._crown_log = {}, {}, {}, {}, []
@@ -291,8 +310,11 @@ class Journal:
         self._arranged = self._taken_arranged | self._arranged
         self._destinies = self._taken_destinies | self._destinies
         self._trials = self._taken_trials | self._trials
-        for player_id, day, xp, levels in batch.progress:
-            self._add_progress((player_id, day), (xp, levels))
+        self._vips = self._taken_vips | self._vips
+        self._achievements = batch.achievements + self._achievements
+        self._deaths = batch.deaths + self._deaths
+        for player_id, day, *done in batch.progress:
+            self._add_progress((player_id, day), tuple(done))
         self._ascended = ascended | self._ascended
         self._pets = pets | self._pets
         self._passives = passives | self._passives

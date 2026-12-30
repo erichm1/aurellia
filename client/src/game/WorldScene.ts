@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import type { MovementKeys } from "../input/keyboard";
 import * as p from "../net/protocol";
-import { FACING, FRAME, ITEM_SIZE, itemFrame, lookKey, paint } from "./art";
+import { FACING, FRAME, ITEM_SIZE, itemFrame, lookKey, paint, shape, wingbeat } from "./art";
 import type { Entity, GameClient } from "./GameClient";
 import { follow, type Follower } from "./movement";
 import { strainColor } from "./strains";
@@ -86,7 +86,6 @@ export class WorldScene extends Phaser.Scene {
   create(): void {
     this.textures.addImage("ground", this.client.art.ground);
     this.textures.addSpriteSheet("objects", this.client.art.objects, { frameWidth: FRAME, frameHeight: FRAME });
-    this.textures.addSpriteSheet("items", this.client.art.items, { frameWidth: ITEM_SIZE, frameHeight: ITEM_SIZE });
     this.drawMap();
     const mark = (color: number) =>
       this.add.rectangle(0, 0, TILE - 2, TILE - 2).setStrokeStyle(2, color).setDepth(DEPTH.floor).setVisible(false);
@@ -199,7 +198,7 @@ export class WorldScene extends Phaser.Scene {
     for (const [tile, { x, y, icon }] of piles) {
       if (this.piles.has(tile)) continue;
       const frame = itemFrame(art, kinds, icon);
-      const picture = this.add.image(this.left(x + 0.5), this.top(y + 0.55), "items", frame).setDepth(DEPTH.floor + 1);
+      const picture = this.add.image(this.left(x + 0.5), this.top(y + 0.55), this.itemSheet(), frame).setDepth(DEPTH.floor + 1);
       this.piles.set(tile, { icon, picture });
     }
   }
@@ -301,13 +300,11 @@ export class WorldScene extends Phaser.Scene {
     const py = Math.round(this.top(glide.y + 1));
     const px = right - avatar.middle;
 
-    // Alternate legs on successive tiles, standing straight in between.
-    const stride = Math.round(glide.x) + Math.round(glide.y);
-    const frame = glide.moving && glide.progress < 0.7 ? 1 + (Math.abs(stride) % 2) : 0;
+    const frame = this.client.art.tileset.looks[info.look.sprite]?.flies ? wingbeat(now + info.id * 97) : glide.leg;
     const depth = depthAt(glide.x - this.client.origin[0], glide.y - this.client.origin[1]) + 0.02;
     const alpha = entity === this.client.me && this.client.modes.includes("ghost") ? 0.45 : info.echo ? 0.4 + 0.15 * Math.sin(now / 350) : 1;
     avatar.mount = this.beast(avatar.mount, info.mount);
-    if (avatar.mount) this.place(avatar.mount.sprite, glide.x, glide.y, glide.direction, frame).setDepth(depth - 0.005).setAlpha(alpha);
+    if (avatar.mount) this.place(avatar.mount.sprite, glide.x, glide.y, glide.direction, glide.leg).setDepth(depth - 0.005).setAlpha(alpha);
     const raised = avatar.mount ? Math.round(avatar.mount.height * SADDLE) : 0;
     avatar.sprite
       .setFrame(FACING[glide.direction] * 3 + (raised ? 0 : frame)) // whoever rides keeps their legs still
@@ -359,7 +356,8 @@ export class WorldScene extends Phaser.Scene {
     }
     const at = follow(avatar.pet?.at ?? null, glide);
     avatar.pet = { beast, at };
-    const frame = at.moving ? 1 + (Math.floor(at.walked * 2) % 2) : 0;
+    const flies = this.client.art.tileset.looks[beast.look.sprite]?.flies;
+    const frame = flies ? wingbeat(this.time.now) : at.moving ? [1, 0, 2, 0][Math.floor(at.walked * 2) % 4] : 0;
     this.place(beast.sprite, at.x, at.y, at.direction, frame).setAlpha(alpha);
     beast.sprite.setDepth(depthAt(at.x - this.client.origin[0], at.y - this.client.origin[1]) + 0.01);
   }
@@ -390,15 +388,23 @@ export class WorldScene extends Phaser.Scene {
   private dress(avatar: Avatar, { info: { look } }: Entity): void {
     avatar.look = look;
     const scale = (look.scale ?? 100) / 100;
-    const info = this.client.art.tileset.looks[look.sprite];
+    const info = shape(this.client.art, look);
     avatar.sprite.setTexture(this.painted(look), 0).setScale(scale);
-    avatar.headroom = (info?.height ?? 40) * scale + 2;
-    avatar.middle = (FRAME - (info?.center ?? 48)) * scale - (scale - 1) * 10;
+    avatar.headroom = info.height * scale + 2;
+    avatar.middle = (FRAME - info.center) * scale - (scale - 1) * 10;
+  }
+
+  /** The name of the texture with all items. There is another one once somebody has drawn new ones. */
+  private itemSheet(): string {
+    const { items, version } = this.client.art;
+    const key = `items:${version}`;
+    if (!this.textures.exists(key)) this.textures.addSpriteSheet(key, items as HTMLImageElement, { frameWidth: ITEM_SIZE, frameHeight: ITEM_SIZE });
+    return key;
   }
 
   /** The name of the texture that shows a look. */
   private painted(look: Look): string {
-    const key = `look:${lookKey(look)}`;
+    const key = `look:${this.client.art.version}:${lookKey(look)}`;
     if (!this.textures.exists(key)) {
       const texture = this.textures.addCanvas(key, paint(this.client.art, look))!;
       for (let i = 0; i < 12; i++) texture.add(i, 0, i * FRAME, 0, FRAME, FRAME);

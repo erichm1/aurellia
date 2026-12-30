@@ -12,6 +12,7 @@ class Account(AbstractBaseUser):
     is_active = models.BooleanField(default=True)
     max_characters = models.PositiveSmallIntegerField(default=8)
     crowns = models.PositiveBigIntegerField(default=0)  # for the store; only the game server changes them
+    vip_points = models.PositiveBigIntegerField(default=0)  # from achievements and the store, likewise; see game/achievements.py
     cpu = models.CharField(max_length=30, blank=True)  # the class that the computer plays with it; empty for people
     created_at = models.DateTimeField(auto_now_add=True)
 

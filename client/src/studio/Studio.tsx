@@ -10,6 +10,7 @@ import { MonsterEditor } from "./MonsterEditor";
 import { PetEditor } from "./PetEditor";
 import { QuestEditor } from "./QuestEditor";
 import { RaidEditor } from "./RaidEditor";
+import { SpriteEditor } from "./SpriteEditor";
 import { StoreEditor } from "./StoreEditor";
 import { StrainEditor } from "./StrainEditor";
 import { TierEditor } from "./TierEditor";
@@ -17,7 +18,7 @@ import { TreeEditor } from "./TreeEditor";
 import { WheelEditor } from "./WheelEditor";
 import "./studio.css";
 
-const TABS = { map: "Maps", quests: "Quests", classes: "Classes", monsters: "Monsters", bosses: "Bosses", raids: "Raids", strains: "Elites", echoes: "Echo raids", bestiary: "Bestiary", items: "Items", tiers: "Tiers", enchants: "Enchantments", refining: "Refining", rarities: "Rarities", gems: "Gems", recipes: "Recipes", evolution: "Evolution", pets: "Pets", wheel: "Wheel", tree: "Passive tree", store: "Store" };
+const TABS = { map: "Maps", quests: "Quests", classes: "Classes", monsters: "Monsters", bosses: "Bosses", raids: "Raids", strains: "Elites", echoes: "Echo raids", bestiary: "Bestiary", items: "Items", sprites: "Sprites", tiers: "Tiers", enchants: "Enchantments", refining: "Refining", rarities: "Rarities", gems: "Gems", recipes: "Recipes", evolution: "Evolution", pets: "Pets", wheel: "Wheel", tree: "Passive tree", store: "Store" };
 type Tab = keyof typeof TABS;
 
 export default function Studio({ onClose }: { onClose: () => void }) {
@@ -65,6 +66,7 @@ export default function Studio({ onClose }: { onClose: () => void }) {
       {studio && tab === "quests" && <QuestEditor studio={studio} onStudio={setStudio} {...shared} />}
       {studio && tab === "classes" && <ClassEditor studio={studio} onStudio={setStudio} {...shared} />}
       {studio && tab === "items" && <ItemEditor studio={studio} onStudio={setStudio} {...shared} />}
+      {studio && tab === "sprites" && <SpriteEditor studio={studio} onStudio={setStudio} {...shared} />}
       {studio && tab === "tiers" && <TierEditor studio={studio} onStudio={setStudio} {...shared} />}
       {studio && tab === "enchants" && <EnchantEditor studio={studio} onStudio={setStudio} {...shared} />}
       {studio && tab === "refining" && <RefiningEditor studio={studio} onStudio={setStudio} {...shared} />}

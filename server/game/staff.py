@@ -30,7 +30,7 @@ def edit(world, player: Player, changes: dict) -> dict[str, list]:
         if vocation is None:
             raise Refused("There is no such class.")
         player.vocation = vocation
-        world.set_look(player, player.outfit or vocation.look)
+        player.look_changed = True
     level = changes.get("level", player.level)
     if level != player.level:
         player.level, player.xp = level, rules.xp_for_level(level)

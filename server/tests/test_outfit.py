@@ -294,3 +294,27 @@ def test_the_stronger_of_two_wins_in_every_slot():
         me.places[WORN][SLOTS.index(slot)] = Item(500, weak, 1, WORN, SLOTS.index(slot))
         me.recompute()
         assert outfit.is_find(me, Item(501, strong, 1)) and not outfit.is_find(me, Item(502, dataclasses.replace(weak), 1))
+
+
+def test_others_see_what_somebody_wears():
+    world, me = start(RAG, bag=[(COAT, 1)])
+    pictures = {kind.key: dataclasses.replace(kind, sprite=f"{kind.key}_picture") for kind in (RAG, COAT)}
+    for item in me.carried() + [me.places[WORN][CHEST]]:
+        item.kind = pictures[item.kind.key]
+    other = make_player(2, 6, 6)
+    world.add(other)
+    me.recompute()
+    run(world, 0.1, start=world.now)
+    assert me.look == me.vocation.look | {"worn": {"CHEST": "rag_picture"}}
+    other.spawned.clear()
+    [coat] = [i for i in me.places[BAG].values() if i.kind.key == "coat"]
+    assert items.equip(world, me, coat) is None
+    run(world, 0.1, start=world.now)
+    assert other.spawned[me.id]["look"]["worn"] == {"CHEST": "coat_picture"}
+    assert outfit.change(world, me, "hide") is None
+    run(world, 0.1, start=world.now)
+    assert me.look == me.vocation.look and other.spawned[me.id]["look"] == me.look and me.autosell.wear
+    assert not autosell.load(me.autosell.stored()).show
+    assert outfit.change(world, me, "show") is None
+    run(world, 0.1, start=world.now)
+    assert me.look["worn"] == {"CHEST": "coat_picture"}

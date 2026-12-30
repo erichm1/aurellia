@@ -4,6 +4,9 @@ from rest_framework import serializers
 
 from apps.world import looks
 
+from game.content import SLOTS
+from game.creatures import VISIBLE
+
 from .models import Character, Spell, Vocation
 
 RESERVED = re.compile(r"\b(admin|god|gm|cm|gamemaster|moderator|tutor|system|server|support)\b", re.IGNORECASE)
@@ -32,13 +35,22 @@ class SpellSerializer(serializers.ModelSerializer):
 class CharacterSerializer(serializers.ModelSerializer):
     vocation = VocationSerializer(read_only=True)
     online = serializers.SerializerMethodField()
+    worn = serializers.SerializerMethodField()
 
     class Meta:
         model = Character
-        fields = ["id", "name", "level", "vocation", "outfit", "online", "last_seen_at"]
+        fields = ["id", "name", "level", "vocation", "outfit", "worn", "online", "last_seen_at"]
 
     def get_online(self, character) -> bool:
         return character.lease_token is not None
+
+    def get_worn(self, character) -> dict[str, str]:
+        """The pictures of what others see on them, by slot, as in Player.dressed."""
+        if not character.autosell.get("show", True):
+            return {}
+        slots = {SLOTS.index(slot): slot for slot in VISIBLE}
+        worn = character.items.filter(place=1, slot__in=slots).order_by("slot").values_list("slot", "item_def__sprite")
+        return {slots[slot]: sprite for slot, sprite in worn}
 
 
 class OutfitField(serializers.Field):

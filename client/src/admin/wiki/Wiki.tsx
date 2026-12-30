@@ -297,7 +297,7 @@ function MonsterPage({ monster: it }: { monster: MonsterEntry }) {
             <Fact name="Armor">{number(it.armor ?? 0)}</Fact>
             <Fact name="Time for a step">{seconds(it.step_ms)}</Fact>
             <Fact name="Notices you from">{it.aggro_range ? `${it.aggro_range} tiles` : "It leaves you alone"}</Fact>
-            {!!it.flee_hp_bp && <Fact name="Runs away below">{it.flee_hp_bp / 100}% health</Fact>}
+            {!!it.flee_hp_bp && (it.preferred_range ?? 1) > 1 && <Fact name="Runs away below">{it.flee_hp_bp / 100}% health</Fact>}
             {!!it.enrage_seconds && <Fact name="Loses patience after">{duration(it.enrage_seconds)}</Fact>}
             {step && <Fact name="Bestiary">{`${step.name}, ${step.kills.map(number).join(" / ")} kills`}</Fact>}
           </dl>
