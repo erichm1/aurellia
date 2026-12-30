@@ -51492,5 +51492,34 @@
       }
     ],
     "enrage_seconds": 1800
+  },
+  {
+    "key": "training_dummy",
+    "name": "Training Dummy",
+    "look": {
+      "sprite": "training_dummy"
+    },
+    "level": 1,
+    "hp_max": 100000,
+    "xp_reward": 0,
+    "step_ms": 1000,
+    "armor": 0,
+    "aggro_range": 0,
+    "leash_range": 1,
+    "retarget_rule": "NEAREST",
+    "is_dummy": true,
+    "abilities": [
+      {
+        "key": "swing_back",
+        "kind": "MELEE",
+        "element": "PHYSICAL",
+        "power_min": 1,
+        "power_max": 1,
+        "cooldown_ms": 2000
+      }
+    ],
+    "gold_min": 0,
+    "gold_max": 0,
+    "loot": []
   }
 ]

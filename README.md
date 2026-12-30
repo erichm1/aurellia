@@ -171,6 +171,11 @@ the cavebot. You can go on playing meanwhile, and end it with Skip or Escape. **
 Rivermeet is a walled town with a gate on each side, four of them, and towers on its corners. Its houses have floors, furniture and roofs. The roof of
 a house lifts when you go in and closes behind you, and nobody sees from outside who is under it. Some houses have a second storey, up the stairs.
 
+In the south-east corner a small gate leads to the **training yard**, with nine dummies and a drill master, Harl. Hitting a dummy trains whatever you hit it
+with: sword, axe, club, fist or distance, and with a wand or rod magic. It strikes back at everybody who trains on it, near or far, so shielding grows as well, with or
+without a shield. Its blows never take you below 90% of your health. A dummy heals itself every second, so nobody can destroy it, and it pays neither experience nor
+loot. Training costs no arrows or bolts for ordinary attacks and does not count as a fight. In the studio any monster can be made a **training dummy**.
+
 Stairs, holes, ladders, ropes and portals lead to other maps. The Sunken Crypt is a
 dungeon: it takes a Bone Key, every group gets its own copy, and after beating the
 boss you have to wait before you can go in again. People with a **!** have a quest, and with a **?**
@@ -646,7 +651,7 @@ The load test uses its own temporary database.
 | `docs/schema.sql` | Approved database design for all phases |
 
 `tools/make_map.py --overwrite` builds the starter map again from scratch, and
-loses every change made to it. `tools/make_town.py --overwrite` then puts the town of Rivermeet there, with its walls, houses and roofs, and makes the floors upstairs.
+loses every change made to it. `tools/make_town.py --overwrite` then puts the town of Rivermeet there, with its walls, houses, roofs and training yard, and makes the floors upstairs.
 
 `tools/make_ordeals.py`, `make_wilds.py` and `make_endurance.py` have made the great quests, the wild regions
 with the floors below World's End, and the rooms of the Endless Stair. With `--overwrite` they make them again and lose

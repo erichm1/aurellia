@@ -69,7 +69,7 @@ def guide(density: int) -> dict:
         ],
         "spawns": [
             at(row) | {"monster": row.monster.key, "radius": row.radius, "amount": crowd(row), "seconds": row.respawn_seconds}
-            for row in MonsterSpawn.objects.select_related("monster", "map")
+            for row in MonsterSpawn.objects.filter(monster__is_dummy=False).select_related("monster", "map")
         ],
         "places": [
             {"slot": slots[zone.map_id], "key": zone.key, "x1": zone.x1, "y1": zone.y1, "x2": zone.x2, "y2": zone.y2}

@@ -659,6 +659,8 @@ export interface MonsterEntry {
   retarget_ms?: number;
   retarget_rule?: string;
   is_boss?: boolean;
+  /** To train on: it cannot be destroyed and pays nothing. */
+  is_dummy?: boolean;
   /** Hits far harder after fighting this long. 0 for never. */
   enrage_seconds?: number;
   phases?: Phase[];

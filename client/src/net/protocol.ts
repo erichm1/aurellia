@@ -119,6 +119,8 @@ export interface EntityInfo {
   boss: boolean;
   /** For elite and infernal monsters: which kind, and how many times harder they hit. */
   strain?: [name: string, times: number];
+  /** Something to train on: it cannot be destroyed. */
+  dummy?: boolean;
   /** For bosses: percent of health at which each phase begins. */
   phases?: number[];
   /** Somebody in town to talk to. */
@@ -339,7 +341,8 @@ export interface Sheet {
 export const ATTRIBUTES = ["Strength", "Dexterity", "Intelligence", "Vitality", "Defense", "Luck"];
 /** Of points in all attributes together, and of what a single one counts for. */
 export const ATTRIBUTE_CAP = 3000;
-export const SKILLS = ["Unarmed", "Sword", "Axe", "Club", "Distance", "Shielding", "Magic"];
+/** Only monks fight with their fists: for everybody else the first one is not shown. */
+export const SKILLS = ["Fist", "Sword", "Axe", "Club", "Distance", "Shielding", "Magic"];
 
 // Where an item can be.
 export const BAG = 0;

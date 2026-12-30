@@ -429,6 +429,7 @@ CREATURES = {
     "husher": ("Husher", None),
     "chain_warden": ("Chain warden", None),
     "nightmare_lord": ("Lord of nightmares", None),
+    "training_dummy": ("Training dummy", None),
 }
 FLIES = {"bird", "wasp", "watcher"}  # their wings never rest
 

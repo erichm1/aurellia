@@ -800,7 +800,7 @@ export class Bot {
     const others = [...client.others.values()];
     const monsters = others.filter((entity) => {
       const { info } = entity;
-      if (!info.monster || this.ignored.has(info.id) || (this.settings.avoid.includes(plainName(info)) && !this.inStair)) return false;
+      if (!info.monster || info.dummy || this.ignored.has(info.id) || (this.settings.avoid.includes(plainName(info)) && !this.inStair)) return false;
       const far = apart(info.x, info.y, x, y);
       const asked = wanted?.has(plainName(info));
       const hunted = this.hunts(info);

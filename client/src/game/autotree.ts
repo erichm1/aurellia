@@ -1,7 +1,7 @@
 // Spends points in the passive tree by itself: again and again the way on which each point is worth the most.
 
 import { getTree } from "../net/api";
-import { ATTRIBUTE_CAP, ATTRIBUTES, SKILLS, SLOTS, WORN } from "../net/protocol";
+import { ATTRIBUTE_CAP, ATTRIBUTES, SLOTS, WORN } from "../net/protocol";
 import type { GameClient } from "./GameClient";
 import { type Family, family, type Learned, Web } from "./passives";
 
@@ -66,7 +66,7 @@ export function fillTree(web: Web, start: number, taken: Learned, points: number
       const fits =
         effect === "ATTRIBUTE" ? taste.attributes[ATTRIBUTES.findIndex((name) => name.toUpperCase() === target)]
         : effect === "DAMAGE" ? (target === taste.element ? 1 : taste.skill === "MAGIC" ? 0.5 : 0.25)
-        : effect === "SKILL" ? (target === taste.skill || SKILLS[0].toUpperCase() === target && taste.skill === "MELEE" ? 1.5 : target === "SHIELDING" && taste.shield ? 0.8 : target === "MAGIC" ? 0.4 : 0.05)
+        : effect === "SKILL" ? (target === taste.skill ? 1.5 : target === "SHIELDING" && taste.shield ? 0.8 : target === "MAGIC" ? 0.4 : 0.05)
         : 1; // prettier-ignore
       const group = effect === "SKILL" && target === taste.skill ? "attack" : familyOf(effect);
       weights.set(key, (found = SMALL[effect] ? (fits * focus[group]) / SMALL[effect] : 0));

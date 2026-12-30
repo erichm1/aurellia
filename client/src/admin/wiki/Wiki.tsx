@@ -294,6 +294,7 @@ function MonsterPage({ monster: it }: { monster: MonsterEntry }) {
             <Fact name="Level">{it.level}</Fact>
             <Fact name="Health">{number(it.hp_max)}</Fact>
             <Fact name="Experience">{number(it.xp_reward)}</Fact>
+            {it.is_dummy && <Fact name="Training dummy">It cannot be destroyed, and hits back gently</Fact>}
             <Fact name="Armor">{number(it.armor ?? 0)}</Fact>
             <Fact name="Time for a step">{seconds(it.step_ms)}</Fact>
             <Fact name="Notices you from">{it.aggro_range ? `${it.aggro_range} tiles` : "It leaves you alone"}</Fact>

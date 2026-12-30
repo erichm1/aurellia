@@ -55,6 +55,7 @@ class Model:
     def __init__(self, heading, seed=1):
         self.forward, self.right = HEADINGS[heading]
         self.ox, self.oy = 46, 46
+        self.lean = LEAN, LEAN  # less to the left for what is tall and thin, or it seems to fall over
         self.face = heading != "north"  # from behind there are no eyes to see
         self.color = {}
         self.depth = {}
@@ -65,7 +66,7 @@ class Model:
     def view(self, f, s, z):
         (fx, fy), (rx, ry) = self.forward, self.right
         x, y = f * fx + s * rx, f * fy + s * ry
-        return ROOM + self.ox + x - LEAN * z, ROOM + self.oy + y - LEAN * z, z + LEAN * (x + y)
+        return ROOM + self.ox + x - self.lean[0] * z, ROOM + self.oy + y - self.lean[1] * z, z + LEAN * (x + y)
 
     def new_part(self):
         """What belongs to different parts gets a dark line in between."""
@@ -121,6 +122,15 @@ class Model:
                 w = ((b[0] - a[0]) * (py - a[1]) - (px - a[0]) * (b[1] - a[1])) / area
                 if v >= -0.02 and w >= -0.02 and v + w <= 1.02:
                     self.put(x, y, a[2] + v * (b[2] - a[2]) + w * (c[2] - a[2]), self.shade(colors, 0.55 - v * 0.35 - dim, rough), part)
+        return part
+
+    def disc(self, at, radius, colors, part=None, rough=0.3, dim=0.0):
+        """A flat round plate that looks the way the model does."""
+        f, s, z = at
+        part = part or self.new_part()
+        rim = [(f, s + math.cos(a * math.pi / 8) * radius, z + math.sin(a * math.pi / 8) * radius) for a in range(17)]
+        for a, b in zip(rim, rim[1:]):
+            self.skin((a, b, at), colors, part, rough, dim)
         return part
 
     def dot(self, at, color, reach=1.5):

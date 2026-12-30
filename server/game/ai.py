@@ -1,6 +1,6 @@
 """What monsters decide to do: patrol, chase, keep their distance, flee, cast and go home."""
 
-from . import bosses, combat
+from . import bosses, combat, training
 from . import protocol as p
 from .content import AbilityDef
 from .creatures import Monster, Player
@@ -12,6 +12,9 @@ DIAGONAL_COST = 3.0  # monsters walk straight, and only step diagonally past som
 
 
 def think(world, m: Monster) -> None:
+    if m.kind.dummy:
+        training.think(world, m)
+        return
     now = world.now
     m.next_think_at = now + 0.1
     if m.returning:

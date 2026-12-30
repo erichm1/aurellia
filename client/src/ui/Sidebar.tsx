@@ -40,7 +40,7 @@ function SkillsPanel({ client, onMore }: { client: GameClient; onMore: () => voi
   const [earned, needed] = [sheet.xp - sheet.xp_from, Math.max(1, sheet.xp_to - sheet.xp_from)];
   const missing = Math.ceil((10000 * (needed - earned)) / needed) / 100; // never 0 before the level is there
   const rows: [name: string, value: number, extra: number, percent: number | null][] = [
-    ...SKILLS.map((name, i): [string, number, number, number] => [name, sheet.skills[i][0], sheet.skill_bonuses[i], sheet.skills[i][1]]),
+    ...SKILLS.map((name, i): [string, number, number, number] => [name, sheet.skills[i][0], sheet.skill_bonuses[i], sheet.skills[i][1]]).filter(([name]) => name !== "Fist" || client.line.includes("monk")),
     ["Armor", sheet.armor, 0, null],
     ["Life leech %", sheet.powers.LIFE_LEECH ?? 0, 0, null],
     ["Mana leech %", sheet.powers.MANA_LEECH ?? 0, 0, null],

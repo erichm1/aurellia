@@ -571,6 +571,7 @@ class MonsterDef:
     boss: bool = False
     phases: tuple[PhaseDef, ...] = ()
     enrage: float = 0.0  # bosses only: seconds until it becomes far too strong; 0 is never
+    dummy: bool = False  # to train on; see training.py
     gold: tuple[int, int] = (0, 0)
     loot: tuple[LootDef, ...] = ()
 

@@ -44,8 +44,8 @@ def test_the_monk_rises_twice_and_has_weapons(content):
 
 def test_fists_train_their_own_skill_and_work_with_spells():
     wraps = item_kind("wraps", "MAIN_HAND", attack=17, weapon_skill="MELEE", two_handed=True)
-    world = make_world(items=(wraps,), spells=[spell(1, scaling="WEAPON", range=1, power=1.6, element="PHYSICAL")])
-    me = make_player(x=5, y=5, wearing=(wraps,))
+    world = make_world(items=(wraps,), spells=[spell(1, scaling="WEAPON", range=1, power=1.6, element="PHYSICAL", vocations=frozenset({"monk"}))])
+    me = make_player(x=5, y=5, vocation=replace(FIGHTER, key="monk", skill_factors={"MELEE": 1.1, "SWORD": 1.4, "MAGIC": 1.5}), wearing=(wraps,))
     world.add(me)
     rat = add_monster(world, 6, 5, hp=10_000, abilities=())
     world.set_target(me, rat.id)

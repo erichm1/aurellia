@@ -12,6 +12,7 @@ from game.tilemap import MapError, TileMap
 WALL = (27, 21, 61, 66)  # the town wall
 MARKET = (47, 44)
 GATES = range(46, 50)
+YARD = (51, 66, 67, 78)  # to train in: walled as well, and only open to the town
 JAIL = (54, 31)  # staff put people in, and nobody walks in or out
 
 
@@ -69,7 +70,7 @@ def test_the_wall_has_four_gates_and_no_other_way_in(tiles):
     gates = {(x, y) for x in range(x1, x2 + 1) for y in (y1, y2) if x in GATES} | {(x, y) for y in range(y1, y2 + 1) for x in (x1, x2) if y in GATES}
     assert all(any(gate in inside for gate in side) for side in ([g for g in gates if g[1] == y1], [g for g in gates if g[1] == y2], [g for g in gates if g[0] == x1], [g for g in gates if g[0] == x2]))
     shut = reached(tiles, MARKET, gates)
-    assert all(x1 - 1 <= x <= x2 + 1 and y1 - 1 <= y <= y2 + 1 for x, y in shut)
+    assert all(any(a - 1 <= x <= c + 1 and b - 1 <= y <= d + 1 for a, b, c, d in (WALL, YARD)) for x, y in shut)
 
 
 def test_every_house_has_a_roof_a_floor_and_a_way_in(town, tiles):

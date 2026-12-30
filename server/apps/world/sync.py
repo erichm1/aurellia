@@ -369,7 +369,7 @@ def _monsters(entries, items: dict[str, ItemDef]) -> None:
     keys = [entry["key"] for entry in entries]
     if len(keys) != len(set(keys)):
         raise ContentError("Two monsters have the same key.")
-    ordinary = {entry["key"] for entry in entries if not entry.get("is_boss")}  # a boss may not summon bosses
+    ordinary = {entry["key"] for entry in entries if not entry.get("is_boss") and not entry.get("is_dummy")}  # a boss may not summon bosses
     known, moves, goods = {row.key: row for row in MonsterDef.objects.all()}, [], []
     for entry in entries:
         name, abilities, loot = entry["name"], entry.pop("abilities"), entry.pop("loot", [])
@@ -380,6 +380,8 @@ def _monsters(entries, items: dict[str, ItemDef]) -> None:
         if entry.get("enrage_seconds") and not entry.get("is_boss"):
             raise ContentError(f"{name}: only bosses become enraged.")
         _whole(entry.get("enrage_seconds", 0), 0, 7200, f"{name}: seconds until it is enraged")
+        if entry.get("is_dummy") and (entry.get("is_boss") or entry.get("xp_reward") or entry.get("gold_max") or loot):
+            raise ContentError(f"{name}: a training dummy is no boss, and leaves neither experience, gold nor items.")
         resist = entry.get("resist", {})
         if not isinstance(resist, dict) or set(resist) - set(ELEMENTS) or not all(
             type(v) is int and -200 <= v <= 100 for v in resist.values()

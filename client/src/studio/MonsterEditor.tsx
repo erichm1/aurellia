@@ -228,7 +228,7 @@ function MonsterForm({ monster, studio, onChange }: { monster: MonsterEntry; stu
     });
   const setAbility = (index: number, ability: Ability) => set({ abilities: monster.abilities.map((a, i) => (i === index ? ability : a)) });
   const helpers: Record<string, string> = { "": "Nobody" };
-  for (const { value } of studio.monsters) if (!value.is_boss) helpers[value.key] = `${value.name} (${value.level})`;
+  for (const { value } of studio.monsters) if (!value.is_boss && !value.is_dummy) helpers[value.key] = `${value.name} (${value.level})`;
   const ranks = Object.fromEntries([["0", "Everybody rewarded"], ...studio.raids.value.ranks.map(({ name }, i) => [`${i + 1}`, `${name}${i < studio.raids.value.ranks.length - 1 ? " and better" : ""}`])]);
   const phaseNames = Object.fromEntries([["0", "From the start"], ...phases.map((_, i) => [`${i + 1}`, `From phase ${i + 1}`])]);
   return (
@@ -248,6 +248,16 @@ function MonsterForm({ monster, studio, onChange }: { monster: MonsterEntry; stu
           <NumberField label="Armor" value={monster.armor ?? 0} max={100000} onChange={(armor) => set({ armor })} />
           <NumberField label="Seconds per step" value={monster.step_ms} min={100} max={5000} per={1000} onChange={(step_ms) => set({ step_ms })} />
         </div>
+        {!monster.is_boss && (
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={!!monster.is_dummy}
+              onChange={(e) => set(e.target.checked ? { is_dummy: true, xp_reward: 0, gold_min: 0, gold_max: 0, loot: [] } : { is_dummy: false })}
+            />
+            Training dummy: it stands still, cannot be destroyed, pays nothing, and hits back gently to teach shielding
+          </label>
+        )}
       </Section>
       <Section title="What it leaves behind">
         <p className="muted">

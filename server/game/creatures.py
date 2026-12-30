@@ -514,6 +514,8 @@ class Monster(Creature):
         info = super().describe()
         if self.strain:
             info["strain"] = [self.strain.name, self.strain.damage]
+        if self.kind.dummy:
+            info["dummy"] = True
         if self.kind.phases:
             info["phases"] = [round(phase.below * 100) for phase in self.kind.phases]
         return info
@@ -553,6 +555,8 @@ class Monster(Creature):
         self.path: deque[int] = deque()
         self.path_goal: tuple[int, int] | None = None
         self.unreachable_since: float | None = None
+        self.partners: dict[int, list[float]] = {}  # of a dummy, by player id: when they last hit it, and when it strikes them next
+        self.heals_at = 0.0
         self.returning = False  # walking home after giving up; cannot be hurt until it arrives
 
 

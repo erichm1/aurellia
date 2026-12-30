@@ -1,4 +1,4 @@
-"""The creatures of the island of Nhalgrim, modelled like those in creatures.py."""
+"""The creatures of the island of Nhalgrim and the training dummy, modelled like those in creatures.py."""
 
 import math
 
@@ -216,6 +216,56 @@ def nightmare(m, step):
         m.limb([(10.6, -2.4, 34.6 + bob, 0.8), (11.8, 0, 34 + bob, 0.9), (10.6, 2.4, 34.6 + bob, 0.8)], GUMS, head, rough=0)
 
 
+STRAW = ramp("6a4a14", "8c6820", "b08a30", "ccaa48", "e4c868", "f4e298")
+SACK = ramp("4a3420", "6c4e30", "8e6c44", "ac8a5c", "c6a678", "dcc298")
+OAKEN = ramp("2e1a0c", "4a2c14", "68401e", "86562a", "a4703a", "c08c52")
+ROPE = ramp("4a3a20", "7a6236", "a88c54")
+PAINT = ramp("6a1410", "9a221a", "c43a2c", "e05a44")
+CHALK = ramp("a89c84", "d0c6ae", "f0e8d4")
+
+
+def dummy(m, step):
+    """A sack of straw on a post, with a shield on one arm and a wooden sword on the other. It sways when it is hit."""
+    m.ox, m.oy, m.lean = 42, 50, (0.3, 0.7)
+    swing, lean = SWING[step], SWING[step] * 1.5
+    for f, s in ((9, 0), (-9, 0), (0, 9), (0, -9)):  # the foot
+        m.limb([(0, 0, 1.6, 2.4), (f, s, 1.2, 2.1)], OAKEN, rough=0.4)
+    m.limb([(0, 0, 2, 2.6), (0, 0, 13, 2.6)], OAKEN, rough=0.5)
+    for a in range(10):  # straw hangs out below
+        way = a * math.pi / 5
+        m.limb([(math.cos(way) * 4, math.sin(way) * 4.6, 13, 1.7), (math.cos(way) * 6, math.sin(way) * 7, 7.6, 0.8)], STRAW, rough=1.2)
+    body = m.limb([(0, 0, 14.5, 7), (lean * 0.4, 0, 20, 8.4), (lean * 0.7, 0, 26, 8.2), (lean, 0, 29, 6)], SACK, rough=0.5)
+    for z, r in ((14.6, 7.4), (28.4, 7)):
+        m.limb([(math.cos(a * math.pi / 8) * r + lean * (z - 14) / 16, math.sin(a * math.pi / 8) * r, z, 1) for a in range(17)], ROPE, body, rough=0.8)
+    if m.face:  # a target on its chest
+        for i, (r, colors) in enumerate(((5.6, PAINT), (3.8, CHALK), (2, PAINT))):
+            m.disc((9 + lean * 0.5 + i * 0.6, 0, 27.5), r, colors, body)
+    high = 26.5
+    m.limb([(lean * 0.8, -14, high - swing, 1.8), (lean * 0.8, 14, high + swing, 1.8)], OAKEN, rough=0.4)
+    mirrored(lambda side: m.limb([(lean * 0.8, 9 * side, high + swing * side, 2.8), (lean * 0.8, 13.4 * side, high + swing * side, 1.5)], STRAW, rough=1.2))
+    neck = lean * 1.1
+    head = m.limb([(neck, 0, 34, 5.2), (neck, 0, 37, 5.8), (neck, 0, 39, 4.8)], SACK[1:], rough=0.5)
+    m.limb([(math.cos(a * math.pi / 6) * 4.6 + neck, math.sin(a * math.pi / 6) * 4.6, 31.4, 1) for a in range(13)], ROPE, head, rough=0.8)
+    for f, s in ((0, 0), (1.4, 2), (-1.4, 1.6), (-1, -2)):  # straw for hair
+        m.limb([(neck + f, s, 42.6, 1.3), (neck + f * 2, s * 2.2, 46.6, 0.6)], STRAW[1:], head, rough=1)
+    if m.face:
+        for side in (-1, 1):  # two crosses for eyes
+            for a, b in ((0, 0), (-1, -1), (1, 1), (-1, 1), (1, -1)):
+                m.dot((neck + 6, 2.7 * side + a, 42.4 + b), (38, 22, 14), 9)
+        for s in range(-3, 4):  # a stitched mouth
+            m.dot((neck + 6, s, 38 + (s % 2) * 0.9), (70, 40, 24), 9)
+    # A round shield on its left, a wooden sword on its right: they swing as it turns.
+    ahead, up = 4 + swing * 2.4, 23 - swing
+    shield = m.disc((ahead, -14.5, up), 7.4, OAKEN[1:], rough=0.5)
+    for i, (r, colors) in enumerate(((6, PAINT), (2.4, IRON[3:]))):
+        m.disc((ahead + 0.8 + i, -14.5, up), r, colors, shield)
+    ahead, up = 3 - swing * 3, 24 + swing
+    sword = m.limb([(ahead, 14.6, up, 1.3), (ahead, 14.6, up + 4, 1.3)], OAKEN[:4], rough=0.3)
+    m.limb([(ahead, 11.6, up + 4.6, 1.2), (ahead, 17.6, up + 4.6, 1.2)], OAKEN[:4], sword, rough=0.3)
+    m.limb([(ahead, 14.6, up + 6, 1.8), (ahead + 2, 15, up + 14, 1.7), (ahead + 2.4, 15.1, up + 17, 0.8)], OAKEN[2:], sword, rough=0.3)
+
+
 NIGHTMARES = {
+    "training_dummy": dummy,
     "abyssal_maw": abyssal_maw, "infernal_maw": infernal_maw, "robotron": robotron, "husher": husher, "chain_warden": warden, "nightmare_lord": nightmare,
 }  # fmt: skip

@@ -166,6 +166,78 @@
           "radius": 2,
           "amount": 1,
           "respawn_seconds": 900
+        },
+        {
+          "monster": "training_dummy",
+          "x": 55,
+          "y": 70,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "training_dummy",
+          "x": 59,
+          "y": 70,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "training_dummy",
+          "x": 63,
+          "y": 70,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "training_dummy",
+          "x": 55,
+          "y": 73,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "training_dummy",
+          "x": 59,
+          "y": 73,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "training_dummy",
+          "x": 63,
+          "y": 73,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "training_dummy",
+          "x": 55,
+          "y": 76,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "training_dummy",
+          "x": 59,
+          "y": 76,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
+        },
+        {
+          "monster": "training_dummy",
+          "x": 63,
+          "y": 76,
+          "radius": 0,
+          "amount": 1,
+          "respawn_seconds": 5
         }
       ],
       "npcs": [
@@ -623,6 +695,38 @@
             {
               "ask": "How does a promotion work?",
               "say": "At level 20 and again at level 60 you may take a higher name. You heal faster, lose less when you die, get more out of every attribute and learn something nobody else can. First you pass a trial, then you pay for the ceremony."
+            }
+          ]
+        },
+        {
+          "key": "harl",
+          "name": "Harl",
+          "look": {
+            "sprite": "soldier"
+          },
+          "x": 57,
+          "y": 68,
+          "direction": 4,
+          "greeting": "Pick a dummy and hit it. It does not mind, and it is still standing tomorrow.",
+          "bank": false,
+          "buys": false,
+          "sells": [],
+          "topics": [
+            {
+              "ask": "How do I train here?",
+              "say": "Choose a dummy as your target and stay in reach. Swords, axes, clubs, fists, bows and crossbows all get better with every hit, exactly as in a real fight. Arrows and bolts are not lost, you pull them out again."
+            },
+            {
+              "ask": "Can I train magic?",
+              "say": "Hit a dummy with a wand or a rod and your magic grows. Casting spells works as well: it is the mana you spend that teaches you."
+            },
+            {
+              "ask": "Why does it hit me?",
+              "say": "Because you would never learn to block otherwise. It strikes whoever trains on it, near or far, and every blow teaches shielding, with or without a shield. It holds back, so it will never knock you out."
+            },
+            {
+              "ask": "Can I destroy one?",
+              "say": "People tried. It mends itself in a second. There is no experience, gold or loot in straw either. For that you have to go outside."
             }
           ]
         }

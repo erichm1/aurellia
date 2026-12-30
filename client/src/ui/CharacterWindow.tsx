@@ -155,6 +155,7 @@ export function CharacterWindow({ client, onClose, onWheel }: { client: GameClie
         <tbody>
           {SKILLS.map((name, i) => {
             const [level, percent] = sheet.skills[i];
+            if (name === "Fist" && !client.line.includes("monk")) return null;
             return (
               <tr key={name}>
                 <th scope="row">{name}</th>

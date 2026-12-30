@@ -149,6 +149,40 @@ for y in range(Y1 + 1, Y2):
 for x, y in ((47, 18), (48, 18), (47, 19), (48, 19), (47, 68), (48, 68), (24, 47), (24, 48), (25, 47), (25, 48), (62, 66), (62, 67), (63, 67)):
     town.objects[y][x] = ""
 
+# ------------------------------------------------------------ training yard
+# Outside the old wall and with one of its own. It is no safe zone, or nobody could hit the dummies; no monster gets in.
+
+YARD = 51, Y2, 67, 78
+DUMMIES = [(x, y) for y in (70, 73, 76) for x in (55, 59, 63)]
+yx1, yy1, yx2, yy2 = YARD
+town.clear("sand", yx1, Y2 + 2, yx2, yy2)
+town.clear("sand", X2 + 1, yy1, yx2, Y2 + 1)
+town.fill("sand", yx1, Y2 + 1, X2, Y2 + 1)  # also beneath the wall of the tower, beside which it is seen
+for x in range(yx1, X2 - 4):
+    town.objects[Y2 + 1][x] = ""
+for x in range(yx1, yx2 + 1):
+    town.put_wall(x, yy2, "castle")
+for y in range(yy1, yy2 + 1):
+    town.put_wall(yx2, y, "castle")
+for y in range(yy1 + 1, yy2 + 1):
+    town.put_wall(yx1, y, "castle")
+for x in range(X2 + 1, yx2 + 1):
+    town.put_wall(x, yy1, "castle")
+for x, y in DUMMIES:
+    town.fill("dirt", x - 1, y - 1, x + 1, y + 1)
+town.gate(52, Y2 - 1, 55, Y2 + 1, "flagstone", upright=True)
+for x in range(49, 56):
+    town.objects[Y2 - 3][x] = ""
+town.path("flagstone", (49, Y2 - 3), (53, Y2 - 3))
+town.path("flagstone", (53, Y2 - 3), (53, Y2 + 2), wide=2)
+town.objects[Y2 - 2][53] = town.objects[Y2 - 2][54] = ""
+for name, spots in {
+    "banner": ((52, 63), (55, 63)), "brazier": ((52, 72), (66, 72)), "hay": ((52, 76), (66, 68), (65, 68)), "barrel": ((66, 77),),
+    "log_stack": ((52, 77),), "crate": ((64, 68),), "big_crate": ((52, 75),), "guard_statue": ((62, 67), (66, 67)),
+}.items():
+    for x, y in spots:
+        town.objects[y][x] = name
+
 # ------------------------------------------------------------------ upstairs
 # The same place seen from above: the town below cannot be reached, and its other roofs are still on.
 
@@ -181,6 +215,16 @@ upstairs.save("rivermeet_upstairs")
 
 # --------------------------------------------------------------------- world
 
+DRILL_MASTER = {
+    "key": "harl", "name": "Harl", "look": {"sprite": "soldier"}, "x": 57, "y": 68, "direction": 4,
+    "greeting": "Pick a dummy and hit it. It does not mind, and it is still standing tomorrow.", "bank": False, "buys": False, "sells": [],
+    "topics": [
+        {"ask": "How do I train here?", "say": "Choose a dummy as your target and stay in reach. Swords, axes, clubs, fists, bows and crossbows all get better with every hit, exactly as in a real fight. Arrows and bolts are not lost, you pull them out again."},
+        {"ask": "Can I train magic?", "say": "Hit a dummy with a wand or a rod and your magic grows. Casting spells works as well: it is the mana you spend that teaches you."},
+        {"ask": "Why does it hit me?", "say": "Because you would never learn to block otherwise. It strikes whoever trains on it, near or far, and every blow teaches shielding, with or without a shield. It holds back, so it will never knock you out."},
+        {"ask": "Can I destroy one?", "say": "People tried. It mends itself in a second. There is no experience, gold or loot in straw either. For that you have to go outside."},
+    ],
+}  # fmt: skip
 world = read("world.json")
 start = next(entry for entry in world["maps"] if entry["key"] == "starter")
 zone = next(zone for zone in start["zones"] if zone["key"] == "rivermeet_town")
@@ -189,6 +233,9 @@ MOVED = {(47, 20): (42, 12), (48, 68): (40, 74)}  # what used to live where the 
 for spawn in start["spawns"]:
     if spawn["monster"] == "meadow_larva":
         spawn["x"], spawn["y"] = MOVED.get((spawn["x"], spawn["y"]), (spawn["x"], spawn["y"]))
+start["spawns"] = [spawn for spawn in start["spawns"] if spawn["monster"] != "training_dummy"]
+start["spawns"] += [{"monster": "training_dummy", "x": x, "y": y, "radius": 0, "amount": 1, "respawn_seconds": 5} for x, y in DUMMIES]
+start["npcs"] = [npc for npc in start["npcs"] if npc["key"] != "harl"] + [DRILL_MASTER]
 start["links"] = [link for link in start["links"] if link["to_map"] != "rivermeet_upstairs"]
 back = []
 for *_, (x, y) in UPSTAIRS.values():

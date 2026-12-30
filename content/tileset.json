@@ -283,7 +283,8 @@
   "robotron": {"label": "Robotron", "group": "creature", "row": 41, "height": 51, "center": 37},
   "husher": {"label": "Husher", "group": "creature", "row": 42, "height": 59, "center": 36},
   "chain_warden": {"label": "Chain warden", "group": "creature", "row": 43, "height": 45, "center": 34},
-  "nightmare_lord": {"label": "Lord of nightmares", "group": "creature", "row": 44, "height": 48, "center": 33}
+  "nightmare_lord": {"label": "Lord of nightmares", "group": "creature", "row": 44, "height": 48, "center": 33},
+  "training_dummy": {"label": "Training dummy", "group": "creature", "row": 45, "height": 51, "center": 35}
  },
  "items": {
   "dagger": {"label": "Dagger", "group": "Swords", "frame": 0},

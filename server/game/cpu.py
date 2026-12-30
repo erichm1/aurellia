@@ -468,7 +468,7 @@ class Mind:
 
     def _dares(self, monster: Monster) -> bool:
         """Rare strong forms count for more than their level. Bosses and raids are for people."""
-        if monster.boss or monster.raid:
+        if monster.boss or monster.raid or monster.kind.dummy:
             return False
         level = monster.level
         if monster.strain and sum(party.gap(self.world, self.me, mind.me) <= SIGHT for mind in self._band()) < 3:

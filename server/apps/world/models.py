@@ -189,6 +189,7 @@ class MonsterDef(models.Model):
     is_boss = models.BooleanField(default=False)
     phases = models.JSONField(default=list, blank=True)  # bosses only; see sync.PHASE
     enrage_seconds = models.PositiveIntegerField(default=0)  # bosses only; 0 is never
+    is_dummy = models.BooleanField(default=False)  # to train on: it cannot be destroyed and pays nothing
     level = models.PositiveIntegerField()
     hp_max = models.PositiveBigIntegerField()
     xp_reward = models.PositiveBigIntegerField()

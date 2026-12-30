@@ -3,11 +3,11 @@
 import time
 from dataclasses import dataclass
 
-from . import achievements, ai, bestiary, bosses, endurance, forge, hunt, items, ordeals, outfit, party, pets, quests, rules, wheel
+from . import achievements, ai, bestiary, bosses, endurance, forge, hunt, items, ordeals, outfit, party, pets, quests, rules, training, wheel
 from . import protocol as p
 from .content import AbilityDef, SpellDef
 from .creatures import Monster, Player
-from .gear import ATTRIBUTE_FOR, DEADLY
+from .gear import ATTRIBUTE_FOR, DEADLY, weapon_skills
 from .movement import DIRECTIONS, direction_to, distance
 
 ALMOST_DEAD = 0.3  # of the health of a monster
@@ -135,10 +135,15 @@ def basic_attack(world, player: Player, target: Monster) -> None:
     power, element = weapon_power(player), _weapon_element(player)
     if weapon.attack_range > 1:
         world.show(target.x, target.y, p.E_PROJECTILE, player.x, player.y, target.x, target.y, element)
-    if weapon.ammo:
+    if weapon.ammo and not target.kind.dummy:  # out of a dummy they can be pulled again
         items.spend_ammo(world, player)
-    if hurt_monster(world, target, power, element, player) and weapon.weapon_skill != "MAGIC":
-        train(world, player, weapon.weapon_skill, 1)
+    if hurt_monster(world, target, power, element, player):
+        if weapon.weapon_skill == "MELEE" and "MELEE" not in weapon_skills(player.vocation):
+            pass  # only monks learn to fight with their fists
+        elif weapon.weapon_skill != "MAGIC":
+            train(world, player, weapon.weapon_skill, 1)
+        elif target.kind.dummy:
+            train(world, player, "MAGIC", training.WAND)
 
 
 def _ammo_missing(world, player: Player) -> str | None:
@@ -172,7 +177,7 @@ def train(world, player: Player, skill_key: str, tries: float) -> None:
         skill.level += 1
         advanced = True
     if advanced:
-        world.show(player.x, player.y, p.E_TEXT, player.x, player.y, f"{skill_key.title()} {skill.level}")
+        world.show(player.x, player.y, p.E_TEXT, player.x, player.y, f"{'Fist' if skill_key == 'MELEE' else skill_key.title()} {skill.level}")
     player.sheet_changed = True
 
 
@@ -219,7 +224,8 @@ def heal(world, target: Player | Monster, amount: float, healer: Player | None =
 
 def hurt_monster(world, monster: Monster, power: float, element: str, player: Player) -> bool:
     """Returns True if the monster lost health."""
-    player.combat_until = world.now + COMBAT_SECONDS
+    if not monster.kind.dummy:
+        player.combat_until = world.now + COMBAT_SECONDS
     if monster.returning and "slayer" not in player.modes:
         world.show(monster.x, monster.y, p.E_TEXT, monster.x, monster.y, "Evade")
         return False
@@ -240,6 +246,10 @@ def hurt_monster(world, monster: Monster, power: float, element: str, player: Pl
     damage = _what_lands(monster, power, element)
     for added, percent in player.added_damage.items():
         damage += _what_lands(monster, power * percent / 100, added)
+    if monster.kind.dummy:
+        training.struck(world, monster, player, max(1, round(damage)), element, critical)
+        _leech(world, player, max(1, round(damage)))
+        return True
     damage = monster.hp if "slayer" in player.modes else min(monster.hp, max(1, round(damage)))
     monster.hp -= damage
     player.active_at = world.now
@@ -512,7 +522,7 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         power = spell.power
     elif spell.scaling == "WEAPON":
         power = weapon_power(player) * spell.power
-        if player.weapon.ammo:
+        if player.weapon.ammo and not (isinstance(single, Monster) and single.kind.dummy):
             items.spend_ammo(world, player)
     else:
         power = rules.spell_power(
