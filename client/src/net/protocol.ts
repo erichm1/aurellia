@@ -51,6 +51,7 @@ export const C_AUTOSELL = 42;
 export const C_BOOK = 43;
 export const C_HUNT = 44;
 export const C_HONORS = 51;
+export const C_SEE = 52;
 export const C_PACKS = 45;
 export const C_OUTFIT = 46;
 export const C_WHEEL = 47;
@@ -101,6 +102,7 @@ export const E_RESULT = 19;
 export const E_LEECH = 20;
 export const E_CORPSE = 21;
 export const E_SPARK = 22;
+export const E_SEEN = 23;
 
 export const CHAT_LOCAL = 0;
 export const CHAT_WORLD = 1;
@@ -182,6 +184,7 @@ export type GameEvent =
   | [typeof E_DIED, killer: string, xpLost: number, level: number]
   | [typeof E_HINT, text: string]
   | [typeof E_NOTE, text: string]
+  | [typeof E_SEEN, text: string]
   | [typeof E_ASKED, id: number, name: string]
   | [typeof E_INVITED, id: number, name: string]
   | [typeof E_FORGED, worked: boolean, text: string]

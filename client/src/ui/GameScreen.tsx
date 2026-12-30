@@ -207,7 +207,7 @@ export function GameScreen({ character, onLeave }: Props) {
           audio: { noAudio: true },
           input: { keyboard: false },
           scale: { mode: Phaser.Scale.NONE },
-          scene: new WorldScene(game, keys, steer, (x, y, reach, then) => helper.lead(game.spotOf(x, y), reach, then)),
+          scene: new WorldScene(game, keys, steer, (x, y, reach, then) => helper.lead(game.spotOf(x, y), reach, then), () => helper.unlead()),
         });
         // What was drawn is gone after this event, so the cam looks at it now.
         phaser.events.on("postrender", () => cam.recording && cam.shoot(phaser!.canvas));

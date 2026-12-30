@@ -458,10 +458,19 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         return "Not enough health."
     if spell.effect in ("DAMAGE", "BURST") and world.is_safe(player.x, player.y):
         return "You cannot attack from a safe zone."
-    if spell.effect == "HEAL" and spell.group == "POTION" and player.hp >= player.max_hp:
-        return "You are already at full health."
-    if spell.effect == "MANA" and player.mp >= player.max_mp:
-        return "Your mana is already full."
+    drinker = player
+    if spot and spell.group == "POTION" and spot != (player.x, player.y):  # given to somebody else
+        drinker = next((c for c in player.known if c.is_player and not c.invisible and (c.x, c.y) == spot), None)
+        if drinker is None or spell.effect not in ("HEAL", "MANA"):
+            return "You can only use that on yourself." if drinker else "Use it on yourself or on another player."
+        if distance(player.x, player.y, *spot) > 1:
+            return f"Stand next to {drinker.name} first."
+        if drinker.level < spell.level:
+            return f"{drinker.name} needs level {spell.level} for that."
+    if spell.effect == "HEAL" and spell.group == "POTION" and drinker.hp >= drinker.max_hp:
+        return f"{'You are' if drinker is player else drinker.name + ' is'} already at full health."
+    if spell.effect == "MANA" and drinker.mp >= drinker.max_mp:
+        return f"{'Your' if drinker is player else drinker.name + '’s'} mana is already full."
     if spell.scaling == "WEAPON":
         if spell.range > 1 and player.weapon.attack_range == 1:
             return f"{spell.name} needs a ranged weapon."
@@ -526,10 +535,10 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         return None
 
     if spell.effect == "MANA":
-        gained = min(player.max_mp - player.mp, round(spell.power * world.rng.uniform(0.8, 1)))
-        player.mp += gained
-        world.show(player.x, player.y, p.E_AREA, "ARCANE", [(player.x, player.y)])
-        world.show(player.x, player.y, p.E_TEXT, player.x, player.y, f"+{gained} mana")
+        gained = min(drinker.max_mp - drinker.mp, round(spell.power * world.rng.uniform(0.8, 1)))
+        drinker.mp += gained
+        world.show(drinker.x, drinker.y, p.E_AREA, "ARCANE", [(drinker.x, drinker.y)])
+        world.show(drinker.x, drinker.y, p.E_TEXT, drinker.x, drinker.y, f"+{gained} mana")
         return None
 
     if spell.scaling == "FLAT":
@@ -550,7 +559,8 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
     if spell.effect == "HEAL":
         power *= max(0, 1 + player.powers.get("HEALING", 0) / 100)
     if spell.target in ("SINGLE", "FRIEND", "SELF"):
-        single = single or player
+        single = single or drinker
+        x, y = single.x, single.y
         if single is not player and spell.range > 1:
             world.show(x, y, p.E_PROJECTILE, player.x, player.y, x, y, spell.element)
         else:

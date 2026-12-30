@@ -378,7 +378,10 @@ def use(world, player: Player, key: str, spot: tuple[int, int] | None) -> str | 
     if pet := next((pet for pet in world.content.workshop.pets.values() if pet.item is kind), None):
         return pets.adopt(world, player, pet)
     if kind.exercise:
-        return exercise.begin(world, player, kind)
+        dummy = world.monster_at.get(spot) if spot else None
+        if spot and not (dummy and dummy.kind.exercise):
+            return "Use it on an exercise dummy."
+        return exercise.begin(world, player, kind, dummy)
     if kind.use is None:
         return "You cannot use that."
     if problem := unusable(player.level, player.vocation, kind) or combat.perform(world, player, kind.use, spot):

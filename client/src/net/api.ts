@@ -211,7 +211,7 @@ export interface Gem {
 
 export interface ItemUse {
   effect: "HEAL" | "MANA" | "DAMAGE";
-  target?: "SINGLE" | "SPOT" | "AROUND";
+  target?: "SINGLE" | "SPOT" | "AROUND" | "FRIEND" | "CONE" | "SELF";
   element?: Element;
   power: number;
   range_tiles?: number;

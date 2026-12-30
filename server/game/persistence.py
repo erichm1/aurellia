@@ -721,7 +721,7 @@ def _load_item(row: ItemKind, classes: dict[str, VocationDef]) -> ItemDef:
     if row.use:
         potion = row.kind == "POTION"
         use = SpellDef(
-            id=f"item:{row.key}", key=row.key, name=row.name, vocations=frozenset(), level=1, magic=row.use.get("magic_required", 0),
+            id=f"item:{row.key}", key=row.key, name=row.name, vocations=frozenset(), level=row.level_required, magic=row.use.get("magic_required", 0),
             mana=0, cooldown=row.use.get("cooldown_ms", 1000) / 1000, group="POTION" if potion else "ATTACK",
             range=row.use.get("range_tiles", 0), effect=row.use["effect"], target="SELF" if potion else row.use["target"],
             size=row.use.get("size", 0), scaling="FLAT" if potion else "MAGIC", power=row.use["power"],

@@ -105,6 +105,9 @@ async def test_two_players_share_the_world(make_account, make_character, enter, 
 
         await b.send(p.C_CHAT, p.CHAT_LOCAL, "  hello\n<b>there</b>  ")
         assert await a.until(p.S_CHAT) == [p.CHAT_LOCAL, second.pk, "Brina", "hello <b>there</b>", "", ""]
+        await a.send(p.C_SEE, second.pk)
+        [state] = await a.until(p.S_STATE, lambda s: any(event[0] == p.E_SEEN for event in s.get("e", ())))
+        assert any("You see Brina (level" in event[1] for event in state["e"] if event[0] == p.E_SEEN)
         await b.socket.close()
         [state] = await a.until(p.S_STATE, lambda s: "g" in s)
         assert state["g"] == [second.pk]

@@ -60,6 +60,8 @@ yellow up to 200 ms, red above. Point at it to read the number.
 | WASD or arrows | Walk, two at once for diagonals |
 | Left or right click | Walk there. Hold the button and you follow the pointer. A bot goes on afterwards |
 | Ctrl or Shift + left click | Attack, talk to somebody, open a chest, look through loot. If it is too far away, you walk there first |
+| Left and right button at once | Look: who somebody is, with level, class and guild, how a monster is doing, what lies on the ground, what your things are good for |
+| Right click on a thing you carry | *Use with*: the pointer becomes a crosshair, and a left click uses it there. A rune goes on a monster or a tile, a potion on yourself or a player next to you, an exercise weapon on a dummy. Equipment goes on or comes off. Another right click cancels |
 | Space | Next monster in the battle list; Ctrl + click in the world or a click on the list also picks one |
 | 1 to 4, 9 and 0 | The action bar: spells and potions, changeable |
 | E | Talk to somebody, open a chest, climb a ladder or rope |

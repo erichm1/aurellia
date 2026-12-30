@@ -161,9 +161,18 @@ export function Announcement({ client }: { client: GameClient }) {
 
 /** Short messages in the middle of the screen. */
 export function Hint({ client }: { client: GameClient }) {
-  const [hint, setHint] = useState<{ text: string; key: number } | null>(null);
+  const [hint, setHint] = useState<{ text: string; key: number; seen: boolean } | null>(null);
   useClientEvents(client, "aiming");
-  useEffect(() => client.on("hint", (text) => setHint({ text, key: performance.now() })), [client]);
-  if (client.aiming) return <p className="hint steady">{client.aiming.name}: click a tile, or press Esc to cancel</p>;
-  return hint && <p key={hint.key} className="hint" role="status" onAnimationEnd={() => setHint(null)}>{hint.text}</p>;
+  useEffect(() => {
+    const show = (seen: boolean) => (text: string) => setHint({ text, seen, key: performance.now() });
+    const stops = [client.on("hint", show(false)), client.on("seen", show(true))];
+    return () => stops.forEach((stop) => stop());
+  }, [client]);
+  const { aiming } = client;
+  useEffect(() => {
+    document.body.classList.toggle("aiming", !!aiming);
+    return () => document.body.classList.remove("aiming");
+  }, [aiming]);
+  if (aiming) return <p className="hint steady">{aiming.item ? `Use ${aiming.name} with …` : aiming.name}: left-click the target. Right-click or Esc cancels.</p>;
+  return hint && <p key={hint.key} className={`hint ${hint.seen ? "seen" : ""}`} role="status" onAnimationEnd={() => setHint(null)}>{hint.text}</p>;
 }

@@ -168,6 +168,26 @@ def test_armor_and_resistance_reduce_damage():
     assert hurt((SHIELD,), "PHYSICAL") < hurt((), "PHYSICAL")
 
 
+def test_a_potion_for_somebody_else():
+    mana = item_kind("mana", kind="POTION", stack=10, use=spell("item:mana", effect="MANA", target="SELF", group="POTION", scaling="FLAT", power=20, mana=0, cooldown=1.0))
+    me, friend = make_player(1, 10, 10, bag=[(POTION, 9), (mana, 9)]), make_player(2, 11, 10)
+    world = start(me, friend, items=[POTION, mana])
+    assert "already" in items.use(world, me, "potion", (11, 10)) and "P2’s mana" in items.use(world, me, "mana", (11, 10))
+    friend.hp, friend.mp, me.hp = 1, 0, me.max_hp - 5
+    assert "another player" in items.use(world, me, "potion", (10, 11)) and item_at(me, 0).quantity == 9
+    assert items.use(world, me, "potion", (11, 10)) is None and friend.hp > 1 and me.hp == me.max_hp - 5
+    run(world, 1.2)
+    friend.mp = 0
+    assert items.use(world, me, "mana", (11, 10)) is None and friend.mp > 0
+    run(world, 1.2)
+    me.hp -= 20
+    before = me.hp
+    assert items.use(world, me, "potion", (10, 10)) is None and me.hp > before and item_at(me, 0).quantity == 7
+    run(world, 1.2)
+    friend.x, friend.hp = 13, 1
+    assert "next to P2" in items.use(world, me, "potion", (13, 10))
+
+
 def test_potions_and_runes():
     me = make_player(x=5, y=5, vocation=MAGE, bag=[(POTION, 2), (RUNE, 3), (GEM, 1)])
     world = start(me, items=(*ITEMS, POTION, RUNE))

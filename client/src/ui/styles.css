@@ -400,6 +400,8 @@ small.safe { color: var(--good); }
 
 .hint { margin: 0; padding: 0.2rem 0.7rem; background: rgb(13 20 17 / 0.86); border-radius: 4px; animation: hint 2.2s both; }
 .hint.steady { animation: none; color: var(--accent); }
+.hint.seen { max-width: 36rem; color: #7be37b; text-align: center; animation-duration: 6s; }
+body.aiming, body.aiming * { cursor: crosshair !important; }
 @keyframes hint { 80% { opacity: 1; } to { opacity: 0; } }
 
 .window.map .line { display: flex; align-items: center; gap: 0.3rem; }

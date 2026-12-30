@@ -18,3 +18,11 @@ export function coinsOf(gold: number): [coin: Coin, many: number][] {
   return found.length ? found : [["gold", 0]];
 }
 export const coinWords = (gold: number) => coinsOf(gold).map(([coin, many]) => `${amount(many)} ${coin}`).join(", ");
+
+/** What something in the world is called within a sentence: "an oak", "stairs down", "a heap of bones". */
+export function inWords(label: string): string {
+  const name = label.replace(", sideways", "").toLowerCase();
+  const [head] = name.split(/ of | down| up|,/);
+  if (/[^su]s$|grass$/.test(head)) return name;
+  return `${/^[aeiou]/.test(name) ? "an" : "a"} ${name}`;
+}

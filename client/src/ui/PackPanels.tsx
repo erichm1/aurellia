@@ -38,13 +38,14 @@ interface SlotProps {
   empty?: string;
 }
 
-/** A slot of yours. What a double click does depends on what else is open; on a backpack it opens it. */
+/** A slot of yours. What a double click does depends on what else is open; on a backpack it opens it. A right click takes it in hand to use it on something. */
 export function OwnSlot({ client, layout, selection, place, index, label, item, empty }: SlotProps) {
-  function use(it: Owned) {
+  function use(it: Owned, aimed = false) {
     const pack = client.packs().find((other) => other.item?.id === it.id);
     if (pack) layout.toggle(panelOf(pack));
     else if (client.trade && place !== WORN) offerItem(client, it, 0);
     else if (client.depot && place !== WORN) client.moveItem(it.id, DEPOT);
+    else if (aimed) client.useWith(it);
     else client.useItem(it);
   }
   function drop(id: number) {
@@ -64,6 +65,7 @@ export function OwnSlot({ client, layout, selection, place, index, label, item, 
       selling={!!item && place === BAG && sellsItself(client, item)}
       onSelect={() => selection.select(item!.id)}
       onUse={() => use(item!)}
+      onRightClick={() => use(item!, true)}
       onDropItem={drop}
     />
   );

@@ -56,6 +56,7 @@ C_TREE = 40  # [op, "learn", [[node, attribute or null]...]], [op, "forget", nod
 C_BOSSES = 41  # [op], what bosses and raids there are
 C_BOOK = 43  # [op] to read the bestiary, [op, "track", "buy", "mark" or "favor", key, value]: see bestiary.py
 C_AUTOSELL = 42  # [op, mode, all common equipment, item key or "", on the list or off it, whether all goes when there is no room]: see autosell.py
+C_SEE = 52  # [op, creature id] or [op, x, y]: what you see there, as text: see look.py
 C_HONORS = 51  # [op], how far you are with your achievements
 C_HUNT = 44  # [op, "mine" or "group"], start the sums of the hunt analyser again: see hunt.py
 # [op, "place", item_id, inside item_id or 0, before item_id or 0], [op, "name", item_id, text], [op, "holds", item_id, sort or ""],
@@ -112,6 +113,7 @@ E_RESULT = 19  # what everybody did against a boss, and what you got
 E_LEECH = 20  # health, mana: what your attacks have given back to you since the last time
 E_CORPSE = 21  # x, y, ms: something dead lies there for this much longer; 0 is no longer
 E_SPARK = 22  # x, y: something strikes there without hurting
+E_SEEN = 23  # text: what you have looked at
 
 CHAT_LOCAL = 0
 CHAT_WORLD = 1
@@ -203,6 +205,13 @@ class Use:
 class Drop:
     item_id: int
     quantity: int
+
+
+@dataclass(slots=True, frozen=True)
+class See:
+    creature: int
+    x: int
+    y: int
 
 
 @dataclass(slots=True, frozen=True)
@@ -464,7 +473,7 @@ class PetAct:
 
 Message = (
     Hello | Move | Chat | Ping | Target | Cast | Turn | Spend
-    | MoveItem | Use | Drop | Look | Take | Gather | AskBosses | AutoSell | Arrange | Outfit | Wheel | Book | Talk | Buy | Sell | SellMany | Trips | Lock | Bank | AskTrade | Offer | Accept
+    | MoveItem | Use | Drop | Look | See | Take | Gather | AskBosses | AutoSell | Arrange | Outfit | Wheel | Book | Talk | Buy | Sell | SellMany | Trips | Lock | Bank | AskTrade | Offer | Accept
     | Answer | Abandon | Touch | AskParty | Fuse | Transfer | Enchant
     | OpenMarket | CloseMarket | MakeOffer | TakeOffer | CancelOffer | Collect | BuyProduct
     | AskHonors | ClearHunt | Whisper | LeadParty | GuildAct | Workshop | PetAct | Passive
@@ -625,6 +634,10 @@ def decode(raw: bytes | str) -> Message:
             _count(value) or (isinstance(value, str) and len(value) <= MAX_KEY) for value in (a, b)
         ):
             return Workshop(npc_id, action, a, b)
+        case [op, creature] if op == C_SEE and _ints(creature) and creature:
+            return See(creature, -1, -1)
+        case [op, x, y] if op == C_SEE and _tile(x, y):
+            return See(0, x, y)
         case [op] if op == C_HONORS:
             return AskHonors()
         case [op, "mine" | "group" as whose] if op == C_HUNT:

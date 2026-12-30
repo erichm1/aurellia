@@ -107,6 +107,15 @@ export function ThingName({ client, thing }: { client: GameClient; thing: Thing 
 }
 export const thingName = (client: GameClient, { key, tier, craft }: Thing) => titled(itemName(client, key), tier, craft);
 
+/** What you read when you look at one of your things. */
+export function seenItem(client: GameClient, item: Owned): string {
+  const kind = client.kinds.get(item.key);
+  const name = thingName(client, item);
+  const what = item.quantity > 1 ? `${amount(item.quantity)}x ${name}` : `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;
+  const about = kind ? facts(improved(kind, client.workshop, item.tier, item.craft)) : [];
+  return `You see ${what}${about.length ? `. ${about.join(". ")}` : ""}.`;
+}
+
 /** Why you cannot use it, or null. */
 export function unusable(client: GameClient, kind: ItemKind | undefined): string | null {
   if (!kind) return null;
@@ -277,13 +286,15 @@ interface SlotProps {
   onSelect?: () => void;
   /** It is about to be sold by itself. */
   selling?: boolean;
-  /** Double or right click. */
+  /** Double click, and right click as well unless that does something else. */
   onUse?: () => void;
+  onRightClick?: () => void;
   /** Something was dropped here. */
   onDropItem?: (id: number) => void;
 }
 
-export function ItemSlot({ client, item, label, empty, selected, selling, onSelect, onUse, onDropItem }: SlotProps) {
+export function ItemSlot({ client, item, label, empty, selected, selling, onSelect, onUse, onRightClick = onUse, onDropItem }: SlotProps) {
+  const looked = useRef(false); // both buttons: letting go of them is not a click then
   const [over, setOver] = useState(false);
   const kind = item && client.kinds.get(item.key);
   const tip = useTip(item);
@@ -314,14 +325,18 @@ export function ItemSlot({ client, item, label, empty, selected, selling, onSele
         onDropItem(id);
       }}
       onDragEnd={(event) => event.currentTarget.blur()}
+      onMouseDown={(event) => {
+        looked.current = event.buttons === 3;
+        if (looked.current && item) client.see(seenItem(client, item));
+      }}
       onClick={(event) => {
         if (event.detail) event.currentTarget.blur(); // by mouse, not by keyboard
-        if (item) onSelect?.();
+        if (item && !looked.current) onSelect?.();
       }}
       onDoubleClick={item && onUse}
       onContextMenu={(event) => {
         event.preventDefault();
-        if (item) onUse?.();
+        if (item && !looked.current) onRightClick?.();
       }}
     >
       {item ? <KeyIcon client={client} itemKey={item.key} /> : empty && <span className="empty">{empty}</span>}

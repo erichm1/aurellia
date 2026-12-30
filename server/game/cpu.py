@@ -5,9 +5,10 @@ same doors: steps, spells, shops. A mind only decides. It keeps out of the way
 of people: it leaves their monsters and their loot alone, hunts elsewhere, and
 never trades, joins their groups or fights bosses.
 
-All of them together are one group that shares experience. The first one leads: it
-chooses a hunting ground that suits even the weakest, the others go where it goes,
-help each other, and shop at the same time.
+Those of about the same level are one group that shares experience. The first one leads:
+it chooses a hunting ground that suits even the weakest, the others go where it goes,
+help each other, and shop at the same time. Whoever is far below the others, such as a
+newcomer, hunts alone until they have caught up.
 """
 
 import heapq
@@ -36,6 +37,8 @@ LAG = 20  # when one of the others is further behind than this, the leader waits
 PATIENCE = 240  # seconds that it does
 FORGET = 60  # seconds until it tries again what did not work
 TRIP_PAUSE = 180  # seconds between two trips to town, unless the backpack is full
+JOIN, STAY_IN = 2 / 3, 1 / 2  # of the level of the highest: who may join a group (as for shared experience), and who may stay
+BEGINNERS = 20  # up to this level, all can hunt together
 COUNT_PAUSE = 2.0  # seconds from one look at what it lacks to the next
 
 HEAL_AT, MANA_AT, FLEE_AT = 0.6, 0.35, 0.3  # of health and mana
@@ -83,17 +86,33 @@ def search(world, start: tuple[int, int], goal: tuple[int, int], reach: int, avo
     yield []
 
 
+def _alike(players: list[Player], part: float) -> bool:
+    """Whether they can hunt together: the weakest decides where, and has to be able to get there."""
+    levels = [player.level for player in players]
+    return max(levels) <= BEGINNERS or min(levels) >= max(levels) * part
+
+
 def gather(world) -> None:
-    """Whoever of them is in no group joins the one of the others. Call now and then."""
+    """Whoever of them is in no group joins others of about their level, and leaves those who have grown far above them. Call now and then."""
     players = [mind.me for mind in world.minds.values()]
-    group = next((player.party for player in players if player.party), None)
-    alone = [player for player in players if not player.party]
-    if not alone or group is None and len(alone) < 2:
-        return
-    group = group or party.Party(world, alone.pop(0))
-    group.shared = True
-    for player in alone[: party.MOST_MEMBERS - len(group.members)]:
-        party.join(group, player)
+    for group in {id(player.party): player.party for player in players if player.party}.values():
+        if not _alike(group.members, STAY_IN):
+            weakest = min(group.members, key=lambda member: member.level)
+            party.leave(weakest)
+            world.minds[weakest.id].start_over()  # what the others were after is too hard for them
+    for player in players:
+        if player.party:
+            continue
+        fitting = [
+            other for other in players
+            if other is not player and _alike([player, *(other.party.members if other.party else [other])], JOIN)
+            and (other.party is None or len(other.party.members) < party.MOST_MEMBERS)
+        ]  # fmt: skip
+        if fitting:
+            other = min(fitting, key=lambda one: one.party is None)  # rather a group than somebody alone
+            group = other.party or party.Party(world, player)
+            group.shared = True
+            party.join(group, player if player.party is None else other)
 
 
 class Mind:

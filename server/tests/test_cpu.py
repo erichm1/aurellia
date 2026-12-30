@@ -134,6 +134,26 @@ def test_all_of_them_are_one_group_that_shares():
     assert len(group.members) == 5 and "played by the computer" in party.ask(world, person, 1)
 
 
+def test_a_newcomer_hunts_alone_until_they_have_caught_up():
+    """They used to belong to the group of the others at once, and stood in town for ever because they could not follow."""
+    world = make_world(monsters=[BLUNT], spawns=[SpawnDef(BLUNT, 30, 30, 3, 4, 5)])
+    old = [make_mind(world, id=n, x=5 + n, y=5, xp=rules.xp_for_level(100 + n))[0] for n in (1, 2)]
+    new, mind = make_mind(world, id=3, x=5, y=9)
+    run(world, 1.5)
+    assert old[0].party.members == old and new.party is None and mind._chief() is mind
+    run(world, 60)
+    assert new.xp > 0
+    new.level = 70
+    run(world, 1.5)
+    assert new.party is old[0].party
+    new.level = 55  # a little behind is no reason to leave
+    run(world, 1.5)
+    assert new.party
+    new.level = 40
+    run(world, 1.5)
+    assert new.party is None and old[0].party.members == old and mind.ground is not world.minds[1].ground
+
+
 def test_they_fight_the_same_monster_and_heal_each_other():
     mend = spell(1, effect="HEAL", target="FRIEND", range=7, group="HEALING", mana=1)
     world = make_world(spells=[mend])

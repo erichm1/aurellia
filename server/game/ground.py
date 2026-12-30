@@ -16,7 +16,7 @@ from .content import ItemDef, RankDef
 from .creatures import VIEW_X, VIEW_Y, Monster, Player
 from .gear import BAG, PACKS, Item
 from .movement import distance
-from .words import coins
+from .words import coins, listing
 
 RESERVED_SECONDS = 30  # the winner of a fight goes first
 LOOT_SECONDS = 180
@@ -45,12 +45,6 @@ class Stack:
     @property
     def key(self) -> str:
         return self.item.kind.key if self.item else "gold"
-
-
-def listing(quantity: int, kind: ItemDef | Item | None) -> str:
-    if kind is None:
-        return coins(quantity)
-    return kind.name if quantity == 1 else f"{quantity:,}x {kind.name}"
 
 
 class Ground:

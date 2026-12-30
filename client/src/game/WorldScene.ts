@@ -134,6 +134,8 @@ const nameOf = ({ title, name, guild, ascension }: p.EntityInfo) => `${title ? `
 
 /** While you hold a mouse button, how often the way is worked out again. */
 const LEAD_MS = 150;
+/** While you hold the button, a walk begins this much later, because the other button may follow: then you look instead. */
+const BOTH_MS = 120;
 /** How close to walk to somebody to talk to them: they move a little. */
 const NEXT_TO = 2;
 
@@ -166,6 +168,8 @@ export class WorldScene extends Phaser.Scene {
     private readonly steer: () => number | null,
     /** Walks to a tile, or next to it, and then does something. */
     private readonly walk: (x: number, y: number, reach: number, then?: () => void) => void,
+    /** Not there after all. */
+    private readonly halt: () => void,
   ) {
     super("world");
   }
@@ -397,10 +401,18 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private led = { to: "", at: 0 };
+  /** When a button went down that means a walk, unless the other one follows. */
+  private pressed = 0;
 
   /** As long as the button is held, you walk to wherever the pointer is. */
   private follow(now: number): void {
     const pointer = this.input.activePointer;
+    if (this.pressed) {
+      if (now - this.pressed < BOTH_MS && (pointer.leftButtonDown() || pointer.rightButtonDown())) return;
+      this.pressed = 0;
+      this.leadTo(pointer, now);
+      return;
+    }
     if (!this.led.to || now - this.led.at < LEAD_MS) return;
     if (!pointer.leftButtonDown() && !pointer.rightButtonDown()) this.led.to = "";
     else this.leadTo(pointer, now);
@@ -415,26 +427,52 @@ export class WorldScene extends Phaser.Scene {
     this.walk(x, y, taken || !this.client.ground.walkable(x, y) ? 1 : 0);
   }
 
-  /** Both buttons walk. The left one together with Ctrl or Shift does something: attack, talk, open. */
-  private onPointer(pointer: Phaser.Input.Pointer): void {
-    if (pointer.button !== 0 && pointer.button !== 2) return;
-    this.led.to = "";
-    if (this.client.aiming) {
-      if (pointer.button) this.client.setAiming(null);
-      else this.client.castAt(...this.tileUnder(pointer));
-      return;
-    }
-    if (pointer.button || !(pointer.event.ctrlKey || pointer.event.shiftKey)) {
-      this.leadTo(pointer, performance.now());
-      return;
-    }
+  /** Who stands under the pointer. `all`: also yourself, and whom a necromancer has woken. */
+  private whoIsUnder(pointer: Phaser.Input.Pointer, all: boolean): Entity | null {
     const { x, y } = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
     let best: Entity | null = null;
     for (const [entity, { sprite, headroom, middle }] of this.avatars) {
-      if (entity === this.client.me || entity.info.servant || Math.abs(x - sprite.x + middle) > Math.max(15, headroom / 2)) continue;
+      if ((!all && (entity === this.client.me || entity.info.servant)) || Math.abs(x - sprite.x + middle) > Math.max(15, headroom / 2)) continue;
       if (y > sprite.y || y < sprite.y - headroom) continue;
       if (!best || sprite.y > this.avatars.get(best)!.sprite.y) best = entity; // the one drawn in front
     }
+    return best;
+  }
+
+  /** What is aimed at: whoever is on the tile, or whose picture reaches over it, or the tile itself. */
+  private aimedAt(pointer: Phaser.Input.Pointer): p.Tile {
+    const [x, y] = this.tileUnder(pointer);
+    const { aiming, others } = this.client;
+    const mine = this.client.position();
+    if (aiming?.target === "SPOT" || (x === mine.x && y === mine.y) || [...others.values()].some(({ info }) => info.x === x && info.y === y)) return [x, y];
+    const who = this.whoIsUnder(pointer, true);
+    if (!who) return [x, y];
+    return who === this.client.me ? [mine.x, mine.y] : [who.info.x, who.info.y];
+  }
+
+  /** Both buttons walk. The left one together with Ctrl or Shift does something: attack, talk, open. Both at once look. */
+  private onPointer(pointer: Phaser.Input.Pointer): void {
+    if (pointer.button !== 0 && pointer.button !== 2) return;
+    const began = this.led.to;
+    this.led.to = "";
+    this.pressed = 0;
+    if (pointer.leftButtonDown() && pointer.rightButtonDown()) {
+      if (began) this.halt(); // the first of the two has sent you there
+      const who = this.whoIsUnder(pointer, true);
+      if (who) this.client.look(who);
+      else this.client.lookAt(...this.tileUnder(pointer));
+      return;
+    }
+    if (this.client.aiming) {
+      if (pointer.button) this.client.setAiming(null);
+      else this.client.castAt(...this.aimedAt(pointer));
+      return;
+    }
+    if (pointer.button || !(pointer.event.ctrlKey || pointer.event.shiftKey)) {
+      this.pressed = performance.now();
+      return;
+    }
+    const best = this.whoIsUnder(pointer, false);
     if (best?.info.echo) this.client.explain(`An echo of ${best.info.name.replace("Echo of ", "")}. Step on it to call up more of its kind.`);
     else if (best?.info.npc) {
       const { id, x, y } = best.info;

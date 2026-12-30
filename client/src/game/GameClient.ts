@@ -4,13 +4,14 @@ import { type Arranged, arranged, type Pack, type Purpose } from "./packs";
 import { canComeBack } from "./reconnect";
 import * as p from "../net/protocol";
 import type { Craft, Enchanted } from "../ui/tiers";
+import { inWords } from "../ui/words";
 import { type Art, loadArt, refreshArt } from "./art";
 import { Atlas } from "./atlas";
 import { CollisionMap, Glide, NOWHERE, Predictor, stepDuration } from "./movement";
 import { type BattleOptions, inOrder, loadBattle, storeBattle } from "./battle";
 import { loadChase, storeChase } from "./chase";
 import type { Look } from "./worldmap";
-import { blockedTiles, inSight, objectAt, type WorldMap } from "./worldmap";
+import { blockedTiles, groundAt, inSight, objectAt, type WorldMap } from "./worldmap";
 
 /** How a fight against a boss goes. Times are those of `performance.now()`. */
 export interface Fight {
@@ -113,6 +114,9 @@ export const itemAction = (kind: ItemKind | undefined): Action | null =>
       ? { id: `item:${kind.key}`, name: kind.name, group: "EXERCISE", target: "SELF", item: kind.key }
       : null;
 
+/** Whether it can be used on somebody or something you choose. The others work at once. */
+const canBeAimed = (kind: ItemKind | undefined): boolean => !!kind && (!!kind.exercise || (!!kind.use && (kind.kind === "POTION" || !["AROUND", "SELF"].includes(kind.use.target ?? "SELF"))));
+
 interface Events {
   chat: ChatLine;
   ping: number;
@@ -122,6 +126,8 @@ interface Events {
   /** Your staff powers changed. */
   staff: void;
   hint: string;
+  /** What you have looked at, in words. */
+  seen: string;
   vitals: p.Vitals;
   look: void;
   sheet: p.Sheet;
@@ -283,6 +289,7 @@ export class GameClient {
     announce: new Set(),
     staff: new Set(),
     hint: new Set(),
+    seen: new Set(),
     vitals: new Set(), look: new Set(),
     sheet: new Set(),
     target: new Set(),
@@ -642,8 +649,43 @@ export class GameClient {
 
   /** Finishes a crosshair cast. */
   castAt(x: number, y: number): void {
-    if (this.aiming && x >= 0 && y >= 0) this.act(this.aiming, [x, y]);
+    const { aiming, predictor } = this;
+    // You drink it yourself, even if you have taken a step the server does not know of yet.
+    const mine = aiming?.group === "POTION" && x === predictor.x && y === predictor.y;
+    if (aiming && x >= 0 && y >= 0) this.act(aiming, mine ? null : [x, y]);
     this.setAiming(null);
+  }
+
+  /** Right click: you take it in hand, and the next left click uses it on what you point at. Whatever needs no target works at once. */
+  useWith(item: Owned): void {
+    const kind = this.kinds.get(item.key);
+    const action = itemAction(kind);
+    if (!action || !canBeAimed(kind)) this.useItem(item);
+    else this.setAiming(this.aiming?.id === action.id ? null : action);
+  }
+
+  // ---------------------------------------------------------------- looking
+
+  /** Both mouse buttons at once on somebody. The server knows more about them. */
+  look({ info }: Entity): void {
+    this.send(p.C_SEE, info.id);
+  }
+
+  /** And on a tile: what lies there, or else what it is. */
+  lookAt(x: number, y: number): void {
+    if (this.piles.has(`${x},${y}`)) return this.send(p.C_SEE, x, y);
+    const [mapX, mapY] = [x - this.origin[0], y - this.origin[1]];
+    const { objects, terrains } = this.art.tileset;
+    const thing = objects[objectAt(this.map, mapX, mapY)];
+    const ground = terrains[groundAt(this.map, mapX, mapY)];
+    if (thing) this.see(`You see ${inWords(thing.label)}.`);
+    else if (ground) this.see(`You see ${ground.label.toLowerCase()}.`);
+  }
+
+  /** Shows it, and keeps it in the chat to read again. */
+  see(text: string): void {
+    this.emit("seen", text);
+    this.emit("chat", { key: ++this.lineKey, channel: "note", text });
   }
 
   // ------------------------------------------------------------------ items
@@ -1244,6 +1286,7 @@ export class GameClient {
       this.setAiming(null);
       this.emit("died", { killer, xpLost, level });
     } else if (event[0] === p.E_HINT) this.emit("hint", event[1]);
+    else if (event[0] === p.E_SEEN) this.see(event[1]);
     else if (event[0] === p.E_NOTE) this.emit("chat", { key: ++this.lineKey, channel: "note", text: event[1] });
     else if (event[0] === p.E_RESULT) this.emit("result", event[1]);
     else if (event[0] === p.E_FIGHT || event[0] === p.E_CAST) this.follow(event);

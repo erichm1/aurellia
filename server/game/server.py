@@ -15,6 +15,7 @@ from websockets.exceptions import ConnectionClosed
 from apps.world import looks
 
 from . import achievements, anvil, arrange, autosell, bestiary, bosses, combat, cpu, forge, hunt, items, ordeals, outfit, packs, party, passives, pets, quests, rules, store, trade
+from . import look as looking
 from . import protocol as p
 from .creatures import Book, Player, no_answer
 from .desk import Desk
@@ -654,6 +655,8 @@ class GameServer:
                 return items.use(world, me, key, spot)
             case p.Drop(item_id, quantity):
                 return world.ground.drop(me, item_id, quantity)
+            case p.See(creature, x, y):
+                return looking.creature(world, me, creature) if creature else looking.pile(world, me, x, y)
             case p.Look(x, y):
                 return world.ground.look(me, x, y)
             case p.Take(x, y, stack_id):

@@ -357,14 +357,7 @@ export class Bot {
    * is running goes on with its own business afterwards.
    */
   lead(spot: Spot, reach = 0, then: () => void = () => undefined): void {
-    const over = (why = "") => {
-      if (this.led) {
-        this.led = false;
-        this.errand = null;
-        this.path = [];
-        this.handsOff = performance.now() + HANDS_OFF_MS;
-      } else this.stop(why);
-    };
+    const over = (why = "") => this.unlead(why);
     const errand: Errand = { spot, reach, why: "Walking", arrived: () => (over(), then()), failed: () => over("There is no way there.") };
     if (!this.running || this.mode === "walk") {
       this.reset("walk", "Walking");
@@ -378,6 +371,17 @@ export class Bot {
     }
     this.errand = errand;
   }
+
+  /** Ends a walk to where you have clicked, also halfway. */
+  unlead(why = ""): void {
+    if (this.led) {
+      this.led = false;
+      this.errand = null;
+      this.path = [];
+      this.handsOff = performance.now() + HANDS_OFF_MS;
+    } else if (this.mode === "walk") this.stop(why);
+  }
+
   /** You have sent a running bot somewhere. */
   private led = false;
 

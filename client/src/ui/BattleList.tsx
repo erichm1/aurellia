@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { type BattleOptions, SORTS, steps } from "../game/battle";
 import type { Entity, GameClient } from "../game/GameClient";
 import { strainColor } from "../game/strains";
@@ -53,6 +53,20 @@ export function BattleList({ client }: { client: GameClient }) {
       client.pointed = null;
     };
   }, [client]);
+  const before = useRef<Entity | null>(null); // whom you attacked before the first of two buttons went down
+  const press = (event: MouseEvent, entity: Entity) => {
+    const { info } = entity;
+    if (event.buttons === 3) {
+      if (event.button === 2 && !info.npc) client.setTarget(before.current);
+      client.look(entity);
+    } else if (event.button !== 0) return;
+    else if (client.aiming) client.castAt(info.x, info.y);
+    else {
+      before.current = client.target;
+      if (info.npc) client.talk(info.id);
+      else client.pick(entity);
+    }
+  };
   const here = client.position();
   const list = client.around();
   return (
@@ -70,7 +84,8 @@ export function BattleList({ client }: { client: GameClient }) {
                 className={info.monster ? "foe" : ""}
                 title={info.npc ? `Talk to ${info.name}` : info.monster ? (attacked ? `Stop attacking ${info.name}` : `Attack ${info.name}`) : `Select ${info.name}`}
                 // On press rather than on release: the list may move in between.
-                onMouseDown={(event) => event.button === 0 && (info.npc ? client.talk(info.id) : client.pick(entity))}
+                onMouseDown={(event) => press(event, entity)}
+                onContextMenu={(event) => event.preventDefault()}
                 onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && (event.preventDefault(), event.stopPropagation(), info.npc ? client.talk(info.id) : client.pick(entity))}
                 onMouseEnter={() => (client.pointed = entity)}
                 onMouseLeave={() => client.pointed === entity && (client.pointed = null)}

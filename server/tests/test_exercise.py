@@ -133,6 +133,15 @@ def test_a_click_on_the_dummy_starts_with_what_fits_and_nobody_can_fight_it():
     assert any("store" in event[0] for event in events(bare, p.E_HINT))
 
 
+def test_it_can_be_aimed_at_one_dummy():
+    me, blade = make_player(x=10, y=10), tool()
+    world, first = court(me, blade)
+    second = add_monster(world, 9, 10, hp=1000, xp=0, aggro_range=0, dummy=True, exercise=True)
+    assert "exercise dummy" in items.use(world, me, "blade", (10, 11)) and me.exercise is None
+    for dummy in (second, first, first):  # the same one again does not stop it
+        assert items.use(world, me, "blade", (dummy.x, dummy.y)) is None and me.exercise.dummy is dummy
+
+
 def test_full_backpacks_never_sell_one():
     me = make_player(x=10, y=10)
     world, _ = court(me, tool())

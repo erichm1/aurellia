@@ -31,3 +31,10 @@ def coins(amount: int) -> str:
         if many:
             found.append(f"{many:,} {name}")
     return ", ".join(found) or "0 gold"
+
+
+def listing(quantity: int, kind) -> str:
+    """So many of an item, or of a kind of item. None is gold."""
+    if kind is None:
+        return coins(quantity)
+    return kind.name if quantity == 1 else f"{quantity:,}x {kind.name}"
