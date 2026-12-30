@@ -1,5 +1,5 @@
-// Shows what somebody wears: their figure gets the colours of each piece from
-// its own icon, and holds the weapon and the shield themselves.
+// Shows what somebody wears, with the pictures of the things themselves: a helmet with its wings or horns on the head, the pattern
+// of the armour on the body, the backpack on the back, and the weapon and the shield in the hands.
 // So whatever is added to the game can be worn without drawing it again.
 
 import type { Visible } from "./worldmap";
@@ -27,6 +27,14 @@ export interface Figure {
   plates: Uint8ClampedArray;
   /** The backpack with its straps. */
   pack: Uint8ClampedArray;
+  /** Something for the head that leaves the face free. */
+  hood: Uint8ClampedArray;
+  hat: Uint8ClampedArray;
+  crown: Uint8ClampedArray;
+  /** What stands out from a helmet. */
+  wings: Uint8ClampedArray;
+  horns: Uint8ClampedArray;
+  crest: Uint8ClampedArray;
 }
 
 type Color = [number, number, number];
@@ -169,6 +177,61 @@ function wield(icon: Uint8ClampedArray, part: number, scale: number, way: Point,
   return hold(icon, gripOf(icon, axis, part), go(1, 0), go(0, -1));
 }
 
+/** The colour of a picture around a point, without its outlines. */
+function near(icon: Uint8ClampedArray, x: number, y: number): Color | null {
+  const [sum, across, down] = [[0, 0, 0], Math.round(x - 0.5), Math.round(y - 0.5)];
+  let count = 0;
+  for (let iy = Math.max(0, down - 1); iy <= Math.min(ICON - 1, down + 1); iy++) {
+    for (let ix = Math.max(0, across - 1); ix <= Math.min(ICON - 1, across + 1); ix++) {
+      const i = (iy * ICON + ix) * 4;
+      if (!solid(icon, i) || luminance(icon, i) <= INK) continue;
+      const weight = ix === across && iy === down ? 4 : 1;
+      count += weight;
+      for (let c = 0; c < 3; c++) sum[c] += icon[i + c] * weight;
+    }
+  }
+  return count ? (sum.map((v) => v / count) as Color) : null;
+}
+
+/** Where the figure's own right and top go on the screen, seen from the south and from the east. Everything leans to the upper left. */
+const UP: Point = [-0.62, -0.78];
+/** Where the right side of a picture goes when it is worn: facing north, east, south, west. */
+const ACROSS: Point[] = [[-0.94, 0.34], [0.34, -0.94], [0.94, -0.34], [-0.34, 0.94]];
+
+/** The part of a frame that something covers, along `across` and upwards. */
+interface Area {
+  from: number;
+  to: number;
+  low: number;
+  high: number;
+}
+
+/** From a place on the screen to one along these two directions. */
+const along = ([ax, ay]: Point, x: number, y: number): Point => {
+  const area = ax * UP[1] - ay * UP[0];
+  return [(x * UP[1] - y * UP[0]) / area, (ax * y - ay * x) / area];
+};
+
+function areaOf(spots: Point[], across: Point): Area | null {
+  if (!spots.length) return null;
+  const places = spots.map(([x, y]) => along(across, x + 0.5, y + 0.5));
+  const range = (n: number) => {
+    const sorted = places.map((place) => place[n]).sort((a, b) => a - b);
+    return [sorted[Math.floor(sorted.length * 0.03)], sorted[Math.floor(sorted.length * 0.97)]];
+  };
+  const [[from, to], [low, high]] = [range(0), range(1)];
+  return { from, to, low, high };
+}
+
+/** What a picture fills: its edges, and how wide it is near the bottom, where a helmet has no wings or horns. */
+function boxOf(icon: Uint8ClampedArray): { left: number; right: number; top: number; bottom: number; foot: [number, number] } {
+  const spots: Point[] = [];
+  for (let i = 0; i < icon.length; i += 4) if (solid(icon, i) && luminance(icon, i) > INK) spots.push([(i / 4) % ICON, Math.floor(i / 4 / ICON)]);
+  const edges = (list: Point[], n: number): [number, number] => (list.length ? [Math.min(...list.map((spot) => spot[n])), Math.max(...list.map((spot) => spot[n])) + 1] : [0, ICON]);
+  const [[left, right], [top, bottom]] = [edges(spots, 0), edges(spots, 1)];
+  return { left, right, top, bottom, foot: edges(spots.filter(([, y]) => y >= bottom - (bottom - top) * 0.3), 0) };
+}
+
 /** On which side of its string a bow is bent. */
 function bend(icon: Uint8ClampedArray): boolean {
   const axis = axisOf(icon);
@@ -216,38 +279,100 @@ const BOOK = 0.36;
 /** The hand closes around what it holds: this much of it stays in front. */
 const HAND = 2.6;
 
-const SOFT = /cap|hood|hat|crown/;
+/** What the picture of a helmet shows beside its lower part: wings or horns. */
+export function beside(icon: Uint8ClampedArray): Uint8ClampedArray | null {
+  const { left, right, bottom, top, foot } = boxOf(icon);
+  if (right - left < (foot[1] - foot[0]) * 1.35) return null;
+  const parts = icon.slice();
+  let count = 0;
+  for (let i = 0; i < icon.length; i += 4) {
+    const [x, y] = [(i / 4) % ICON, Math.floor(i / 4 / ICON)];
+    if ((x < foot[0] || x >= foot[1]) && y < top + (bottom - top) * 0.75) count += solid(icon, i) ? 1 : 0;
+    else parts[i + 3] = 0;
+  }
+  return count > 40 ? parts : null;
+}
+
+/** The part of a picture between two columns, and two rows. */
+function part(icon: Uint8ClampedArray, [left, right]: Point, [top, bottom]: Point = [0, ICON]): Uint8ClampedArray {
+  const kept = icon.slice();
+  for (let i = 0; i < icon.length; i += 4) {
+    const [x, y] = [(i / 4) % ICON, Math.floor(i / 4 / ICON)];
+    if (x < left || x >= right || y < top || y >= bottom) kept[i + 3] = 0;
+  }
+  return kept;
+}
 
 /** Dresses the figure. What kind of hat or armour it is, the `names` of the pictures tell. */
 export function dress(figure: Figure, worn: Outfit, names: Partial<Record<Visible, string>>): Uint8ClampedArray {
   const { mask } = figure;
   const body = figure.base.slice();
   const width = body.length / 4 / FRAME;
-  const [head, chest, legs, feet] = [
-    (i: number) => mask[i + 3] > 0 && mask[i] > 127 && mask[i + 1] > 127,
+  const [chest, legs, feet] = [
     (i: number) => mask[i + 3] > 0 && mask[i] > 127 && mask[i + 1] <= 127,
     (i: number) => mask[i + 3] > 0 && mask[i] <= 127 && mask[i + 1] > 127,
     (i: number) => mask[i + 3] > 0 && mask[i] <= 127 && mask[i + 1] <= 127 && mask[i + 2] > 127,
   ];
   const robe = /robe/.test(names.CHEST ?? "");
-  const armored = worn.CHEST && !robe && !/leather|scout/.test(names.CHEST ?? "");
-  if (worn.LEGS) paintLike(body, shades(worn.LEGS.pixels), legs);
-  if (worn.CHEST) paintLike(body, shades(worn.CHEST.pixels), robe ? (i) => chest(i) || legs(i) : chest);
+  const armored = worn.CHEST && !robe && !/leather|scout|coat|tunic/.test(names.CHEST ?? "");
+  const spotsIn = (frame: number, chosen: (i: number) => boolean): Point[] => {
+    const spots: Point[] = [];
+    for (let y = 0; y < FRAME; y++) for (let x = 0; x < FRAME; x++) if (chosen((y * width + frame * FRAME + x) * 4)) spots.push([x, y]);
+    return spots;
+  };
+  /** Gives a part of the body the colours of an icon, and then its pattern, as light and dark as the body is there. */
+  const clothe = ({ pixels }: Icon, chosen: (i: number) => boolean) => {
+    paintLike(body, shades(pixels), chosen);
+    const box = boxOf(pixels);
+    for (let frame = 0; frame < 4 * STEPS; frame++) {
+      const across = ACROSS[Math.floor(frame / STEPS)];
+      const spots = spotsIn(frame, chosen);
+      const area = areaOf(spots, across);
+      if (!area) continue;
+      for (const [x, y] of spots) {
+        const to = (y * width + frame * FRAME + x) * 4;
+        const light = luminance(figure.base, to);
+        if (light <= INK) continue;
+        const [side, height] = along(across, x + 0.5, y + 0.5);
+        const [u, v] = [(side - area.from) / Math.max(1, area.to - area.from), (height - area.low) / Math.max(1, area.high - area.low)];
+        const [ix, iy] = [box.left + (box.right - box.left) * (0.14 + 0.72 * u), box.bottom - (box.bottom - box.top) * v];
+        const color = near(pixels, ix, iy);
+        if (!color) continue;
+        const shade = 0.72 + 0.36 * Math.min(1.4, light / 110);
+        for (let c = 0; c < 3; c++) body[to + c] = color[c] * shade;
+      }
+    }
+  };
+  if (worn.LEGS) clothe(worn.LEGS, legs);
+  if (worn.CHEST) clothe(worn.CHEST, robe ? (i) => chest(i) || legs(i) : chest);
   if (worn.FEET) paintLike(body, shades(worn.FEET.pixels), feet);
-  const hard = worn.HEAD && !SOFT.test(names.HEAD ?? "");
-  if (worn.HEAD && !hard) paintLike(body, shades(worn.HEAD.pixels), head);
-  const over = (layer: Uint8ClampedArray, icon: Icon) => {
+  const over = (layer: Uint8ClampedArray, pixels: Uint8ClampedArray) => {
     const colored = layer.slice();
-    paintLike(colored, shades(icon.pixels), () => true);
+    paintLike(colored, shades(pixels), () => true);
     for (let i = 0; i < body.length; i += 4) {
       if (!colored[i + 3]) continue;
       for (let c = 0; c < 4; c++) body[i + c] = colored[i + c];
     }
   };
-  if (armored) over(figure.plates, worn.CHEST!);
-  if (hard) over(figure.helmet, worn.HEAD!);
-
-  if (worn.BACKPACK) over(figure.pack, worn.BACKPACK);
+  if (armored) over(figure.plates, worn.CHEST!.pixels);
+  if (worn.HEAD) {
+    const { pixels } = worn.HEAD;
+    const kind = names.HEAD ?? "";
+    const { top, bottom, foot } = boxOf(pixels);
+    if (/hat/.test(kind)) over(figure.hat, pixels);
+    else if (/crown/.test(kind)) over(figure.crown, pixels);
+    else if (/hood|cap/.test(kind)) over(figure.hood, pixels);
+    else if (/crest/.test(kind)) {
+      const middle = top + (bottom - top) * 0.3;
+      over(figure.helmet, part(pixels, [0, ICON], [middle, ICON]));
+      over(figure.crest, part(pixels, [0, ICON], [0, middle]));
+    } else {
+      const out = beside(pixels);
+      over(figure.helmet, out ? part(pixels, foot) : pixels);
+      if (out) over(/horn|viking|demon/.test(kind) ? figure.horns : figure.wings, out);
+    }
+  }
+  if (worn.BACKPACK) over(figure.pack, worn.BACKPACK.pixels);
 
   const ready = new Map<string, Held>();
   const once = (key: string, make: () => Held) => {

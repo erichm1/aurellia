@@ -255,6 +255,7 @@ class Player(Creature):
         self.events: list[tuple] = []
         self.sheet_changed = True
         self.sent_vitals: tuple | None = None
+        self.sent_look: dict | None = self.look  # the welcome tells them this one
         self.sent_target = 0
         self.items_changed: dict[int, Item | None] = {i.id: i for place in self.places for i in place.values()}
         self.purse_changed = True
@@ -453,6 +454,7 @@ class Player(Creature):
         self.modes_changed = bool(self.modes or self.may)
         self.sheet_changed = True
         self.sent_vitals = None
+        self.sent_look = None
         self.sent_target = 0
         self.items_changed = {i.id: i for place in self.places for i in place.values()}
         self.purse_changed = True

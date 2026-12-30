@@ -139,8 +139,8 @@ summary { cursor: pointer; color: var(--accent); }
 .sidebar .block > .inside { padding: 5px; }
 .sidebar .vitals { display: grid; gap: 3px; }
 .sidebar .vitals small { font-size: 0.7rem; text-align: center; }
-.sidebar .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-.sidebar .menu button { position: relative; padding: 0.2rem 0; font-size: 0.7rem; min-width: 0; }
+.sidebar .menu { display: grid; grid-template-columns: repeat(3, auto); gap: 2px; }
+.sidebar .menu button { position: relative; padding: 0.2rem 0; font-size: 0.67rem; min-width: 0; }
 .sidebar .menu .unread { position: absolute; top: 2px; right: 2px; margin: 0; }
 .sidebar .online { display: block; margin-top: 3px; text-align: center; font-size: 0.7rem; font-variant-numeric: tabular-nums; }
 .sidebar .minimap > .inside { position: relative; display: flex; gap: 4px; justify-content: space-between; }
@@ -156,6 +156,9 @@ summary { cursor: pointer; color: var(--accent); }
 .sidebar .thin, .sidebar .life { display: block; height: 3px; background: #0b0a09; }
 .sidebar .thin { grid-column: 1 / -1; }
 .sidebar .thin > span, .sidebar .life > span { display: block; height: 100%; background: #b98a38; }
+.sidebar .skills .advance { display: grid; grid-template-columns: 1fr auto; gap: 2px; }
+.sidebar .skills .advance > .bar, .sidebar .skills .advance > small { grid-column: 1 / -1; }
+.sidebar .skills .advance > small { text-align: center; color: var(--muted); }
 .sidebar .skills .xp-bonus { gap: 1px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
 .sidebar .skills .xp-bonus .good { color: var(--good); font-weight: 600; }
 .sidebar .skills .xp-bonus .bad { color: var(--bad); font-weight: 600; }
@@ -239,6 +242,16 @@ summary { cursor: pointer; color: var(--accent); }
 .pack .bar, .pack-list .bar { height: auto; background: none; border: 0; box-shadow: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
 .pack .bar > :first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
 .pack .bar button:not(.link), .pack-list .bar button { padding: 0.1rem 0.45rem; font-size: 0.7rem; }
+.choice { display: inline-flex; }
+.choice button { padding: 0.25rem 0.8rem; }
+.choice button[aria-pressed="true"] { color: var(--accent); }
+.options .appearance { display: flex; gap: 1rem; align-items: center; }
+.options .appearance .stage-view { flex: none; border-radius: 3px; }
+.options .outfit + button { margin-top: 0.6rem; }
+.options small { display: block; margin-top: 0.3rem; color: var(--muted); }
+.options dl { display: grid; grid-template-columns: auto 1fr; gap: 0.8rem 1.2rem; margin: 0; }
+.options dt { padding-top: 0.25rem; }
+.options dd { margin: 0; }
 .dress-up { display: grid; gap: 4px; margin: 6px 0; }
 .dress-up button { padding: 0.15rem 0.45rem; font-size: 0.7rem; }
 .dress-up .check { font-size: 0.75rem; }

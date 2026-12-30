@@ -5,13 +5,10 @@ import { FACING, FRAME, ITEM_SIZE, itemFrame, lookKey, paint, shape, wingbeat } 
 import type { Entity, GameClient } from "./GameClient";
 import { follow, type Follower } from "./movement";
 import { strainColor } from "./strains";
+import { enlargement, PATCH, patchesIn } from "./view";
 import { groundTiles, type Look, objectAt, objectFrame } from "./worldmap";
 
 const TILE = 32;
-// Never draw more than this, whatever the window size: the server sends
-// nothing further away, and a bigger screen should not be an advantage.
-const MAX_TILES_X = 27;
-const MAX_TILES_Y = 17;
 // Things on the same row overlap from left to right, and rows from top to
 // bottom, because everything leans up and to the left.
 const DEPTH = { ground: -300, flat: -200, floor: -100, effects: 1.5e6, names: 2e6, bubbles: 3e6 };
@@ -66,7 +63,12 @@ const NEXT_TO = 2;
 export class WorldScene extends Phaser.Scene {
   private avatars = new Map<Entity, Avatar>();
   private stopListening: (() => void)[] = [];
-  private scenery: Phaser.GameObjects.GameObject[] = [];
+  private grounds: Phaser.GameObjects.GameObject[] = [];
+  /** Trees, walls and the like. Only those in view have a picture, because each one costs time in every frame. */
+  private things = new Map<string, { x: number; y: number; frame: number; flat: boolean }[]>();
+  private pictures = new Map<string, Phaser.GameObjects.Image[]>();
+  private spare: Phaser.GameObjects.Image[] = [];
+  private patches = "";
   private signs: Phaser.GameObjects.Text[] = [];
   private piles = new Map<string, { icon: string; picture: Phaser.GameObjects.Image }>();
   private targetMark!: Phaser.GameObjects.Rectangle;
@@ -118,7 +120,10 @@ export class WorldScene extends Phaser.Scene {
   private top = (y: number) => (y - this.client.origin[1]) * TILE;
 
   private drawMap(): void {
-    for (const part of this.scenery) part.destroy();
+    for (const part of this.grounds) part.destroy();
+    for (const key of this.pictures.keys()) this.clearPatch(key);
+    this.things.clear();
+    this.patches = "";
     for (const { picture } of this.piles.values()) picture.destroy();
     this.piles.clear();
     const { map, art } = this.client;
@@ -148,17 +153,44 @@ export class WorldScene extends Phaser.Scene {
     this.cache.tilemap.add("map", { format: Phaser.Tilemaps.Formats.TILED_JSON, data: tiled });
     const tilemap = this.make.tilemap({ key: "map" });
     const tiles = tilemap.addTilesetImage("ground", "ground")!;
-    this.scenery = layers.map((_, i) => tilemap.createLayer(`${i}`, tiles)!.setDepth(DEPTH.ground + i));
+    this.grounds = layers.map((_, i) => tilemap.createLayer(`${i}`, tiles)!.setDepth(DEPTH.ground + i));
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
         const frame = objectFrame(map, art.tileset, x, y);
         if (frame === null) continue;
         const { flat } = art.tileset.objects[objectAt(map, x, y)];
-        const picture = this.add.image((x + 1) * TILE, (y + 1) * TILE, "objects", frame).setOrigin(1, 1);
-        this.scenery.push(picture.setDepth(flat ? DEPTH.flat : depthAt(x, y)));
+        const key = `${Math.floor(x / PATCH)},${Math.floor(y / PATCH)}`;
+        if (!this.things.has(key)) this.things.set(key, []);
+        this.things.get(key)!.push({ x, y, frame, flat: Boolean(flat) });
       }
     }
     this.putSigns();
+  }
+
+  private clearPatch(key: string): void {
+    for (const picture of this.pictures.get(key)!) this.spare.push(picture.setVisible(false));
+    this.pictures.delete(key);
+  }
+
+  /** Gives what comes into view a picture, and takes it from what is out of it. */
+  private drawThings(): void {
+    const { scrollX, scrollY, width, height, zoom } = this.cameras.main;
+    const [x, y, across, down] = [scrollX + width / 2, scrollY + height / 2, width / zoom / 2, height / zoom / 2];
+    const [left, top, right, bottom] = patchesIn(x - across, y - down, x + across, y + down);
+    const patches = `${left},${top},${right},${bottom}`;
+    if (patches === this.patches) return;
+    this.patches = patches;
+    const seen = new Set<string>();
+    for (let row = top; row <= bottom; row++) for (let column = left; column <= right; column++) seen.add(`${column},${row}`);
+    for (const key of [...this.pictures.keys()]) if (!seen.has(key)) this.clearPatch(key);
+    for (const key of seen) {
+      const things = this.things.get(key);
+      if (!things || this.pictures.has(key)) continue;
+      this.pictures.set(key, things.map(({ x, y, frame, flat }) =>
+        (this.spare.pop() ?? this.add.image(0, 0, "objects")).setFrame(frame).setOrigin(1, 1).setVisible(true)
+          .setPosition((x + 1) * TILE, (y + 1) * TILE).setDepth(flat ? DEPTH.flat : depthAt(x, y)),
+      )); // prettier-ignore
+    }
   }
 
   /** Above every portal to another map: where it leads, and from which level. */
@@ -173,17 +205,18 @@ export class WorldScene extends Phaser.Scene {
       );
   }
 
-  update(): void {
+  update(time: number): void {
     const now = performance.now();
     this.follow(now);
-    this.client.frame(this.steer);
+    this.client.frame(this.steer, time);
 
     const visible = new Set<Entity>([this.client.me, ...this.client.others.values()]);
     for (const [entity, avatar] of this.avatars) if (!visible.has(entity)) this.dismiss(entity, avatar);
     for (const entity of visible) this.draw(entity, now);
 
     const { x, y } = this.client.me.glide;
-    this.cameras.main.centerOn(this.left(x + 0.5), this.top(y + 0.5));
+    this.cameras.main.centerOn(this.snap(this.left(x + 1)) - TILE / 2, this.snap(this.top(y + 1)) - TILE / 2);
+    this.drawThings();
     this.drawPiles();
     this.drawMarks();
   }
@@ -280,9 +313,7 @@ export class WorldScene extends Phaser.Scene {
   // ---------------------------------------------------------------- avatars
 
   private fitCamera(): void {
-    const { width, height } = this.scale;
-    const camera = this.cameras.main;
-    camera.setZoom(Math.max(width / (MAX_TILES_X * TILE), height / (MAX_TILES_Y * TILE)));
+    this.cameras.main.setZoom(enlargement(this.scale.width, this.scale.height));
     for (const sign of this.signs) sign.setResolution(this.textResolution());
     for (const { label, bubble } of this.avatars.values()) {
       label.setResolution(this.textResolution());
@@ -290,14 +321,18 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
-  private textResolution = () => Math.max(1, Math.ceil(this.cameras.main.zoom));
+  /** So that letters are drawn as large as they are shown. */
+  private textResolution = () => Math.max(1, this.cameras.main.zoom);
+
+  /** To a whole pixel of the screen. The view and everybody in it move by the same ones, so nobody trembles on the ground. */
+  private snap = (pixels: number) => Math.round(pixels * this.cameras.main.zoom) / this.cameras.main.zoom;
 
   private draw(entity: Entity, now: number): void {
     const { info, glide } = entity;
     const avatar = this.avatars.get(entity) ?? this.introduce(entity);
     if (avatar.look !== info.look) this.dress(avatar, entity);
-    const right = Math.round(this.left(glide.x + 1));
-    const py = Math.round(this.top(glide.y + 1));
+    const right = this.snap(this.left(glide.x + 1));
+    const py = this.snap(this.top(glide.y + 1));
     const px = right - avatar.middle;
 
     const frame = this.client.art.tileset.looks[info.look.sprite]?.flies ? wingbeat(now + info.id * 97) : glide.leg;
@@ -334,7 +369,7 @@ export class WorldScene extends Phaser.Scene {
 
   /** Puts a sprite on a tile, like everything that stands on the ground. */
   private place(sprite: Phaser.GameObjects.Sprite, x: number, y: number, direction: number, frame: number): Phaser.GameObjects.Sprite {
-    const [right, bottom] = [Math.round(this.left(x + 1)), Math.round(this.top(y + 1))];
+    const [right, bottom] = [this.snap(this.left(x + 1)), this.snap(this.top(y + 1))];
     return sprite.setFrame(FACING[direction] * 3 + frame).setPosition(right + (sprite.scale - 1) * 10, bottom);
   }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { axisOf, dress, gripOf, type Icon, shades } from "../src/game/dress";
+import { axisOf, beside, dress, gripOf, type Icon, shades } from "../src/game/dress";
 
 const FRAME = 64;
 const WIDTH = 12 * FRAME;
@@ -19,7 +19,9 @@ const at = (pixels: Uint8ClampedArray, frame: number, x: number, y: number) => [
 /** Four stripes: head, body, legs and feet, in a grey that gets lighter to the right. */
 const STRIPES = [[255, 255, 0], [255, 0, 0], [0, 255, 0], [0, 0, 255]] as [number, number, number][];
 const inside = (x: number, y: number) => x % FRAME >= 20 && x % FRAME < 28 && y >= 10 && y < 50;
+const NOTHING = new Uint8ClampedArray(WIDTH * FRAME * 4);
 const figure = () => ({
+  hood: NOTHING, hat: NOTHING, crown: NOTHING, wings: NOTHING, horns: NOTHING, crest: NOTHING, // prettier-ignore
   base: picture(WIDTH, FRAME, (x, y) => (inside(x, y) ? [60 + (x % 8) * 10, 60 + (x % 8) * 10, 60 + (x % 8) * 10] : null)),
   mask: picture(WIDTH, FRAME, (x, y) => (inside(x, y) ? STRIPES[Math.floor((y - 10) / 10)] : null)),
   helmet: picture(WIDTH, FRAME, (x, y) => (x % FRAME === 22 && y === 9 ? [120, 120, 120] : null)),
@@ -47,13 +49,45 @@ describe("what somebody wears", () => {
     }
   });
 
-  it("adds shoulders to metal but not to cloth, and a helmet but not over a hood", () => {
-    const solid = (names: { CHEST: string; HEAD: string }) => {
-      const pixels = dress(figure(), { CHEST: RED, HEAD: RED }, names);
-      return [at(pixels, 6, 30, 25)[3], at(pixels, 6, 22, 9)[3]];
+  it("gives the body the pattern of the armour, not only its colours", () => {
+    const halves = icon("Body", (x) => (x < 16 ? [200, 20, 20] : [20, 20, 200]));
+    const pixels = dress(figure(), { CHEST: halves }, { CHEST: "leather_armor" });
+    const south = [21, 26].map((x) => at(pixels, 6, x, 25));
+    expect(south[0][0]).toBeGreaterThan(south[0][2]);
+    expect(south[1][2]).toBeGreaterThan(south[1][0]);
+  });
+
+  /** A helmet, with something at its sides or without. */
+  const plain: Paint = (x, y) => (x >= 9 && x < 23 && y >= 4 && y < 30 ? [180, 40, 40] : null);
+  const winged: Paint = (x, y) => (y < 14 && y > 5 && (x < 9 || x >= 23) ? [40, 180, 40] : plain(x, y));
+
+  it("knows a helmet with wings or horns by its picture", () => {
+    expect(beside(icon("Helmets", plain).pixels)).toBeNull();
+    const wings = beside(icon("Helmets", winged).pixels)!;
+    expect([wings[(10 * 32 + 3) * 4 + 3], wings[(10 * 32 + 15) * 4 + 3]]).toEqual([255, 0]);
+  });
+
+  it("puts on the head what fits the item, each part in its own colours", () => {
+    const row = (column: number) => picture(WIDTH, FRAME, (x, y) => (x % FRAME === column && y === 5 ? [120, 120, 120] : null));
+    const someone = { ...figure(), helmet: row(1), hood: row(2), hat: row(3), crown: row(4), wings: row(5), horns: row(6), crest: row(7) };
+    const shown = (name: string, paint: Paint) => {
+      const pixels = dress(someone, { HEAD: icon("Helmets", paint) }, { HEAD: name });
+      return ["helmet", "hood", "hat", "crown", "wings", "horns", "crest"].filter((_, i) => at(pixels, 6, i + 1, 5)[3]);
     };
-    expect(solid({ CHEST: "plate_armor", HEAD: "iron_helmet" })).toEqual([255, 255]);
-    expect(solid({ CHEST: "blue_robe", HEAD: "hood" })).toEqual([0, 0]);
+    expect(shown("iron_helmet", plain)).toEqual(["helmet"]);
+    expect(shown("bloodroot_helm", winged)).toEqual(["helmet", "wings"]);
+    expect(shown("viking_helmet", winged)).toEqual(["helmet", "horns"]);
+    expect(shown("crested_helmet", plain)).toEqual(["helmet", "crest"]);
+    expect([shown("violet_hat", plain), shown("crown", plain), shown("hood", plain), shown("leather_cap", plain)]).toEqual([["hat"], ["crown"], ["hood"], ["hood"]]);
+    const pixels = dress(someone, { HEAD: icon("Helmets", winged) }, { HEAD: "riven_helm" });
+    expect(at(pixels, 0, 1, 5)[0]).toBeGreaterThan(at(pixels, 0, 1, 5)[1]); // the shell is red
+    expect(at(pixels, 0, 5, 5)[1]).toBeGreaterThan(at(pixels, 0, 5, 5)[0]); // and its wings are green
+  });
+
+  it("adds shoulders to metal but not to cloth", () => {
+    const shoulder = (name: string) => at(dress(figure(), { CHEST: RED }, { CHEST: name }), 6, 30, 25)[3];
+    expect(shoulder("plate_armor")).toBe(255);
+    expect(shoulder("blue_robe")).toBe(0);
   });
 
   it("carries the backpack on the back, in its colours", () => {

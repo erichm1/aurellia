@@ -467,6 +467,8 @@ export interface StateUpdate {
   /** Your own numbers. */
   v?: Vitals;
   c?: Sheet;
+  /** What you look like, when it changed. */
+  z?: Look;
   /** Your target, 0 for none. Only sent when the server changed it. */
   t?: number;
   /** Your items that changed; only the id if it is gone. */

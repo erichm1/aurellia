@@ -42,6 +42,7 @@ class Batch:
     crown_log: list[tuple] = field(default_factory=list)
     boosts: list[tuple[int, dict]] = field(default_factory=list)  # character, by rate
     autosell: list[tuple[int, dict]] = field(default_factory=list)  # character, what it sells by itself
+    outfits: list[tuple[int, dict | None]] = field(default_factory=list)  # character, the clothes it chose
     destinies: list[tuple[int, dict]] = field(default_factory=list)  # character, points on the wheel by attribute
     arranged: list[tuple[int, list]] = field(default_factory=list)  # character, how its backpacks are arranged
     books: list[tuple[int, dict]] = field(default_factory=list)  # character, what it has killed
@@ -75,6 +76,7 @@ class Journal:
         self._boosts: dict[int, object] = {}  # players by id
         self._crown_log: list[tuple] = []
         self._autosell: dict[int, object] = {}  # players by id
+        self._outfits: dict[int, dict | None] = {}
         self._arranged: dict[int, object] = {}  # likewise
         self._taken_arranged: dict[int, object] = {}
         self._destinies: dict[int, object] = {}  # likewise
@@ -110,7 +112,7 @@ class Journal:
             self._items or self._purses or self._kits or self._item_log or self._gold_log
             or self._quests or self._chests or self._lockouts or self._classes or self._ascended or self._pets or self._passives
             or self._offers or self._parcels or self._crowns or self._boosts or self._guilds
-            or self._timers or self._kills or self._autosell or self._books or self._trials or self._arranged or self._destinies or self._progress or self._vips or self._achievements or self._deaths
+            or self._timers or self._kills or self._autosell or self._outfits or self._books or self._trials or self._arranged or self._destinies or self._progress or self._vips or self._achievements or self._deaths
         )  # fmt: skip
 
     # ---------------------------------------------------------------- record
@@ -213,6 +215,9 @@ class Journal:
     def autosell(self, player) -> None:
         self._autosell[player.id] = player
 
+    def outfit(self, player) -> None:
+        self._outfits[player.id] = player.outfit
+
     def destiny(self, player) -> None:
         self._destinies[player.id] = player
 
@@ -274,6 +279,7 @@ class Journal:
             crown_log=self._crown_log,
             boosts=[(player.id, {key: list(boost) for key, boost in player.boosts.items()}) for player in self._boosts.values()],
             autosell=[(player.id, player.autosell.stored()) for player in self._autosell.values()],
+            outfits=list(self._outfits.items()),
             destinies=[(player.id, dict(player.destiny)) for player in self._destinies.values()],
             arranged=[(player.id, [list(entry) for entry in arrange.describe(player)]) for player in self._arranged.values()],
             books=[(player.id, player.book.stored()) for player in self._books.values()],
@@ -287,7 +293,7 @@ class Journal:
         self._taken = self._items, self._purses, self._kits, self._quests, self._chests, self._lockouts, self._classes
         self._taken_too = self._offers, self._parcels, self._crowns, self._boosts, self._guilds, self._ascended, self._pets, self._passives
         self._guilds, self._ascended, self._pets, self._passives = {}, {}, {}, {}
-        self._timers, self._kills, self._taken_lists, self._autosell = {}, [], self._autosell, {}
+        self._timers, self._kills, self._outfits, self._taken_lists, self._autosell = {}, [], {}, self._autosell, {}
         self._taken_books, self._books = self._books, {}
         self._taken_arranged, self._arranged = self._arranged, {}
         self._taken_destinies, self._destinies = self._destinies, {}
@@ -306,6 +312,7 @@ class Journal:
         self._timers = dict(batch.timers) | self._timers
         self._kills = batch.kills + self._kills
         self._autosell = self._taken_lists | self._autosell
+        self._outfits = dict(batch.outfits) | self._outfits
         self._books = self._taken_books | self._books
         self._arranged = self._taken_arranged | self._arranged
         self._destinies = self._taken_destinies | self._destinies

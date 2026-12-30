@@ -117,9 +117,11 @@ const looks = () => ({
 
 function open() {
   window = new BrowserWindow({ ...looks(), ...lastBounds(), minWidth: 960, minHeight: 600, title: "Aurellia", show: false });
-  if (settings().maximized) window.maximize();
+  const { maximized = true, full } = settings(); // the first time it fills the screen
+  if (maximized) window.maximize();
+  if (full) window.setFullScreen(true);
   window.once("ready-to-show", () => window.show());
-  window.on("close", () => remember({ bounds: window.getNormalBounds(), maximized: window.isMaximized() }));
+  window.on("close", () => remember({ bounds: window.getNormalBounds(), maximized: window.isMaximized(), full: window.isFullScreen() }));
   window.on("closed", () => {
     clearInterval(retry);
     window = null;
@@ -138,6 +140,8 @@ function open() {
 
 app.on("web-contents-created", (_, contents) => guard(contents));
 
+app.commandLine.appendSwitch("force_high_performance_gpu"); // for computers with two graphics chips
+
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on("second-instance", () => {
@@ -149,9 +153,10 @@ else {
     app.setAppUserModelId("game.aurellia.client");
     // The shortcuts of a menu would get in the way of hotkeys. On a Mac, though, nothing can be copied, pasted or quit without one.
     Menu.setApplicationMenu(process.platform === "darwin" ? Menu.buildFromTemplate([{ role: "appMenu" }, { role: "editMenu" }]) : null);
-    // The game needs no camera, no place and no notifications.
-    session.defaultSession.setPermissionRequestHandler((_, permission, answer) => answer(permission === "fullscreen"));
-    session.defaultSession.setPermissionCheckHandler((_, permission) => permission === "fullscreen");
+    // The game needs no camera, no place and no notifications. In full screen it wants the Escape key for its windows.
+    const allowed = ["fullscreen", "keyboardLock"];
+    session.defaultSession.setPermissionRequestHandler((_, permission, answer) => answer(allowed.includes(permission)));
+    session.defaultSession.setPermissionCheckHandler((_, permission) => allowed.includes(permission));
     // What the game exports, such as hotkeys. The system asks where to put it.
     session.defaultSession.on("will-download", (event, item) => !isGame(item.getURL(), server) && event.preventDefault());
     open();

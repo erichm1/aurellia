@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 import creatures
+import headgear
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -389,7 +390,8 @@ def check(name, image):
 
 
 def armor():
-    """The pack's armour in three rows, to be coloured like whatever somebody wears: the helmet, then shoulders and knees, then the backpack."""
+    """The pack's armour in rows, to be coloured like whatever somebody wears: the helmet, then shoulders and knees, then the backpack,
+    then what else there is for heads. The game knows them by this order, see `Figure` in client/src/game/dress.ts."""
     whole, parts = strip(soldier[2]), strip(soldier[1])
     helmet, plates = (Image.new("RGBA", whole.size) for _ in range(2))
     for x in range(whole.width):
@@ -406,7 +408,7 @@ def armor():
             around = (max(left, x - 1), max(0, y - 1), min(left + BIG, x + 2), min(BIG, y + 2))
             if plates.getpixel((x, y))[3] and sum(a > 0 for part in (plates, figure) for *_, a in part.crop(around).get_flattened_data()) < 2:
                 plates.putpixel((x, y), (0, 0, 0, 0))
-    return [helmet, plates, strip(soldier[3])]
+    return [helmet, plates, strip(soldier[3]), *headgear.rows(helmet, figure, parts, strip(big("c2", 50)))]
 
 
 rows, masks, looks = [], [], {}

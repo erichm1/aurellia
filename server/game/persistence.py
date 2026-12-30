@@ -314,6 +314,8 @@ class Persistence:
                 Character.objects.filter(pk=character_id).update(passives=learned)
             for character_id, wanted in batch.autosell:
                 Character.objects.filter(pk=character_id).update(autosell=wanted)
+            for character_id, look in batch.outfits:
+                Character.objects.filter(pk=character_id).update(outfit=look)
             for character_id, spent in batch.destinies:
                 Character.objects.filter(pk=character_id).update(wheel=spent)
             for character_id, arrangement in batch.arranged:

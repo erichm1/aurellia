@@ -4,6 +4,7 @@ import dataclasses
 import random
 from collections import Counter
 
+import msgpack
 import pytest
 
 from game import autosell, combat, items, outfit, rules, trade
@@ -310,11 +311,28 @@ def test_others_see_what_somebody_wears():
     [coat] = [i for i in me.places[BAG].values() if i.kind.key == "coat"]
     assert items.equip(world, me, coat) is None
     run(world, 0.1, start=world.now)
-    assert other.spawned[me.id]["look"]["worn"] == {"CHEST": "coat_picture"}
+    assert other.spawned[me.id]["look"]["worn"] == {"CHEST": "coat_picture"} and world.take_update(me)["z"] == me.look
     assert outfit.change(world, me, "hide") is None
     run(world, 0.1, start=world.now)
     assert me.look == me.vocation.look and other.spawned[me.id]["look"] == me.look and me.autosell.wear
+    assert world.take_update(me)["z"] == me.vocation.look and "z" not in (world.take_update(me) or {})  # you see it yourself, and are told once
     assert not autosell.load(me.autosell.stored()).show
     assert outfit.change(world, me, "show") is None
     run(world, 0.1, start=world.now)
-    assert me.look["worn"] == {"CHEST": "coat_picture"}
+    assert me.look["worn"] == {"CHEST": "coat_picture"} and world.take_update(me)["z"] == me.look
+
+
+def test_other_clothes_while_you_play():
+    world, me = start(RAG)
+    blue = {"sprite": "citizen", "colors": ["#2f5fb3"] * 4}
+    outfit.put_on(world, me, blue)
+    run(world, 0.1, start=world.now)
+    assert me.look == blue and world.take_update(me)["z"] == blue
+    batch = world.journal.take(world.now, True)
+    assert batch.outfits == [(me.id, blue)]
+    outfit.put_on(world, me, None)
+    world.journal.restore(batch)  # it could not be saved: the later choice counts
+    assert world.journal.take(world.now, True).outfits == [(me.id, None)]
+    outfit.put_on(world, me, None)
+    assert not world.journal.take(world.now, True).outfits
+    assert p.decode(msgpack.packb([p.C_OUTFIT, "wear", blue])) == p.Outfit("wear", blue) and p.decode(msgpack.packb([p.C_OUTFIT, "wear", None])) == p.Outfit("wear")

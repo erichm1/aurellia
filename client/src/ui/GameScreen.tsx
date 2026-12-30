@@ -5,6 +5,8 @@ import { watchTree } from "../game/autotree";
 import { cam } from "../game/cam";
 import { Chase } from "../game/chase";
 import { GameClient } from "../game/GameClient";
+import { getOptions, onOptions } from "../game/options";
+import { sharpness } from "../game/view";
 import { WorldScene } from "../game/WorldScene";
 import { listenForHotkeys, newSpells } from "../input/hotkeys";
 import { isTyping, MovementKeys } from "../input/keyboard";
@@ -19,6 +21,7 @@ import { CharacterWindow } from "./CharacterWindow";
 import { Chat } from "./Chat";
 import { GuildWindow } from "./GuildWindow";
 import { AchievementsWindow } from "./AchievementsWindow";
+import { OptionsWindow } from "./OptionsWindow";
 import { ActionBar, ButtonWindow } from "./ActionBar";
 import { HotkeyWindow } from "./HotkeyWindow";
 import { draggedItem, isItemDrag, TipArea } from "./items";
@@ -40,7 +43,7 @@ import { useClientEvents } from "./useClient";
 import { WheelWindow } from "./WheelWindow";
 import { Announcement, BossFrame, Darkness, Hint, PartyFrame, PlaceName, QuestTracker, TargetFrame } from "./Hud";
 
-type WindowName = DockName | "character" | "spells" | "bosses" | "bestiary" | "wheel" | "tree" | "quests" | "guild" | "pets" | "store" | "hotkeys" | "bots" | "cam" | "achievements" | "staff";
+type WindowName = DockName | "character" | "spells" | "bosses" | "bestiary" | "wheel" | "tree" | "quests" | "guild" | "pets" | "store" | "hotkeys" | "bots" | "cam" | "achievements" | "options" | "staff";
 const WINDOW_KEYS: Record<string, WindowName> = {
   KeyI: "inventory", KeyL: "battle", KeyV: "skills", KeyR: "bosses", KeyY: "bestiary", KeyO: "tracker", KeyC: "character", KeyX: "spells", KeyK: "wheel", KeyZ: "analyser", KeyT: "tree", KeyJ: "quests", KeyU: "guild", KeyP: "pets", KeyB: "store", KeyH: "hotkeys", KeyN: "bots", KeyG: "staff",
 };
@@ -49,7 +52,7 @@ const isDock = (name: WindowName): name is DockName => (DOCKS as WindowName[]).i
 /** What the menu offers, in this order. */
 const MENU: [name: WindowName, label: string][] = [
   ["inventory", "Inventory"], ["backpacks", "Backpacks"], ["battle", "Battle"], ["skills", "Skills"], ["character", "Character"], ["spells", "Spells"], ["tree", "Tree"], ["wheel", "Wheel"], ["quests", "Quests"], ["bosses", "Bosses"], ["bestiary", "Bestiary"], ["tracker", "Tracker"], ["analyser", "Analyser"],
-  ["guild", "Guild"], ["pets", "Pets"], ["achievements", "Achievements"], ["store", "Store"], ["bots", "Bots"], ["cam", "Cam"], ["hotkeys", "Hotkeys"], ["staff", "Staff"],
+  ["guild", "Guild"], ["pets", "Pets"], ["achievements", "Achievements"], ["store", "Store"], ["bots", "Bots"], ["cam", "Cam"], ["hotkeys", "Hotkeys"], ["options", "Options"], ["staff", "Staff"],
 ];
 const keyOf = (name: WindowName) => Object.keys(WINDOW_KEYS).find((code) => WINDOW_KEYS[code] === name)?.slice(3);
 
@@ -62,6 +65,13 @@ interface Ending {
 interface Props {
   character: Character;
   onLeave: () => void;
+}
+
+/** Escape closes windows in the game, so where the browser allows it, only holding it down leaves the full screen. */
+async function toggleFull(): Promise<void> {
+  if (document.fullscreenElement) return document.exitFullscreen();
+  const { keyboard } = navigator as Navigator & { keyboard?: { lock?: (keys: string[]) => Promise<void> } };
+  await document.documentElement.requestFullscreen({ navigationUI: "hide" }).then(() => keyboard?.lock?.(["Escape"])).catch(() => undefined); // then it stays a window
 }
 
 export function GameScreen({ character, onLeave }: Props) {
@@ -101,6 +111,13 @@ export function GameScreen({ character, onLeave }: Props) {
   }, [client, setup, character.id]);
 
   useEffect(() => (client ? watchTree(client) : undefined), [client]);
+
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const look = () => setFull(document.fullscreenElement !== null);
+    document.addEventListener("fullscreenchange", look);
+    return () => document.removeEventListener("fullscreenchange", look);
+  }, []);
 
   /** Some are docked at the side. The others share one place. */
   const toggle = (name: WindowName) => (isDock(name) ? layout.toggle(name) : setOpen((old) => (old === name ? null : name)));
@@ -184,11 +201,12 @@ export function GameScreen({ character, onLeave }: Props) {
           type: Phaser.AUTO,
           parent: stage.current!,
           backgroundColor: "#0d1411",
-          pixelArt: true,
+          smoothPixelArt: true, // sharp at any size, and it does not shimmer while you walk
+          powerPreference: "high-performance",
           banner: false,
           audio: { noAudio: true },
           input: { keyboard: false },
-          scale: { mode: Phaser.Scale.RESIZE },
+          scale: { mode: Phaser.Scale.NONE },
           scene: new WorldScene(game, keys, steer, (x, y, reach, then) => helper.lead(game.spotOf(x, y), reach, then)),
         });
         // What was drawn is gone after this event, so the cam looks at it now.
@@ -204,13 +222,18 @@ export function GameScreen({ character, onLeave }: Props) {
         // Panels at the sides and the chat leave it more or less room.
         const fit = () => {
           if (!phaser?.isBooted) return;
-          phaser.scale.getParentBounds();
-          phaser.scale.refresh();
+          const { clientWidth: width, clientHeight: height } = stage.current!;
+          const { scale, canvas } = phaser;
+          const sharp = sharpness(width, height, window.devicePixelRatio, getOptions().fullHd);
+          scale.zoom = 1 / sharp;
+          scale.resize(Math.round(width * sharp), Math.round(height * sharp));
+          Object.assign(canvas.style, { width: `${width}px`, height: `${height}px` });
+          scale.refresh(); // measures it again, for the mouse
         };
         phaser.events.once("ready", () => setTimeout(fit));
         const watcher = new ResizeObserver(fit);
         watcher.observe(stage.current!);
-        cleanup.push(() => watcher.disconnect());
+        cleanup.push(() => watcher.disconnect(), onOptions(fit));
         tries.current = 0;
         setBot(helper);
         setClient(game);
@@ -285,6 +308,7 @@ export function GameScreen({ character, onLeave }: Props) {
               {open === "hotkeys" && <HotkeyWindow client={client} character={character} setup={setup} onSaved={setSetup} onClose={close} />}
               {button !== null && <ButtonWindow key={button} client={client} character={character} setup={setup} place={button} onSaved={setSetup} onClose={() => setButton(null)} />}
               {open === "bots" && <BotWindow client={client} bot={bot} onClose={close} />}
+              {open === "options" && <OptionsWindow client={client} full={full} onFull={toggleFull} onClose={close} />}
               {open === "cam" && <CamWindow onStart={() => view.current && cam.start(client, view.current)} onClose={close} />}
               {mapOpen && <MapWindow client={client} bot={bot} onClose={() => setMapOpen(false)} />}
               {open === "staff" && isStaff(client) && <StaffWindow client={client} onClose={close} />}

@@ -9,6 +9,7 @@ import { Atlas } from "./atlas";
 import { CollisionMap, Glide, NOWHERE, Predictor, stepDuration } from "./movement";
 import { type BattleOptions, inOrder, loadBattle, storeBattle } from "./battle";
 import { loadChase, storeChase } from "./chase";
+import type { Look } from "./worldmap";
 import { blockedTiles, inSight, objectAt, type WorldMap } from "./worldmap";
 
 /** How a fight against a boss goes. Times are those of `performance.now()`. */
@@ -121,6 +122,7 @@ interface Events {
   staff: void;
   hint: string;
   vitals: p.Vitals;
+  look: void;
   sheet: p.Sheet;
   target: Entity | null;
   cooldown: void;
@@ -279,7 +281,7 @@ export class GameClient {
     announce: new Set(),
     staff: new Set(),
     hint: new Set(),
-    vitals: new Set(),
+    vitals: new Set(), look: new Set(),
     sheet: new Set(),
     target: new Set(),
     cooldown: new Set(),
@@ -542,14 +544,19 @@ export class GameClient {
     if (items.length) this.send(p.C_LOCK, items.map(({ id }) => id), on);
   }
 
-  /** Whether better things go on by themselves, or "best": now, with everything you carry. */
   /** Asks how far you are with your achievements. */
   askHonors(): void {
     this.send(p.C_HONORS);
   }
 
+  /** Whether better things go on by themselves, "best": now, with everything you carry, and whether others see what you wear. */
   setOutfit(action: "on" | "off" | "best" | "show" | "hide"): void {
     this.send(p.C_OUTFIT, action);
+  }
+
+  /** Other clothes and colours, or null for those of your class. */
+  putOn(outfit: Look | null): void {
+    this.send(p.C_OUTFIT, "wear", outfit);
   }
 
   /** Tells the player something, the way the server does. */
@@ -977,10 +984,10 @@ export class GameClient {
   }
 
   /** Moves everything on by the time that has passed since the last call. */
-  frame(takeDirection: () => number | null): void {
+  /** `now` is when the screen shows the picture. The time at which the work for it begins varies, which would make steps uneven. */
+  frame(takeDirection: () => number | null, now = performance.now()): void {
     // Phaser smooths its own delta, which would drift from the server's clock.
-    const now = performance.now();
-    this.update(now - this.lastFrame, takeDirection);
+    this.update(Math.max(0, now - this.lastFrame), takeDirection);
     this.lastFrame = now;
   }
 
@@ -1115,7 +1122,7 @@ export class GameClient {
     if (this.place?.checksum !== before) this.arrive();
   }
 
-  private applyState({ a, e, g, s, m, d, h, f, v, c, t, i, w, l, o, q, n, p: party, u, k, y: learned }: p.StateUpdate): void {
+  private applyState({ a, e, g, s, m, d, h, f, v, c, t, i, w, l, o, q, n, p: party, u, k, y: learned, z }: p.StateUpdate): void {
     if (f) {
       [this.modes, this.may] = f;
       this.predictor.free = this.modes.includes("noclip");
@@ -1172,6 +1179,10 @@ export class GameClient {
     if (o !== undefined) {
       this.pile = o && { x: o[0], y: o[1], things: o[2] };
       this.emit("pile", undefined);
+    }
+    if (z) {
+      this.me.info.look = z;
+      this.emit("look", undefined);
     }
     for (const event of e ?? []) this.applyEvent(event);
     for (const id of g ?? []) {

@@ -233,6 +233,13 @@ def tick(world, player: Player) -> None:
         look(world, player, things)
 
 
+def put_on(world, player: Player, look: dict | None) -> None:
+    """Other clothes and colours, or those of their class. The caller has checked that players may wear them."""
+    if look != player.outfit:
+        player.outfit, player.look_changed = look, True
+        world.journal.outfit(player)
+
+
 def change(world, player: Player, action: str) -> str | None:
     """Switches it on or off, shows or hides what they wear, or looks through everything they carry right now."""
     if action == "best":

@@ -248,6 +248,7 @@ class Arrange:
 @dataclass(slots=True, frozen=True)
 class Outfit:
     action: str
+    look: dict | None = None  # to "wear"; without one the clothes of the class
 
 
 @dataclass(slots=True, frozen=True)
@@ -549,6 +550,8 @@ def decode(raw: bytes | str) -> Message:
             return Arrange("organise")
         case [op, "on" | "off" | "best" | "show" | "hide" as action] if op == C_OUTFIT:
             return Outfit(action)
+        case [op, "wear", (None | {"sprite": str()}) as look] if op == C_OUTFIT:
+            return Outfit("wear", look)
         case [op, attribute, points] if op == C_WHEEL and _ints(attribute, points) and 0 <= attribute < 6 and points > 0:
             return Wheel(attribute, points)
         case [op] if op == C_WHEEL:

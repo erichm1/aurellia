@@ -12,6 +12,8 @@ from django.conf import settings
 from websockets.asyncio.server import ServerConnection, broadcast, serve
 from websockets.exceptions import ConnectionClosed
 
+from apps.world import looks
+
 from . import achievements, anvil, arrange, autosell, bestiary, bosses, combat, cpu, forge, hunt, items, ordeals, outfit, packs, party, passives, pets, quests, rules, store, trade
 from . import protocol as p
 from .creatures import Book, Player, no_answer
@@ -671,6 +673,11 @@ class GameServer:
                 return problem
             case p.Arrange(action, id, value, before):
                 return arrange.change(world, me, action, id, value, before)
+            case p.Outfit("wear", look):
+                try:
+                    return outfit.put_on(world, me, look and looks.clean_outfit(look))
+                except looks.LookError as error:
+                    return str(error)
             case p.Outfit(action):
                 return outfit.change(world, me, action)
             case p.Wheel(attribute, points):

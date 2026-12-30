@@ -723,6 +723,8 @@ class World:
         vitals = (player.hp, player.max_hp, player.mp, player.max_mp, player.step_ms(), self.is_safe(player.x, player.y))
         if vitals != player.sent_vitals:
             update["v"] = player.sent_vitals = vitals
+        if player.look != player.sent_look:  # others are told by `redraw`
+            update["z"] = player.sent_look = player.look
         target = player.target.id if player.target else 0
         if target != player.sent_target:
             update["t"] = player.sent_target = target

@@ -7,7 +7,7 @@ import type { ChatLine, GameClient } from "./GameClient";
 const FRAMES = 30;
 const BITS = 5_000_000;
 /** The longest side of the video. */
-const WIDEST = 1600;
+const WIDEST = 1920;
 /** It stops by itself then, so that it cannot fill up the memory: about 2 GB. */
 export const LONGEST_MS = 60 * 60_000;
 const LINES = 5;

@@ -267,8 +267,8 @@ export function paint(art: Art, look: Look): HTMLCanvasElement {
   if (mask || look.tint) recolor(picture.data, { ...look, colors }, mask);
   if (look.worn && mask) {
     const icons = Object.entries(look.worn).map(([slot, name]) => [slot, icon(art, name)]);
-    const [helmet, plates, pack] = [0, 1, 2].map((index) => row(art.gear, index).data);
-    picture.data.set(dress({ base: picture.data, mask, helmet, plates, pack }, Object.fromEntries(icons.filter(([, found]) => found)), look.worn));
+    const [helmet, plates, pack, hood, hat, crown, wings, horns, crest] = Array.from({ length: 9 }, (_, index) => row(art.gear, index).data);
+    picture.data.set(dress({ base: picture.data, mask, helmet, plates, pack, hood, hat, crown, wings, horns, crest }, Object.fromEntries(icons.filter(([, found]) => found)), look.worn));
   }
   if (look.aura) outline(picture.data, canvas.width, FRAME, look.aura);
   context.putImageData(picture, 0, 0);

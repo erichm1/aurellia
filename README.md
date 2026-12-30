@@ -26,6 +26,13 @@ client.
 
 **[Download the newest version](https://github.com/erichm1/aurellia/releases/latest)** for Windows, Mac or Linux: see [The desktop program](#the-desktop-program).
 
+<p align="center"><img src="docs/images/fight.webp" alt="A fight in the Catacombs of Rathmoor" width="90%"></p>
+<p align="center">
+  <img src="docs/images/town.webp" alt="The square of Rivermeet, with the skills on the left" width="44%">
+  <img src="docs/images/character.webp" alt="The Character window" width="44%">
+</p>
+<p align="center"><img src="docs/images/tree.webp" alt="The passive tree with its 2,000 nodes" width="60%"></p>
+
 ## Settings and secrets
 
 Everything secret and everything that differs from one computer to another is in one file, `.env` in the project folder:
@@ -74,12 +81,17 @@ to swap them. Spells come by themselves, with your level, a promotion or a maste
 a free button once. **Spells** (X) lists all of your class with what they need, and the words that cast them:
 say those in the chat, on the tab **All**, instead of pressing a button. **Hotkeys** (H) shows all of them in one list, for export and import too.
 
+**Options** in the menu holds the look of your character and the graphics. With **Full HD** on, the game draws every pixel of
+your screen, up to 2560 across; without it the picture is softer, and a slow computer has less than half the work.
+**Full screen** is there too, and on F11. The browser remembers Full HD for all your characters.
+
 The panels at the sides hold the map, your health, the **Menu** and whatever you dock there.
 What you wear is on the right, just below your health. Each button of the menu opens a window and closes it again.
 Drag a panel by its title to put it anywhere over the game, or to a side to dock it there. They fold with **−**, unfold
 with **+** and close with **×**; a free one can be pulled to another size at its corner. The chat folds too. The browser remembers it all.
 
-The **Skills** panel (V) begins with your **Bonus XP** in percent, and what it is made of: the rate of the server for your level
+The **Skills** panel (V) begins with your level, how far you are to the next one in percent, and the experience it still takes.
+Then comes your **Bonus XP**, and what it is made of: the rate of the server for your level
 with the events that are on, a boost from the store, and sharing in a group.
 Below the skills it sums up what the passive tree and the wheel of destiny give you.
 
@@ -328,7 +340,8 @@ good.
 ### What others see of your equipment
 
 Your character is drawn with what you wear: weapon, shield, helmet, armour, legs, boots and backpack, in the colours of the item's
-picture. **Show what I wear on my character** in the inventory turns it off, and then you look like your outfit.
+picture, with the wings, horns or crest of the helmet. In **Options** you choose between **What I wear** and **My outfit**. For your
+outfit you pick clothes and colours right there, while you play. **Show what I wear on my character** in the backpacks does the same.
 
 ### Attributes
 
@@ -593,6 +606,7 @@ The load test uses its own temporary database.
 | `server/game/tree.py`, `passives.py` | The passive tree: its rules, and learning in it |
 | `client/src/game/bot.ts`, `plans.ts`, `caves.ts`, `atlas.ts` | The bots: what they do, what they decide, caves and their waypoints, and finding the way |
 | `client/src/game/chase.ts`, `cam.ts` | Walking after what you attack, and recording videos |
+| `client/src/game/view.ts`, `options.ts` | How sharp the world is drawn and what of it is in view, and the player's options |
 | `client/src/ui/ActionBar.tsx`, `server/apps/characters/hotkeys.py` | The action bar and hotkeys |
 | `desktop` | The desktop program |
 | `.github/workflows` | Tests and releases on GitHub |
@@ -600,7 +614,7 @@ The load test uses its own temporary database.
 | `server/game/hunt.py`, `client/src/game/analysis.ts` | What the hunt analyser counts, and what it makes of it |
 | `server/game/generator.py` | Families and fighting styles for generated monsters |
 | `content` | Maps, classes, monsters, items, quests, spells, the wheel, the store and sprites |
-| `tools/make_sprites.py` | Cuts the sprites out of `tools/art`; add new ones here |
+| `tools/make_sprites.py`, `headgear.py` | Cuts the sprites out of `tools/art`; add new ones here. Builds the helmets, hats, wings and horns that characters wear |
 | `tools/creatures.py` | Models the monsters the art shows from one side only, so that they turn and walk; used by the one above |
 | `docs/schema.sql` | Approved database design for all phases |
 

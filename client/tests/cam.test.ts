@@ -4,7 +4,7 @@ import { clock, fileName, videoSize } from "../src/game/cam";
 describe("the cam", () => {
   it("makes videos of an even size in the shape of the view", () => {
     expect(videoSize(1001, 701)).toEqual([1002, 702]);
-    expect(videoSize(3200, 1800)).toEqual([1600, 900]);
+    expect(videoSize(3840, 2160)).toEqual([1920, 1080]);
     expect(videoSize(0, 0)).toEqual([2, 2]);
   });
 

@@ -20,16 +20,12 @@ import { TrackerPanel } from "./TrackerPanel";
 import { useClientEvents } from "./useClient";
 
 function Vitals({ client }: { client: GameClient }) {
-  useClientEvents(client, "vitals", "sheet");
+  useClientEvents(client, "vitals");
   const [hp, maxHp, mp, maxMp, , safe] = client.vitals;
-  const { sheet } = client;
   return (
     <div className="vitals">
       <Bar kind="hp" value={hp} max={maxHp} label={`${hp} / ${maxHp}`} />
       <Bar kind="mp" value={mp} max={maxMp} label={`${mp} / ${maxMp}`} />
-      {sheet && (
-        <Bar kind="xp" value={sheet.xp - sheet.xp_from} max={sheet.xp_to - sheet.xp_from} label={`${(sheet.xp_to - sheet.xp).toLocaleString("en")} xp to ${sheet.level + 1}`} />
-      )}
       <small className={safe ? "safe" : "muted"}>{safe ? "Safe zone" : "Monsters may attack here"}</small>
     </div>
   );
@@ -40,9 +36,9 @@ function SkillsPanel({ client, onMore }: { client: GameClient; onMore: () => voi
   const { sheet } = client;
   if (!sheet) return null;
   const bonus = xpBonus(sheet, client.party, Date.now() / 1000);
-  const percent = Math.floor((100 * (sheet.xp - sheet.xp_from)) / Math.max(1, sheet.xp_to - sheet.xp_from));
+  const [earned, needed] = [sheet.xp - sheet.xp_from, Math.max(1, sheet.xp_to - sheet.xp_from)];
+  const advance = Math.floor((10000 * earned) / needed) / 100; // never 100 before the level is there
   const rows: [name: string, value: number, extra: number, percent: number | null][] = [
-    ["Level", sheet.level, 0, percent],
     ...SKILLS.map((name, i): [string, number, number, number] => [name, sheet.skills[i][0], sheet.skill_bonuses[i], sheet.skills[i][1]]),
     ["Armor", sheet.armor, 0, null],
     ["Life leech %", sheet.powers.LIFE_LEECH ?? 0, 0, null],
@@ -50,6 +46,12 @@ function SkillsPanel({ client, onMore }: { client: GameClient; onMore: () => voi
   ];
   return (
     <div className="skills">
+      <div className="advance" title={`${earned.toLocaleString("en")} of ${needed.toLocaleString("en")} xp for level ${sheet.level + 1}`}>
+        <span>Level {sheet.level}</span>
+        <span>{sheet.level + 1}</span>
+        <Bar kind="xp" value={earned} max={needed} label={`${advance.toFixed(2)}%`} />
+        <small>{(sheet.xp_to - sheet.xp).toLocaleString("en")} xp to go</small>
+      </div>
       <dl className="xp-bonus" title="How much more experience you earn than a monster is worth. Marks from the bestiary come on top, for their monster.">
         <div>
           <dt>Bonus XP</dt>
