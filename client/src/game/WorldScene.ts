@@ -7,6 +7,7 @@ import { finer, type Sheet } from "./finer";
 import type { Entity, GameClient } from "./GameClient";
 import { follow, type Follower } from "./movement";
 import { getOptions } from "./options";
+import { bursts, flightMs, paintShot, shotKey } from "./shots";
 import { strainColor } from "./strains";
 import { enlargement, PATCH, patchesIn } from "./view";
 import { findRoofs, groundTiles, type Look, objectAt, objectFrame, roofFrames } from "./worldmap";
@@ -716,7 +717,57 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------------------------------------------------------------- effects
 
+  /** Until when something flies to a tile. What it does there only shows once it arrives. */
+  private landings = new Map<string, number>();
+
   private play(event: p.GameEvent): void {
+    const wait = this.untilLanding(event);
+    if (wait > 0) this.time.delayedCall(wait, () => this.effect(event));
+    else this.effect(event);
+  }
+
+  private untilLanding(event: p.GameEvent): number {
+    if (!this.landings.size) return 0;
+    let tiles: [number, number][] = [];
+    switch (event[0]) {
+      case p.E_HIT:
+      case p.E_HEAL:
+      case p.E_SPARK:
+      case p.E_TEXT:
+      case p.E_DEATH:
+        tiles = [[event[1], event[2]]];
+        break;
+      case p.E_AREA:
+        tiles = event[2];
+    }
+    return Math.max(0, ...tiles.map(([x, y]) => (this.landings.get(`${x},${y}`) ?? 0) - performance.now()));
+  }
+
+  /** Something flies from one tile to another: an arrow, a bolt or magic. */
+  private shoot([, x1, y1, x2, y2, element, look]: p.ProjectileEvent): void {
+    const key = shotKey(element, look);
+    const detail = Math.ceil(this.textResolution()); // as sharp as the screen can show it
+    const texture = `shot:${key}:${detail}`;
+    if (!this.textures.exists(texture)) this.textures.addCanvas(texture, paintShot(key, detail));
+    const [x, y] = [this.left(x2 + 0.5), this.top(y2 + 0.3)];
+    const duration = flightMs(x2 - x1, y2 - y1);
+    const shot = this.add.image(this.left(x1 + 0.5), this.top(y1 + 0.3), texture).setScale(1 / detail).setDepth(DEPTH.effects);
+    shot.rotation = Math.atan2(y2 - y1, x2 - x1);
+    const tile = `${x2},${y2}`;
+    const landing = performance.now() + duration;
+    this.landings.set(tile, Math.max(landing, this.landings.get(tile) ?? 0));
+    shot.once("destroy", () => (this.landings.get(tile) ?? 0) <= landing && this.landings.delete(tile));
+    if (bursts(key)) this.time.delayedCall(duration, () => this.splash(x, y, ELEMENTS[element] ?? 0xffffff));
+    this.fade(shot, { x, y, duration });
+  }
+
+  /** Magic that lands: a ring of light that grows and goes. */
+  private splash(x: number, y: number, color: number): void {
+    const ring = this.add.circle(x, y, 9, color, 0.55).setStrokeStyle(2, 0xffffff, 0.7).setDepth(DEPTH.effects).setScale(0.4);
+    this.fade(ring, { scale: 1.5, alpha: { value: 0, ease: "Quad.easeIn" }, duration: 220 });
+  }
+
+  private effect(event: p.GameEvent): void {
     switch (event[0]) {
       case p.E_HIT: {
         const [, x, y, amount, element, critical] = event;
@@ -738,14 +789,9 @@ export class WorldScene extends Phaser.Scene {
         this.float(x, y - 0.6, `${event[1]} xp`, 0xffffff, 9);
         break;
       }
-      case p.E_PROJECTILE: {
-        const [, x1, y1, x2, y2, element] = event;
-        const color = ELEMENTS[element] ?? 0xffffff;
-        const shot = this.add.rectangle(this.left(x1 + 0.5), this.top(y1 + 0.3), 9, 3, color).setDepth(DEPTH.effects);
-        shot.rotation = Math.atan2(y2 - y1, x2 - x1);
-        this.fade(shot, { x: this.left(x2 + 0.5), y: this.top(y2 + 0.3), duration: 40 + 25 * Math.hypot(x2 - x1, y2 - y1) });
+      case p.E_PROJECTILE:
+        this.shoot(event);
         break;
-      }
       case p.E_LEECH:
         this.leech(event[1], LIFE, -0.35);
         this.leech(event[2], MANA, 0.35);

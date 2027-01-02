@@ -124,7 +124,7 @@ def tick(world, player: "Player") -> None:
     skill, dummy = mine.kind.exercise, mine.dummy
     world.turn(player, direction_to(player.x, player.y, dummy.x, dummy.y))
     if skill in FAR:
-        world.show(dummy.x, dummy.y, p.E_PROJECTILE, player.x, player.y, dummy.x, dummy.y, ELEMENT[skill])
+        world.show(dummy.x, dummy.y, p.E_PROJECTILE, player.x, player.y, dummy.x, dummy.y, ELEMENT[skill], "ARROW" if skill == "DISTANCE" else "")
     world.show(dummy.x, dummy.y, p.E_SPARK, dummy.x, dummy.y)
     train(world, player, skill, worth(world, player, skill))
     if last and _stack(player, mine.kind) is None:

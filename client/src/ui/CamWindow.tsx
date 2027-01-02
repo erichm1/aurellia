@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cam, clock, formatsHere, LONGEST_MS, type Recording } from "../game/cam";
+import { BITS, cam, clock, formatsHere, LONGEST_MS, type Recording } from "../game/cam";
 import { Window } from "./Window";
 
 function useCam(): void {
@@ -14,7 +14,7 @@ interface Props {
   onClose: () => void;
 }
 
-/** Records the view of the world as a video, and keeps what you recorded until the game is closed. */
+/** Records the whole window as a video, and keeps what you recorded until the game is closed. */
 export function CamWindow({ onStart, onClose }: Props) {
   useCam();
   const [playing, setPlaying] = useState<number | null>(null);
@@ -40,7 +40,8 @@ export function CamWindow({ onStart, onClose }: Props) {
         {cam.since !== null && <Time since={cam.since} />}
       </div>
       <p className="muted">
-        The video shows the world with your name, health, mana and the open chat, but no panels and nothing said in private, in your group or guild. It goes on when you close this window, for up to {LONGEST_MS / 60_000} minutes.
+        {cam.note || "The video shows everything in this window: the world, all open panels and the chat, private messages too if that tab is open."} It records up to {LONGEST_MS / 60_000} minutes, at most{" "}
+        {Math.round((BITS / 8e6) * 60)} MB for each, and YouTube takes the file as it is.
       </p>
       {(cam.problem || !formatsHere().length) && <p className="bad">{cam.problem || "This browser cannot record video."}</p>}
       {shown && <video key={shown.id} src={shown.url} controls autoPlay />}

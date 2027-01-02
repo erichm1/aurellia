@@ -310,7 +310,7 @@ export function GameScreen({ character, onLeave }: Props) {
               {button !== null && <ButtonWindow key={button} client={client} character={character} setup={setup} place={button} onSaved={setSetup} onClose={() => setButton(null)} />}
               {open === "bots" && <BotWindow client={client} bot={bot} onClose={close} />}
               {open === "options" && <OptionsWindow client={client} full={full} onFull={toggleFull} onClose={close} />}
-              {open === "cam" && <CamWindow onStart={() => view.current && cam.start(client, view.current)} onClose={close} />}
+              {open === "cam" && <CamWindow onStart={() => view.current && void cam.start(client, view.current).then((whole) => whole && close())} onClose={close} />}
               {mapOpen && <MapWindow client={client} bot={bot} onClose={() => setMapOpen(false)} />}
               {open === "staff" && isStaff(client) && <StaffWindow client={client} onClose={close} />}
               {reporting !== null && <ReportWindow key={reporting} character={character} name={reporting} onClose={() => setReporting(null)} />}

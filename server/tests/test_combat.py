@@ -3,7 +3,7 @@ import pytest
 from game import protocol as p
 from game import rules
 from game.content import Rates
-from tests.helpers import ARCHER, MAGE, ability, add_monster, events, make_player, make_world, run, spell
+from tests.helpers import ARCHER, FIGHTER, MAGE, ability, add_monster, events, make_player, make_world, run, spell
 
 PASSIVE = {"abilities": (), "aggro_range": 0, "leash_range": 99}
 
@@ -286,3 +286,56 @@ def test_a_player_leaving_mid_fight_breaks_nothing():
     world.remove(me)
     run(world, 5)
     assert wolf.target is None and not wolf.threat and wolf.hp == wolf.max_hp
+
+
+def shots(player) -> list[tuple]:
+    """Where everything that flew landed, its element and its look."""
+    return [shot[2:] for shot in events(player, p.E_PROJECTILE)]
+
+
+def test_what_flies_looks_like_what_was_shot():
+    world = make_world()
+    archer, mage = make_player(1, 10, 10, ARCHER), make_player(2, 10, 12, MAGE)
+    knight = make_player(3, 15, 11)
+    for player in (archer, mage, knight):
+        world.add(player)
+    monster = add_monster(world, 14, 11, hp=10_000)
+    for player in (archer, mage, knight):
+        player.target = monster
+    run(world, 0.2)
+    assert sorted(shots(archer)) == [(14, 11, "ARCANE", ""), (14, 11, "PHYSICAL", "ARROW")]  # a sword throws nothing
+
+
+@pytest.mark.parametrize(
+    ("vocation", "changes", "element", "look", "count"),
+    [
+        (MAGE, {"target": "CONE", "size": 3, "element": "ICE"}, "ICE", "", 3),
+        (MAGE, {"target": "AROUND", "size": 3, "element": "NATURE"}, "NATURE", "", 8),
+        (ARCHER, {"target": "CONE", "size": 4, "element": "PHYSICAL", "scaling": "WEAPON"}, "PHYSICAL", "ARROW", 5),
+        (MAGE, {"target": "SINGLE", "element": "PHYSICAL"}, "PHYSICAL", "BONE", 1),
+        (FIGHTER, {"target": "AROUND", "size": 2, "element": "PHYSICAL", "scaling": "WEAPON", "range": 1}, None, None, 0),
+    ],
+)
+def test_spells_throw_something(vocation, changes, element, look, count):
+    world = make_world(spells=[spell(**changes)])
+    me = make_player(1, 20, 20, vocation)
+    world.add(me)
+    me.target = add_monster(world, 20, 18, hp=10_000)
+    me.next_attack_at = 99
+    me.mp = 100
+    assert world.cast(me, 1, None) is None
+    flown = shots(me)
+    assert len(flown) == count
+    assert all(shot[2:] == (element, look) for shot in flown)
+    assert len({shot[:2] for shot in flown}) == count  # each goes somewhere else
+
+
+def test_nothing_flies_through_walls():
+    rows = ["." * 20] * 20
+    rows[8] = "#" * 20
+    world = make_world(*rows, spells=[spell(target="AROUND", size=4)])
+    me = make_player(1, 10, 10, MAGE)
+    world.add(me)
+    me.mp = 100
+    assert world.cast(me, 1, None) is None
+    assert shots(me) and all(y >= 8 for _, y, *_ in shots(me))  # the wall itself is as far as it gets

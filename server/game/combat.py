@@ -1,5 +1,6 @@
 """Attacks, spells, healing, experience and death."""
 
+import math
 import time
 from dataclasses import dataclass
 
@@ -136,7 +137,7 @@ def basic_attack(world, player: Player, target: Monster) -> None:
     world.turn(player, direction_to(player.x, player.y, target.x, target.y))
     power, element = weapon_power(player), _weapon_element(player)
     if weapon.attack_range > 1:
-        world.show(target.x, target.y, p.E_PROJECTILE, player.x, player.y, target.x, target.y, element)
+        world.show(target.x, target.y, p.E_PROJECTILE, player.x, player.y, target.x, target.y, element, weapon.ammo)
     if weapon.ammo and not target.kind.dummy:  # out of a dummy they can be pulled again
         items.spend_ammo(world, player)
     if hurt_monster(world, target, power, element, player):
@@ -441,6 +442,30 @@ def cast(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None) -
     return perform(world, player, spell, spot)
 
 
+def _shot(player: Player, spell: SpellDef) -> str:
+    """What a spell throws: what the weapon shoots, bones, or "" for something that looks like its element."""
+    if spell.scaling == "WEAPON":
+        return player.weapon.ammo
+    return "BONE" if spell.element == "PHYSICAL" else ""
+
+
+def _ends(player: Player, spell: SpellDef, tiles: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Where something flies to when a spell goes out from you: the farthest tile of each direction that it covers.
+    Blows with a blade or the body throw nothing."""
+    if spell.element == "PHYSICAL" and not _shot(player, spell):
+        return []
+    ends: dict[int, tuple[int, int]] = {}
+    for x, y in tiles:
+        if (x, y) == (player.x, player.y):
+            continue
+        # Sixteen directions, so that a wave is a fan and not a single line.
+        way = round(math.atan2(y - player.y, x - player.x) / math.tau * 16) % 16
+        far = ends.get(way)
+        if far is None or math.dist((x, y), (player.x, player.y)) > math.dist(far, (player.x, player.y)):
+            ends[way] = (x, y)
+    return [end for way, end in sorted(ends.items()) if spell.target == "CONE" or way % 2 == 0]
+
+
 def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None) -> str | None:
     """A spell, a potion or a rune: the rules are the same, only what it costs is not."""
     now = world.now
@@ -562,7 +587,7 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         single = single or drinker
         x, y = single.x, single.y
         if single is not player and spell.range > 1:
-            world.show(x, y, p.E_PROJECTILE, player.x, player.y, x, y, spell.element)
+            world.show(x, y, p.E_PROJECTILE, player.x, player.y, x, y, spell.element, _shot(player, spell))
         else:
             world.show(x, y, p.E_AREA, spell.element, [(x, y)])
         if spell.effect == "HEAL":
@@ -577,9 +602,12 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         tiles = cone(x, y, player.direction, spell.size)
     else:
         if spell.target == "SPOT":
-            world.show(x, y, p.E_PROJECTILE, player.x, player.y, x, y, spell.element)
+            world.show(x, y, p.E_PROJECTILE, player.x, player.y, x, y, spell.element, _shot(player, spell))
         tiles = circle(x, y, spell.size)
     tiles = visible_tiles(world, x, y, tiles)
+    if spell.effect == "DAMAGE" and spell.target in ("CONE", "AROUND"):
+        for end in _ends(player, spell, tiles):
+            world.show(x, y, p.E_PROJECTILE, x, y, *end, spell.element, _shot(player, spell))
     world.show(x, y, p.E_AREA, spell.element, tiles)
     if spell.effect == "HEAL":
         covered = set(tiles)

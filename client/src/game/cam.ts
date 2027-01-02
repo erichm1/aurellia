@@ -1,18 +1,22 @@
-// The cam: records what you see of the world as a video, with your name, your health and what is said below it.
+// The cam: records the whole window of the game as a video, with every panel and what is written in it.
+// Where that is not allowed it records the world alone, with your name, your health and what is said below it.
 // Nothing is sent anywhere. Recordings stay in the memory of this window until you save them.
 
 import * as p from "../net/protocol";
 import type { ChatLine, GameClient } from "./GameClient";
 
 const FRAMES = 30;
-const BITS = 5_000_000;
+/** At most this much. Panels hardly change, so this is enough to read everything, and ten minutes are about 110 MB. */
+export const BITS = 1_500_000;
+/** Whole pictures take the most room. In between, only what has changed is stored. */
+const WHOLE_MS = 10_000;
 /** The longest side of the video. */
 const WIDEST = 1920;
-/** It stops by itself then, so that it cannot fill up the memory: about 2 GB. */
+/** It stops by itself then, so that it cannot fill up the memory: about 700 MB. */
 export const LONGEST_MS = 60 * 60_000;
 const LINES = 5;
 const LINE_MS = 12_000;
-/** What everybody may read. What is said in private, in a group or a guild stays out of the video. */
+/** For the world alone: what everybody may read. What is said in private, in a group or a guild stays out of it. */
 const COLORS: Partial<Record<string, string>> = { [p.CHAT_LOCAL]: "#f0ead8", [p.CHAT_WORLD]: "#ecc868", [p.CHAT_TRADE]: "#e8a56a", notice: "#ff9a7a", note: "#a9d08a" };
 /** The first that works here. Everything plays mp4; not every browser can record it. */
 const FORMATS = ["video/mp4;codecs=avc1.4d0028", "video/mp4;codecs=avc1.42E01F", "video/webm;codecs=vp8", "video/webm"];
@@ -44,6 +48,20 @@ export function videoSize(width: number, height: number): [width: number, height
   return [even(width), even(height)];
 }
 
+const inDesktopApp = () => navigator.userAgent.includes("Electron/");
+
+/** The whole window of the game. Browsers ask before they show it; then it is null if the player says no. Throws where it cannot be done. */
+async function wholeWindow(): Promise<MediaStream | null> {
+  if (!navigator.mediaDevices?.getDisplayMedia) throw new Error("not here");
+  const wanted = { video: { frameRate: { max: FRAMES }, width: { max: WIDEST }, height: { max: WIDEST } }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include" };
+  try {
+    return await navigator.mediaDevices.getDisplayMedia(wanted as DisplayMediaStreamOptions);
+  } catch (error) {
+    if (!inDesktopApp() && (error as Error).name === "NotAllowedError") return null;
+    throw error;
+  }
+}
+
 export const formatsHere = (): string[] => (typeof MediaRecorder === "undefined" ? [] : FORMATS.filter((type) => MediaRecorder.isTypeSupported(type)));
 
 class Cam {
@@ -51,7 +69,12 @@ class Cam {
   since: number | null = null;
   recordings: Recording[] = [];
   problem = "";
-  private film: { client: GameClient; canvas: HTMLCanvasElement; pen: CanvasRenderingContext2D; recorder: MediaRecorder; lines: (ChatLine & { at: number })[]; quiet: () => void; timer: number } | null = null;
+  /** Says why there are no panels in the video. */
+  note = "";
+  private film: { recorder: MediaRecorder; end: () => void; timer: number; paint?: (view: HTMLCanvasElement, now: number) => void } | null = null;
+  /** Counts up, so that an answer that comes after you have left starts nothing. */
+  private asked = 0;
+  private asking = false;
   private last = 0;
   private number = 0;
   private listeners = new Set<() => void>();
@@ -69,73 +92,113 @@ class Cam {
     return this.since !== null;
   }
 
-  start(client: GameClient, view: HTMLCanvasElement, formats = formatsHere()): void {
-    if (this.recording) return;
-    this.problem = "";
-    if (!formats.length) return this.fail("This browser cannot record video.");
+  /** Resolves to whether the whole window is in the video. */
+  async start(client: GameClient, view: HTMLCanvasElement): Promise<boolean> {
+    if (this.recording || this.asking) return false;
+    this.problem = this.note = "";
+    if (!formatsHere().length) return this.fail("This browser cannot record video.");
+    const asked = ++this.asked;
+    this.asking = true;
+    let all: MediaStream | null = null;
+    try {
+      all = await wholeWindow();
+      if (!all && asked === this.asked) return this.fail("Nothing is recorded, because the browser was not allowed to show this window. Press Record again and choose Allow.");
+    } catch {
+      this.note = inDesktopApp() ? "This version of the desktop app can only record the world. Install the newest one to have the panels in the video too." : "This browser can only record the world here, without the panels.";
+    } finally {
+      this.asking = false;
+    }
+    if (asked !== this.asked) {
+      all?.getTracks().forEach((track) => track.stop());
+      return false;
+    }
+    if (all) {
+      // The browser has a button of its own to end this.
+      all.getVideoTracks()[0].addEventListener("ended", () => this.stop());
+      this.roll(client.me.info.name, all, formatsHere());
+    } else this.world(client, view);
+    return Boolean(all) && this.recording;
+  }
+
+  /** Only what is drawn of the world, with a few lines written on it. */
+  private world(client: GameClient, view: HTMLCanvasElement): void {
     const canvas = document.createElement("canvas");
     [canvas.width, canvas.height] = videoSize(view.width, view.height);
     const pen = canvas.getContext("2d", { alpha: false })!;
-    const [type, ...others] = formats;
-    const began = new Date();
-    const since = performance.now();
-    const chunks: Blob[] = [];
-    let recorder: MediaRecorder;
-    try {
-      recorder = new MediaRecorder(canvas.captureStream(FRAMES), { mimeType: type, videoBitsPerSecond: BITS });
-    } catch {
-      return this.start(client, view, others);
-    }
-    recorder.ondataavailable = ({ data }) => data.size && chunks.push(data);
-    // Some say that they can record a format and then fail at the first picture.
-    recorder.onerror = () => {
-      const nothing = !chunks.length;
-      this.stop();
-      if (nothing) this.start(client, view, others);
-    };
-    recorder.onstop = () => {
-      for (const track of recorder.stream.getTracks()) track.stop();
-      if (!chunks.length) return;
-      const blob = new Blob(chunks, { type: type.split(";")[0] });
-      const name = client.me.info.name;
-      this.recordings = [{ id: ++this.number, name: `${name}, ${began.toLocaleTimeString("en", { hour: "2-digit", minute: "2-digit" })}`, file: fileName(name, began, type), url: URL.createObjectURL(blob), size: blob.size, ms: ended - since, saved: false }, ...this.recordings];
-      this.changed();
-    };
-    let ended = since;
     const lines: (ChatLine & { at: number })[] = [];
     const quiet = client.on("chat", (line) => {
       if (!(String(line.channel) in COLORS)) return;
       lines.push({ ...line, at: performance.now() });
       if (lines.length > LINES) lines.shift();
     });
-    this.film = { client, canvas, pen, recorder, lines, quiet: () => ((ended = performance.now()), quiet()), timer: window.setInterval(() => (performance.now() - since > LONGEST_MS ? this.stop() : this.changed()), 1000) };
+    this.roll(client.me.info.name, canvas.captureStream(FRAMES), formatsHere(), { quiet, paint: (from, now) => this.paint(client, canvas, pen, lines, from, now) });
+    this.shoot(view);
+  }
+
+  private roll(name: string, stream: MediaStream, formats: string[], drawn?: { quiet: () => void; paint: (view: HTMLCanvasElement, now: number) => void }): void {
+    const [type, ...others] = formats;
+    const give = () => {
+      for (const track of stream.getTracks()) track.stop();
+      drawn?.quiet();
+    };
+    if (!type) return give(), void this.fail("This browser cannot record video.");
+    const began = new Date();
+    const since = performance.now();
+    const chunks: Blob[] = [];
+    let recorder: MediaRecorder;
+    let again = false;
+    try {
+      recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: BITS, videoKeyFrameIntervalDuration: WHOLE_MS } as MediaRecorderOptions);
+    } catch {
+      return this.roll(name, stream, others, drawn);
+    }
+    recorder.ondataavailable = ({ data }) => data.size && chunks.push(data);
+    // Some say that they can record a format and then fail at the first picture.
+    recorder.onerror = () => {
+      again = !chunks.length && this.film?.recorder === recorder;
+      this.stop();
+    };
+    recorder.onstop = () => {
+      if (again && !chunks.length) return this.roll(name, stream, others, drawn);
+      give();
+      if (!chunks.length) return;
+      const blob = new Blob(chunks, { type: type.split(";")[0] });
+      this.recordings = [{ id: ++this.number, name: `${name}, ${began.toLocaleTimeString("en", { hour: "2-digit", minute: "2-digit" })}`, file: fileName(name, began, type), url: URL.createObjectURL(blob), size: blob.size, ms: ended - since, saved: false }, ...this.recordings];
+      this.changed();
+    };
+    let ended = since;
+    this.film = { recorder, paint: drawn?.paint, end: () => (ended = performance.now()), timer: window.setInterval(() => (performance.now() - since > LONGEST_MS ? this.stop() : this.changed()), 1000) };
     this.since = since;
     this.last = 0;
-    this.shoot(view, since);
     recorder.start(1000);
     this.changed();
   }
 
   stop(): void {
+    this.asked++;
     const { film } = this;
     if (!film) return;
     this.film = this.since = null;
     clearInterval(film.timer);
-    film.quiet();
+    film.end();
     if (film.recorder.state !== "inactive") film.recorder.stop();
     this.changed();
   }
 
-  private fail(text: string): void {
+  private fail(text: string): false {
     this.problem = text;
     this.changed();
+    return false;
   }
 
   /** Called whenever the game has drawn a picture, while that is still there. */
   shoot(view: HTMLCanvasElement, now = performance.now()): void {
-    if (!this.film || now - this.last < 1000 / FRAMES - 4) return;
+    if (!this.film?.paint || now - this.last < 1000 / FRAMES - 4) return;
     this.last = now;
-    const { client, canvas, pen, lines } = this.film;
+    this.film.paint(view, now);
+  }
+
+  private paint(client: GameClient, canvas: HTMLCanvasElement, pen: CanvasRenderingContext2D, lines: (ChatLine & { at: number })[], view: HTMLCanvasElement, now: number): void {
     const { width, height } = canvas;
     // The view may have another shape by now, because panels came or went. The video cannot change.
     const scale = Math.min(width / Math.max(1, view.width), height / Math.max(1, view.height));

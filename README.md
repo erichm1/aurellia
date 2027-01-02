@@ -114,7 +114,8 @@ and what you wear is not replaced by something better. **Lock what I wear** in t
 With **Chase** on you walk after the monster you attack until your weapon reaches it: next to it with a blade, from a distance with
 a bow, wand or rod. It goes around marked ground, and the keys you walk with come first. The button is beside your boots.
 
-**Cam** in the menu records the world as a video, with your name, health, mana and the open chat, but without panels and what is said in private, in a group or a guild.
+**Cam** in the menu records the whole window as a video, with every open panel and the chat. Browsers ask for permission first. A minute is at most
+11 MB, and the file can go to YouTube as it is. Older desktop apps record only the world, so install the newest one.
 Save a recording as a file before you close the game: until then it is only in memory.
 
 Double-click an item to use or wear it, and drag it to move or drop it. A backpack has 20
@@ -653,6 +654,7 @@ The load test uses its own temporary database.
 | `server/game/tree.py`, `passives.py` | The passive tree: its rules, and learning in it |
 | `client/src/game/bot.ts`, `plans.ts`, `caves.ts`, `atlas.ts` | The bots: what they do, what they decide, caves and their waypoints, and finding the way |
 | `client/src/game/chase.ts`, `cam.ts` | Walking after what you attack, and recording videos |
+| `client/src/game/shots.ts` | The pictures of everything that flies: arrows, bolts and magic |
 | `client/src/game/fine.ts`, `finer.ts` | The fine pictures of figures for Full HD: enlarged without steps, and with pictures in between for the walk |
 | `client/src/game/view.ts`, `options.ts` | How sharp the world is drawn and what of it is in view, and the player's options |
 | `client/src/ui/ActionBar.tsx`, `server/apps/characters/hotkeys.py` | The action bar and hotkeys |

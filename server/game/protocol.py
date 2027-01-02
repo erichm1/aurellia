@@ -93,7 +93,7 @@ S_CLASS = 113  # [op, class_key], you were promoted: load your spells again
 # Things that happen, inside S_STATE
 E_HIT = 1  # x, y, amount, element, critical
 E_HEAL = 2  # x, y, amount
-E_PROJECTILE = 3  # from x, y, to x, y, element
+E_PROJECTILE = 3  # from x, y, to x, y, element, [what the client draws: "ARROW", "BOLT", "BONE", or "" for the element itself]
 E_AREA = 4  # element, [[x, y]...]
 E_WARNING = 5  # [[x, y]...], ms until it lands
 E_TEXT = 6  # x, y, text

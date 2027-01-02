@@ -153,10 +153,12 @@ else {
     app.setAppUserModelId("game.aurellia.client");
     // The shortcuts of a menu would get in the way of hotkeys. On a Mac, though, nothing can be copied, pasted or quit without one.
     Menu.setApplicationMenu(process.platform === "darwin" ? Menu.buildFromTemplate([{ role: "appMenu" }, { role: "editMenu" }]) : null);
-    // The game needs no camera, no place and no notifications. In full screen it wants the Escape key for its windows.
-    const allowed = ["fullscreen", "keyboardLock"];
+    // The game needs no camera, no place and no notifications. In full screen it wants the Escape key for its windows, and its cam records them.
+    const allowed = ["fullscreen", "keyboardLock", "display-capture"];
     session.defaultSession.setPermissionRequestHandler((_, permission, answer) => answer(allowed.includes(permission)));
     session.defaultSession.setPermissionCheckHandler((_, permission) => allowed.includes(permission));
+    // The cam gets the window that asks and nothing else, never the screen or another program.
+    session.defaultSession.setDisplayMediaRequestHandler(({ frame }, answer) => answer(frame && !frame.parent && isGame(frame.url, server) ? { video: frame } : null));
     // What the game exports, such as hotkeys. The system asks where to put it.
     session.defaultSession.on("will-download", (event, item) => !isGame(item.getURL(), server) && event.preventDefault());
     open();

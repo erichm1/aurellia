@@ -171,10 +171,12 @@ export interface Welcome {
 
 export type Tile = [x: number, y: number];
 
+/** The look is "ARROW", "BOLT", "BONE", or nothing for what looks like its element. */
+export type ProjectileEvent = [typeof E_PROJECTILE, x1: number, y1: number, x2: number, y2: number, element: string, look?: string];
 export type GameEvent =
   | [typeof E_HIT, x: number, y: number, amount: number, element: string, critical: boolean]
   | [typeof E_HEAL, x: number, y: number, amount: number]
-  | [typeof E_PROJECTILE, x1: number, y1: number, x2: number, y2: number, element: string]
+  | ProjectileEvent
   | [typeof E_AREA, element: string, tiles: Tile[]]
   | [typeof E_WARNING, tiles: Tile[], ms: number]
   | [typeof E_TEXT, x: number, y: number, text: string]
