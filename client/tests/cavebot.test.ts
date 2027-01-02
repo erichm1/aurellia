@@ -30,6 +30,7 @@ function player(level: number, bag: string[] = [], known: Guide = guide) {
   const maps = new Map(known.maps.map(({ slot }) => [slot, new CollisionMap(40, 20, new Array(800).fill(false))]));
   const client = {
     atlas: new Atlas(known, maps), travelling: false, sheet: { level, xp: 0, skills: Array.from({ length: 7 }, () => [10, 0]) }, vitals: [100, 100, 100, 100, 200, false],
+    pvp: { secure: true, foes: new Set<number>() }, fair: ({ info }: { info: { monster: boolean } }) => !info.monster,
     gold: 0, bank: 0, owned: new Map(), others: new Map(), fights: new Map(), piles: new Map(), spells: new Map(), kinds: new Map(), quests: new Map(), workshop: null, target: null,
     on: (event: string, listener: (value: never) => void) => (heard.set(event, listener), () => undefined),
     loadAtlas: async () => client.atlas, board: null as unknown, askBosses: () => undefined, at: (_place: number) => new Map(), slots: () => Array(10).fill(0), count: (_key: string) => 0, spare: (item: string) => (bag.includes(item) ? 1 : 0),
@@ -205,6 +206,17 @@ describe("a cavebot in a whole place", () => {
     client.others.set(8, monster("Elite rat", at.x, { y: at.y, level: 5, strain: ["Elite", 3] }));
     walk(1);
     expect(bot.doing).toBe("Fighting Elite rat");
+  });
+  it("hits back when a player attacks it, before any monster", () => {
+    const { bot, client, at, walk } = player(30);
+    client.others.set(7, monster("rat", at.x + 1, { y: at.y }) as never);
+    client.others.set(50, { info: { id: 50, name: "Ann", monster: false, x: at.x + 2, y: at.y, level: 30, hp: 1000 } } as never);
+    bot.start("hunt");
+    walk(1);
+    expect(bot.doing).toBe("Fighting rat");
+    client.pvp.foes.add(50);
+    walk(1);
+    expect(bot.doing).toBe("Fighting Ann");
   });
   it("keeps the chosen haste spell going, but not on the mana for healing", () => {
     const { bot, client } = player(30);

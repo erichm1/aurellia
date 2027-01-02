@@ -94,6 +94,12 @@ def xp_lost_on_death(xp: int, level: int, loss_bp: int) -> int:
     return xp * loss_bp // 10_000 if level >= NO_DEATH_LOSS_BELOW else 0
 
 
+def xp_for_kill(level: int, victim_level: int, victim_xp: int) -> float:
+    """For killing a player on a hardcore world, as in Tibia: a twentieth of all their experience, less the closer you are
+    above them. From 11% above their level it is nothing."""
+    return max(0.0, 1 - 0.9 * level / max(1, victim_level)) * 0.05 * victim_xp
+
+
 CROWDED_FROM = 20  # the level of monsters from which on there can be more of them than on the map
 
 

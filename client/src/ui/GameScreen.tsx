@@ -5,6 +5,7 @@ import { watchTree } from "../game/autotree";
 import { cam } from "../game/cam";
 import { Chase } from "../game/chase";
 import { GameClient } from "../game/GameClient";
+import { Helper } from "../game/helper";
 import { getOptions, onOptions } from "../game/options";
 import { sharpness } from "../game/view";
 import { WorldScene } from "../game/WorldScene";
@@ -25,6 +26,7 @@ import { AchievementsWindow } from "./AchievementsWindow";
 import { CalendarWindow } from "./CalendarWindow";
 import { OptionsWindow } from "./OptionsWindow";
 import { ActionBar, ButtonWindow } from "./ActionBar";
+import { HelperBar, HelperWindow } from "./HelperWindow";
 import { HotkeyWindow } from "./HotkeyWindow";
 import { draggedItem, isItemDrag, TipArea } from "./items";
 import { DepotWindow, NpcWindow, PileWindow, Requests, TradeWindow } from "./TradeWindows";
@@ -43,9 +45,9 @@ import { TourCard } from "./TourCard";
 import { TreeWindow } from "./TreeWindow";
 import { useClientEvents } from "./useClient";
 import { WheelWindow } from "./WheelWindow";
-import { Announcement, BossFrame, Connection, Darkness, Hint, PartyFrame, PlaceName, TargetFrame } from "./Hud";
+import { Announcement, BossFrame, Connection, Darkness, Hint, PartyFrame, PlaceName, PvpFrame, TargetFrame } from "./Hud";
 
-type WindowName = DockName | "character" | "spells" | "bosses" | "bestiary" | "wheel" | "tree" | "quests" | "guild" | "pets" | "store" | "hotkeys" | "bots" | "cam" | "achievements" | "calendar" | "options" | "staff";
+type WindowName = DockName | "character" | "spells" | "bosses" | "bestiary" | "wheel" | "tree" | "quests" | "guild" | "pets" | "store" | "hotkeys" | "bots" | "helper" | "cam" | "achievements" | "calendar" | "options" | "staff";
 const WINDOW_KEYS: Record<string, WindowName> = {
   KeyI: "inventory", KeyL: "battle", KeyV: "skills", KeyR: "bosses", KeyY: "bestiary", KeyO: "tracker", KeyC: "character", KeyX: "spells", KeyK: "wheel", KeyZ: "analyser", KeyT: "tree", KeyJ: "quests", KeyU: "guild", KeyP: "pets", KeyB: "store", KeyH: "hotkeys", KeyN: "bots", KeyG: "staff",
 };
@@ -54,7 +56,7 @@ const isDock = (name: WindowName): name is DockName => (DOCKS as WindowName[]).i
 /** What the menu offers, in this order. */
 const MENU: [name: WindowName, label: string][] = [
   ["inventory", "Inventory"], ["backpacks", "Backpacks"], ["battle", "Battle"], ["skills", "Skills"], ["character", "Character"], ["spells", "Spells"], ["tree", "Tree"], ["wheel", "Wheel"], ["quests", "Quests"], ["bosses", "Bosses"], ["bestiary", "Bestiary"], ["tracker", "Tracker"], ["analyser", "Analyser"],
-  ["guild", "Guild"], ["pets", "Pets"], ["achievements", "Achievements"], ["calendar", "Calendar"], ["store", "Store"], ["bots", "Bots"], ["cam", "Cam"], ["hotkeys", "Hotkeys"], ["options", "Options"], ["staff", "Staff"],
+  ["guild", "Guild"], ["pets", "Pets"], ["achievements", "Achievements"], ["calendar", "Calendar"], ["store", "Store"], ["bots", "Bots"], ["helper", "Helper"], ["cam", "Cam"], ["hotkeys", "Hotkeys"], ["options", "Options"], ["staff", "Staff"],
 ];
 const keyOf = (name: WindowName) => Object.keys(WINDOW_KEYS).find((code) => WINDOW_KEYS[code] === name)?.slice(3);
 
@@ -82,6 +84,7 @@ export function GameScreen({ character, onLeave }: Props) {
   const [attempt, setAttempt] = useState(0);
   const [client, setClient] = useState<GameClient | null>(null);
   const [bot, setBot] = useState<Bot | null>(null);
+  const [aide, setAide] = useState<Helper | null>(null);
   const [mapOpen, setMapOpen] = useState(false);
   const [ping, setPing] = useState<number | null>(null);
   const [problem, setProblem] = useState<Ending | null>(null);
@@ -127,6 +130,7 @@ export function GameScreen({ character, onLeave }: Props) {
     const game = new GameClient();
     const helper = new Bot(game);
     helper.load(character.id);
+    const aide = new Helper(game, () => helper.running && helper.mode !== "walk");
     const keys = new MovementKeys();
     const chase = new Chase(game);
     const steer = () => {
@@ -185,7 +189,7 @@ export function GameScreen({ character, onLeave }: Props) {
         else if (game.npc) game.closeNpc();
         else if (game.market) game.closeMarket();
         else if (game.depot) game.closeDepot();
-        else game.setTarget(null);
+        else game.pick(null);
       }
     };
 
@@ -215,8 +219,9 @@ export function GameScreen({ character, onLeave }: Props) {
         cleanup.push(() => cam.stop());
         const ticker = new Worker(new URL("../game/ticker.ts", import.meta.url), { type: "module" });
         ticker.onmessage = () => {
-          if (document.hidden && helper.running) game.frame(steer); // nothing is drawn then, so nothing else moves it on
+          if (document.hidden && (helper.running || aide.settings.on)) game.frame(steer); // nothing is drawn then, so nothing else moves it on
           helper.tick();
+          aide.tick();
         };
         cleanup.push(() => ticker.terminate());
         // Panels at the sides and the chat leave it more or less room.
@@ -235,7 +240,9 @@ export function GameScreen({ character, onLeave }: Props) {
         watcher.observe(stage.current!);
         cleanup.push(() => watcher.disconnect(), onOptions(fit));
         tries.current = 0;
+        aide.load(character.id);
         setBot(helper);
+        setAide(aide);
         setClient(game);
         if (game.chase) void game.loadAtlas().catch(() => undefined);
       },
@@ -249,10 +256,12 @@ export function GameScreen({ character, onLeave }: Props) {
       gone = true;
       release();
       helper.destroy();
+      aide.destroy();
       game.disconnect();
       phaser?.destroy(true);
       setClient(null);
       setBot(null);
+      setAide(null);
     };
   }, [character.id, attempt]);
 
@@ -281,12 +290,13 @@ export function GameScreen({ character, onLeave }: Props) {
           if (id) client?.dropItem(id);
         }}
       />
-      {client && bot && (
+      {client && bot && aide && (
         <TipArea client={client}>
           <Darkness client={client} />
           <div className="hud">
             <div className="frames">
               <TargetFrame client={client} onReport={setReporting} />
+              <PvpFrame client={client} />
               <PartyFrame client={client} />
             </div>
             <BossFrame client={client} />
@@ -309,6 +319,7 @@ export function GameScreen({ character, onLeave }: Props) {
               {open === "hotkeys" && <HotkeyWindow client={client} character={character} setup={setup} onSaved={setSetup} onClose={close} />}
               {button !== null && <ButtonWindow key={button} client={client} character={character} setup={setup} place={button} onSaved={setSetup} onClose={() => setButton(null)} />}
               {open === "bots" && <BotWindow client={client} bot={bot} onClose={close} />}
+              {open === "helper" && <HelperWindow client={client} helper={aide} onClose={close} />}
               {open === "options" && <OptionsWindow client={client} full={full} onFull={toggleFull} onClose={close} />}
               {open === "cam" && <CamWindow onStart={() => view.current && void cam.start(client, view.current).then((whole) => whole && close())} onClose={close} />}
               {mapOpen && <MapWindow client={client} bot={bot} onClose={() => setMapOpen(false)} />}
@@ -320,6 +331,7 @@ export function GameScreen({ character, onLeave }: Props) {
             <div className="center">
               <CamLight onStopped={() => setOpen("cam")} />
               <BotBar bot={bot} />
+              <HelperBar helper={aide} onOpen={() => setOpen("helper")} />
               <ExerciseBar client={client} />
               <Requests client={client} />
               <Hint client={client} />

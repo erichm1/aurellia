@@ -240,6 +240,16 @@ class Player(Creature):
         self.combat_until = 0.0
         self.active_at = float("-inf")  # when they last hit a monster or healed somebody else
         self.drained_at = 0.0
+        # Fights with other players, see pvp.py
+        self.secure = True  # only hits those who have attacked them
+        self.skull = ""
+        self.white_until = 0.0
+        self.locked_until = 0.0  # no safe zone before that
+        self.attackers: dict[int, float] = {}  # players whom they may hit back, until when
+        self.hurts: dict[int, tuple[int, float]] = {}  # damage and when, by player; 0 is for monsters
+        self.unjust: list[float] = []  # when they killed somebody who had not asked for it, by the clock on the wall
+        self.frags = 0  # how many players they have killed
+        self.pvp_changed = False  # their client takes it that nobody fights here until it hears otherwise
         self.exercise = None  # an exercise.Exercise, while they train with an exercise weapon
         self.trials: dict = {}  # ordeals.Trial, by the key of the ordeal
         self.endurance = 0  # the furthest room cleared, see endurance.py
@@ -306,7 +316,7 @@ class Player(Creature):
         return "ghost" in self.modes
 
     def describe(self) -> dict:
-        extra = {"title": self.title, "guild": self.guild_tag, "ascension": self.ascension, "pet": None, "mount": None}
+        extra = {"title": self.title, "guild": self.guild_tag, "ascension": self.ascension, "skull": self.skull, "pet": None, "mount": None}
         for pet, kind in self.with_them():
             extra["mount" if kind.mount else "pet"] = kind.look
         return super().describe() | {key: value for key, value in extra.items() if value}

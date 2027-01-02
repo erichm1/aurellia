@@ -8,7 +8,7 @@ import { OwnSlot, packLabel, PackList, packOf, type Selection } from "./PackPane
 import { useClientEvents } from "./useClient";
 
 // As they are arranged around the body, three in a row.
-const BODY = ["NECK", "HEAD", "BACKPACK", "MAIN_HAND", "CHEST", "OFF_HAND", "RING", "LEGS", "AMMO", "chase", "FEET", null];
+const BODY = ["NECK", "HEAD", "BACKPACK", "MAIN_HAND", "CHEST", "OFF_HAND", "RING", "LEGS", "AMMO", "chase", "FEET", "secure"];
 
 /** Adds something from the backpack to your side of the trade. */
 export function offerItem(client: GameClient, item: Owned, quantity: number): void {
@@ -35,8 +35,8 @@ export function InventoryPanel({ client, layout, selection }: PanelProps) {
   return (
     <>
       <div className="paper-doll">
-        {BODY.map((name, i) => {
-          if (!name) return <span key={`gap${i}`} />;
+        {BODY.map((name) => {
+          if (name === "secure") return <SecureButton key={name} client={client} />;
           if (name === "chase") return <ChaseButton key={name} client={client} />;
           const index = SLOTS.indexOf(name);
           return <OwnSlot key={index} {...shared} place={WORN} index={index} label={SLOT_NAMES[name]} item={worn.get(index)} empty={name === "AMMO" ? "Ammo" : name === "BACKPACK" ? "Pack" : SLOT_NAMES[name]} />;
@@ -74,6 +74,21 @@ function ChaseButton({ client }: { client: GameClient }) {
         <circle cx={chase ? 11 : 8} cy={chase ? 1.9 : 2} r="1.6" />
       </svg>
       {chase ? "Chase" : "Stand"}
+    </button>
+  );
+}
+
+/** Whether you only hit players who have attacked you, as next to the boots in Tibia. Worlds without such fights do not have it. */
+function SecureButton({ client }: { client: GameClient }) {
+  useClientEvents(client, "pvp");
+  const { world, secure } = client.pvp;
+  if (world === "OFF") return <span />;
+  return (
+    <button className={`chase ${secure ? "" : "unsafe"}`} aria-pressed={secure} aria-label="Secure mode" title={secure ? "Secure mode is on: you only hit players who have attacked you" : "Secure mode is off: you hit every player you attack, and those your spells reach"} onClick={() => client.setSecure(!secure)}>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        {secure ? <path d="M8 1.5 13.5 3.5V8c0 3.5-2.5 5.6-5.5 6.5C5 13.6 2.5 11.5 2.5 8V3.5ZM5.5 8l2 2 3.2-4" /> : <path d="M2 2l9 9M14 2 5 11M9.5 12.5l3-3M3.5 9.5l3 3M11.5 11.5 14 14M4.5 11.5 2 14" />}
+      </svg>
+      {secure ? "Secure" : "Attack"}
     </button>
   );
 }

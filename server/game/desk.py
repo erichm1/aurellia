@@ -104,6 +104,7 @@ class Desk:
                     await self.server.play(self.plan.cpu_players)
                     self.server.world.pay_for_auto_sell(self.plan.auto_sell_percent)
                     self.server.world.crowd(self.plan.monster_density)
+                    self.server.world.set_pvp(self.plan.pvp, self.plan.pvp_level)
                 self._count_down()
                 if now >= tidy_at:
                     tidy_at = now + TIDY_SECONDS

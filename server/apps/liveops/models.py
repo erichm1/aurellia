@@ -133,6 +133,8 @@ class Upkeep(models.Model):
     cpu_players = models.BooleanField(default=True)  # one of each class that the computer plays
     auto_sell_percent = models.PositiveSmallIntegerField(default=80)  # of a merchant's price for what is sold where it was found; 0 for never
     monster_density = models.PositiveSmallIntegerField(default=200)  # percent of the monsters that the maps ask for, see rules.crowd
+    pvp = models.CharField(max_length=10, default="HARDCORE")  # whether players can attack each other: OFF, OPEN or HARDCORE, see pvp.py
+    pvp_level = models.PositiveIntegerField(default=20)  # below it nobody attacks or is attacked
 
     class Meta:
         db_table = "upkeep"

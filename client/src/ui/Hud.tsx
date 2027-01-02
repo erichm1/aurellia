@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { canFight } from "../game/pvp";
 import { strainColor } from "../game/strains";
+import { Skull } from "./Skull";
 import type { GameClient } from "../game/GameClient";
 import { MEMBER, OFFICER } from "../net/protocol";
 import { clock } from "./BossWindow";
@@ -15,7 +17,7 @@ export function Bar({ kind, value, max, label }: { kind: string; value: number; 
 }
 
 export function TargetFrame({ client, onReport }: { client: GameClient; onReport: (name: string) => void }) {
-  useClientEvents(client, "target", "trade", "party", "guild");
+  useClientEvents(client, "target", "trade", "party", "guild", "pvp");
   const info = client.target?.info;
   if (!info || client.boss() === client.target) return null; // the boss bar shows it already
   const members = client.party?.members ?? [];
@@ -23,6 +25,7 @@ export function TargetFrame({ client, onReport }: { client: GameClient; onReport
   return (
     <div className="panel target">
       {info.title && <span className="title">{info.title} </span>}
+      <Skull kind={info.skull} />
       <strong style={{ color: strainColor(info) }}>{info.name}</strong> {!!info.ascension && <span className="stars">{"★".repeat(info.ascension)} </span>}
       <small>
         Level {info.level}
@@ -32,12 +35,41 @@ export function TargetFrame({ client, onReport }: { client: GameClient; onReport
       <Bar kind="hp" value={info.hp} max={1000} label={`${Math.ceil(info.hp / 10)}%`} />
       {!info.monster && (
         <div className="buttons">
+          {canFight(client.pvp, client.me.info.level, info, members.map(([id]) => id)) && !client.fair(client.target!) && (
+            <button onClick={() => client.setSecure(false)} title="Switches secure mode off. Then you hit every player you attack, and those your spells reach.">
+              Attack
+            </button>
+          )}
           {!client.trade && <button onClick={() => client.askToTrade(info.id)}>Trade</button>}
           {mayInvite && <button onClick={() => client.askToGroup(info.id)}>Invite</button>}
           {!info.guild && (client.guild.guild?.rank ?? MEMBER) >= OFFICER && <button onClick={() => client.guildAct("invite", info.name)}>To the guild</button>}
           <button onClick={() => onReport(info.name)}>Report</button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** What you have brought upon yourself by attacking players: a skull, and no way into safe zones for a while. */
+export function PvpFrame({ client }: { client: GameClient }) {
+  useClientEvents(client, "pvp");
+  const [, refresh] = useState(0);
+  const { skull, lockedUntil } = client.pvp;
+  const left = lockedUntil - performance.now();
+  useEffect(() => {
+    if (lockedUntil <= performance.now()) return;
+    const timer = setInterval(() => refresh((n) => n + 1), 1000);
+    return () => clearInterval(timer);
+  }, [lockedUntil]);
+  if (!skull && left <= 0) return null;
+  return (
+    <div className="panel pvp" role="status">
+      {skull && (
+        <span>
+          <Skull kind={skull} /> You wear a {skull} skull
+        </span>
+      )}
+      {left > 0 && <span title="Because you have attacked a player">No safe zone for {clock(left / 1000)}</span>}
     </div>
   );
 }

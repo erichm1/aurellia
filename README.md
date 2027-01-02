@@ -335,6 +335,38 @@ Set `BOTS_ALLOWED=0` in `.env` to hide them. That only takes
 them out of this client: they send what a player would send, so the server cannot tell
 them apart.
 
+### Helper
+
+With the **Helper** in the menu you walk yourself, and it does the rest. It has three parts, each with a switch of its own, also in the bar that shows while it is on:
+
+- **Healing**: a healing spell, a stronger one for emergencies, health potions and mana potions, each below the percentage you set. It can also heal your group and keep a haste spell going.
+- **Target**: attacks the nearest, weakest or strongest monster within the distance you set, and hits back at players who attack you. Whom you choose yourself it leaves alone, and after Escape it waits a moment. With Chase on you also walk after them.
+- **Spells**: casts your attack spells in the order you set. Area spells wait for as many monsters as you say, and attacks stop below the mana you want to keep.
+
+While the cavebot runs, the helper waits, because the cavebot does all of it by its own rules. `BOTS_ALLOWED=0` hides both.
+
+### Players against players
+
+As in Tibia there are three kinds of worlds, which staff choose under **Maintenance**, along with the level below which players are left alone (20):
+
+| World | What it means |
+|---|---|
+| Optional | Nobody can attack a player |
+| Open | Everybody can, but whoever does so without a reason gets a skull |
+| Hardcore | There are no skulls, and killing a player gives experience. New worlds are like this |
+
+Nobody fights in safe zones or within a group. **Secure mode**, the button beside your boots, is on at first: you only hit players who have
+attacked you, also with spells that hit an area. **Attack** in the frame of a player switches it off, and starting the cavebot switches it on. Players take a tenth of the damage a monster would
+and never more than a third of their health at once. Whoever attacks a player cannot enter a safe zone for a minute, and after killing somebody who had not attacked them for 15. Whoever leaves the game in that time stays in the world until it is over. Nobody loses items by dying.
+
+On a hardcore world everybody who hurt the victim in the last minute shares the experience by damage: a twentieth of all the victim has, less the higher your level is above
+theirs and nothing from 12% above, and never more than the victim lost. Events and boosts do not count.
+
+On an open world a white skull is for attacking somebody who had not attacked you or your group, a red one for 3 such kills in a day, 5 in a week or 10 in 30 days, and a black one for twice as many
+(6, 10 and 20). Everybody may attack those with a skull. Red stays for 30 days and black for 45. With a black one you can only fight those who attack you, take double damage, and wake up with 40 health.
+
+Computer players never attack a player first, but they and their group hit back. The character window and the staff panel list the players somebody has killed.
+
 ### Groups and guilds
 
 Pick a player as target and press **Invite**. The leader of a group can hand over the
@@ -653,6 +685,8 @@ The load test uses its own temporary database.
 | `deploy`, `tools/serve.py` | Running it for the public |
 | `server/game/tree.py`, `passives.py` | The passive tree: its rules, and learning in it |
 | `client/src/game/bot.ts`, `plans.ts`, `caves.ts`, `atlas.ts` | The bots: what they do, what they decide, caves and their waypoints, and finding the way |
+| `server/game/pvp.py`, `client/src/game/pvp.ts` | Fights between players: who may attack whom, skulls, and experience for kills |
+| `client/src/game/helper.ts`, `caster.ts` | The helper, and what it shares with the bots: using spells and potions |
 | `client/src/game/chase.ts`, `cam.ts` | Walking after what you attack, and recording videos |
 | `client/src/game/shots.ts` | The pictures of everything that flies: arrows, bolts and magic |
 | `client/src/game/fine.ts`, `finer.ts` | The fine pictures of figures for Full HD: enlarged without steps, and with pictures in between for the walk |

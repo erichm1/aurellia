@@ -118,6 +118,40 @@ export const ARTICLES: Article[] = [
     ),
   },
   {
+    key: "helper", title: "The helper", icon: "bandaid-fill", group: "Basics", about: "Healing, targets and spells by themselves while you walk",
+    body: () => (
+      <>
+        <p>With the <strong>Helper</strong> in the menu you walk yourself, and it does the rest. It has three parts, each with a switch of its own:</p>
+        <ul>
+          <li><strong>Healing</strong>: a healing spell, a stronger one for emergencies, health and mana potions, each below the percentage you set. It can also heal your group and keep a haste spell going.</li>
+          <li><strong>Target</strong>: attacks the nearest, weakest or strongest monster within the distance you set, and hits back at players. Whom you choose yourself it leaves alone.</li>
+          <li><strong>Spells</strong>: casts your attack spells in the order you set. Area spells wait for as many monsters as you say, and attacks stop below the mana you want to keep.</li>
+        </ul>
+        <p>While the cavebot runs, the helper waits, because the cavebot does all of it by its own rules. Servers that do not allow bots do not allow the helper.</p>
+      </>
+    ),
+  },
+  {
+    key: "pvp", title: "Players against players", icon: "crosshair", group: "Basics", about: "Secure mode, skulls, and experience for killing players",
+    body: () => (
+      <>
+        <p>Staff choose the kind of world under <strong>Maintenance</strong>. In an <strong>optional</strong> world nobody can attack a player. In an <strong>open</strong> one everybody can, but whoever does so without a reason gets a skull. In a <strong>hardcore</strong> one there are no skulls, and killing a player gives experience.</p>
+        <ul>
+          <li>Nobody fights in safe zones or within a group, and players below the protection level are left alone.</li>
+          <li><strong>Secure mode</strong>, the button beside the boots, is on at first: you only hit players who have attacked you. <strong>Attack</strong> in the frame of a player switches it off.</li>
+          <li>Players take a tenth of the damage a monster would, and never more than a third of their health at once.</li>
+          <li>Whoever attacks a player cannot enter a safe zone for 1 minute, and after killing somebody who had not attacked them for 15. Whoever leaves the game in that time stays in the world until it is over.</li>
+        </ul>
+        <Rows heads={["Skull", "For", "What it means"]}>
+          <tr><td>White</td><td>Attacking without a reason, or one such kill</td><td>Everybody may attack you. It goes after 1 minute, or 15 after a kill.</td></tr>
+          <tr><td>Red</td><td>3 such kills in a day, 5 in a week or 10 in 30 days</td><td>The same, for 30 days</td></tr>
+          <tr><td>Black</td><td>6 in a day, 10 in a week or 20 in 30 days</td><td>For 45 days you can only fight those who attack you, take double damage, and wake up after dying with 40 health and no mana.</td></tr>
+        </Rows>
+        <p>In a hardcore world everybody who hurt the victim in the last minute shares the experience by damage: a twentieth of all the victim's experience, less the higher your level is above theirs and nothing from 12% above, and never more than they lost. Events and boosts do not count.</p>
+      </>
+    ),
+  },
+  {
     key: "money", title: "Gold, selling and the market", icon: "cash-coin", group: "Basics", about: "Coins, auto sell, locks and trading",
     body: () => (
       <>

@@ -7,6 +7,7 @@ writes happen in the order they were requested.
 import asyncio
 import hashlib
 import math
+import time
 import uuid
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -20,7 +21,7 @@ from django.utils import timezone
 
 from apps.accounts.models import Account
 from apps.accounts.tokens import hash_token
-from apps.characters.models import AccountAchievement, Character, CharacterAchievement, CharacterAttribute, CharacterChest, CharacterDeath, CharacterPet, CharacterQuest, CharacterSkill, DailyProgress, DungeonLockout, Guild as GuildRow, GuildMember, Spell, Vocation
+from apps.characters.models import AccountAchievement, Character, CharacterAchievement, CharacterAttribute, CharacterChest, CharacterDeath, CharacterKill, CharacterPet, CharacterQuest, CharacterSkill, DailyProgress, DungeonLockout, Guild as GuildRow, GuildMember, Spell, Vocation
 from apps.characters.services import computer_players
 from apps.items.ledgers import settle
 from apps.items.models import CrownLedger, GoldLedger, Item as ItemRow, ItemLedger, LedgerMark, MarketOffer, MarketParcel
@@ -35,6 +36,7 @@ from apps.world.models import (
 )  # fmt: skip
 from apps.world.sync import map_checksum
 
+from . import pvp
 from .anvil import mended
 from .content import (
     AbilityDef, AchievementDef, AffixDef, AscensionDef, BestiaryDef, BossRules, ChestDef, Content, DungeonDef, EchoGroup, EchoRules, EnchantDef, EnchantLevel, EnduranceDef, EvolutionDef, EvolveDef, ForgeDef, GemDef,
@@ -107,6 +109,8 @@ class CharacterData:
     book: dict
     trials: dict
     endurance: int
+    frags: int  # players they have killed
+    unjust: list[float]  # when they did so without a reason, as long as it matters
     quests: dict[str, Progress]
     chests: dict[int, float]
     lockouts: dict[int, float]
@@ -154,6 +158,8 @@ class Plan:
     cpu_players: bool = False
     auto_sell_percent: int = 80
     monster_density: int = 200
+    pvp: str = "HARDCORE"
+    pvp_level: int = 20
 
 
 class Together:
@@ -416,6 +422,10 @@ class Persistence:
             CharacterDeath(character_id=pk, killer=killer[:80], map=place[:80], level=level, levels_lost=levels, xp_lost=xp, died_at=_moment(at))
             for pk, killer, place, level, levels, xp, at in batch.deaths
         )
+        CharacterKill.objects.bulk_create(
+            CharacterKill(character_id=pk, victim=victim[:80], level=level, map=place[:80], unjust=unjust, xp=xp, killed_at=_moment(at))
+            for pk, victim, level, place, unjust, xp, at in batch.slain
+        )
         for character_id, boosts in batch.boosts:
             Character.objects.filter(pk=character_id).update(boosts=boosts)
 
@@ -527,7 +537,7 @@ class Persistence:
     def _load_plan() -> Plan:
         row = Upkeep.current()
         times = tuple((int(time[:2]), int(time[3:])) for time in row.restart_times) if row.restarts else ()
-        return Plan(tuple(row.restart_days), times, row.restart_message, row.backup_hours, row.cpu_players and settings.CPU_PLAYERS, row.auto_sell_percent, row.monster_density)
+        return Plan(tuple(row.restart_days), times, row.restart_message, row.backup_hours, row.cpu_players and settings.CPU_PLAYERS, row.auto_sell_percent, row.monster_density, row.pvp, row.pvp_level)
 
     @staticmethod
     def _redeem_tickets(raws: list[str]) -> list[tuple[int, int] | None]:
@@ -625,6 +635,8 @@ class Persistence:
         done = owned(CharacterQuest, "quest__key", "quest_id", "state", "stage", "counts", "times_completed", "available_at")
         chests = owned(CharacterChest, "chest_id", "opened_at")
         lockouts = owned(DungeonLockout, "map_id", "locked_until")
+        slain = owned(CharacterKill, "unjust", "killed_at")
+        since = time.time() - pvp.REMEMBERED * pvp.DAY
         achieved = owned(CharacterAchievement, "key", "earned_at")
         accounts = {row.account_id for row in rows.values()}
         honors, family = defaultdict(dict), defaultdict(list)
@@ -642,6 +654,7 @@ class Persistence:
                 achieved={key: at.timestamp() for key, at in achieved[row.id]}, honors=dict(honors[row.account_id]),
                 family=[(key, level) for pk, key, level in family[row.account_id] if pk != row.id],
                 boosts={kind: tuple(boost) for kind, boost in row.boosts.items()}, has_kit=row.has_kit, autosell=row.autosell, packs=row.packs, wheel=row.wheel, book=row.book, trials=row.trials, endurance=row.endurance,
+                frags=len(slain[row.id]), unjust=[at.timestamp() for unjust, at in slain[row.id] if unjust and at.timestamp() > since],
                 items=[(*values[:8], list(values[8:])) for values in items[row.id]],
                 ascension=row.ascension,
                 passives=dict(map(tuple, row.passives.get("nodes", ()))), augments=dict(map(tuple, row.passives.get("gems", ()))),

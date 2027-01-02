@@ -52,6 +52,10 @@ def _player(world, me: Player, other: Player) -> str:
         count, online = len(guild.members), len(world.guilds.online(guild))
         rank = RANKS[guild.members[other.id].rank]
         said.append(f"{they} are {'' if rank == 'leader' else needs(rank).split()[0] + ' '}{rank} of {guild.name}, which has {count} member{'s' * (count > 1)}, {online} of them online.")
+    if other.skull:
+        said.append(f"{they} wear a {other.skull} skull.")
+    if other.frags:
+        said.append(f"{they} have killed {other.frags} player{'s' * (other.frags > 1)}.")
     if other.party and not myself and other.party is me.party:
         said.append("They are in your group.")
     return " ".join(said)

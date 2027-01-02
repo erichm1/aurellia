@@ -19,7 +19,7 @@ from rest_framework.views import APIView
 
 from apps.accounts.models import Account, LoginEvent
 from apps.accounts.tokens import revoke_everything
-from apps.characters.models import Character, CharacterDeath, DailyProgress, Guild, GuildMember, Vocation
+from apps.characters.models import Character, CharacterDeath, CharacterKill, DailyProgress, Guild, GuildMember, Vocation
 from apps.characters.serializers import CharacterNameField
 from apps.items import checks
 from apps.items.ledgers import first_since
@@ -130,7 +130,7 @@ class UpkeepView(PanelView):
     """Planned restarts and backups."""
 
     permission = "server.manage"
-    FIELDS = ("restarts", "restart_days", "restart_times", "restart_message", "backup_hours", "cpu_players", "auto_sell_percent", "monster_density")
+    FIELDS = ("restarts", "restart_days", "restart_times", "restart_message", "backup_hours", "cpu_players", "auto_sell_percent", "monster_density", "pvp", "pvp_level")
 
     def get(self, request):
         plan, live = Upkeep.current(), commands.live_status()
@@ -332,6 +332,7 @@ class CharacterView(PanelView):
                 "created_at": row.created_at, "last_seen_at": row.last_seen_at,
                 "days": [[day, *done.get(day, (0, 0))] for day in days],
                 "deaths": CharacterDeath.told(row, 50),
+                "kills": CharacterKill.told(row, 50),
                 "attributes": {key: attributes.get(key, 10) for key in rules.ATTRIBUTES},
                 "skills": {key: skills.get(key, start) for key, start in rules.SKILL_START.items()},
                 "quests": [

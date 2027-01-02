@@ -11,7 +11,7 @@ from collections import deque
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from . import combat, rules
+from . import combat, pvp, rules
 from . import protocol as p
 from .content import MonsterDef, SpellDef
 from .creatures import Monster, Player, Servant
@@ -109,11 +109,10 @@ class Legion:
         ]  # fmt: skip
         return sorted(found, key=lambda c: (distance(player.x, player.y, c.x, c.y), c.x, c.y))
 
-    def _hit(self, corpse: Corpse, size: int) -> list[Monster]:
+    def _hit(self, player: Player, corpse: Corpse, size: int) -> list[Player | Monster]:
         """Whom it hurts when it bursts."""
-        at = self.world.monster_at
         tiles = combat.visible_tiles(self.world, corpse.x, corpse.y, combat.circle(corpse.x, corpse.y, size))
-        return [at[tile] for tile in tiles if tile in at]
+        return combat.caught(self.world, player, tiles)
 
     def choose(self, player: Player, spell: SpellDef) -> tuple[list[Corpse], str | None]:
         """The corpses a spell uses, or why it cannot be cast."""
@@ -121,7 +120,7 @@ class Legion:
         if not found:
             return [], "There is no corpse near."
         if spell.effect == "BURST":
-            count = {id(corpse): len(self._hit(corpse, spell.size)) for corpse in found}
+            count = {id(corpse): len(self._hit(player, corpse, spell.size)) for corpse in found}
             best = max(found, key=lambda corpse: count[id(corpse)])
             return ([best], None) if count[id(best)] else ([], "There is no enemy near a corpse.")
         if spell.raises == "REVIVED":
@@ -135,9 +134,9 @@ class Legion:
         self._use_up(corpse)
         tiles = combat.visible_tiles(world, corpse.x, corpse.y, combat.circle(corpse.x, corpse.y, spell.size))
         world.show(corpse.x, corpse.y, p.E_AREA, spell.element, tiles)
-        for monster in self._hit(corpse, spell.size):
-            if monster.id in world.monsters:
-                combat.hurt_monster(world, monster, power, spell.element, player)
+        for target in self._hit(player, corpse, spell.size):
+            if target.is_player or target.id in world.monsters:
+                combat.hurt(world, target, power, spell.element, player)
 
     # -------------------------------------------------------------- servants
 
@@ -239,7 +238,7 @@ class Legion:
             servant.next_attack_at = world.now + STRIKES_EVERY
             self._strike(servant, foe)
 
-    def _foe(self, servant: Servant) -> Monster | None:
+    def _foe(self, servant: Servant) -> Player | Monster | None:
         """What their owner attacks, or else whatever attacks their owner."""
         world, owner = self.world, servant.owner
         if world.is_safe(owner.x, owner.y):
@@ -247,16 +246,18 @@ class Legion:
         fits = lambda m: not m.returning and distance(owner.x, owner.y, m.x, m.y) <= SIGHT  # noqa: E731
         if isinstance(owner.target, Monster) and fits(owner.target):
             return owner.target
+        if isinstance(owner.target, Player) and not pvp.forbids(world, owner, owner.target) and distance(owner.x, owner.y, owner.target.x, owner.target.y) <= SIGHT:
+            return owner.target
         near = [c for c in owner.known if isinstance(c, Monster) and c.target is owner and fits(c)]
         return min(near, key=lambda m: (distance(servant.x, servant.y, m.x, m.y), m.id), default=None)
 
-    def _strike(self, servant: Servant, foe: Monster) -> None:
+    def _strike(self, servant: Servant, foe: Player | Monster) -> None:
         world, owner = self.world, servant.owner
         world.turn(servant, direction_to(servant.x, servant.y, foe.x, foe.y))
         if servant.reach > 1:
             world.show(foe.x, foe.y, p.E_PROJECTILE, servant.x, servant.y, foe.x, foe.y, servant.element)
         power = rules.spell_power(servant.power, owner.level, owner.skill("MAGIC"), owner.attribute("INTELLIGENCE"), owner.scale("INTELLIGENCE"))
-        combat.hurt_monster(world, foe, power, servant.element, owner)
+        combat.hurt(world, foe, power, servant.element, owner)
 
     # --------------------------------------------------------------- walking
 

@@ -4,7 +4,7 @@ import math
 import time
 from dataclasses import dataclass
 
-from . import achievements, ai, bestiary, bosses, endurance, exercise, forge, hunt, items, ordeals, outfit, party, pets, quests, rules, training, wheel
+from . import achievements, ai, bestiary, bosses, endurance, exercise, forge, hunt, items, ordeals, outfit, party, pets, pvp, quests, rules, training, wheel
 from . import protocol as p
 from .content import AbilityDef, SpellDef
 from .creatures import Monster, Player
@@ -92,12 +92,13 @@ def update_player(world, player: Player) -> None:
             forge.wear(world, player)
         outfit.tick(world, player)
         achievements.tick(world, player)
+        pvp.tick(world, player)
         if player.jailed and time.time() >= player.jailed:
             world.release(player)
             player.events.append((p.E_NOTE, "Your time in jail is over."))
     if player.exercise:
         exercise.tick(world, player)
-    if isinstance(player.target, Monster) and now >= player.next_attack_at:
+    if now >= player.next_attack_at and (isinstance(player.target, Monster) or player.target and not pvp.forbids(world, player, player.target)):
         basic_attack(world, player, player.target)
 
 
@@ -124,7 +125,11 @@ def regenerate(world, player: Player) -> None:
         world.health_changed(player)
 
 
-def basic_attack(world, player: Player, target: Monster) -> None:
+def is_dummy(target: Player | Monster | None) -> bool:
+    return isinstance(target, Monster) and target.kind.dummy
+
+
+def basic_attack(world, player: Player, target: Player | Monster) -> None:
     weapon = player.weapon
     if distance(player.x, player.y, target.x, target.y) > weapon.attack_range:
         return
@@ -138,14 +143,14 @@ def basic_attack(world, player: Player, target: Monster) -> None:
     power, element = weapon_power(player), _weapon_element(player)
     if weapon.attack_range > 1:
         world.show(target.x, target.y, p.E_PROJECTILE, player.x, player.y, target.x, target.y, element, weapon.ammo)
-    if weapon.ammo and not target.kind.dummy:  # out of a dummy they can be pulled again
+    if weapon.ammo and not is_dummy(target):  # out of a dummy they can be pulled again
         items.spend_ammo(world, player)
-    if hurt_monster(world, target, power, element, player):
+    if hurt(world, target, power, element, player):
         if weapon.weapon_skill == "MELEE" and "MELEE" not in weapon_skills(player.vocation):
             pass  # only monks learn to fight with their fists
         elif weapon.weapon_skill != "MAGIC":
             train(world, player, weapon.weapon_skill, 1)
-        elif target.kind.dummy:
+        elif is_dummy(target):
             train(world, player, "MAGIC", training.WAND)
 
 
@@ -225,6 +230,70 @@ def heal(world, target: Player | Monster, amount: float, healer: Player | None =
 # ------------------------------------------------------------------- damage
 
 
+def hurt(world, target: Player | Monster, power: float, element: str, player: Player) -> bool:
+    """Returns True if the target lost health."""
+    return (hurt_monster if isinstance(target, Monster) else hurt_rival)(world, target, power, element, player)
+
+
+def caught(world, player: Player, tiles: list[tuple[int, int]]) -> list[Player | Monster]:
+    """Everybody on these tiles whom a player can hurt."""
+    found: list[Player | Monster] = [world.monster_at[tile] for tile in tiles if tile in world.monster_at]
+    if world.pvp != "OFF":
+        covered = set(tiles)
+        found += [c for c in player.known if c.is_player and (c.x, c.y) in covered and not pvp.forbids(world, player, c)]
+    return found
+
+
+def _sharpened(world, player: Player, target: Player | Monster, power: float) -> tuple[float, bool]:
+    """What somebody adds to a blow, with some luck in it, and whether it is critical."""
+    critical = world.rng.random() < rules.crit_chance(player.attribute("LUCK")) + player.powers.get("CRIT", 0) / 100
+    more = player.powers.get("POWER", 0) + player.powers.get("RAGE", 0) * (1 - player.hp / player.max_hp)
+    if target.hp >= target.max_hp:
+        more += player.powers.get("OPENING", 0)
+    elif target.hp < target.max_hp * ALMOST_DEAD:
+        more += player.powers.get("EXECUTE", 0)
+    power *= max(0.1, 1 + more / 100) * world.rng.uniform(MIN_ROLL, 1) * (rules.CRIT_MULTIPLIER if critical else 1)
+    return power, critical
+
+
+def _deadly(world, player: Player, target: Player | Monster) -> float:
+    if not player.chance("DEADLY", world.rng):
+        return 1
+    world.show(target.x, target.y, p.E_TEXT, target.x, target.y, "Deadly!")
+    return DEADLY
+
+
+def hurt_rival(world, victim: Player, power: float, element: str, player: Player) -> bool:
+    """A player hits another one. Returns True if they lost health."""
+    if pvp.forbids(world, player, victim):
+        return False
+    pvp.struck(world, player, victim)
+    player.combat_until = victim.combat_until = world.now + COMBAT_SECONDS
+    player.active_at = world.now
+    if victim.chance("DODGE", world.rng):
+        world.show(victim.x, victim.y, p.E_TEXT, victim.x, victim.y, "Dodged")
+        return False
+    power, critical = _sharpened(world, player, victim, power)
+    power *= _deadly(world, player, victim)
+    damage = _what_hurts(victim, power, element)
+    for added, percent in player.added_damage.items():
+        damage += _what_hurts(victim, power * percent / 100, added)
+    damage = _soaked(world, victim, pvp.eased(victim, damage), element)
+    victim.hp -= damage
+    pvp.wounded(world, victim, player.id, damage)
+    world.show(victim.x, victim.y, p.E_HIT, victim.x, victim.y, damage, element, critical)
+    hunt.note(world, player, "damage", damage, "elements", element)
+    hunt.note(world, victim, "taken", damage)
+    _leech(world, player, damage)
+    if element == "PHYSICAL" and victim.shield:
+        train(world, victim, "SHIELDING", 1)
+    if victim.hp > 0:
+        world.health_changed(victim)
+    else:
+        _player_dies(world, victim, player)
+    return True
+
+
 def hurt_monster(world, monster: Monster, power: float, element: str, player: Player) -> bool:
     """Returns True if the monster lost health."""
     if not monster.kind.dummy:
@@ -235,17 +304,9 @@ def hurt_monster(world, monster: Monster, power: float, element: str, player: Pl
     if monster.boss and "slayer" not in player.modes and bosses.guarded(world, monster):
         world.show(monster.x, monster.y, p.E_TEXT, monster.x, monster.y, "Protected")
         return False
-    critical = world.rng.random() < rules.crit_chance(player.attribute("LUCK")) + player.powers.get("CRIT", 0) / 100
-    more = player.powers.get("POWER", 0) + player.powers.get("RAGE", 0) * (1 - player.hp / player.max_hp)
-    if monster.hp >= monster.max_hp:
-        more += player.powers.get("OPENING", 0)
-    elif monster.hp < monster.max_hp * ALMOST_DEAD:
-        more += player.powers.get("EXECUTE", 0)
-    power *= max(0.1, 1 + more / 100) * world.rng.uniform(MIN_ROLL, 1) * (rules.CRIT_MULTIPLIER if critical else 1)
+    power, critical = _sharpened(world, player, monster, power)
     power *= bestiary.bonus(world, player, monster.kind, "DAMAGE")
-    if player.chance("DEADLY", world.rng):
-        power *= DEADLY
-        world.show(monster.x, monster.y, p.E_TEXT, monster.x, monster.y, "Deadly!")
+    power *= _deadly(world, player, monster)
     damage = _what_lands(monster, power, element)
     for added, percent in player.added_damage.items():
         damage += _what_lands(monster, power * percent / 100, added)
@@ -323,6 +384,23 @@ def _monster_dies(world, monster: Monster) -> None:
         endurance.fell(world, monster)
 
 
+def _what_hurts(player: Player, power: float, element: str) -> float:
+    """What armor and resistance let through. Armor and shields only stop weapons. Defense works on everything, but half as well against magic."""
+    armor = player.armor / 2
+    if element == "PHYSICAL":
+        armor = player.armor + player.gear_armor + (2 * player.skill("SHIELDING") if player.shield else 0)
+    return rules.mitigate(power * (1 - player.resist.get(element, 0) / 100) * (1 - player.powers.get("GUARD", 0) / 100), armor)
+
+
+def _soaked(world, player: Player, damage: int, element: str) -> int:
+    """What is left once servants and mana have taken their part, and never more than they have."""
+    damage -= world.legion.shield(player, damage, element)
+    if shield := min(player.mp, round(damage * player.powers.get("SHIELD", 0) / 100)):
+        player.mp -= shield
+        damage -= shield
+    return min(player.hp, damage)
+
+
 def hurt_player(world, player: Player, power: float, element: str, monster: Monster, marked: bool = False) -> None:
     """`marked` is for attacks that could be seen coming."""
     if world.is_safe(player.x, player.y) or player.invisible or "god" in player.modes:
@@ -331,26 +409,17 @@ def hurt_player(world, player: Player, power: float, element: str, monster: Mons
     if player.chance("DODGE", world.rng):
         world.show(player.x, player.y, p.E_TEXT, player.x, player.y, "Dodged")
         return
-    # Armor and shields only stop weapons. Defense works on everything, but half as well against magic.
-    physical = element == "PHYSICAL"
-    armor = player.armor / 2
-    if physical:
-        armor = player.armor + player.gear_armor + (2 * player.skill("SHIELDING") if player.shield else 0)
-    power *= (1 - player.resist.get(element, 0) / 100) * (1 - player.powers.get("GUARD", 0) / 100)
     times = monster.strain.damage if monster.strain else 1  # of what gets through, or armor would count for less
     times *= bestiary.bonus(world, player, monster.kind, "GUARD") * (world.echoes.strength(monster) if monster.echo else 1)
     times *= ordeals.harder(world, player)
-    damage = max(1, round(rules.mitigate(power, armor) * times))
-    damage -= world.legion.shield(player, damage, element)
-    if shield := min(player.mp, round(damage * player.powers.get("SHIELD", 0) / 100)):
-        player.mp -= shield
-        damage -= shield
-    damage = min(player.hp, damage)
+    damage = _soaked(world, player, max(1, round(_what_hurts(player, power, element) * times)), element)
     player.hp -= damage
+    if player.hurts:  # by other players: then it counts how much of it was them
+        pvp.wounded(world, player, 0, damage)
     hunt.note(world, player, "taken", damage)
     bosses.bled(world, monster, player, damage, marked)
     world.show(player.x, player.y, p.E_HIT, player.x, player.y, damage, element, False)
-    if physical and player.shield:
+    if element == "PHYSICAL" and player.shield:
         train(world, player, "SHIELDING", 1)
     if player.hp > 0:
         world.health_changed(player)
@@ -359,10 +428,11 @@ def hurt_player(world, player: Player, power: float, element: str, monster: Mons
         _player_dies(world, player, monster)
 
 
-def _player_dies(world, player: Player, killer: Monster) -> None:
+def _player_dies(world, player: Player, killer: Player | Monster) -> None:
     world.show(player.x, player.y, p.E_DEATH, player.x, player.y)
     place = world.where(player.x, player.y)[0]
     lost = 0 if endurance.spares(world, player) else achievements.lost_to_death(world, player)
+    xp, outlaw = player.xp, player.skull == "black"
     player.xp -= lost
     before, player.level = player.level, rules.level_for_xp(player.xp)  # points already spent are kept
     if lost:
@@ -372,7 +442,8 @@ def _player_dies(world, player: Player, killer: Monster) -> None:
     player.haste, player.combat_until = 1.0, 0.0
     world.legion.dismiss(player)
     player.recompute()
-    player.hp, player.mp = player.max_hp, player.max_mp
+    player.hp, player.mp = (min(pvp.OUTLAW_HP, player.max_hp), 0) if outlaw else (player.max_hp, player.max_mp)
+    pvp.fell(world, player, killer, before, xp, lost, place)
     world.teleport(player, *player.town)
     player.events.append((p.E_DIED, killer.name, lost, player.level))
     if mind := world.minds.get(player.id):
@@ -514,11 +585,17 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         aimed = player.target
         if spot:
             aimed = world.monster_at.get(spot) if spell.target != "FRIEND" else None
+            if aimed is None and spell.target == "SINGLE":
+                aimed = next((c for c in player.known if c.is_player and not c.invisible and (c.x, c.y) == spot), None)
             if spell.target == "FRIEND":
                 aimed = next((c for c in player.known if c.is_player and not c.invisible and (c.x, c.y) == spot), None)
         if spell.target == "FRIEND":
             single = aimed if isinstance(aimed, Player) else player
         elif isinstance(aimed, Monster):
+            single = aimed
+        elif isinstance(aimed, Player) and world.pvp != "OFF" and (spell.target == "SINGLE" or not spot):
+            if problem := pvp.forbids(world, player, aimed):
+                return problem
             single = aimed
         elif not (spot and spell.target == "SPOT"):
             return "Choose a target first."
@@ -570,7 +647,7 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         power = spell.power
     elif spell.scaling == "WEAPON":
         power = weapon_power(player) * spell.power
-        if player.weapon.ammo and not (isinstance(single, Monster) and single.kind.dummy):
+        if player.weapon.ammo and not is_dummy(single):
             items.spend_ammo(world, player)
     else:
         power = rules.spell_power(
@@ -593,8 +670,8 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
         if spell.effect == "HEAL":
             heal(world, single, power * world.rng.uniform(0.8, 1), player)
         else:
-            hurt_monster(world, single, power, spell.element, player)
-            if spell.raises == "CORPSE" and not single.kind.dummy and (single.x, single.y) not in world.legion.corpses:
+            hurt(world, single, power, spell.element, player)
+            if spell.raises == "CORPSE" and isinstance(single, Monster) and not single.kind.dummy and (single.x, single.y) not in world.legion.corpses:
                 world.legion.leave(single.kind, single.x, single.y)
         return None
 
@@ -615,9 +692,9 @@ def perform(world, player: Player, spell: SpellDef, spot: tuple[int, int] | None
             if (friend.x, friend.y) in covered:
                 heal(world, friend, power * world.rng.uniform(0.8, 1), player)
     else:
-        for monster in [world.monster_at[t] for t in tiles if t in world.monster_at]:
-            if monster.id in world.monsters:  # not a minion that vanished with its boss a moment ago
-                hurt_monster(world, monster, power, spell.element, player)
+        for target in caught(world, player, tiles):
+            if target.is_player or target.id in world.monsters:  # not a minion that vanished with its boss a moment ago
+                hurt(world, target, power, spell.element, player)
         if spell.raises in ("BONES", "MAGE"):
             world.legion.wake_all(player, spell, spell.size + 3)
     return None

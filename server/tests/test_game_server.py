@@ -279,7 +279,10 @@ async def test_pulling_the_plug_does_not_escape_a_fight(make_account, make_chara
         await client.until(p.S_STATE, lambda s: "a" in s)
 
         await client.socket.close()
-        player.combat_until = 0
+        player.combat_until, player.locked_until = 0, server.world.now + 60  # it has attacked a player
+        await asyncio.sleep(0.7)
+        assert player.id in server.world.players
+        player.locked_until = 0
         async with asyncio.timeout(3):
             while server.sessions:
                 await asyncio.sleep(0.05)

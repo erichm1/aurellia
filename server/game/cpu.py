@@ -3,7 +3,8 @@
 They are ordinary characters under the same rules as everybody else and use the
 same doors: steps, spells, shops. A mind only decides. It keeps out of the way
 of people: it leaves their monsters and their loot alone, hunts elsewhere, and
-never trades, joins their groups or fights bosses.
+never trades, joins their groups or fights bosses. It never attacks a player first,
+but it hits back, and its friends help it.
 
 Those of about the same level are one group that shares experience. The first one leads:
 it chooses a hunting ground that suits even the weakest, the others go where it goes,
@@ -14,7 +15,7 @@ newcomer, hunts alone until they have caught up.
 import heapq
 from collections import defaultdict, deque
 
-from . import combat, items, packs, party, passives, quests, rules, wheel
+from . import combat, items, packs, party, passives, pvp, quests, rules, wheel
 from . import tree as web
 from .content import SLOTS, ItemDef, NpcDef, SpawnDef
 from .creatures import Monster, Player
@@ -47,6 +48,7 @@ MOVING = 300  # how many steps further away another map counts as, because all h
 POTIONS, AMMUNITION = 20, 200  # what it likes to carry
 PLENTY = 200  # potions of a kind: whatever it finds beyond that is for the shop
 FEW_SHOTS = 30  # with fewer than this it goes to buy more
+HOPELESS = 1.5  # times its level: from a player that much stronger it runs away
 NODES_AT_ONCE = 3  # of the passive tree: finding the next one takes a moment
 SHARES = (("", 5), ("VITALITY", 3), ("DEFENSE", 1))  # how it spreads attribute points; "" is what its weapon needs
 
@@ -474,6 +476,9 @@ class Mind:
             self.resting = True
         if not self.resting and any(isinstance(m, Monster) and m.target is me and not self._dares(m) for m in me.known):
             self.resting, self.ground = True, []  # something far too strong: away from here
+        hunted = pvp.attackers(world, me)
+        if any(foe.level > me.level * HOPELESS for foe in hunted):
+            self.resting = True
         if not self.resting:
             return False
         me.target = None
@@ -482,7 +487,7 @@ class Mind:
                 self.resting = False
             elif not self._town():  # the shops are close, and have potions
                 self.last_moved = world.now
-        elif any(isinstance(m, Monster) and m.target is me for m in me.known):
+        elif hunted or any(isinstance(m, Monster) and m.target is me for m in me.known):
             self._go(me.town, 1)
         else:  # nobody is after it any more, so it can rest right there
             self.resting, self.last_moved = me.hp < me.max_hp * RESTED, world.now
@@ -501,7 +506,7 @@ class Mind:
             level *= (1 + monster.strain.damage) / 2
         return level <= self._strongest() + 3
 
-    def _opponents(self) -> list[Monster]:
+    def _opponents(self) -> list[Player | Monster]:
         """Whom it could fight here: first what attacks it, then what attacks its friends, the closest first."""
         world, me, found = self.world, self.me, []
         ours = {mind.me.id for mind in self._band()}
@@ -516,7 +521,9 @@ class Mind:
                 continue  # somebody else is fighting it
             if gap <= SIGHT and not world.is_safe(other.x, other.y):
                 found.append((not attacks_me, not other.target, gap, other.id, other))
-        return [entry[-1] for entry in sorted(found, key=lambda entry: entry[:4])]
+        rivals = [c for c in pvp.attackers(world, me) if c.id not in self.useless and distance(me.x, me.y, c.x, c.y) <= SIGHT]
+        rivals.sort(key=lambda c: (distance(me.x, me.y, c.x, c.y), c.id))
+        return rivals + [entry[-1] for entry in sorted(found, key=lambda entry: entry[:4])]
 
     def _fight(self) -> bool:
         world, me = self.world, self.me
@@ -524,7 +531,7 @@ class Mind:
             return False
         opponents = self._opponents()
         if self.errands is not None:  # on the way to town only what is in the way
-            opponents = [monster for monster in opponents if monster.target is me]
+            opponents = [foe for foe in opponents if foe.is_player or foe.target is me]
         if not opponents:
             me.target = None
             return False

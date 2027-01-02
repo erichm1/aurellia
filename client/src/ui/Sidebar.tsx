@@ -110,7 +110,7 @@ export interface MenuEntry {
 /** The pictures in menu.png, see tools/make_menu.py. */
 const MENU_ICONS = [
   "Inventory", "Backpacks", "Battle", "Skills", "Character", "Spells", "Tree", "Wheel", "Quests", "Bosses", "Bestiary", "Tracker", "Analyser",
-  "Guild", "Pets", "Achievements", "Calendar", "Store", "Bots", "Cam", "Hotkeys", "Options", "Staff", "Map", "Tour", "Leave",
+  "Guild", "Pets", "Achievements", "Calendar", "Store", "Bots", "Helper", "Cam", "Hotkeys", "Options", "Staff", "Map", "Tour", "Leave",
 ];
 
 /** One button for each window. It stays pressed in while the window is open. What it is for shows as soon as you point at it. */

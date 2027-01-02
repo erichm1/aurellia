@@ -11,7 +11,7 @@ from rest_framework.views import APIView
 from apps.items.models import MarketOffer
 
 from . import hotkeys, services
-from .models import CharacterDeath, GuildMember, Vocation
+from .models import CharacterDeath, CharacterKill, GuildMember, Vocation
 from .serializers import CharacterSerializer, CreateCharacterSerializer, OutfitField, SpellSerializer, VocationSerializer
 
 
@@ -103,10 +103,11 @@ class HotkeyView(APIView):
 
 
 class DeathsView(APIView):
-    """How often a character died, and the latest times: by whom, where and what it cost."""
+    """How often a character died, and the latest times: by whom, where and what it cost. Likewise the players it has killed."""
 
     def get(self, request, pk):
-        return Response(CharacterDeath.told(get_object_or_404(request.user.characters, pk=pk, deleted_at=None), 20))
+        character = get_object_or_404(request.user.characters, pk=pk, deleted_at=None)
+        return Response(CharacterDeath.told(character, 20) | {"kills": CharacterKill.told(character, 20)})
 
 
 class BossesView(APIView):

@@ -2,7 +2,7 @@
 
 import time
 
-from . import endurance, items, ordeals, quests
+from . import endurance, items, ordeals, pvp, quests
 from . import protocol as p
 from .content import ChestDef, LinkDef, MapDef, VeinDef
 from .creatures import Monster, Player
@@ -90,6 +90,8 @@ class Travel:
                 return problem
             if problem := endurance.closed(world, player, inside):
                 return problem
+        if problem := pvp.locked(world, player, link.to[0], link.to[1] + copy * SPAN):
+            return problem
         if entering:
             target = self._copy_for(player, self.dungeons[slot])
             if isinstance(target, str):

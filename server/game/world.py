@@ -4,7 +4,7 @@ import random
 import time
 from collections import Counter, defaultdict, deque
 
-from . import achievements, ai, bestiary, bosses, combat, cpu, endurance, exercise, forge, packs, party, passives, pets, quests, rules, tree, wheel
+from . import achievements, ai, bestiary, bosses, combat, cpu, endurance, exercise, forge, packs, party, passives, pets, pvp, quests, rules, tree, wheel
 from . import protocol as p
 from .content import Content, MonsterDef, NpcDef, Rates, SpawnDef, StrainDef, fingerprint
 from .creatures import VIEW_X, VIEW_Y, Creature, Echo, Monster, Npc, Player, Servant
@@ -62,6 +62,7 @@ class World:
         self.players: dict[int, Player] = {}
         self.auto_sell_percent = 80  # of a merchant's price for what is sold where it was found
         self.density = 100  # percent of the monsters that the maps ask for, see crowded
+        self.pvp, self.pvp_level = "OFF", 1  # one of pvp.KINDS, and until which level players are left alone
         self.minds: dict[int, cpu.Mind] = {}  # of the players that the computer plays
         self.monsters: dict[int, Monster] = {}
         self.monster_at: dict[tuple[int, int], Monster] = {}
@@ -197,6 +198,17 @@ class World:
             respawns += [(self.now, wanted[key])] * max(0, amount)
         self._respawns = respawns
 
+    def set_pvp(self, kind: str, level: int) -> None:
+        if (kind, level) == (self.pvp, self.pvp_level):
+            return
+        self.pvp, self.pvp_level = kind, level
+        for player in self.players.values():
+            player.attackers.clear()
+            player.hurts.clear()
+            player.white_until = player.locked_until = 0.0
+            player.pvp_changed = True
+            pvp.settle(self, player)
+
     def pay_for_auto_sell(self, percent: int) -> None:
         if percent != self.auto_sell_percent:
             self.auto_sell_percent = percent
@@ -229,6 +241,8 @@ class World:
             if not self.tiles.walkable(creature.x, creature.y):  # the map changed since the last visit
                 creature.x, creature.y = creature.town
             self.players[creature.id] = creature
+            pvp.settle(self, creature)
+            creature.pvp_changed |= self.pvp != "OFF"
             creature.look, creature.look_changed = creature.dressed(), False
             if creature.cpu:
                 self.minds[creature.id] = cpu.Mind(self, creature)
@@ -552,6 +566,9 @@ class World:
             # Monsters and townspeople block the way; other players do not, so nobody can be boxed in on purpose.
             if target in self.monster_at or target in self.npc_at:
                 target = None
+        if target and (problem := pvp.locked(self, player, *target)):
+            player.events.append((p.E_HINT, problem))
+            target = None
         if target is None or player.jailed and self.jail and target not in self.jail:
             self.turn(player, direction)
             return
@@ -758,6 +775,9 @@ class World:
         target = player.target.id if player.target else 0
         if target != player.sent_target:
             update["t"] = player.sent_target = target
+        if player.pvp_changed:
+            player.pvp_changed = False
+            update["x"] = pvp.describe(self, player)
         if player.modes_changed:
             player.modes_changed = False
             update["f"] = sorted(player.modes), player.may

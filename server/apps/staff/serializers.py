@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from apps.liveops.models import EventKind, RateKind
-from game import rules
+from game import pvp, rules
 from game.items import MAX_GOLD
 
 from .models import Punishment, Report
@@ -130,6 +130,8 @@ class UpkeepSerializer(serializers.Serializer):
     cpu_players = serializers.BooleanField()
     auto_sell_percent = serializers.IntegerField(min_value=0, max_value=100)
     monster_density = serializers.IntegerField(min_value=50, max_value=400)
+    pvp = serializers.ChoiceField(pvp.KINDS)
+    pvp_level = serializers.IntegerField(min_value=1, max_value=100_000)
 
 
 class BracketSerializer(serializers.Serializer):

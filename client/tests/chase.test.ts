@@ -13,7 +13,7 @@ function hunt(range = 1, walls: [number, number][] = []) {
   const at = { x: 5, y: 5 };
   const ogre = { info: { id: 1, x: 10, y: 5, monster: true } };
   const client = {
-    chase: true, travelling: false, target: ogre as unknown, atlas: null, ground: new CollisionMap(20, 20, blocked), others: new Map<number, unknown>([[1, ogre]]),
+    chase: true, fair: () => false, travelling: false, target: ogre as unknown, atlas: null, ground: new CollisionMap(20, 20, blocked), others: new Map<number, unknown>([[1, ogre]]),
     position: () => at, sees: () => true, isMarked: (_x: number, _y: number) => false, spotOf: (x: number, y: number) => ({ slot: 0, x, y }),
     at: () => new Map([[0, { key: "weapon" }], [1, { key: "weapon" }], [2, { key: "weapon" }], [3, { key: "weapon" }], [4, { key: "weapon" }], [5, { key: "weapon" }], [6, { key: "weapon" }], [7, { key: "weapon" }], [8, { key: "weapon" }], [9, { key: "weapon" }]]),
     kinds: new Map([["weapon", { attack_range: range }]]),

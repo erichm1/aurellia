@@ -24,7 +24,7 @@ from apps.staff.models import AuditLog
 from game.desk import SETTLING, Desk
 from game.persistence import Persistence, Plan
 
-PLAN = {"restarts": True, "restart_days": [], "restart_times": ["05:00"], "restart_message": "Good morning.", "backup_hours": 12, "cpu_players": True, "auto_sell_percent": 50, "monster_density": 150}
+PLAN = {"restarts": True, "restart_days": [], "restart_times": ["05:00"], "restart_message": "Good morning.", "backup_hours": 12, "cpu_players": True, "auto_sell_percent": 50, "monster_density": 150, "pvp": "OPEN", "pvp_level": 50}
 
 # ---------------------------------------------------------------- restarts
 
@@ -103,17 +103,17 @@ def test_the_plan_in_the_panel(make_account, api_for):
     services.set_roles(None, account, {"GOD"})
     api = api_for(account)
     first = api.get("/api/staff/upkeep").json()
-    assert first["plan"] == {"restarts": False, "restart_days": [], "restart_times": ["05:00"], "restart_message": "", "backup_hours": 6, "cpu_players": True, "auto_sell_percent": 80, "monster_density": 200}
+    assert first["plan"] == {"restarts": False, "restart_days": [], "restart_times": ["05:00"], "restart_message": "", "backup_hours": 6, "cpu_players": True, "auto_sell_percent": 80, "monster_density": 200, "pvp": "HARDCORE", "pvp_level": 20}
     assert first["backups"] == [] and first["next_restart"] is None
     assert Persistence._load_plan() == Plan(backup_hours=6)
 
-    for wrong in ({"restart_times": ["25:00"]}, {"restart_times": []}, {"restart_days": [7]}, {"backup_hours": -1}, {"monster_density": 10}, {"monster_density": 500}):
+    for wrong in ({"restart_times": ["25:00"]}, {"restart_times": []}, {"restart_days": [7]}, {"backup_hours": -1}, {"monster_density": 10}, {"monster_density": 500}, {"pvp": "MAYBE"}, {"pvp_level": 0}):
         assert api.put("/api/staff/upkeep", PLAN | wrong, format="json").status_code == 400
     assert not Upkeep.objects.exists()
 
     saved = api.put("/api/staff/upkeep", PLAN | {"restart_days": [6, 0, 6], "restart_times": ["17:30", "05:00"]}, format="json").json()
     assert saved["plan"]["restart_days"] == [0, 6] and saved["plan"]["restart_times"] == ["05:00", "17:30"]
-    assert Persistence._load_plan() == Plan((0, 6), ((5, 0), (17, 30)), "Good morning.", 12, auto_sell_percent=50, monster_density=150)
+    assert Persistence._load_plan() == Plan((0, 6), ((5, 0), (17, 30)), "Good morning.", 12, auto_sell_percent=50, monster_density=150, pvp="OPEN", pvp_level=50)
     assert AuditLog.objects.latest("id").detail["backup_hours"] == [6, 12]
     entries = AuditLog.objects.count()
     api.put("/api/staff/upkeep", saved["plan"], format="json")

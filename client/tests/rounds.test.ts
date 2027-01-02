@@ -50,6 +50,7 @@ export function round(key: string, range: number, minutes: number, seed = 1) {
   const position = () => ({ x: at.x, y: at.y });
   const client = {
     atlas, travelling: false, sheet: { level: 9999, xp: 0, skills: Array.from({ length: 7 }, () => [10, 0]) }, vitals: [100, 100, 100, 100, 200, false],
+    pvp: { secure: true, foes: new Set<number>() }, fair: () => false,
     gold: 0, bank: 0, owned: new Map(), others, fights: new Map(), piles: new Map(), spells: new Map(), quests: new Map(), workshop: null, target: null as any,
     kinds: new Map([["bow", { attack_range: range }]]), at: () => new Map(Array.from({ length: 12 }, (_, i) => [i, { key: "bow" }])),
     on: () => () => undefined, loadAtlas: async () => atlas, slots: () => Array(10).fill(0), count: () => 0, spare: () => 0,

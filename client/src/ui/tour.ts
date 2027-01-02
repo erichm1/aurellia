@@ -26,6 +26,7 @@ export const STEPS: TourStep[] = [
   { title: "Find your way", at: "map", unfolds: "map", text: "Click the small map and you walk there. The mouse wheel zooms, and M opens the large map with every place." },
   { title: "Grow stronger", at: "Tree", unfolds: "menu", text: "Every level gives you a point for the tree. It can also fill itself. Your attributes are under Character." },
   { title: "Let the game hunt", at: "Bots", unfolds: "menu", bots: true, text: "The cavebot finds a cave for your level, fights, picks up loot and sells it, as long as the game is open." },
+  { title: "Or hunt with help", at: "Helper", unfolds: "menu", bots: true, text: "With the helper you walk yourself, and it heals you, chooses whom you attack and casts your spells, as you set it." },
   { title: "Talk to others", at: "chat", unfolds: "chat", text: "Press Enter to write. Click a name to message, invite, ignore or report that player." },
   { title: "Have fun!", at: "Tour", unfolds: "menu", text: "That was all. Whenever you want to see this again, press Tour in the menu." },
 ];

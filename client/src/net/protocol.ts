@@ -1,6 +1,7 @@
 // Mirrors server/game/protocol.py. A server test fails if the numbers differ.
 import { decode as unpack, encode as pack } from "@msgpack/msgpack";
 import type { Arranged } from "../game/packs";
+import type { PvpState, Skull } from "../game/pvp";
 import type { Look } from "../game/worldmap";
 import type { Craft, Enchanted } from "../ui/tiers";
 
@@ -52,6 +53,7 @@ export const C_BOOK = 43;
 export const C_HUNT = 44;
 export const C_HONORS = 51;
 export const C_SEE = 52;
+export const C_SECURE = 53;
 export const C_PACKS = 45;
 export const C_OUTFIT = 46;
 export const C_WHEEL = 47;
@@ -141,6 +143,8 @@ export interface EntityInfo {
   guild?: string;
   /** How often they have started again from a lower level. */
   ascension?: number;
+  /** For players who have attacked or killed others without a reason. */
+  skull?: Skull;
   /** What walks beside them, and what they ride. */
   pet?: Look;
   mount?: Look;
@@ -488,6 +492,8 @@ export interface StateUpdate {
   /** Your own numbers. */
   v?: Vitals;
   c?: Sheet;
+  /** Fights between players. */
+  x?: PvpState;
   /** What you look like, when it changed. */
   z?: Look;
   /** Your target, 0 for none. Only sent when the server changed it. */

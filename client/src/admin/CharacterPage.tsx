@@ -92,6 +92,7 @@ export function CharacterPage({ id }: { id: number }) {
       <Values key={JSON.stringify([data.level, data.ascension, data.points, data.class, data.gold, data.bank, data.attributes, data.skills])} character={data} onDone={reload} />
       <Days days={data.days} />
       <DeathCard deaths={data.deaths} />
+      <KillCard kills={data.kills} />
       <Items character={data} onDone={reload} />
       <Pets character={data} />
       {data.passives.learned > 0 && (
@@ -161,6 +162,43 @@ function Actions({ character, onDone }: { character: CharacterDetail; onDone: ()
         </Ask>
       )}
     </>
+  );
+}
+
+function KillCard({ kills }: { kills: CharacterDetail["kills"] }) {
+  return (
+    <Card title={`Players killed: ${number(kills.count)}`} icon="crosshair">
+      {kills.count ? (
+        <div className="table-responsive">
+          <table className="table table-hover">
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Who</th>
+                <th>Where</th>
+                <th className="number">At level</th>
+                <th className="number">Experience gained</th>
+                <th>Justified</th>
+              </tr>
+            </thead>
+            <tbody>
+              {kills.latest.map((it) => (
+                <tr key={it.killed_at}>
+                  <td>{when(it.killed_at)}</td>
+                  <td>{it.victim}</td>
+                  <td>{it.map}</td>
+                  <td className="number">{number(it.level)}</td>
+                  <td className="number">{number(it.xp)}</td>
+                  <td>{it.unjust ? "No" : "Yes"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p>None.</p>
+      )}
+    </Card>
   );
 }
 

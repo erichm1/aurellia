@@ -1,4 +1,4 @@
-// Chasing: with it on, you walk after the monster you attack until your weapon reaches it. A key you press comes first.
+// Chasing: with it on, you walk after whom you attack until your weapon reaches it. A key you press comes first.
 
 import { apart, findPath, type Open } from "./atlas";
 import type { Entity, GameClient } from "./GameClient";
@@ -68,7 +68,7 @@ export class Chase {
     const { client } = this;
     const { target } = client;
     const now = performance.now();
-    if (!client.chase || !target?.info.monster || client.travelling || now < this.handsOff) return null;
+    if (!client.chase || !target || !(target.info.monster || client.fair(target)) || client.travelling || now < this.handsOff) return null;
     const { x, y } = client.position();
     const { info } = target;
     const range = weaponRange(client);

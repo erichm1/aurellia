@@ -32,6 +32,7 @@ def test_decode():
     assert p.decode(msgpack.packb([p.C_PACKS, "sort", 0])) == p.Arrange("sort", 0)
     assert p.decode(msgpack.packb([p.C_WHEEL, 5, 600])) == p.Wheel(5, 600) and p.decode(msgpack.packb([p.C_WHEEL])) == p.Wheel()
     assert p.decode(msgpack.packb([p.C_OUTFIT, "best"])) == p.Outfit("best")
+    assert p.decode(msgpack.packb([p.C_SECURE, False])) == p.Secure(False)
     assert p.decode(msgpack.packb([p.C_SEE, -7])) == p.See(-7, -1, -1) and p.decode(msgpack.packb([p.C_SEE, 7, 8])) == p.See(0, 7, 8)
     assert p.decode(msgpack.packb([p.C_LOCK, [7, 8], True])) == p.Lock((7, 8), True)
     assert p.decode(msgpack.packb([p.C_SELL_MANY, -3, [7, 8], False])) == p.SellMany(-3, (7, 8), False)
@@ -51,7 +52,7 @@ def test_decode():
         [p.C_HELLO, 1, "x" * 101], [p.C_PING, "x"], [p.C_PING, None], [p.C_TARGET, "1"], [p.C_TARGET, 2**40], [p.C_CAST, 1], [p.C_CAST, 1, [1]],
         [p.C_CAST, 1, [1, -1]], [p.C_CAST, 1, "ab"], [p.C_TURN, 8], [p.C_SPEND, 6, 1], [p.C_SPEND, 0, 0], [p.C_SPEND, 0, -5],
         [p.C_SPEND, 0, 1.5], [p.C_ITEM, 1, 4, 0, 0], [p.C_AUTOSELL, 3, False, "", False, True], [p.C_AUTOSELL, 1, 1, "", False, True], [p.C_AUTOSELL, 1, False, "x" * 51, True, True], [p.C_AUTOSELL, 1, False, "", False, 1], [p.C_AUTOSELL, 1, False, "", False], [p.C_ITEM, 1, 0, -2, 0], [p.C_ITEM, 1, 0, 0, -1], [p.C_ITEM, -1, 0, 0, 0],
-        [p.C_USE, "x" * 51, None], [p.C_USE, "x", [1]], [p.C_USE, 5, None], [p.C_DROP, 1, -5], [p.C_DROP, 1.5, 1], [p.C_LOOK, -1, 0], [p.C_SEE], [p.C_SEE, 0], [p.C_SEE, "x"], [p.C_SEE, -1, 0], [p.C_SEE, 1, 2, 3],
+        [p.C_USE, "x" * 51, None], [p.C_USE, "x", [1]], [p.C_USE, 5, None], [p.C_DROP, 1, -5], [p.C_DROP, 1.5, 1], [p.C_LOOK, -1, 0], [p.C_SECURE], [p.C_SECURE, 1], [p.C_SEE], [p.C_SEE, 0], [p.C_SEE, "x"], [p.C_SEE, -1, 0], [p.C_SEE, 1, 2, 3],
         [p.C_TAKE, 1, 1, -1], [p.C_GATHER, 1], [p.C_BUY, -1, "x", -5], [p.C_BUY, -1, b"x", 5], [p.C_SELL, -1, 5, -5], [p.C_BANK, -1, 1.5],
         [p.C_BANK, -1, 10**16], [p.C_TRADE, -1], [p.C_OFFER, -5, []], [p.C_OFFER, 5, [[1]]], [p.C_OFFER, 5, [[1, -1]]], [p.C_OFFER, 5, {}],
         [p.C_PACKS], [p.C_PACKS, "place", 1, 2], [p.C_PACKS, "place", 1, -2, 0], [p.C_PACKS, "name", 1, 5], [p.C_PACKS, "name", 1, "x" * 51], [p.C_PACKS, "sort", True], [p.C_PACKS, "eat"],

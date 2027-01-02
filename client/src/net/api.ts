@@ -462,7 +462,21 @@ export interface Deaths {
   /** The latest first. */
   latest: Death[];
 }
-export const getDeaths = (id: number) => request<Deaths>("GET", `characters/${id}/deaths`);
+/** A player that somebody has killed, at which level, and what it was worth. */
+export interface Kill {
+  victim: string;
+  level: number;
+  map: string;
+  /** In a world with skulls, without having been attacked. */
+  unjust: boolean;
+  xp: number;
+  killed_at: string;
+}
+export interface Kills {
+  count: number;
+  latest: Kill[];
+}
+export const getDeaths = (id: number) => request<Deaths & { kills: Kills }>("GET", `characters/${id}/deaths`);
 export const getBossRecord = (id: number) => request<BossRecord[]>("GET", `characters/${id}/bosses`);
 export interface Achievement {
   key: string;

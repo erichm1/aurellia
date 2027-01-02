@@ -441,6 +441,18 @@ body.aiming, body.aiming * { cursor: crosshair !important; }
 .quest-choice .rows input { flex: none; width: auto; margin-top: 0.2rem; }
 .quest-choice .rows small { display: block; color: var(--muted); }
 .quest-choice .rows .standing { color: var(--accent); }
+.helper-rule { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; }
+.helper-rule.off > :not(:first-child) { opacity: 0.5; }
+.helper-rule select { min-width: 0; }
+.bots .helper-rule .amount input[type="number"] { width: 3.6rem; }
+.helper .amount select { flex: 1; min-width: 0; }
+.helper .part { margin: 0.6rem 0; }
+.helper .rules .amount > span { width: auto; flex: 1; }
+.shots li { display: flex; align-items: center; gap: 0.5rem; }
+.shots li > .check { flex: 1; min-width: 0; margin: 0; }
+.shots li > label:not(.check) { display: flex; align-items: center; gap: 0.3rem; margin: 0; font-size: 0.85rem; white-space: nowrap; }
+.shots input[type="number"] { width: 3.2rem; padding: 0.15rem 0.3rem; }
+.helperbar { gap: 0.4rem; }
 .bots .check { display: flex; align-items: center; gap: 0.5rem; }
 .bots .check input { width: auto; flex: none; }
 .rows.stops { max-height: 20rem; overflow-y: auto; }
@@ -505,6 +517,9 @@ body.aiming, body.aiming * { cursor: crosshair !important; }
 .chase { display: grid; place-items: center; align-content: center; gap: 1px; padding: 0; font-size: 0.6rem; line-height: 1; }
 .chase svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .chase circle { fill: currentColor; stroke: none; }
+.chase.unsafe { color: #ff8f7d; border-color: #a8402f; }
+.skull { width: 0.95em; height: 0.95em; vertical-align: -0.1em; margin-right: 0.2em; }
+.pvp { display: grid; gap: 0.2rem; font-size: 0.85rem; }
 .inventory { font-size: 0.75rem; }
 .inventory p { margin: 5px 0; text-align: center; }
 .inventory .chosen button { padding: 0.2rem 0.5rem; }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { GameClient } from "../game/GameClient";
-import { type Deaths, getDeaths } from "../net/api";
+import { type Deaths, getDeaths, type Kills } from "../net/api";
 import { ATTRIBUTE_CAP, ATTRIBUTES, SKILLS } from "../net/protocol";
 import { enchantEffect, LEECHES, powerText } from "./tiers";
 import { useClientEvents } from "./useClient";
@@ -19,9 +19,9 @@ const EFFECTS = [
 /** How long the server may take until a death is stored. */
 const STORED_MS = 2000;
 
-/** Who killed you, when, where and what it cost, the latest first. */
+/** Who killed you, when, where and what it cost, the latest first, and likewise the players you killed. */
 function DeathList({ client }: { client: GameClient }) {
-  const [deaths, setDeaths] = useState<Deaths | null>(null);
+  const [deaths, setDeaths] = useState<(Deaths & { kills: Kills }) | null>(null);
   const { id } = client.me.info;
   useEffect(() => {
     const load = () => void getDeaths(id).then(setDeaths, () => undefined);
@@ -55,6 +55,24 @@ function DeathList({ client }: { client: GameClient }) {
         ))}
       </ul>
       {deaths.count > deaths.latest.length && <small className="muted">The latest {deaths.latest.length}.</small>}
+      {(deaths.kills.count > 0 || client.pvp.world !== "OFF") && (
+        <h3>
+          Players killed <small>{amount(deaths.kills.count)}</small>
+        </h3>
+      )}
+      <ul className="deaths">
+        {deaths.kills.latest.map((it) => (
+          <li key={it.killed_at}>
+            <small>{new Date(it.killed_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</small>
+            <span>
+              Killed <strong>{it.victim}</strong> at level {amount(it.level)}
+              {it.map && ` in ${it.map}`}
+            </span>
+            <small className={it.unjust ? "bad" : "muted"}>{it.unjust ? "Not justified" : it.xp ? `Gained ${amount(it.xp)} experience` : "Gained nothing"}</small>
+          </li>
+        ))}
+      </ul>
+      {deaths.kills.count > deaths.kills.latest.length && <small className="muted">The latest {deaths.kills.latest.length}.</small>}
     </>
   );
 }

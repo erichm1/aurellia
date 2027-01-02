@@ -2,12 +2,13 @@
 // hunting grounds, and one that does quests. They see what the player sees and
 // send what a player would send, so the server treats them like anybody else.
 
-import type { GuideLink, GuidePerson, GuideSpawn, ItemKind, Spell, Spot } from "../net/api";
+import type { GuideLink, GuidePerson, GuideSpawn, Spell, Spot } from "../net/api";
 import * as p from "../net/protocol";
 import { duration } from "./analysis";
 import { apart, type Atlas, findPath, type Open } from "./atlas";
 import { approach, weaponRange } from "./chase";
 import type { Entity, GameClient, Owned } from "./GameClient";
+import { Caster, percent } from "./caster";
 import { bestCave, type Cave, caves, outline, places, route, safeFrom, widen } from "./caves";
 import { chestKey, type Ground, grounds, nextTask, patrol, TALK, type Task } from "./plans";
 import { plainName, risk, threat } from "./strains";
@@ -77,8 +78,6 @@ const SIGHT = 8;
 const MANY = 1_000_000;
 /** As many kinds of things the server lets it keep. */
 const MOST_KEPT = 60;
-/** How far away a necromancer reaches a corpse, as their spells say. */
-const CORPSE_REACH = 7;
 /** In a cave that it is to empty it goes for everything it sees. */
 const FAR_SIGHT = 12;
 /** What the server says when a dungeon does not let you in, and how long to believe it. */
@@ -140,7 +139,7 @@ interface Errand {
 const asFound = ({ test, tier, enchants, craft }: Owned) => !test && !tier && !enchants.length && !!craft && !craft[0] && !craft[2] && !craft[4].length;
 const improvedOrTest = (item: Owned) => item.test || !!item.tier || !!item.enchants.length || !!item.craft;
 
-export class Bot {
+export class Bot extends Caster {
   mode: Mode = "off";
   /** What it is doing, in words. */
   doing = "";
@@ -204,8 +203,6 @@ export class Bot {
   private handsOff = 0;
   private fought = 0;
   private readonly loot = new Map<string, { x: number; y: number; at: number; tries: number }>();
-  /** Things to leave alone until some time. */
-  private readonly ignored = new Map<string | number, number>();
   private readonly skip = new Set<string>();
   /** What it wanted to sell, by id, and how often. What is still there then is better than what you wear: the server keeps that. */
   private readonly offered = new Map<number, number>();
@@ -220,7 +217,6 @@ export class Bot {
   private cramped = false;
   /** When it was in a dungeon last, by map. */
   private readonly insideAt = new Map<number, number>();
-  private attempt: { id: number | string; at: number } | null = null;
   private acted = new Map<string, number>();
   private answers = 0;
   private talkingFor = "";
@@ -237,7 +233,8 @@ export class Bot {
   private readonly listeners = new Set<() => void>();
   private readonly stops: (() => void)[];
 
-  constructor(private readonly client: GameClient) {
+  constructor(client: GameClient) {
+    super(client);
     this.stops = [
       client.on("effect", (event) => this.saw(event)),
       client.on("picked", (entity) => (this.chosen = entity)),
@@ -328,6 +325,7 @@ export class Bot {
   async start(mode: Exclude<Mode, "off" | "walk">): Promise<void> {
     if (mode === "route" && this.settings.cave === OWN && !this.settings.waypoints.length) return this.say("Add a waypoint first.");
     this.reset(mode, "Looking around");
+    if (!this.client.pvp.secure) this.client.setSecure(true); // it must not hit anybody by accident
     this.before.xp = this.client.sheet?.xp ?? 0;
     this.before.gold = this.client.gold + this.client.bank;
     this.started = Date.now();
@@ -466,7 +464,6 @@ export class Bot {
     if (this.mode === "walk") return;
     if (!client.sheet) return;
     const now = performance.now();
-    for (const [key, until] of this.ignored) if (until < now) this.ignored.delete(key);
     for (const [id, since] of this.unseen) if (now - since > 2 * UNSEEN_MS) this.unseen.delete(id);
     const { slot } = client.here();
     if (client.atlas.guide.maps.find((map) => map.slot === slot)?.kind === "DUNGEON") this.insideAt.set(slot, now);
@@ -488,8 +485,6 @@ export class Bot {
       }
     }
   }
-
-  private percent = (now: number, most: number) => (100 * now) / Math.max(1, most);
 
   private there({ spot, reach }: Errand): boolean {
     const here = this.client.here();
@@ -621,97 +616,37 @@ export class Bot {
 
   // ------------------------------------------------------------- health
 
-  private spells(effect: string): Spell[] {
-    const level = this.client.sheet?.level ?? 1;
-    const magic = this.client.sheet?.skills[p.SKILLS.indexOf("Magic")][0] ?? 0;
-    return [...this.client.spells.values()]
-      .filter((s) => s.effect === effect && s.level_required <= level && s.magic_required <= magic && this.client.mastered(s) && !this.settings.skip.includes(s.key))
-      .sort((a, b) => b.level_required - a.level_required);
-  }
-
-  /** Uses a spell or potion. Returns whether it was worth a try. */
-  private use(step: { spell: string } | { item: string }, id: number | string, group: string, aim: "SELF" | "CURRENT_TARGET"): boolean {
-    if (this.attempt || this.ignored.has(id) || this.client.cooldown({ id, group })) return false;
-    this.attempt = { id, at: performance.now() };
-    this.client.useHotkey({ first: false, steps: [{ ...step, aim }] });
-    return true;
-  }
-
-  /** Whether the last spell or potion worked. If it was refused, only the server knows why, so it is left alone for a while. */
-  private settle(now: number): void {
-    if (!this.attempt) return;
-    if (this.client.cooldown({ id: this.attempt.id, group: "" })) {
-      if (this.attempt.id === this.hastening?.id) this.fastUntil = this.attempt.at + this.hastening.duration_ms;
-      this.attempt = null;
-    }
-    else if (now - this.attempt.at > 700) {
-      this.ignored.set(this.attempt.id, now + 5000);
-      this.attempt = null;
-    }
-  }
-
-  private potion(effect: "HEAL" | "MANA", missing: number): ItemKind | null {
-    const { client } = this;
-    const known = [...client.kinds.values()].filter((kind) => kind.kind === "POTION" && kind.use?.effect === effect && this.mayUse(kind) && client.count(kind.key) > 0);
-    known.sort((a, b) => a.use!.power - b.use!.power);
-    return known.findLast((kind) => kind.use!.power <= missing) ?? known[0] ?? null;
-  }
-
-  private mayUse = (kind: ItemKind) =>
-    kind.level_required <= (this.client.sheet?.level ?? 1) && (!kind.vocations.length || kind.vocations.some((key) => this.client.line.includes(key)));
+  private spells = (effect: string): Spell[] => this.known(effect).filter(({ key }) => !this.settings.skip.includes(key));
 
   private heal(): void {
     const [hp, maxHp, mp, maxMp] = this.client.vitals;
-    const health = this.percent(hp, maxHp);
+    const health = percent(hp, maxHp);
     if (health < this.settings.heal) {
-      const spell = this.spells("HEAL").find((s) => s.mana_cost <= mp && !this.client.cooldown(s) && !this.ignored.has(s.id));
+      const spell = this.spells("HEAL").find((s) => this.can(s));
       const potion = this.potion("HEAL", maxHp - hp);
-      const drink = () => !!potion && this.use({ item: potion.key }, `item:${potion.key}`, "POTION", "SELF");
+      const drink = () => this.drink(potion);
       if (health < this.settings.heal * 0.6 && drink()) return;
       if (spell && this.use({ spell: spell.key }, spell.id, spell.group, "SELF")) return;
       if (!spell && drink()) return;
     }
-    if (this.percent(mp, maxMp) < this.settings.mana) {
+    if (percent(mp, maxMp) < this.settings.mana) {
       const potion = this.potion("MANA", maxMp - mp);
       if (potion) this.use({ item: potion.key }, `item:${potion.key}`, "POTION", "SELF");
     }
   }
 
-  /** Corpses that a spell of yours reaches. */
-  private corpses(): { x: number; y: number }[] {
-    const { client } = this;
-    const { x, y } = client.position();
-    const now = performance.now();
-    return [...client.corpses.values()].filter((it) => it.until > now && apart(x, y, it.x, it.y) <= CORPSE_REACH && client.sees(it.x, it.y));
-  }
-
   /** For necromancers: as long as there is room for another servant, a corpse is woken. */
   private wake(): void {
-    const { client } = this;
-    const most = client.sheet?.servants;
-    if (!most || client.servants().length >= most || !this.corpses().length) return;
-    const spell = this.spells("RAISE").find((s) => s.mana_cost + this.reserve() <= client.vitals[2] && !client.cooldown(s) && !this.ignored.has(s.id));
+    if (!this.canWake()) return;
+    const spell = this.spells("RAISE").find((s) => this.can(s, this.reserve()));
     if (spell) this.use({ spell: spell.key }, spell.id, spell.group, "SELF");
   }
 
-  /** Whether one of the corpses would hurt somebody. Those that are still needed as servants stay. */
-  private bursts(spell: Spell): boolean {
-    const { client } = this;
-    if (client.servants().length < (client.sheet?.servants ?? 0)) return false;
-    const monsters = [...client.others.values()].filter(({ info }) => info.monster && !info.dummy);
-    return this.corpses().some((it) => monsters.some(({ info }) => apart(info.x, info.y, it.x, it.y) < spell.size));
-  }
-
-  /** Casts the chosen haste spell again whenever it has run out, if enough mana for healing is left. */
+  /** Keeps the chosen haste spell going, if enough mana for healing is left. */
   private hasten(now: number): void {
-    const { client, settings } = this;
-    if (!settings.haste || now < this.fastUntil) return;
-    const spell = this.spells("HASTE").find(({ key }) => key === settings.haste);
-    if (!spell || spell.mana_cost + this.reserve() > client.vitals[2]) return;
-    if (this.use({ spell: spell.key }, spell.id, spell.group, "SELF")) this.hastening = spell;
+    const { haste } = this.settings;
+    if (haste) this.keepFast(this.spells("HASTE").find(({ key }) => key === haste), now, this.reserve());
   }
-  private hastening: Spell | null = null;
-  private fastUntil = 0;
 
   /** The mana that is kept for healing. */
   private reserve = (): number => Math.min(this.client.vitals[3] * 0.4, this.spells("HEAL").at(-1)?.mana_cost ?? 0);
@@ -726,7 +661,7 @@ export class Bot {
   private goHome(): Errand | null {
     if (this.inStair) return null; // to die there costs nothing, and to leave ends the run just the same
     const [hp, maxHp, mp, maxMp, , safe] = this.client.vitals;
-    const health = this.percent(hp, maxHp);
+    const health = percent(hp, maxHp);
     if (!this.home && health < this.settings.retreat && !safe) {
       this.home = true;
       this.foe = null;
@@ -743,7 +678,7 @@ export class Bot {
     }
     if (safe) this.fleeing = false;
     if (!this.home) return null;
-    if (!this.fleeing && performance.now() >= this.hideUntil && health >= 90 && this.percent(mp, maxMp) >= Math.min(60, this.settings.mana * 2)) {
+    if (!this.fleeing && performance.now() >= this.hideUntil && health >= 90 && percent(mp, maxMp) >= Math.min(60, this.settings.mana * 2)) {
       this.home = false;
       this.trip = this.settings.trips; // whatever it ran out of
       return null;
@@ -815,8 +750,20 @@ export class Bot {
     return this.mode === "route" && !!this.cave?.floors.includes(this.client.here().slot) && (this.cave.whole || this.prey.has(plainName(info)));
   }
 
+  /** The nearest player who has attacked you: they come before every monster. */
+  private rival(): Entity | null {
+    const { client } = this;
+    const { x, y } = client.position();
+    const [near] = [...client.others.values()]
+      .filter((entity) => client.pvp.foes.has(entity.info.id) && client.fair(entity) && !this.ignored.has(entity.info.id) && apart(entity.info.x, entity.info.y, x, y) <= SIGHT)
+      .sort((a, b) => apart(a.info.x, a.info.y, x, y) - apart(b.info.x, b.info.y, x, y));
+    return near ?? null;
+  }
+
   private choose(now: number): Entity | null {
     const { client } = this;
+    const rival = this.rival();
+    if (rival) return rival;
     if (this.chosen && (!this.chosen.info.monster || client.others.get(this.chosen.info.id) !== this.chosen)) this.chosen = null;
     if (this.chosen) return this.chosen;
     const { x, y } = client.position();
@@ -905,22 +852,11 @@ export class Bot {
   }
 
   private cast(foe: Entity): void {
-    const { client } = this;
-    const { x, y } = client.position();
-    const mana = client.vitals[2];
-    const far = apart(x, y, foe.info.x, foe.info.y);
-    const around = (cx: number, cy: number) => [...client.others.values()].filter(({ info }) => info.monster && apart(info.x, info.y, cx, cy) <= 1).length;
     const reserve = this.reserve();
-    const usable = this.spells("DAMAGE").filter((s) => s.mana_cost + reserve <= mana && !client.cooldown(s) && !this.ignored.has(s.id));
-    const isArea = (s: Spell) => s.target === "AROUND" || s.target === "SPOT" || s.target === "CONE";
-    const spell = usable.find((s) => {
-      if (s.target === "AROUND") return far <= 1 && around(x, y) >= this.settings.crowd;
-      if (s.target === "CONE") return far <= 2 && around(foe.info.x, foe.info.y) >= this.settings.crowd;
-      return far <= s.range_tiles && (!isArea(s) || around(foe.info.x, foe.info.y) >= this.settings.crowd) && client.sees(foe.info.x, foe.info.y);
-    });
-    const burst = this.spells("BURST").find((s) => s.mana_cost + reserve <= mana && !client.cooldown(s) && !this.ignored.has(s.id) && this.bursts(s));
+    const burst = this.spells("BURST").find((s) => this.can(s, reserve) && this.bursts(s));
     if (burst && this.use({ spell: burst.key }, burst.id, burst.group, "SELF")) return;
-    if (spell && client.target === foe) this.use({ spell: spell.key }, spell.id, spell.group, "CURRENT_TARGET");
+    const spell = this.spells("DAMAGE").find((s) => this.can(s, reserve) && this.reachesWith(s, foe, this.settings.crowd));
+    if (spell && this.client.target === foe) this.use({ spell: spell.key }, spell.id, spell.group, "CURRENT_TARGET");
   }
 
   private saw(event: p.GameEvent): void {

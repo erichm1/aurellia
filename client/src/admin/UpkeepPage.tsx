@@ -2,6 +2,7 @@ import { type FormEvent, useState } from "react";
 import type { ApiError } from "../net/api";
 import { backUp, getUpkeep, setUpkeep, type Upkeep } from "./api";
 import { Card, Page, Problem, useLoad, Waiting } from "./parts";
+import type { World } from "../game/pvp";
 import { size, when } from "./words";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -48,6 +49,8 @@ function Plan({ upkeep, onDone }: { upkeep: Upkeep; onDone: () => void }) {
         cpu_players: form.has("cpu"),
         auto_sell_percent: Number(form.get("percent")),
         monster_density: Number(form.get("density")),
+        pvp: form.get("pvp") as World,
+        pvp_level: Number(form.get("pvp_level")),
       });
       setError("");
       setNotice("Saved. The game follows it within a few seconds.");
@@ -133,6 +136,21 @@ function Plan({ upkeep, onDone }: { upkeep: Upkeep; onDone: () => void }) {
           <p className="text-body-secondary">
             200 is twice as many. It counts for ordinary monsters from level 20 on every floor of a cave, not for bosses, dungeons and the open country.
           </p>
+        </Card>
+        <Card title="Players against players" icon="crosshair">
+          <label>
+            Kind of world
+            <select className="form-select form-select-sm" name="pvp" defaultValue={plan.pvp}>
+              <option value="OFF">Optional: nobody can attack a player</option>
+              <option value="OPEN">Open: everybody can, but attacking without a reason gives skulls</option>
+              <option value="HARDCORE">Hardcore: no skulls, and killing a player gives experience</option>
+            </select>
+          </label>
+          <label>
+            Players are protected below level
+            <input className="form-control form-control-sm" type="number" name="pvp_level" min={1} max={100000} required defaultValue={plan.pvp_level} />
+          </label>
+          <p className="text-body-secondary">Nobody fights in safe zones or within a group. Computer players never attack a player first, but they hit back.</p>
         </Card>
       </div>
       <Problem text={error} />

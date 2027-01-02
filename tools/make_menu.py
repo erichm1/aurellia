@@ -247,6 +247,22 @@ def map_(d, icon):
     d.line((27, 10, 21, 16), fill=RED, width=2)
 
 
+def helper(d, icon):
+    """A heart with a sword across it: it heals and attacks."""
+    d.ellipse((3, 5, 16, 18), fill=RED)
+    d.ellipse((15, 5, 28, 18), fill=RED)
+    d.polygon([(4, 15), (27, 15), (16, 28), (15, 28)], fill=RED)
+    d.arc((4, 6, 15, 17), 170, 290, fill=RED_LIGHT, width=2)
+    d.line((8, 21, 15, 28), fill=RED_DARK)
+    d.rectangle((8, 11, 11, 20), fill="white")
+    d.rectangle((5, 14, 14, 17), fill="white")
+    d.line((17, 24, 28, 6), fill=OUTLINE, width=6)
+    d.line((18, 23, 28, 6), fill=STEEL, width=3)
+    d.line((18, 21, 27, 6), fill=STEEL_LIGHT)
+    d.line((14, 19, 23, 25), fill=GOLD, width=2)
+    d.line((17, 25, 15, 29), fill=WOOD_LIGHT, width=3)
+
+
 def tour(d, icon):
     d.ellipse((3, 3, 28, 28), fill=BLUE)
     d.arc((3, 3, 28, 28), 170, 300, fill=BLUE_LIGHT, width=2)
@@ -269,7 +285,7 @@ def leave(d, icon):
 
 ICONS = [
     "plate_armor", "backpack", battle, skills, character, "star_wand", tree, wheel, quests, bosses, "open_book", tracker, analyser,
-    "lion_shield", pets, achievements, calendar, "coins", bots, cam, hotkeys, options, "crown", map_, tour, leave,
+    "lion_shield", pets, achievements, calendar, "coins", bots, helper, cam, hotkeys, options, "crown", map_, tour, leave,
 ]  # fmt: skip
 
 

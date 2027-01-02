@@ -8,6 +8,7 @@ import type { Entity, GameClient } from "./GameClient";
 import { follow, type Follower } from "./movement";
 import { getOptions } from "./options";
 import { bursts, flightMs, paintShot, shotKey } from "./shots";
+import { type Skull, SKULL_COLORS, SKULL_SHAPE } from "./pvp";
 import { strainColor } from "./strains";
 import { enlargement, PATCH, patchesIn } from "./view";
 import { findRoofs, groundTiles, type Look, objectAt, objectFrame, roofFrames } from "./worldmap";
@@ -27,6 +28,26 @@ const ELEMENTS: Record<string, number> = {
   HASTE: 0xffe28a,
 };
 const CRITICAL = 0xffa132;
+const SKULL = 11; // pixels of the world
+
+/** The skull beside the name of somebody who has attacked players, four times as large as it is shown. */
+function skullOf(kind: Exclude<Skull, "">): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = SKULL * 4;
+  const c = canvas.getContext("2d")!;
+  c.scale(canvas.width / 18, canvas.height / 18);
+  c.translate(1, 1);
+  const [fill, edge] = SKULL_COLORS[kind];
+  const shape = new Path2D(SKULL_SHAPE);
+  c.lineWidth = 2;
+  c.lineJoin = "round";
+  c.strokeStyle = c.fillStyle = edge;
+  c.stroke(shape);
+  c.fill(shape, "nonzero");
+  c.fillStyle = fill;
+  c.fill(shape, "evenodd");
+  return canvas;
+}
 
 /** What is left of somebody: a skull on crossed bones, twice as large as it is shown. */
 function bones(): HTMLCanvasElement {
@@ -115,6 +136,7 @@ interface Avatar {
   look: Look | null;
   /** The sign over somebody with a quest for you. */
   mark?: Phaser.GameObjects.Text;
+  skull?: Phaser.GameObjects.Image;
   /** Around the feet of an echo. */
   ring?: Phaser.GameObjects.Ellipse;
   bubble?: { text: Phaser.GameObjects.Text; until: number };
@@ -551,6 +573,12 @@ export class WorldScene extends Phaser.Scene {
     const house = this.houseAt(glide.x, glide.y);
     const seen = house === undefined || house === this.inside; // under a roof nobody sees them
     for (const part of [avatar.barBack, avatar.bar, avatar.label]) part.setVisible(seen);
+    if (info.skull && !avatar.skull) avatar.skull = this.add.image(0, 0, this.skullTexture(info.skull)).setDepth(DEPTH.names);
+    avatar.skull?.setVisible(seen && !!info.skull);
+    if (info.skull) {
+      avatar.skull!.setTexture(this.skullTexture(info.skull)).setDisplaySize(SKULL, SKULL);
+      avatar.skull!.setPosition(px - avatar.label.displayWidth / 2 - SKULL / 2 - 1, top - 4 - avatar.label.displayHeight / 2);
+    }
     const sign = this.client.marks.get(info.id) ?? "";
     if (sign && !avatar.mark) avatar.mark = this.text(sign, "#ffd84a", 18).setDepth(DEPTH.names);
     avatar.mark?.setText(sign).setPosition(px, top - 15).setVisible(seen);
@@ -561,6 +589,12 @@ export class WorldScene extends Phaser.Scene {
         avatar.bubble = undefined;
       }
     }
+  }
+
+  private skullTexture(kind: Exclude<Skull, "">): string {
+    const key = `skull:${kind}`;
+    if (!this.textures.exists(key)) this.textures.addCanvas(key, skullOf(kind));
+    return key;
   }
 
   /** Puts an animal on a tile, like everything that stands on the ground. */
@@ -687,7 +721,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private dismiss(entity: Entity, avatar: Avatar): void {
-    for (const part of [avatar.pet?.beast.sprite, avatar.mount?.sprite, avatar.sprite, avatar.label, avatar.barBack, avatar.bar, avatar.mark, avatar.ring, avatar.bubble?.text]) part?.destroy();
+    for (const part of [avatar.pet?.beast.sprite, avatar.mount?.sprite, avatar.sprite, avatar.label, avatar.barBack, avatar.bar, avatar.mark, avatar.skull, avatar.ring, avatar.bubble?.text]) part?.destroy();
     this.avatars.delete(entity);
   }
 

@@ -338,6 +338,28 @@ class CharacterDeath(models.Model):
         return {"count": rows.count(), "latest": list(latest[:most])}
 
 
+class CharacterKill(models.Model):
+    """A player that somebody has killed. Written by the game server, except for computer players."""
+
+    character = models.ForeignKey(Character, on_delete=models.CASCADE, related_name="kills")
+    victim = models.CharField(max_length=80)
+    level = models.PositiveIntegerField()  # of the victim
+    map = models.CharField(max_length=80)
+    unjust = models.BooleanField(default=False)  # on an open world, without having been attacked
+    xp = models.PositiveBigIntegerField(default=0)  # what it was worth on a hardcore world
+    killed_at = models.DateTimeField()
+
+    class Meta:
+        db_table = "character_kills"
+
+    @classmethod
+    def told(cls, character, most: int) -> dict:
+        """How many players somebody has killed, and the latest of them."""
+        rows = cls.objects.filter(character=character)
+        latest = rows.order_by("-id").values("victim", "level", "map", "unjust", "xp", "killed_at")
+        return {"count": rows.count(), "latest": list(latest[:most])}
+
+
 class CharacterAchievement(models.Model):
     """Every character can earn it for itself. Only the game server writes these two; the keys are in content/achievements.json."""
 

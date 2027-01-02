@@ -116,7 +116,7 @@ class Session:
 
     def remove(self, reason: str) -> None:
         """Staff send them out of the game, even from a fight."""
-        self.player.combat_until = 0.0
+        self.player.combat_until = self.player.locked_until = 0.0
         self.close(p.CLOSE_REMOVED, reason)
 
     def muted(self, now: float) -> tuple[float, str] | None:
@@ -530,6 +530,7 @@ class GameServer:
         player.arrangement = arrange.load(data.packs)
         player.book, player.trials = Book.load(data.book), ordeals.load(data.trials)
         player.endurance = data.endurance
+        player.frags, player.unjust = data.frags, list(data.unjust)
         player.vip_points, player.achieved, player.honors, player.family = data.vip_points, data.achieved, data.honors, data.family
         achievements.welcome(self.world, player)
         return Session(socket, data.account_id, data.lease, player, dict(data.attributes), dict(data.skills), data.standing)
@@ -586,7 +587,7 @@ class GameServer:
         session.send(p.S_WELCOME, {"you": session.player.describe(), "maps": self.maps})
 
     def _in_combat(self, player: Player) -> bool:
-        return player.combat_until > self.world.now
+        return max(player.combat_until, player.locked_until) > self.world.now  # whoever has attacked a player cannot leave either
 
     async def _disconnected(self, session: Session) -> None:
         # Pulling the plug is no way out of a fight: the character stays until
@@ -626,6 +627,8 @@ class GameServer:
                 self._hint(session, self.world.cast(session.player, spell_id, spot))
             case p.Target(creature_id):
                 self.world.set_target(session.player, creature_id)
+            case p.Secure(on):
+                session.player.secure, session.player.pvp_changed = on, True
             case p.Turn(direction):
                 self.world.turn(session.player, direction)
             case p.Spend(attribute, points):

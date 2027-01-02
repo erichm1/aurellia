@@ -10,6 +10,7 @@ import { Atlas } from "./atlas";
 import { CollisionMap, Glide, NOWHERE, Predictor, stepDuration } from "./movement";
 import { type BattleOptions, inOrder, loadBattle, storeBattle } from "./battle";
 import { loadChase, storeChase } from "./chase";
+import { loadSecure, mayAttack, PEACE, type Pvp, pvpFrom, storeSecure } from "./pvp";
 import type { Look } from "./worldmap";
 import { blockedTiles, groundAt, inSight, objectAt, type WorldMap } from "./worldmap";
 
@@ -145,6 +146,8 @@ interface Events {
   others: void;
   /** Chasing was turned on or off. */
   chase: void;
+  /** Something about fights between players changed. */
+  pvp: void;
   /** Your items, your gold, or what an item is. */
   items: void;
   pile: void;
@@ -205,6 +208,8 @@ export class GameClient {
   battle: BattleOptions = loadBattle();
   /** Whether you walk after what you attack. */
   chase = loadChase();
+  /** The rules for fights between players, and where you stand in them. */
+  pvp: Pvp = PEACE;
   /** How the fights against bosses in view go, by id. */
   readonly fights = new Map<number, Fight>();
   /** Bosses and raids everywhere, once something has asked. */
@@ -302,6 +307,7 @@ export class GameClient {
     ways: new Set(),
     others: new Set(),
     chase: new Set(),
+    pvp: new Set(),
     items: new Set(),
     pile: new Set(),
     npc: new Set(),
@@ -357,6 +363,7 @@ export class GameClient {
         const message = p.decode(event.data);
         if (message[0] === p.S_WELCOME) {
           this.begin(message[1]);
+          this.send(p.C_SECURE, loadSecure());
           resolve();
         } else this.receive(message);
       };
@@ -515,9 +522,9 @@ export class GameClient {
     this.emit("picked", this.target);
   }
 
-  /** Goes through the monsters in the battle list from top to bottom. */
+  /** Goes through the battle list from top to bottom: monsters, and players who have attacked you. */
   targetNext(): void {
-    const monsters = this.around().filter(({ info }) => info.monster);
+    const monsters = this.around().filter((entity) => entity.info.monster || (this.pvp.foes.has(entity.info.id) && this.fair(entity)));
     const index = this.target ? monsters.indexOf(this.target) : -1;
     if (monsters.length && monsters[(index + 1) % monsters.length] !== this.target) this.pick(monsters[(index + 1) % monsters.length]);
   }
@@ -531,6 +538,18 @@ export class GameClient {
     this.battle = { ...this.battle, ...change };
     storeBattle(this.battle);
     this.emit("others", undefined);
+  }
+
+  /** Whether somebody is a player whom you can attack now. */
+  fair = ({ info }: Entity): boolean => mayAttack(this.pvp, this.me.info.level, info, this.party?.members.map(([id]) => id) ?? []);
+
+  /** With it on, you only hit players who have attacked you. */
+  setSecure(on: boolean): void {
+    storeSecure(on);
+    this.pvp = { ...this.pvp, secure: on };
+    this.send(p.C_SECURE, on);
+    this.emit("pvp", undefined);
+    this.explain(on ? "Secure mode is on: you only hit players who have attacked you." : "Secure mode is off: you hit every player you attack, and those your spells reach.");
   }
 
   setChase(on: boolean): void {
@@ -639,6 +658,11 @@ export class GameClient {
   private act(action: Action, spot: p.Tile | null): void {
     if (action.item) this.send(p.C_USE, action.item, spot);
     else this.send(p.C_CAST, action.id, spot);
+  }
+
+  /** Casts a spell on a tile, whoever stands there. */
+  castOn(spell: Action, x: number, y: number): void {
+    this.act(spell, [x, y]);
   }
 
   setAiming(action: Action | null): void {
@@ -1168,7 +1192,7 @@ export class GameClient {
     if (this.place?.checksum !== before) this.arrive();
   }
 
-  private applyState({ a, e, g, s, m, d, h, f, v, c, t, i, w, l, o, q, n, p: party, u, k, y: learned, z }: p.StateUpdate): void {
+  private applyState({ a, e, g, s, m, d, h, f, v, c, t, i, w, l, o, q, n, p: party, u, k, y: learned, z, x: pvp }: p.StateUpdate): void {
     if (f) {
       [this.modes, this.may] = f;
       this.predictor.free = this.modes.includes("noclip");
@@ -1225,6 +1249,11 @@ export class GameClient {
     if (o !== undefined) {
       this.pile = o && { x: o[0], y: o[1], things: o[2] };
       this.emit("pile", undefined);
+    }
+    if (pvp) {
+      this.pvp = pvpFrom(pvp, performance.now());
+      this.me.info.skull = this.pvp.skull;
+      this.emit("pvp", undefined);
     }
     if (z) {
       this.me.info.look = z;

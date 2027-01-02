@@ -57,6 +57,7 @@ C_BOSSES = 41  # [op], what bosses and raids there are
 C_BOOK = 43  # [op] to read the bestiary, [op, "track", "buy", "mark" or "favor", key, value]: see bestiary.py
 C_AUTOSELL = 42  # [op, mode, all common equipment, item key or "", on the list or off it, whether all goes when there is no room]: see autosell.py
 C_SEE = 52  # [op, creature id] or [op, x, y]: what you see there, as text: see look.py
+C_SECURE = 53  # [op, on or off]: whether you only hit players who have attacked you, see pvp.py
 C_HONORS = 51  # [op], how far you are with your achievements
 C_HUNT = 44  # [op, "mine" or "group"], start the sums of the hunt analyser again: see hunt.py
 # [op, "place", item_id, inside item_id or 0, before item_id or 0], [op, "name", item_id, text], [op, "holds", item_id, sort or ""],
@@ -212,6 +213,11 @@ class See:
     creature: int
     x: int
     y: int
+
+
+@dataclass(slots=True, frozen=True)
+class Secure:
+    on: bool
 
 
 @dataclass(slots=True, frozen=True)
@@ -638,6 +644,8 @@ def decode(raw: bytes | str) -> Message:
             return See(creature, -1, -1)
         case [op, x, y] if op == C_SEE and _tile(x, y):
             return See(0, x, y)
+        case [op, bool(on)] if op == C_SECURE:
+            return Secure(on)
         case [op] if op == C_HONORS:
             return AskHonors()
         case [op, "mine" | "group" as whose] if op == C_HUNT:

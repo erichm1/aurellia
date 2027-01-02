@@ -1,7 +1,8 @@
 // The staff part of the API. The server checks every permission again.
 import type { Enchanted } from "../ui/tiers";
 import { request } from "../net/api";
-import type { Deaths } from "../net/api";
+import type { World } from "../game/pvp";
+import type { Deaths, Kills } from "../net/api";
 import type { RaidNews } from "../net/protocol";
 import type { Content } from "./wiki/book";
 
@@ -145,6 +146,7 @@ export interface CharacterDetail extends Brief {
   vip: number;
   achievements: { character: number; account: number };
   deaths: Deaths;
+  kills: Kills;
   ascension: number;
   /** From the passive tree: how many nodes, and the names of notables and keystones. */
   passives: { learned: number; notable: string[]; gems: string[] };
@@ -315,7 +317,7 @@ export const restart = (seconds: number, reason: string) => post("server/restart
 export const cancelRestart = () => post("server/cancel-restart");
 
 export interface Upkeep {
-  plan: { restarts: boolean; restart_days: number[]; restart_times: string[]; restart_message: string; backup_hours: number; cpu_players: boolean; auto_sell_percent: number; monster_density: number };
+  plan: { restarts: boolean; restart_days: number[]; restart_times: string[]; restart_message: string; backup_hours: number; cpu_players: boolean; auto_sell_percent: number; monster_density: number; pvp: World; pvp_level: number };
   /** What time it is for the server, such as "14:05". */
   clock: string;
   next_restart: number | null;

@@ -66,7 +66,8 @@
 -- Built differently in Phase 8 (see server/apps/liveops and server/apps/characters):
 --   upkeep is one row with the planned restarts, how often to back up, whether the
 --   computer plays, what selling at once pays, and how many monsters there are in
---   caves (monster_density, in percent). Backups are files, not rows.
+--   caves (monster_density, in percent), and whether players can attack each other
+--   (pvp is OFF, OPEN or HARDCORE) and from which level (pvp_level). Backups are files, not rows.
 --   server_settings and scheduled_tasks were never needed.
 --
 -- Added on request during Phase 8:
@@ -476,6 +477,18 @@ CREATE TABLE character_deaths (                             -- not those of comp
     died_at       TEXT NOT NULL
 );
 CREATE INDEX character_deaths_character_idx ON character_deaths (character_id);
+
+CREATE TABLE character_kills (                              -- players that somebody has killed; not those of computer players
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    character_id  INTEGER NOT NULL REFERENCES characters ON DELETE CASCADE,
+    victim        TEXT NOT NULL,
+    level         INTEGER NOT NULL CHECK (level >= 0),      -- of the victim
+    map           TEXT NOT NULL,
+    unjust        INTEGER NOT NULL DEFAULT 0,               -- on an open world, without having been attacked
+    xp            INTEGER NOT NULL DEFAULT 0 CHECK (xp >= 0), -- what it was worth on a hardcore world
+    killed_at     TEXT NOT NULL
+);
+CREATE INDEX character_kills_character_idx ON character_kills (character_id);
 
 CREATE TABLE character_achievements (                       -- every character earns them for itself
     id            INTEGER PRIMARY KEY AUTOINCREMENT,

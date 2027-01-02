@@ -2,6 +2,7 @@ import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { type BattleOptions, SORTS, steps } from "../game/battle";
 import type { Entity, GameClient } from "../game/GameClient";
 import { strainColor } from "../game/strains";
+import { Skull } from "./Skull";
 import { LookView } from "./LookView";
 import { useClientEvents } from "./useClient";
 
@@ -14,7 +15,7 @@ const FILTERS: [key: Exclude<keyof BattleOptions, "sort">, label: string, title:
 ];
 
 const colorOf = (client: GameClient, { info }: Entity) =>
-  info.monster ? (strainColor(info) ?? (info.boss ? "#ff7a5c" : "#ffb59c")) : info.npc ? "#9fe0b0" : client.party?.members.some(([id]) => id === info.id) ? "#8fe08a" : "#fff";
+  info.monster ? (strainColor(info) ?? (info.boss ? "#ff7a5c" : "#ffb59c")) : info.npc ? "#9fe0b0" : client.pvp.foes.has(info.id) ? "#ff8f7d" : client.party?.members.some(([id]) => id === info.id) ? "#8fe08a" : "#fff";
 
 /** Which creatures to show, and in which order. */
 export function BattleFilters({ client }: { client: GameClient }) {
@@ -44,7 +45,7 @@ export function BattleFilters({ client }: { client: GameClient }) {
 
 /** Everything around you. A click on a monster attacks it, another click stops. */
 export function BattleList({ client }: { client: GameClient }) {
-  useClientEvents(client, "others", "target", "party");
+  useClientEvents(client, "others", "target", "party", "pvp");
   const [, refresh] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => refresh((n) => n + 1), REFRESH_MS);
@@ -82,7 +83,7 @@ export function BattleList({ client }: { client: GameClient }) {
               <button
                 aria-pressed={attacked}
                 className={info.monster ? "foe" : ""}
-                title={info.npc ? `Talk to ${info.name}` : info.monster ? (attacked ? `Stop attacking ${info.name}` : `Attack ${info.name}`) : `Select ${info.name}`}
+                title={info.npc ? `Talk to ${info.name}` : info.monster || client.fair(entity) ? (attacked ? `Stop attacking ${info.name}` : `Attack ${info.name}`) : `Select ${info.name}`}
                 // On press rather than on release: the list may move in between.
                 onMouseDown={(event) => press(event, entity)}
                 onContextMenu={(event) => event.preventDefault()}
@@ -93,6 +94,7 @@ export function BattleList({ client }: { client: GameClient }) {
                 <LookView look={info.look} fine />
                 <span>
                   <span className="who" style={{ color: colorOf(client, entity) }}>
+                    <Skull kind={info.skull} />
                     {info.name}
                   </span>
                   {!info.npc && (
