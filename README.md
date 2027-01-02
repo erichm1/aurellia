@@ -58,6 +58,7 @@ yellow up to 200 ms, red above. Point at it to read the number.
 | Key | What it does |
 |---|---|
 | WASD or arrows | Walk, two at once for diagonals |
+| Ctrl + WASD or arrows | Turn on the spot. In a browser tab use Ctrl + up instead of Ctrl + W, which closes the tab (the browser asks first). In full screen and in the desktop program both work |
 | Left or right click | Walk there. Hold the button and you follow the pointer. A bot goes on afterwards |
 | Ctrl or Shift + left click | Attack, talk to somebody, open a chest, look through loot. If it is too far away, you walk there first |
 | Left and right button at once | Look: who somebody is, with level, class and guild, how a monster is doing, what lies on the ground, what your things are good for |

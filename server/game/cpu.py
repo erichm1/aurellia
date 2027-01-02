@@ -57,17 +57,19 @@ def search(world, start: tuple[int, int], goal: tuple[int, int], reach: int, avo
     """A generator that finds the way across a whole map without ever holding up the game: it yields None
     after every few tiles, and at last the directions, or an empty list if there is no way."""
 
-    def remaining(x, y):
-        return max(0, distance(x, y, *goal) - reach)
-
-    tiles, came, best = world.tiles, {}, {start: 0.0}
-    queue, done, looked = [(remaining(*start), start)], set(), 0
+    goal_x, goal_y = goal
+    if (part := world.tiles.part(*start)) is None:
+        yield []
+        return
+    around, left, top = part
+    came, best = {}, {start: 0.0}
+    queue, done, looked = [(0, start)], set(), 0
     while queue:
         _, here = heapq.heappop(queue)
         if here in done:
             continue
         done.add(here)
-        if not remaining(*here):
+        if distance(*here, goal_x, goal_y) <= reach:
             path = []
             while here != start:
                 here, direction = came[here]
@@ -77,14 +79,18 @@ def search(world, start: tuple[int, int], goal: tuple[int, int], reach: int, avo
         looked += 1
         if looked % SEARCH == 0:
             yield None
-        for direction in range(8):
-            there = try_step(tiles, *here, direction)
-            if there is None or there in done or there in avoid and there != goal:
+        x, y = here
+        so_far = best[here]
+        for direction, dx, dy in around.steps(x - left, y - top):
+            there = x + dx, y + dy
+            if there in done or there in avoid and there != goal:
                 continue
-            price = best[here] + (DIAGONAL_FACTOR if direction % 2 else 1)
+            price = so_far + (DIAGONAL_FACTOR if direction % 2 else 1)
             if price < best.get(there, float("inf")):
                 best[there], came[there] = price, (here, direction)
-                heapq.heappush(queue, (price + remaining(*there), there))
+                across, down = abs(there[0] - goal_x), abs(there[1] - goal_y)  # written out, because it runs for every tile
+                left_to_go = (across if across > down else down) - reach
+                heapq.heappush(queue, (price + left_to_go if left_to_go > 0 else price, there))
     yield []
 
 
@@ -144,6 +150,7 @@ class Mind:
         self.useless: dict = {}  # places and monsters that did not work out, and until when
         self.last_place, self.last_moved = None, self.world.now
         self.gear_at = 0.0
+        self.learned: tuple[int, int] | None = None  # the tree, and how much of it it had, when there was nothing left to learn
         kinds = (self.world.content.items.get(key) for key, _ in self._beginning().starting_items)
         weapon = next((kind for kind in kinds if kind and kind.slot == "MAIN_HAND"), None)
         self.shoots = weapon.ammo if weapon else ""  # other bows and crossbows would need other ammunition
@@ -248,7 +255,10 @@ class Mind:
             if wheel.left(me.wheel, me) and me.destiny.get(part.attribute, 0) < me.wheel.full:
                 world.fill_slice(me, part.attribute, me.wheel.full)
         for _ in range(NODES_AT_ONCE):
-            if web.left(world.content.tree, me) <= 0 or not (step := self._next_node()):
+            if web.left(world.content.tree, me) <= 0 or self.learned == (id(world.content.tree), len(me.passives)):
+                break
+            if not (step := self._next_node()):
+                self.learned = id(world.content.tree), len(me.passives)  # it has all it wants: no need to go through the whole tree again
                 break
             if passives.act(world, me, "learn", [step], ""):
                 break
@@ -433,14 +443,15 @@ class Mind:
 
     def _link_towards(self, slot: int):
         """The first of the ways that lead to another map."""
-        me, ways = self.me, self._ways()
-        ways.sort(key=lambda link: distance(me.x, me.y % SPAN, *link.at))
+        me, ways = self.me, defaultdict(list)
+        for link in sorted(self._ways(), key=lambda link: distance(me.x, me.y % SPAN, *link.at)):
+            ways[link.at[0] // SPAN].append(link)
         queue, seen = deque([(me.x // SPAN, None)]), {me.x // SPAN}
         while queue:
             here, first = queue.popleft()
-            for link in ways:
+            for link in ways[here]:
                 into = link.to[0] // SPAN
-                if link.at[0] // SPAN == here and into not in seen:
+                if into not in seen:
                     if into == slot:
                         return first or link
                     seen.add(into)

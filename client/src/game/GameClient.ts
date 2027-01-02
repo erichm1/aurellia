@@ -286,6 +286,8 @@ export class GameClient {
   private lineKey = 0;
   private pinger?: number;
   private lastFrame = performance.now();
+  /** Where you want to face, as soon as your step is done. */
+  private facing: number | null = null;
   private closed = false;
   private listeners: { [K in keyof Events]: Set<(value: Events[K]) => void> } = {
     chat: new Set(),
@@ -1064,6 +1066,11 @@ export class GameClient {
     this.lastFrame = now;
   }
 
+  /** Faces somewhere without walking there. */
+  turn(direction: number): void {
+    this.facing = direction;
+  }
+
   /** `takeDirection` is only asked when a new step can start. */
   update(dt: number, takeDirection: () => number | null): void {
     for (const other of this.others.values()) other.glide.advance(dt);
@@ -1073,6 +1080,11 @@ export class GameClient {
     const wasMoving = glide.moving;
     const left = glide.advance(dt);
     if (glide.moving) return;
+    if (this.facing !== null) {
+      this.send(p.C_TURN, this.facing); // also if it looks the same here: attacks turn you on the server
+      glide.direction = this.facing;
+      this.facing = null;
+    }
     const wanted = takeDirection();
     if (wanted === null) return;
     const move = this.predictor.move(wanted);

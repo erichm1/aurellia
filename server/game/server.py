@@ -1,6 +1,7 @@
 """Sockets, sessions and the fixed-rate loop around `World`."""
 
 import asyncio
+import gc
 import logging
 import math
 import time
@@ -41,6 +42,14 @@ def shortened(text: str, size: int = 120) -> str:
     """For a closing message, which has room for only so many bytes."""
     raw = text.encode()
     return text if len(raw) <= size else f"{raw[: size - 3].decode(errors='ignore')}..."
+
+
+def settle_memory() -> None:
+    """Maps, monsters and items stay until the content changes. Without this, Python looks through
+    all of them for garbage every now and then, and the game stands still meanwhile."""
+    gc.unfreeze()
+    gc.collect()
+    gc.freeze()
 
 
 def until_when(moment: float) -> str:
@@ -189,6 +198,7 @@ class GameServer:
                 asyncio.create_task(task)
                 for task in (self._autosave_forever(), self._rates_forever(), self._content_forever(), self._journal_forever())
             ]
+            settle_memory()
             self.ready.set()
             log.info("game server listening on %s:%s", self.host, self.port)
             await self._loop_forever()
@@ -386,6 +396,7 @@ class GameServer:
                 if published is None:
                     continue
                 self.world.reload(published.tiles, published.content)
+                settle_memory()
             except Exception:
                 log.exception("could not load the edited content; keeping the current version")
                 continue

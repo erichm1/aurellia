@@ -17,7 +17,7 @@ export interface Article {
 }
 
 const KEYS: [string, string][] = [
-  ["W A S D or arrows", "Walk; two at once for diagonals"], ["Left or right click", "Walk there. Hold the button and you follow the pointer"], ["Ctrl or Shift + left click", "Attack, talk, open a chest, look through loot. If it is too far away, you walk there first"],
+  ["W A S D or arrows", "Walk; two at once for diagonals"], ["Ctrl + W A S D or arrows", "Turn on the spot. In a browser tab use Ctrl + up, because Ctrl + W closes the tab"], ["Left or right click", "Walk there. Hold the button and you follow the pointer"], ["Ctrl or Shift + left click", "Attack, talk, open a chest, look through loot. If it is too far away, you walk there first"],
   ["Left and right button at once", "Look: at players, monsters, people, the ground and your things"], ["Right click on a thing you carry", "Use it with: then left-click whom or what to use it on, for runes, potions and exercise weapons. Equipment goes on or comes off"],
   ["Space", "Next monster in the battle list"], ["1 to 4, 9, 0", "The action bar"], ["E", "Talk to somebody, open a chest, climb a ladder or rope"], ["F", "Pick up everything next to you"], ["Q", "Chase on or off"], ["L, V", "Battle list, skills"],
   ["I, C, J, H", "Inventory, character, quests, hotkeys"], ["X", "Spells"], ["R, Y, O, Z", "Bosses, bestiary, tracker, hunt analyser"], ["K, U, B", "Wheel of destiny, guild, store"], ["T, P", "Passive tree, pets"], ["M, N", "Map, bots"], ["G", "Staff powers, for staff"],

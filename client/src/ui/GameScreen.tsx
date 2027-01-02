@@ -10,7 +10,7 @@ import { getOptions, onOptions } from "../game/options";
 import { sharpness } from "../game/view";
 import { WorldScene } from "../game/WorldScene";
 import { listenForHotkeys, newSpells } from "../input/hotkeys";
-import { isTyping, MovementKeys } from "../input/keyboard";
+import { guardTab, isTyping, MovementKeys } from "../input/keyboard";
 import { MOST_TRIES, waitBefore } from "../game/reconnect";
 import { ApiError, type Character, getHotkeys, type HotkeySetup, learnSpells, listCharacters } from "../net/api";
 import { BestiaryWindow } from "./BestiaryWindow";
@@ -71,11 +71,11 @@ interface Props {
   onLeave: () => void;
 }
 
-/** Escape closes windows in the game, so where the browser allows it, only holding it down leaves the full screen. */
+/** Escape closes windows in the game and Ctrl+W turns you, so where the browser allows it, only holding Escape down leaves the full screen. */
 async function toggleFull(): Promise<void> {
   if (document.fullscreenElement) return document.exitFullscreen();
   const { keyboard } = navigator as Navigator & { keyboard?: { lock?: (keys: string[]) => Promise<void> } };
-  await document.documentElement.requestFullscreen({ navigationUI: "hide" }).then(() => keyboard?.lock?.(["Escape"])).catch(() => undefined); // then it stays a window
+  await document.documentElement.requestFullscreen({ navigationUI: "hide" }).then(() => keyboard?.lock?.(["Escape", "KeyW"])).catch(() => undefined); // then it stays a window
 }
 
 export function GameScreen({ character, onLeave }: Props) {
@@ -131,7 +131,7 @@ export function GameScreen({ character, onLeave }: Props) {
     const helper = new Bot(game);
     helper.load(character.id);
     const aide = new Helper(game, () => helper.running && helper.mode !== "walk");
-    const keys = new MovementKeys();
+    const keys = new MovementKeys((direction) => game.turn(direction));
     const chase = new Chase(game);
     const steer = () => {
       const pressed = keys.take();
@@ -197,7 +197,7 @@ export function GameScreen({ character, onLeave }: Props) {
       ([, loaded]) => {
         if (gone) return;
         learn(loaded);
-        cleanup.push(keys.attach());
+        cleanup.push(keys.attach(), guardTab());
         cleanup.push(listenForHotkeys(() => hotkeys.current, (hotkey) => game.useHotkey(hotkey)));
         window.addEventListener("keydown", onKeyDown);
         cleanup.push(() => window.removeEventListener("keydown", onKeyDown));

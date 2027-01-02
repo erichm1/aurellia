@@ -1,5 +1,6 @@
 """The simulation. Plain synchronous code with no I/O, driven by `tick(now)`."""
 
+import heapq
 import random
 import time
 from collections import Counter, defaultdict, deque
@@ -24,6 +25,7 @@ TICK_SECONDS = 0.05
 CHUNK = 16
 MAX_QUEUED_MOVES = 3  # absorbs network jitter; anything beyond it is refused
 TELEPORT_SEQ = 2**32 - 1  # newer than any move, so the client drops its predictions
+NAP = 0.5  # seconds: monsters with nothing to do for longer than this are not even looked at until then
 LEECH_SECONDS = 0.6  # how often to show what leech gives back
 RESPAWN_CLEARANCE = 5  # monsters never appear closer than this to a player
 MAX_MINIONS = 12  # per boss
@@ -66,6 +68,8 @@ class World:
         self.minds: dict[int, cpu.Mind] = {}  # of the players that the computer plays
         self.monsters: dict[int, Monster] = {}
         self.monster_at: dict[tuple[int, int], Monster] = {}
+        self.awake: dict[int, Monster] = {}  # the few that may have something to do right now
+        self._asleep: list[tuple[float, int]] = []  # a heap of when to look at which of the others again
         self.strikes: list[combat.Strike] = []  # telegraphed areas about to land
         self.fields: list[combat.Field] = []  # and those that go on burning
         self._chunks: defaultdict[tuple[int, int], set[Creature]] = defaultdict(set)
@@ -255,7 +259,7 @@ class World:
         elif isinstance(creature, Servant):
             self.legion.servants[creature.id] = creature
         else:
-            self.monsters[creature.id] = creature
+            self.monsters[creature.id] = self.awake[creature.id] = creature
             self.monster_at[creature.x, creature.y] = creature
         for chunks in self._chunks_of(creature):
             chunks[creature.x // CHUNK, creature.y // CHUNK].add(creature)
@@ -288,6 +292,7 @@ class World:
         else:
             if self.monsters.pop(creature.id, None) is None:
                 return
+            self.awake.pop(creature.id, None)
             del self.monster_at[creature.x, creature.y]
         for chunks in self._chunks_of(creature):
             chunks[creature.x // CHUNK, creature.y // CHUNK].discard(creature)
@@ -401,9 +406,7 @@ class World:
             if player.look_changed:
                 player.look_changed = False
                 self.set_look(player, player.dressed())
-        for monster in list(self.monsters.values()):
-            if now >= monster.next_think_at and monster.id in self.monsters:
-                ai.think(self, monster)
+        self._monsters_think()
         self.legion.tick()
         self._respawn_due()
         self.travel.tick()
@@ -419,7 +422,29 @@ class World:
             for group in {player.party for player in self.players.values() if player.party}:
                 group.refresh()
 
+    def wake(self, monster: Monster, after: float = 0.0) -> None:
+        """Call when it has to think earlier than it meant to."""
+        monster.next_think_at = min(monster.next_think_at, self.now + after)
+        if monster.id in self.monsters:
+            self.awake[monster.id] = monster
+
+    def _monsters_think(self) -> None:
+        """There are thousands, and nearly all of them sleep because nobody is near."""
+        now, asleep = self.now, self._asleep
+        while asleep and asleep[0][0] <= now:
+            _, id = heapq.heappop(asleep)
+            if monster := self.monsters.get(id):
+                self.awake[id] = monster
+        for monster in [m for m in self.awake.values() if now >= m.next_think_at]:
+            if monster.id not in self.monsters:
+                continue
+            ai.think(self, monster)
+            if monster.next_think_at - now > NAP and self.awake.pop(monster.id, None):
+                heapq.heappush(asleep, (monster.next_think_at, monster.id))
+
     def _respawn_due(self) -> None:
+        if not any(due <= self.now for due, _ in self._respawns):
+            return
         waiting = []
         for due, spawn in self._respawns:
             if self.now < due or not self._try_spawn(spawn):
@@ -687,7 +712,7 @@ class World:
         for player in hunters:
             if monster in player.known:
                 player.target, player.sent_target = monster, 0  # to be told again, because their client has just lost it
-        monster.next_think_at = self.now
+        self.wake(monster)
 
     # ------------------------------------------------------------ visibility
 
@@ -702,6 +727,8 @@ class World:
             for other in visible - creature.known:
                 creature.appear(other)
                 other.appear(creature)
+                if other.id in self.monsters and creature.id not in self.monsters:
+                    self.wake(other, other.id % 10 / 10)  # it takes a moment to notice
         if isinstance(creature, Player):
             self.ground.look_around(creature)
             if (creature.x, creature.y % SPAN) in self._places:

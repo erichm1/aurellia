@@ -74,7 +74,7 @@ def main() -> int:
         return 1  # it has said why
 
     commands = {
-        "api": ([*MANAGE, "runserver", f"127.0.0.1:{ports['api']}"], SERVER),
+        "api": ([*MANAGE, "runserver", "--noreload", f"127.0.0.1:{ports['api']}"], SERVER),
         "game": ([*MANAGE, "rungame"], SERVER),
         "client": ([node, "node_modules/vite/bin/vite.js"], CLIENT),
     }

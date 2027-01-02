@@ -2,10 +2,8 @@ import heapq
 from collections.abc import Callable
 
 from .rules import BASE_STEP_MS as STEP_MS
-from .tilemap import TileMap
+from .tilemap import DIRECTIONS, TileMap
 
-# Clockwise from north; odd indexes are diagonals.
-DIRECTIONS = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))
 DIAGONAL_FACTOR = 1.4142  # diagonals cover more ground, so they take longer
 _TOWARDS = {delta: i for i, delta in enumerate(DIRECTIONS)}
 
@@ -60,6 +58,11 @@ def find_path(
         dx, dy = max(0, abs(x - goal[0]) - reach), max(0, abs(y - goal[1]) - reach)
         return dx + dy if diagonal >= 2 else max(dx, dy)
 
+    if remaining(*start) == 0:
+        return []
+    if (part := tiles.part(*start)) is None:
+        return None
+    around, left, top = part  # no step leads from one map to another
     came: dict[tuple[int, int], tuple[tuple[int, int], int]] = {}
     best = {start: 0.0}
     queue = [(remaining(*start), 0, start)]
@@ -76,14 +79,16 @@ def find_path(
                 here, direction = came[here]
                 path.append(direction)
             return path[::-1]
-        for direction in range(8):
-            there = try_step(tiles, *here, direction)
-            if there is None or there in done:
+        x, y = here
+        so_far = best[here]
+        for direction, dx, dy in around.steps(x - left, y - top):
+            there = x + dx, y + dy
+            if there in done:
                 continue
             extra = cost(*there)
             if extra is None:
                 continue
-            price = best[here] + (diagonal if direction % 2 else 1) + extra
+            price = so_far + (diagonal if direction % 2 else 1) + extra
             if price < best.get(there, float("inf")):
                 best[there] = price
                 came[there] = here, direction

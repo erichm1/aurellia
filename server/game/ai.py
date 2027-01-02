@@ -10,6 +10,8 @@ GIVE_UP_AFTER = 4.0  # seconds without any way to reach the target
 CROWD_COST = 4.0  # prefer walking around others to waiting behind them
 DIAGONAL_COST = 3.0  # monsters walk straight, and only step diagonally past something that is in the way
 
+DOZE = 5  # seconds from one look to the next while nobody is near
+
 
 def think(world, m: Monster) -> None:
     if m.kind.dummy:
@@ -25,7 +27,7 @@ def think(world, m: Monster) -> None:
         if (m.x, m.y) != m.home and distance(m.x, m.y, *m.home) > m.spawn.radius or m.hp < m.max_hp:
             give_up(m)
         else:
-            m.next_think_at = now + 1
+            m.next_think_at = now + DOZE + m.id % 9 * 0.1  # the world wakes it when somebody comes; not all at the same moment
         return
     if now < m.busy_until:
         return
@@ -112,7 +114,7 @@ def provoke(world, m: Monster, player: Player, damage: float) -> None:
     if m.target is None:
         m.target = player
         m.next_retarget_at = world.now + m.kind.retarget
-    m.next_think_at = min(m.next_think_at, world.now)
+    world.wake(m)
 
 
 def forget(m: Monster, player: Player) -> None:

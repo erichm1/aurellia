@@ -17,7 +17,7 @@ export interface TourStep {
 
 export const STEPS: TourStep[] = [
   { title: "Welcome to Aurellia", text: "This tour shows you the most important things in about a minute. You can go on playing meanwhile." },
-  { title: "Walk", text: "Use WASD or the arrow keys, or click where you want to go. Hold the mouse button and you follow the pointer. Press both mouse buttons at once on somebody or something to look at it." },
+  { title: "Walk", text: "Use WASD or the arrow keys, or click where you want to go. Hold Ctrl with them to turn on the spot. Hold the mouse button and you follow the pointer. Press both mouse buttons at once on somebody or something to look at it." },
   { title: "Health and mana", at: "health", unfolds: "health", text: "Red is your health, blue is your mana for spells, and the last bar is what you need for the next level. Below, you see whether monsters may attack you here." },
   { title: "Fight", at: "battle", opens: "battle", text: "Everything around you is listed here. Click a monster to attack it, or press Space for the next one. In the world, hold Ctrl or Shift and click it." },
   { title: "Spells and potions", at: "actions", text: "Press the key shown on a button, or click it. New spells come by themselves when you gain levels. Click a button with the right mouse button to change it." },

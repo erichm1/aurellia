@@ -12,6 +12,12 @@ SPAN = 1024  # how far apart maps lie on the plane; more than any map and anybod
 MAX_SLOTS = 64  # maps, and copies of each: positions have to fit 16 bits
 
 
+# Clockwise from north; odd indexes are diagonals.
+DIRECTIONS = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))
+# For each set of open directions, written as bits: the steps as (direction, dx, dy).
+_STEPS = [tuple((way, *DIRECTIONS[way]) for way in range(8) if bits >> way & 1) for bits in range(256)]
+
+
 class MapError(ValueError):
     pass
 
@@ -22,6 +28,7 @@ class TileMap:
         self.height = height
         self._blocked = blocked
         self._opaque = opaque or bytearray(width * height)
+        self._open = bytearray(width * height)  # the directions that are open from a tile, as bits, once somebody has asked
         self.depots: frozenset[tuple[int, int]] = frozenset(depots)  # chests that open a player's depot
 
     @classmethod
@@ -73,6 +80,21 @@ class TileMap:
     def walkable(self, x: int, y: int) -> bool:
         return 0 <= x < self.width and 0 <= y < self.height and not self._blocked[y * self.width + x]
 
+    def steps(self, x: int, y: int) -> tuple[tuple[int, int, int], ...]:
+        """Every step that is possible from a tile of this map, as (direction, dx, dy). A diagonal may not squeeze past a corner."""
+        i = y * self.width + x
+        return _STEPS[self._open[i] or self._look_around(x, y, i)]
+
+    def _look_around(self, x: int, y: int, i: int) -> int:
+        free = [self.walkable(x + dx, y + dy) for dx, dy in DIRECTIONS]
+        bits = sum(1 << way for way in range(8) if free[way] and (way % 2 == 0 or free[way - 1] and free[(way + 1) % 8]))
+        self._open[i] = bits
+        return bits
+
+    def part(self, x: int, y: int) -> tuple["TileMap", int, int] | None:
+        """The map around a place, and where its corner lies."""
+        return (self, 0, 0) if self.inside(x, y) else None
+
     def in_sight(self, x1: int, y1: int, x2: int, y2: int) -> bool:
         """True when no wall stands between two tiles. Water and trees do not block sight."""
         dx, dy = abs(x2 - x1), -abs(y2 - y1)
@@ -123,6 +145,9 @@ class Plane:
     def walkable(self, x: int, y: int) -> bool:
         tiles = self.maps.get(x // SPAN)
         return tiles is not None and y >= 0 and tiles.walkable(x % SPAN, y % SPAN)
+
+    def part(self, x: int, y: int) -> tuple[TileMap, int, int] | None:
+        return (self.maps[x // SPAN], x // SPAN * SPAN, y // SPAN * SPAN) if self.inside(x, y) else None
 
     def in_sight(self, x1: int, y1: int, x2: int, y2: int) -> bool:
         if x1 // SPAN != x2 // SPAN or y1 // SPAN != y2 // SPAN:

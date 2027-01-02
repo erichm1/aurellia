@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, expect, it } from "vitest";
-import { MovementKeys } from "../src/input/keyboard";
+import { guardTab, MovementKeys } from "../src/input/keyboard";
 
-const keys = new MovementKeys();
+const turns: number[] = [];
+const keys = new MovementKeys((direction) => turns.push(direction));
 let detach: () => void;
 beforeEach(() => {
   document.body.innerHTML = "<input id='chat'>";
+  turns.length = 0;
   detach = keys.attach();
 });
 afterEach(() => detach());
@@ -55,9 +57,27 @@ it("stops walking when chat gets focus, even if the key stays down", () => {
   expect(keys.take()).toBeNull();
 });
 
-it("leaves shortcuts such as Ctrl+A alone", () => {
-  fire("keydown", "KeyA", document.body, { ctrlKey: true });
+it("turns on the spot with Ctrl, and takes no step afterwards", () => {
+  for (const code of ["ArrowUp", "KeyD", "KeyS", "ArrowLeft"]) fire("keydown", code, document.body, { ctrlKey: true });
+  expect(turns).toEqual([0, 2, 4, 6]);
+  fire("keydown", "ArrowLeft", document.body, { ctrlKey: true, repeat: true });
+  expect(turns.length).toBe(4);
+  fire("keydown", "ArrowLeft", document.body, { repeat: true }); // Ctrl was let go first
   expect(keys.take()).toBeNull();
+  fire("keydown", "KeyA", chat(), { ctrlKey: true });
+  fire("keydown", "KeyA", document.body, { ctrlKey: true, shiftKey: true });
+  expect(turns.length).toBe(4);
+});
+
+it("has the browser ask before Ctrl+W closes the tab, and only then", () => {
+  const stop = guardTab();
+  const asks = () => !window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+  expect(asks()).toBe(false);
+  fire("keydown", "ControlLeft", document.body, { ctrlKey: true });
+  expect(asks()).toBe(true);
+  fire("keyup", "ControlLeft");
+  expect(asks()).toBe(false);
+  stop();
 });
 
 it("needs a new press after being told to forget, so that stairs do not carry you back", () => {
